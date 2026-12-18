@@ -45,6 +45,18 @@ We hope you will enjoy playing 7 Days to Die with the new experience that SMX br
 Have fun! :)
 
 
+## **CHANGELOG**
+
+### **v3.5.16.558** - 18.12.2026
+
+- Improvements for users of Ultra Wide monitors.
+- Fixed issues with the clear inventory button on the toolbelt. (creative)
+- Fixed stray compass markers.
+- New: Mouse Over Info Panels! (Experimental) Toggle to swap between these and the old system in Gears.
+- Fixed a bug which caused items without ammo to cause errors.
+- Fixed an options row in the power windows that were previously misplaced outside the screen bounds.
+
+
 ## **TERMS OF USE**
 
 - You are allowed to use these modlets as is for your own personal use and/or on a server you run and/or administrate.
