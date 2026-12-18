@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--	// SMX // SMXui Gears settings (Gears ModSettings.xml version 2). The SMXui part itself is switched on / off in SMXcore (SMXui tab).
+						One tab (button) per kind of setting; each tab starts with a category headed with its name, every further category (heading
+						smxuiSettingGap, blank) is a gap between groups (Gears 2 has no spacer element). Setting paths are Tab.Category.Name:
+						General: General.General.SlotBorderLines (the thin lines round the slots of the backpack, looting, vehicle storage and the player
+						crafting list and queue; default on), General.General.ItemModelPreview (3D Item Preview: the item's model turning in the item info
+						panel in place of the icon; experimental, default off), General.General.InfoTooltip (Mouse Over Info Panels: the item info panel beside
+						the mouse over a slot, Alt / L3 locks it; test, default on), General.General.InfoTooltipDelay (the delay before the info tooltips show: Off,
+						Short 0.3 s or Long 0.6 s; default Short), General.General.QualityNumbers (the quality number in the small diamond on the slots of the
+						backpack, containers, equipment, trader and quest rewards; the toolbelt: zSMXhud Toolbelt.Numbers.QualityNumbers; default on).
+						Windows (each SMX 2.x, the 2.6 design, or Vanilla; default SMX 2.x): Windows.Header.PagingHeader (Window Tab Header: the tab bar at
+						the top of the player windows), Windows.Crafting.Crafting (player crafting and the workstations) / Creative (creative menu, shapes
+						and materials), Windows.InfoPanels.InfoPanels, Windows.Inventory.Inventory (backpack, looting, vehicle storage, collectors, power,
+						signs, players ...), Windows.Character.Character (character, status effects, cosmetics) / Challenges / Quests (with the trader
+						dialog) / Skills / Map (needs Quartz), Windows.Tips.Tips.
+						Crafting: Crafting.Crafting.QueueSlots (5, 7 or 14), Crafting.Crafting.ForgeInputSlots (Forge Smelting Slots, 2 or 3).
+						A window set to Vanilla gets the depths of its SMX version (smx/windows/windows_ui_vanilla.xml), so it fits between the SMX windows
+						(the SMX background of the player windows, the SMX toolbelt, the full screen windows).
+						The XML reads them inside conditionals that only call modsetting() when Gears is loaded. A change needs a game restart. -->
+
+<ModSettings version="2">
+	<Global>
+
+		<Tab name="General" displayKey="smxuiSettingTabGeneral">
+			<Category name="General" displayKey="smxuiSettingTabGeneral">
+				<Switch name="SlotBorderLines" displayKey="smxuiSettingSlotBorderLines" type="bool" defaultValue="true">
+					<Description key="smxuiSettingSlotBorderLinesDesc" />
+				</Switch>
+				<Switch name="ItemModelPreview" displayKey="smxuiSettingItemModelPreview" type="bool" defaultValue="false">
+					<Description key="smxuiSettingItemModelPreviewDesc" />
+				</Switch>
+				<Switch name="InfoTooltip" displayKey="smxuiSettingInfoTooltip" type="bool" defaultValue="true">
+					<Description key="smxuiSettingInfoTooltipDesc" />
+				</Switch>
+				<Selector name="InfoTooltipDelay" displayKey="smxuiSettingInfoTooltipDelay" type="string" defaultValue="Short">
+					<Description key="smxuiSettingInfoTooltipDelayDesc" />
+					<List allowedValues="Off,Short,Long" />
+					<LocalizationPrefix prefix="smxuiSettingDelay" />
+				</Selector>
+				<Switch name="QualityNumbers" displayKey="smxuiSettingQualityNumbers" type="bool" defaultValue="true">
+					<Description key="smxuiSettingQualityNumbersDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="Windows" displayKey="smxuiSettingTabWindows">
+			<Category name="Header" displayKey="smxuiSettingTabWindows">
+				<Selector name="PagingHeader" displayKey="smxuiSettingWindowTabHeader" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingPagingHeaderStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+			</Category>
+			<Category name="Crafting" displayKey="smxuiSettingGap">
+				<Selector name="Crafting" displayKey="smxuiSettingCrafting" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingCraftingStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+				<Selector name="Creative" displayKey="smxuiSettingCreative" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingCreativeStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+			</Category>
+			<Category name="InfoPanels" displayKey="smxuiSettingGap">
+				<Selector name="InfoPanels" displayKey="smxuiSettingInfoPanels" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingInfoPanelsStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+			</Category>
+			<Category name="Inventory" displayKey="smxuiSettingGap">
+				<Selector name="Inventory" displayKey="smxuiSettingInventory" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingInventoryStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+			</Category>
+			<Category name="Character" displayKey="smxuiSettingGap">
+				<Selector name="Character" displayKey="smxuiSettingCharacter" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingCharacterStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+				<Selector name="Challenges" displayKey="smxuiSettingChallenges" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingChallengesStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+				<Selector name="Quests" displayKey="smxuiSettingQuests" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingQuestsStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+				<Selector name="Skills" displayKey="smxuiSettingSkills" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingSkillsStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+				<Selector name="Map" displayKey="smxuiSettingMap" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingMapStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+			</Category>
+			<Category name="Tips" displayKey="smxuiSettingGap">
+				<Selector name="Tips" displayKey="smxuiSettingTips" type="string" defaultValue="SMX2x">
+					<Description key="smxuiSettingTipsStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxuiSettingStyle" />
+				</Selector>
+			</Category>
+		</Tab>
+
+		<Tab name="Crafting" displayKey="smxuiSettingCrafting">
+			<Category name="Crafting" displayKey="smxuiSettingCrafting">
+				<Selector name="QueueSlots" displayKey="smxuiSettingCraftingQueueSlots" type="string" defaultValue="5">
+					<Description key="smxuiSettingCraftingQueueSlotsDesc" />
+					<List allowedValues="5,7,14" />
+				</Selector>
+				<Selector name="ForgeInputSlots" displayKey="smxuiSettingCraftingForgeInputSlots" type="string" defaultValue="2">
+					<Description key="smxuiSettingCraftingForgeInputSlotsDesc" />
+					<List allowedValues="2,3" />
+				</Selector>
+			</Category>
+		</Tab>
+
+	</Global>
+</ModSettings>

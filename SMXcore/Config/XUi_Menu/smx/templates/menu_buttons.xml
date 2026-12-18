@@ -1,0 +1,42 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_buttons.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Main Menu Button Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Button Inject - First we check if we are loaded (SMXmenu), then we load the different button designs. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // TFP Credits Button -->
+
+							<smx_button_credits	name="${name}" depth="3" pos="0,0" width="200" height="32" pivot="left"
+												caption="" caption_key="" tooltip_key=""
+												hovercolor="[smx_button_hover]"
+												enabled_font_color="[smx_label_white_full]" disabled_font_color="[smx_label_disabled]"
+												sound="[default_click]" sound_play_on_hover="[default_hover]"
+												visible="true" enabled="true"
+											>
+
+								<rect			name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}"
+												enabled_font_color="${enabled_font_color}" disabled_font_color="${disabled_font_color}" 
+												visible="${visible}" button_enabled="${enabled}"
+									>
+
+									<button		name="${name}" pos="10,${Round(-height/2,0)}" pivot="${pivot}" controller="Button"
+												tooltip_key="${tooltip_key}"
+												sprite="smx_button_credits" hoverscale="1.1"
+												hovercolor="${hovercolor}"
+												sound="${sound}" sound_play_on_hover="${sound_play_on_hover}"
+										/>
+
+								</rect>
+							</smx_button_credits>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

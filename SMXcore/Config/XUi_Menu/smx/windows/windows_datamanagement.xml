@@ -1,0 +1,349 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_datamanagement.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Manage Saves (Data Management) Window design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // Opened from New/Continue Game (Manage Saves). Same treatment as Sandbox Options: opaque news background and the SMX top band with title.
+						Worlds in the left panel (wide 2.6 panel, content -880 to -310), Saves in a middle panel centred on the screen (540 wide, content -250 to 250),
+						Players in the right panel (content 314 to 884). Storage bar centred below the panels. Vanilla names and controllers are kept
+						(content, data, worldDetails/worlds, saveDetails/saves, playerDetails/players, searchInput, pager, list, buttons, btnBack).
+						Every group is anchored to its screen edge, see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+
+
+	<!--	// SMX // Manage Saves -->
+
+			<remove xpath="/windows/window[@name='dataManagement']" />
+
+			<append xpath="/windows">
+
+				<window name="dataManagement" depth="250" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="DataManagement" cursor_area="true" lock_navigation="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="[smx_visibility_full]"
+							/>
+
+					<smx_menutop_title text_key="xuiDmTitle" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="content" depth="2">
+
+						<smx_panel_bottomlines left_x="-595" right_x="599" />
+
+						<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="0,916">
+								<sprite	name="smx_menu_separation" depth="5" pos="0,-750" width="301" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+							</rect>
+						</rect>
+
+						<rect name="data" depth="2">
+
+							<!--	// SMX // Manage Saves - Left Panel, Worlds -->
+
+							<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+								<rect pos="918,-117">
+
+									<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+											sprite="smx_background_menu" type="sliced"
+											color="7,7,7,219"
+										/>
+
+									<rect name="worldDetails" depth="2">
+										<label	depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+												style="smx_label_outline"
+												text_key="xuiDmWorlds" font_size="50" justify="center" spacing_x="2" upper_case="true"
+												color="[smx_label_white_full]"
+											/>
+										<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+												sprite="smx_sepline_window"
+												color="[smx_separator_main]"
+											/>
+
+										<rect	name="worlds" depth="2" controller="DMWorldList" clear_searchtext_on_open="true"
+												matching_version_color="60,255,60,128" compatible_version_color="255,216,0" incompatible_version_color="[red]"
+											>
+											<rect name="searchControls" depth="4">
+												<smx_textfield_outline	name="searchInput" depth="5" pos="-732,-82" width="275" height="40"
+																		font_size="18" search_field="true" clear_button="true" on_hover="true" use_selection_box="false"
+																	/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+												<sprite name="searchIcon" depth="7" pos="-712,-102" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+												<smx_pager name="pager" depth="4" pos="-645,-640" contents_parent="worlds" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+											</rect>
+
+											<rect name="table" depth="2">
+												<sprite depth="1" pos="-880,-140" width="570" height="30" sprite="menu_empty" type="sliced" color="[black]" />
+												<rect pos="-880,-140">
+													<smx_dm_list_header_caption name="WorldNameType" x="0" width="220" text_key="xuiDmName" /> <!-- XUi_Menu/smx/templates/menu_datamanagement.xml -->
+													<smx_dm_list_header_caption name="WorldMB" x="220" width="125" text_key="xuiDmWorldData" justify="right" />
+													<smx_dm_list_header_caption name="SavesMB" x="345" width="125" text_key="xuiDmSavesData" justify="right" />
+													<smx_dm_list_header_caption name="TotalMB" x="470" width="100" text_key="xuiDmTotalSize" justify="right" />
+												</rect>
+
+												<grid name="list" depth="2" pos="-880,-177" rows="8" cols="1" cell_width="570" cell_height="56" repeat_content="true" arrangement="vertical">
+													<smx_dm_world_list_entry width="570" height="53" />
+												</grid>
+											</rect>
+
+											<!--	// SMX Comment // Delete in the left button slot below the separator (same as the other windows), Move (only on some platforms) as a tab sized button above it. -->
+											<rect name="buttons" depth="4">
+												<smx_button_panel	name="btnMoveWorld" depth="3" pos="-695,-693" width="200" height="45"
+																	caption="{worldmovelabel}" font_size="18"
+																	visible="{worldmoveable}"
+																/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+												<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+													<rect pos="918,916">
+														<smx_button_panel	name="btnDeleteWorld" depth="3" pos="-710,-800" width="230" height="65"
+																			caption_key="btnDeleteWorld" font_size="28"
+																			enabled="{worlddeletable}"
+																		/>
+													</rect>
+												</rect>
+											</rect>
+										</rect>
+									</rect>
+
+								</rect>
+							</rect>
+
+							<!--	// SMX // Manage Saves - Middle Panel, Saves. Centred on the screen, between the two side panels. -->
+
+							<rect name="smx_anchor_topcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+								<rect pos="0,-117">
+
+									<sprite	name="smx_panel_background" depth="1" pos="0,0" width="540" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+											sprite="smx_background_menu" type="sliced"
+											color="7,7,7,219"
+										/>
+
+									<rect name="saveDetails" depth="2">
+										<label	depth="4" pos="0,-20" width="500" height="50" pivot="center"
+												style="smx_label_outline"
+												text_key="xuiDmSaves" font_size="50" justify="center" spacing_x="2" upper_case="true"
+												color="[smx_label_white_full]"
+											/>
+										<sprite	name="smx_panel_separation" depth="4" pos="0,-65" width="420" height="5" pivot="center"
+												sprite="smx_sepline_window"
+												color="[smx_separator_main]"
+											/>
+
+										<rect	name="saves" depth="2" controller="DMSavegamesList" clear_searchtext_on_open="true"
+												matching_version_color="60,255,60,128" compatible_version_color="255,216,0" incompatible_version_color="[red]"
+											>
+											<rect name="searchControls" depth="4">
+												<smx_textfield_outline	name="searchInput" depth="5" pos="-137,-82" width="275" height="40"
+																		font_size="18" search_field="true" clear_button="true" on_hover="true" use_selection_box="false"
+																	/>
+												<sprite name="searchIcon" depth="7" pos="-117,-102" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+												<smx_pager name="pager" depth="4" pos="-50,-640" contents_parent="saves" />
+											</rect>
+
+											<rect name="table" depth="2">
+												<sprite depth="1" pos="-250,-140" width="500" height="30" sprite="menu_empty" type="sliced" color="[black]" />
+												<rect pos="-250,-140">
+													<smx_dm_list_header_caption name="SaveNameLabel" x="0" width="200" text_key="xuiDmName" />
+													<smx_dm_list_header_caption name="LastPlayedLabel" x="200" width="170" text_key="xuiDmLastPlayed" />
+													<smx_dm_list_header_caption name="SizeLabel" x="370" width="130" text_key="xuiDmSize" justify="right" />
+												</rect>
+
+												<grid name="list" depth="2" pos="-250,-177" rows="8" cols="1" cell_width="500" cell_height="56" repeat_content="true" arrangement="vertical">
+													<smx_dm_savegames_list_entry width="500" height="53" /> <!-- XUi_Menu/smx/templates/menu_datamanagement.xml -->
+												</grid>
+											</rect>
+
+											<!--	// SMX Comment // Copy and Manage as tab sized buttons above the separator, Delete in the centre button slot below it (same size as the side buttons). -->
+											<rect name="buttons" depth="4">
+												<smx_button_panel	name="btnCopySave" depth="3" pos="-160,-693" width="150" height="45"
+																	caption_key="xuiDmCopySave" font_size="18"
+																	enabled="{savecopyable}"
+																/>
+												<smx_button_panel	name="btnManageSave" depth="3" pos="10,-693" width="150" height="45"
+																	caption_key="xuiDmManageSave" font_size="18"
+																	enabled="{savemanageable}"
+																/>
+												<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+													<rect pos="0,916">
+														<smx_button_panel	name="btnDeleteSave" depth="3" pos="-115,-800" width="230" height="65"
+																			caption_key="btnDelete" font_size="28"
+																			enabled="{savedeletable}"
+																		/>
+													</rect>
+												</rect>
+											</rect>
+										</rect>
+									</rect>
+
+								</rect>
+							</rect>
+
+							<!--	// SMX // Manage Saves - Right Panel, Players -->
+
+							<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+								<rect pos="-918,-117">
+
+									<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+											sprite="smx_background_menu" type="sliced" flip="horizontally"
+											color="7,7,7,219"
+										/>
+
+									<rect name="playerDetails" depth="2">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+												style="smx_label_outline"
+												text_key="xuiDmPlayers" font_size="50" justify="center" spacing_x="2" upper_case="true"
+												color="[smx_label_white_full]"
+											/>
+										<label	name="lblPlayerLimit" depth="4" pos="884,-20" width="200" height="30" pivot="right"
+												style="smx_label_outline"
+												font_size="22" justify="right"
+												color="[smx_label_white_dim]"
+												platform="CONSOLE"
+											/>
+										<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+												sprite="smx_sepline_window"
+												color="[smx_separator_main]"
+											/>
+
+										<rect name="players" depth="2" controller="XUiC_DMPlayersList" clear_searchtext_on_open="true">
+											<rect name="searchControls" depth="4">
+												<smx_textfield_outline	name="searchInput" depth="5" pos="462,-82" width="275" height="40"
+																		font_size="18" search_field="true" clear_button="true" on_hover="true" use_selection_box="false"
+																	/>
+												<sprite name="searchIcon" depth="7" pos="482,-102" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+												<smx_pager name="pager" depth="4" pos="549,-640" contents_parent="players" />
+											</rect>
+
+											<rect name="table" depth="2">
+												<sprite depth="1" pos="314,-140" width="570" height="30" sprite="menu_empty" type="sliced" color="[black]" />
+												<rect pos="314,-140">
+													<smx_dm_list_header_caption name="PlayerNameLabel" x="0" width="200" text_key="xuiDmName" />
+													<smx_dm_list_header_caption name="LastPlayedLabel" x="200" width="180" text_key="xuiDmLastPlayed" />
+													<smx_dm_list_header_caption name="InfoLabel" x="380" width="190" text_key="xuiDmInfo" />
+												</rect>
+
+												<grid name="list" depth="2" pos="314,-177" rows="8" cols="1" cell_width="570" cell_height="56" repeat_content="true" arrangement="vertical">
+													<smx_dm_players_list_entry width="570" height="53" />
+												</grid>
+
+												<rect name="loadingOverlay" depth="6">
+													<label name="loadingText" pos="599,-400" width="400" height="40" pivot="center" style="smx_label_outline" text="..." font_size="30" justify="center" use_ellipsis_animator="true" />
+												</rect>
+											</rect>
+
+											<!--	// SMX Comment // Delete in the right button slot below the separator, the blocked players button (only when there are any) tab sized above it. -->
+											<rect name="buttons" depth="4">
+												<smx_button_panel	name="btnDeleteBlockedPlayers" depth="3" pos="464,-693" width="270" height="45"
+																	caption="{% format(localization('xuiDmBlockedPlayers'), blockedplayerscount) }" font_size="18"
+																	visible="{% blockedplayerscount &gt; 0 }"
+																/>
+												<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+													<rect pos="-918,916">
+														<smx_button_panel	name="btnDeletePlayer" depth="3" pos="484,-800" width="230" height="65"
+																			caption_key="xuiDmDeletePlayer" font_size="28"
+																			enabled="{playerdeletable}"
+																		/>
+													</rect>
+												</rect>
+											</rect>
+										</rect>
+									</rect>
+
+								</rect>
+							</rect>
+
+						</rect>
+
+						<!--	// SMX // Manage Saves - Storage bar, centred below the panels (vanilla dm_data_bar, its widths are set by the DataManagementBar controller).
+										Only shown when the platform has a save data limit ({showbar}), it then shares the bottom row with Delete Save. -->
+
+						<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="0,916">
+								<panel name="dm_bar_enabled" depth="30" disableautobackground="true" visible="{showbar}">
+									<dm_data_bar pos="-592,-765" width="1185" />
+								</panel>
+							</rect>
+						</rect>
+
+						<!--	// SMX // Manage Saves - Back -->
+
+						<smx_menutop_back_button /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Copy Save / Manage Save prompt (one window for both, the title and confirm caption come from the controller). Same style as Create Profile and Save As Preset:
+						messagebox look, the form rows centred, Confirm and Cancel on the messagebox button row. The rows sit in a grid so hidden rows leave no gap.
+						The name field has the same size and position as the outlined value box of the comboboxes (270 + 38, 430 - 76). -->
+
+			<remove xpath="/windows/window[@name='saveManagementPrompt']" />
+
+			<append xpath="/windows">
+
+				<window name="saveManagementPrompt" depth="270" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SaveManagementPrompt" cursor_area="true" lock_navigation="true">
+
+					<smx_messagebox_frame text_key="{titleTextKey}" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="content" depth="10">
+						<!--	// SMX Comment // The input boxes (270-700 in a row) centred on the window, the labels to their left: rows start at -485. -->
+						<grid depth="2" pos="-485,-480" rows="4" cols="1" cell_width="700" cell_height="55" arrangement="vertical">
+							<rect width="700" height="40" visible="{showNameInput}">
+								<label		name="labelSaveName" depth="4" pos="0,-21" width="250" height="30" pivot="left"
+											style="smx_label_outline"
+											text_key="xuiDmSaveName" font_size="24" justify="right"
+										/>
+								<textfield	name="txtSaveName" depth="5" pos="308,-2" width="354" height="36"
+											font_size="24" character_limit="64" validation="none"
+											backgroundcolor="[black]" bordercolor="[transparent]"
+										/>
+								<smx_outline depth="6" pos="308,-2" width="354" height="36" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							</rect>
+							<rect width="700" height="40" visible="{showStorageType}">
+								<label					name="labelStorageType" depth="4" pos="0,-21" width="250" height="30" pivot="left"
+														style="smx_label_outline"
+														text_key="xuiDmStorageType" font_size="24" justify="right"
+													/>
+								<smx_combobox_outline	name="cbxStorageType" type="ComboBoxEnum`1[Platform.UserDataStorageType]" pos="270,-2" width="430" height="36"
+														localization_prefix="xuiStorageTypeOptions" tooltip_key="xuiDmStorageTypeTooltip" font_size="24" value_wrap="true"
+														enabled="{canChangeStorageType}"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							</rect>
+							<rect width="700" height="40" visible="{showIsArchived}">
+								<label					name="labelIsArchived" depth="4" pos="0,-21" width="250" height="30" pivot="left"
+														style="smx_label_outline"
+														text_key="xuiDmArchiveLabel" font_size="24" justify="right"
+													/>
+								<smx_combobox_outline	name="cbxIsArchived" type="ComboBoxBool" pos="270,-2" width="430" height="36"
+														localization_prefix="xuiComboYesNo" tooltip_key="xuiDmArchiveTooltip" font_size="24"
+														enabled="{canChangeIsArchived}"
+													/>
+							</rect>
+							<rect width="700" height="40" visible="{showSaveDataLimit}">
+								<label					name="labelSaveDataLimit" depth="4" pos="0,-21" width="250" height="30" pivot="left"
+														style="smx_label_outline"
+														text_key="xuiSaveDataLimit" font_size="24" justify="right"
+													/>
+								<smx_combobox_outline	name="cbxSaveDataLimit" type="ComboBoxEnum`1[SaveDataLimitType]" pos="270,-2" width="430" height="36"
+														localization_prefix="xuiSaveDataLimitOptions" tooltip_key="xuiDmSaveDataLimitChangeTooltip" font_size="24" value_wrap="true"
+													/>
+							</rect>
+						</grid>
+
+						<rect name="buttons" depth="6"> <!--	// SMX Comment // Same row and size as the messagebox buttons (top at -720, 230x65, 20 apart). -->
+							<smx_button_glyph	name="btnConfirm" depth="4" pos="-115,-720" width="230" height="65"
+												caption_key="{confirmTextKey}" font_size="32" upper_case="true" glyph_size="25"
+												gamepad_selectable="false" snap="false" action="GUI Apply"
+												enabled="{applyValid}"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_menutop_back_button name="btnCancel" tooltip_key="xuiCancel" /> <!--	// SMX Comment // Cancel = the top right Back diamond like every other window. XUi_Menu/smx/templates/menu_elements.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+</SMXcore>

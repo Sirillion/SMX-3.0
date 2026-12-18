@@ -1,0 +1,105 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_challenges.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Challenges windows (SMX 2.6 designs), the files are loaded into the mod using include from
+						the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Character.Challenges SMX2x). Windows: XUi_InGame/smx/windows/windows_ui_challenges.xml.
+						Changes from 2.6: SMX 3 sprite names, no force_hide (3.x has none), the texts localized, the 3.x "intro challenges disabled" cover on a group,
+						and the objective cells only use what the Quartz objective controller and the description window bind. -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Category Icon - The 2.6 smx_crafting_category_icon: a button with the vanilla CategoryEntry controller (it needs its own view to be the button). -->
+
+				<smx_category_icon categoryname="" spritename="" displayname="" displayname_key="">
+					<button	name="categoryIcon" depth="1" size="28,28" pivot="center"
+							style="smx_icon_colors"
+							sprite="{categoryicon}"
+							categoryname="${categoryname}" spritename="${spritename}" displayname="${displayname}" displayname_key="${displayname_key}"
+							controller="CategoryEntry"
+							tooltip="{categorydisplayname}"
+							collider_scale="1.5"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							use_selection_box="false"
+						/>
+				</smx_category_icon>
+
+
+	<!--	// SMX // Challenge Group - The 2.6 smx_challenge_list_entry: a dark SMX panel per group with its name, objective, reset day and rewards between two
+						separator lines, and its challenges in two rows of five (vanilla ChallengeGroupEntry / ChallengeEntryList). Used for the weather groups too.
+						3.x: covered with "Intro Challenges Disabled" when the intro challenges are switched off. -->
+
+				<smx_challenge_list_entry>
+					<rect width="505" height="260" controller="ChallengeGroupEntry">
+						<sprite depth="1" pos="211,-138" width="518" height="270" pivot="center" sprite="smx_background_menu" type="sliced" color="7,7,7,219" on_scroll="true" /> <!--	// SMX Comment // on_scroll: a collider, so the mouse wheel scrolls the list over the whole group, not only over the challenges -->
+
+						<sprite depth="2" pos="211,-55" width="505" height="4" pivot="center" sprite="smx_sepline_1" color="[smx_element_separation_2]" />
+						<sprite depth="2" pos="211,-278" width="505" height="4" pivot="center" sprite="smx_sepline_1" color="[smx_element_separation_2]" />
+
+						<label depth="4" pos="210,-20" width="485" height="30" pivot="center" style="smx_label_outline" text="{groupname}" color="255,255,255,255" justify="left" font_size="24" />
+						<label depth="4" pos="210,-20" width="485" height="30" pivot="center" style="smx_label_outline" text="{groupobjective}" color="[mediumGrey]" justify="right" font_size="14" />
+						<label depth="4" pos="210,-40" width="485" height="30" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiChallengeResets'), resetday) }" color="[mediumGrey]" justify="left" font_size="14" visible="{hasreset}" />
+						<label depth="4" pos="210,-40" width="485" height="30" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiChallengeRewards'), groupreward) }" justify="right" font_size="14" />
+
+						<grid name="newList" depth="6" rows="2" cols="5" pos="8,-110" width="505" height="101" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="ChallengeEntryList">
+							<smx_challenge_entry name="0" />
+						</grid>
+
+						<rect depth="20" width="505" height="260" visible="{intro_disabled}">
+							<sprite depth="1" pos="211,-138" width="518" height="270" pivot="center" sprite="smx_background_menu" type="sliced" color="7,7,7,250" />
+							<label depth="3" pos="211,-138" width="485" height="40" pivot="center" style="smx_label_outline" text_key="smxuiChallengeIntroDisabled" font_size="28" justify="center" upper_case="true" color="[mediumGrey]" />
+						</rect>
+					</rect>
+				</smx_challenge_list_entry>
+
+
+	<!--	// SMX // Challenge Entry - The 2.6 smx_challenge_entry: the challenge icon in an SMX diamond slot, the progress filling the cell (vanilla ChallengeEntry). As the skills slots, the frame shows normal / hover / selected on a fixed diamond; a challenge redeemed has a dimmed icon and the star in the small diamond (SMXcore.XUi.ChallengeSlot). -->
+
+				<smx_challenge_entry>
+					<rect	width="60" height="60" pivot="center"
+							style="itemStack, hover"
+							controller="SMXcore.XUi.ChallengeSlot, SMXcore"
+							collider_scale="1.0"
+							enabled_color="[iconColor]" disabled_color="165,165,165,255" failed_color="255,0,0,255" row_color="[lightGrey]" hover_color="[mediumGrey]" selected_color="255,255,255,255"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{entrytitle}"
+							visible="{hasentry}"
+						>
+						<sprite name="mainBackground" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="BarContent" depth="0" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" type="filled" fill="{fillamount}" filldirection="vertical" color="0,128,128,196" visible="{fillactive}" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="0,-5" size="61,61" sprite="smx_slot_durability" flip="horizontally" pivot="center" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+						<sprite name="itemIcon" depth="7" pos="0,0" size="60,60" pivot="center" sprite="{iconname}" color="{iconcolor}" foregroundlayer="true" />
+						<!--	// SMX Comment // Redeemed: the small diamond with the star, as a skill bought to its last rank. -->
+						<sprite depth="9" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" visible="{smx_isredeemed}" />
+						<sprite depth="8" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{smx_isredeemed}" />
+						<sprite depth="10" pos="0,-35" size="22,22" pivot="center" sprite="server_favorite" color="255,144,24,255" foregroundlayer="true" visible="{smx_isredeemed}" />
+						<sprite name="highlightOverlay" depth="2" pos="0,-4" width="61" height="61" pivot="center" color="[mediumGrey]" type="sliced" rotation="45" visible="false" />
+					</rect>
+				</smx_challenge_entry>
+
+
+	<!--	// SMX // Challenge Objective - The 2.6 smx_challenge_objective_entry: one tall cell per objective with its text above, the challenge icon in a diamond,
+						the progress filling the cell and the state below (Quartz ChallengeEntryObjectiveEntry: hasobjective, objective, objectivefill, description, status;
+						the icon comes from the description window). -->
+
+				<smx_challenge_objective_entry>
+					<rect depth="2" width="101" height="181" controller="Quartz.ChallengeEntryObjectiveEntry, Quartz" visible="{hasobjective}">
+						<rect width="100" height="120" pivot="center" style="itemStack, hover" sound_play_on_hover="[default_hover]" tooltip="{objective}">
+							<sprite name="mainBackground" depth="1" size="100,175" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+							<sprite name="BarContent" depth="0" size="100,107" pivot="center" sprite="smx_background_menu" type="filled" fill="{objectivefill}" filldirection="vertical" color="0,128,128,196" />
+							<sprite name="background" depth="3" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+							<sprite name="backgroundArt" depth="4" pos="0,-1" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+							<sprite name="foreground" depth="6" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="-45" />
+							<sprite name="itemIcon" depth="7" size="60,60" pivot="center" sprite="{entryicon}" foregroundlayer="true" />
+							<sprite depth="4" pos="0,72" size="100,35" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+							<sprite depth="4" pos="0,-72" size="100,35" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+							<label name="TextContent" depth="5" pos="0,72" width="96" height="35" pivot="center" style="smx_label_outline" text="{description}" font_size="14" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" color="[lightGrey]" />
+							<label name="TextContent" depth="5" pos="0,-72" width="96" height="35" pivot="center" style="smx_label_outline" text="{status}" font_size="14" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" color="[lightGrey]" />
+						</rect>
+					</rect>
+				</smx_challenge_objective_entry>
+
+			</append>
+
+</SMXcore>

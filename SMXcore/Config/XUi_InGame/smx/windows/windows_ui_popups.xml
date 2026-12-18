@@ -1,0 +1,74 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_popups.xml">
+
+<!--	// SMX // SMXui - This file contains the small SMX popups in the style of the SMX message box (windows_ui_messagebox.xml): the keypad (the 2.6
+						keypad without its zombie art) and the server rules shown on joining a server (new in SMX 3, 2.6 kept the vanilla one). Loaded with the SMX
+						inventory windows from the main windows.xml file in XUi_InGame (zSMXui Windows.Inventory.Inventory). -->
+
+
+	<!--	// SMX // Keypad (windowKeypadEdit) - Setting or entering a lock's code: KEYPAD with Cancel as the back diamond at its right end, the code field
+					centred between the title line and Submit (a 2.6 menu button, centred at the bottom). Vanilla KeypadWindow (txtPassword, btnOk, btnCancel as
+					SimpleButtons). -->
+
+			<remove xpath="/windows/window[@name='windowKeypadEdit']" />
+
+			<append xpath="/windows">
+
+				<window name="windowKeypadEdit" depth="1000" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="KeypadWindow" cursor_area="true" lock_navigation="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,160" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<sprite	depth="1" pos="-260,-140" width="520" height="520" sprite="menu_empty" type="sliced" color="7,7,7,245" />
+					<smx_outline depth="2" pos="-260,-140" width="520" height="520" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+					<label	depth="4" pos="-240,-168" width="480" height="34" pivot="left" style="smx_label_outline" text_key="xuiKeypad" font_size="26" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" />
+					<sprite	depth="4" pos="-240,-192" width="480" height="3" sprite="smx_sepline_title" color="[smx_separator_full]" />
+
+					<!--	// SMX Comment // Cancel as the back diamond at the right end of the title (vanilla btnCancel, a SimpleButton). -->
+					<smx_button_back_simple name="btnCancel" depth="6" pos="232,-147" width="40" height="40" pivot="center" tooltip_key="xuiCancel" sprite="ui_game_symbol_add" size="18,18" rotation="45" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+					<rect name="content" depth="5">
+						<smx_textfield_outline	name="txtPassword" depth="5" pos="-190,-356" width="380" height="40"
+												font_size="24" password_field="true" focus_on_open="true" clear_on_open="true" clear_button="true" character_limit="20"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+					</rect>
+
+					<smx_button_menu_simple name="btnOk" depth="5" pos="-115,-590" width="230" height="65" pivot="left" caption_key="xuiSubmit" font_size="28" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Server Rules (serverjoinrulesdialog) - The rules of a server on joining it: the title, the rules in the dark outlined box, Leave
+					and Spawn (2.6 menu buttons). Vanilla ServerJoinRulesDialog (labelConfirmationText, btnLeave, btnSpawn). -->
+
+			<remove xpath="/windows/window[@name='serverjoinrulesdialog']" />
+
+			<append xpath="/windows">
+
+				<window name="serverjoinrulesdialog" depth="1000" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="ServerJoinRulesDialog" cursor_area="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,160" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<sprite	depth="1" pos="-450,-100" width="900" height="600" sprite="menu_empty" type="sliced" color="7,7,7,245" />
+					<smx_outline depth="2" pos="-450,-100" width="900" height="600" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+					<label	depth="4" pos="-430,-128" width="860" height="34" pivot="left" style="smx_label_outline" text_key="xuiServerJoinRulesDialog" font_size="26" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" />
+					<sprite	depth="4" pos="-430,-152" width="860" height="3" sprite="smx_sepline_title" color="[smx_separator_full]" />
+
+					<sprite depth="2" pos="-430,-170" width="860" height="420" sprite="menu_empty" type="sliced" color="[black]" />
+					<smx_outline depth="3" pos="-430,-170" width="860" height="420" />
+					<label	name="labelConfirmationText" depth="4" pos="-411,-380" width="822" height="404" pivot="left"
+							style="smx_label_outline"
+							text="" font_size="24" justify="left" spacing_y="3" upper_case="false" support_urls="HTTP"
+							overflow="ShrinkContent"
+						/>
+
+					<smx_button_menu_simple name="btnLeave" depth="5" pos="-245,-640" width="230" height="65" pivot="left" caption_key="xuiLeave" font_size="28" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+					<smx_button_menu_simple name="btnSpawn" depth="5" pos="15,-640" width="230" height="65" pivot="left" caption_key="xuiSpawn" font_size="28" />
+
+				</window>
+
+			</append>
+
+</SMXcore>

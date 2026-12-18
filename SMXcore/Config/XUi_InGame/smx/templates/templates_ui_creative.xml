@@ -1,0 +1,48 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_creative.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Creative window (SMX 3 design; 2.6 kept the vanilla layout), the files are loaded into
+						the mod using include from the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Crafting.Creative SMX2x). Windows:
+						XUi_InGame/smx/windows/windows_ui_creative.xml. The item cells are the SMX inventory cells (smx_item_stack, templates_ui_inventory.xml). -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Creative Category Icon - A creative filter category (the vanilla category_icon_creative_filter) as an SMX icon button (smx_icon_colors: grey,
+						light grey on hover, white when selected). Vanilla CategoryEntry (the button must be named categoryIcon). -->
+
+				<smx_creative_category_icon filtertype="" filtertext="" categoryname="" spritename="" displayname="" displayname_key="" size="28">
+					<button	name="categoryIcon" depth="1" width="${size}" height="${size}" pivot="center"
+							style="smx_icon_colors"
+							sprite="{categoryicon}"
+							filtertype="${filtertype}" filtertext="${filtertext}" categoryname="${categoryname}" spritename="${spritename}" displayname="${displayname}" displayname_key="${displayname_key}"
+							controller="CategoryEntry"
+							tooltip="{categorydisplayname}"
+							collider_scale="1.4" use_selection_box="false"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+						/>
+				</smx_creative_category_icon>
+
+
+	<!--	// SMX // Creative Shape Icon - A shape material sub category (filled in by the game, the vanilla category_icon) in the same look. -->
+
+				<smx_creative_shape_icon size="24">
+					<button	name="categoryIcon" depth="1" width="${size}" height="${size}" pivot="center"
+							style="smx_icon_colors"
+							sprite="{categoryicon}"
+							controller="CategoryEntry"
+							tooltip="{categorydisplayname}"
+							collider_scale="1.4" use_selection_box="false"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+						/>
+				</smx_creative_shape_icon>
+
+
+	<!--	// SMX // Creative Separator - The line between the main category groups (shapes / props / player blocks / items). -->
+
+				<smx_creative_separator>
+					<sprite depth="1" width="26" height="3" pivot="center" sprite="smx_sepline_title" rotation="90" color="[smx_separator_full]" globalopacitymod="0" />
+				</smx_creative_separator>
+
+			</append>
+
+</SMXcore>

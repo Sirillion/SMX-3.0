@@ -1,0 +1,69 @@
+<SMXui name="quests.xml">
+
+<!--	// SMX // Quest Icons - An icon per kind of quest instead of the same warning triangle on most of them. The list and the header of the quest window and the HUD's quest tracker show
+						them. Quests from a template (template="...") only read variables, their own properties are ignored (QuestsFromXml.ParseQuest), so the challenge rewards
+						get theirs through a variable the template's icon reads (param1), and without one they keep the template's. The test quests stay as they are. -->
+
+
+	<!--	// SMX // Trader Quests - Set on the first quest of each kind; the higher tiers are templated on it. Buried supplies, next trader, tier rewards and treasure maps already have their own. -->
+
+		<set xpath="/quests/quest[@id='tier1_fetch']/property[@name='icon']/@value">ui_game_symbol_fetch_loot</set>
+		<set xpath="/quests/quest[@id='tier1_clear']/property[@name='icon']/@value">ui_game_symbol_skull</set>
+		<set xpath="/quests/quest[@id='tier2_fetch_clear']/property[@name='icon']/@value">ui_game_symbol_fetch_loot_up</set>
+		<set xpath="/quests/quest[@id='tier2_clear_infested']/property[@name='icon']/@value">ui_game_symbol_infection</set>
+		<set xpath="/quests/quest[@id='tier2_restore_power']/property[@name='icon']/@value">ui_game_symbol_electric_generator</set>
+
+
+	<!--	// SMX // Challenge Rewards - The template everything below reads its icon from. -->
+
+		<set xpath="/quests/quest[@id='challengegroup_reward_homesteading']/property[@name='icon']/@value">ui_game_symbol_map_house</set>
+		<setattribute xpath="/quests/quest[@id='challengegroup_reward_homesteading']/property[@name='icon']" name="param1">icon</setattribute>
+
+		<append xpath="/quests/quest[@id='challengegroup_reward_advanced_survival']"><variable name="icon" value="ui_game_symbol_campfire" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_crafting']"><variable name="icon" value="ui_game_symbol_misc_crafting" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_trader_quests']"><variable name="icon" value="ui_game_symbol_map_trader" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_harvesting']"><variable name="icon" value="ui_game_symbol_mining" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_gatherer']"><variable name="icon" value="ui_game_symbol_harvest" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_farmer']"><variable name="icon" value="ui_game_symbol_crops" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_healer']"><variable name="icon" value="ui_game_symbol_medical" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_survivor']"><variable name="icon" value="ui_game_symbol_natural_healing" /></append>
+
+
+	<!--	// SMX // Hunters - The animal's own tracking icon (the game has none for the coyote). -->
+
+		<append xpath="/quests/quest[@id='challengegroup_reward_hunter']"><variable name="icon" value="ui_game_symbol_tracking_deer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_any_animal_hunter']"><variable name="icon" value="ui_game_symbol_tracking_deer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_rabbit_hunter']"><variable name="icon" value="ui_game_symbol_tracking_rabbit" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_chicken_hunter']"><variable name="icon" value="ui_game_symbol_tracking_chicken" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_coyote_hunter']"><variable name="icon" value="ui_game_symbol_tracking_wolf" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_deer_hunter']"><variable name="icon" value="ui_game_symbol_tracking_deer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_snake_hunter']"><variable name="icon" value="ui_game_symbol_tracking_snake" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_boar_hunter']"><variable name="icon" value="ui_game_symbol_tracking_pig" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_wolf_hunter']"><variable name="icon" value="ui_game_symbol_tracking_wolf" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_lion_hunter']"><variable name="icon" value="ui_game_symbol_tracking_mountain_lion" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_bear_hunter']"><variable name="icon" value="ui_game_symbol_tracking_bear" /></append>
+
+
+	<!--	// SMX // Zombie Slayers -->
+
+		<append xpath="/quests/quest[@id='challengegroup_reward_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_any_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_vulture_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_lumberjack_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_spider_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_bigmama_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_tourist_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_mutated_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_cop_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_wight_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+		<append xpath="/quests/quest[@id='quest_reward_demolition_zombie_slayer']"><variable name="icon" value="ui_game_symbol_twitch_top_killer" /></append>
+
+
+	<!--	// SMX // Biomes -->
+
+		<append xpath="/quests/quest[@id='challengegroup_reward_burnt']"><variable name="icon" value="ui_game_symbol_burnt_hazard" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_desert']"><variable name="icon" value="ui_game_symbol_desert_hazard" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_snow']"><variable name="icon" value="ui_game_symbol_snow_hazard" /></append>
+		<append xpath="/quests/quest[@id='challengegroup_reward_wasteland']"><variable name="icon" value="ui_game_symbol_wasteland_hazard" /></append>
+
+</SMXui>

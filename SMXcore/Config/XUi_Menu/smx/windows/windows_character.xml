@@ -1,0 +1,118 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_character.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Character Creation Window design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // Opened from Player Profiles (create/edit). Character options in the left panel, the right side is left open for the character model.
+						Same window size and coordinates as the other SMX menu windows (CenterCenter, 0,400, 1185x780). Opaque news background so the profile window below is hidden.
+						Every group is anchored to its screen edge, see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+
+
+	<!--	// SMX // Character Creation - Options and character preview. -->
+
+			<remove xpath="/windows/window[@name='windowCharacterPreview']" />
+
+			<append xpath="/windows">
+
+				<window name="windowCharacterPreview" depth="50" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="CustomCharacterWindowGroup" cursor_area="true" lock_navigation="true">
+
+					<smx_fullscreencollider_8K name="outclick" color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="[smx_visibility_full]"
+							/>
+
+					<smx_menutop_title text_key="xuiCharacter" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<smx_panel_bottomlines right="false" />
+
+					<!--	// SMX // Character Creation - Left Panel, Character Options -->
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+								/>
+
+							<label	name="smxAppearanceTitle" depth="4" pos="-625,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="smxAppearance" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="-620,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<grid depth="4" pos="-900,-100" cols="1" cell_width="520" cell_height="55" arrangement="horizontal"> <!--	// SMX Comment // 520 wide rows (title, combo, lock) starting at the left content edge (-900). -->
+								<smx_customplayerprofile_combo name="Gender" /> <!-- XUi_Menu/smx/templates/menu_profiles.xml -->
+								<smx_customplayerprofile_combo name="Race" />
+								<smx_customplayerprofile_combo name="Face" />
+								<smx_customplayerprofile_combo name="EyeColor" />
+								<smx_customplayerprofile_combo name="HairStyle" />
+								<smx_customplayerprofile_combo name="HairColor" />
+								<smx_customplayerprofile_combo name="Mustaches" visible="{ismale}" />
+								<smx_customplayerprofile_combo name="Chops" visible="{ismale}" />
+								<smx_customplayerprofile_combo name="Beards" visible="{ismale}" />
+							</grid>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX // Character Creation - Right Side, Character Model (open, no panel). Change View is a SMX button with the tooltip text as caption. -->
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<rect	name="preview" depth="3" pos="-270,-70" width="1180" height="690" controller="SDCSPreviewWindow"
+									style="hover, press, scroll, drag" gamepad_selectable="false" snap="false"
+								>
+								<gamepad_icon name="rotateLeftCallout" depth="4" pos="80,-345" width="60" height="60" pivot="center" action="GUI Window Paging Up" />
+								<!--	// SMX Comment // See-through dark background (menu_empty, sliced) over the whole preview area. -->
+								<sprite name="smxModelBackground" depth="1" sprite="menu_empty" type="sliced" color="0,0,0,150" />
+								<texture name="playerPreview" depth="2" material="Materials/Transparent Colored" />
+								<gamepad_icon name="rotateRightCallout" depth="4" pos="1100,-345" width="60" height="60" pivot="center" action="GUI Window Paging Down" />
+
+								<!--	// SMX Comment // Change View is owned by the preview controller, so it stays in here. Same size as Randomize, in the right button slot
+													(mirrored position, window 497,-800), anchored to the bottom right screen corner. -->
+								<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+									<rect pos="-918,916">
+										<smx_button_panel	name="zoomButton" depth="5" pos="497,-800" width="230" height="65"
+															caption_key="lblChangeView" font_size="28"
+															gamepad_selectable="false"
+														/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+										<gamepad_icon name="zoomButtonCallout" depth="6" pos="472,-832" width="40" height="40" pivot="center" action="GUI HalfStack" />
+									</rect>
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX // Character Creation - Buttons -->
+
+					<smx_menutop_back /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<smx_button_panel	name="btnRandomize" depth="3" pos="-725,-800" width="230" height="65"
+												caption_key="xuiRandomize" font_size="28"
+											/>
+						</rect>
+					</rect>
+
+					<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="0,916">
+							<smx_button_panel	name="btnApply" depth="3" pos="-150,-790" width="300" height="85"
+												caption_key="xuiApply" font_size="40"
+											/>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

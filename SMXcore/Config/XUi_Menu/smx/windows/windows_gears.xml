@@ -1,0 +1,265 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_gears.xml">
+
+<!--	// SMX // SMXmenu - This file contains the SMX version of the Gears Mods window, the files are loaded into the mod using include from the main windows.xml
+						file in XUi_Menu. Everything is inside a mod_loaded('Gears') conditional: without Gears nothing here is added. -->
+
+
+	<!--	// SMX // Gears Mods Window (modsWindow) - The SMX 2.6 Gears layout (SMXcoreOLD XUi_Menu/windows.xml modsWindow) on the Gears 2 structure, in the frames of
+						the Continue Game window (left panel -600,-50 under the top left anchor, right panel 0,-90 under the top right one, so the 2.6 positions
+						are kept): left the Mod List (Mod by, search, the sort button, the mods), right the mod name, INFO / SETTINGS / WEBSITE / OPEN FOLDER
+						and the page of the selected tab: Info (Created By, Mod Version, the description box and the banner) or Settings (the mod's tabs with
+						the arrows and its settings, each setting's help text as its tooltip). Back as the diamond, Apply and Defaults on the bottom slots.
+						The Gears code looks its parts up by name and type, so the names, controllers and bindings are the Gears 2 ones: btnBack / btnSortList /
+						btnApply / btnDefaults (XUiC_Button), modList (scrollviewModList, list, searchInput), modPanel (ModSettings with backButton,
+						forwardButton and tabButtons under its parent, ModBanner, ModWebsite, ModFolder, scrollviewDescription). Gears 2 has no Info / Settings
+						switch (Gears 1 had); the vanilla TabSelector does it here (tab names gearsUIModsModPanelInfo / Settings from Gears). -->
+
+		<conditional>
+			<if cond="mod_loaded('Gears')">
+
+				<remove xpath="/windows/window[@name='modsWindow']" />
+
+				<append xpath="/windows">
+
+					<window name="modsWindow" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="Gears.UI.ModsWindow, Gears" cursor_area="true">
+
+						<smx_menutop_title text_key="gearsUIModsWindowHeader" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+						<smx_panel_bottomlines />
+
+						<!--	// SMX // Gears - Left Panel, Mod List (2.6 positions: the search 14 lower than the Continue Game one, under the Mod by line). -->
+
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="-640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced"
+										color="7,7,7,219"
+									/>
+								<label	depth="4" pos="-625,-20" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="smxGearsModList" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										overflow="ShrinkContent" max_line_count="1"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="-620,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+								<label	name="authorName" depth="4" pos="-875,-80" width="500" height="22" pivot="left"
+										style="smx_label_outline"
+										text_key="smxGearsModBy" font_size="18" justify="left" spacing_x="2"
+										color="[mediumGrey]"
+									/>
+
+								<rect name="modList" depth="4" controller="Gears.UI.ModList, Gears" clear_selection_on_open="false" clear_searchtext_on_open="true">
+									<rect name="searchControls" depth="4">
+										<smx_textfield_outline	name="searchInput" depth="5" pos="-835,-105" width="275" height="40"
+																font_size="18" search_field="true" clear_button="true" on_hover="true" use_selection_box="false"
+															/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+										<sprite name="searchIcon" depth="7" pos="-815,-125" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+										<!--	// SMX Comment // The sort button shows the sort mode it is on (2.6 "Has Settings"; Gears 2 cycles Alphabetically, Load Order, Has Settings). -->
+										<rect controller="SMXcore.XUi.GearsSortCaption, SMXcore">
+											<smx_button_panel name="btnSortList" depth="5" pos="-519,-105" width="130" height="45" caption="{gearssortcaption}" font_size="20" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+										</rect>
+									</rect>
+
+									<!--	// SMX Comment // Scroll list, scrollbar on the left (screen edge side), as the save games list. Seven entries in view, none cut: the entries are
+														65 apart (60 high, the border 61), the bounds count the entry sprites only (maxboundsdepth 3, the outline a level deeper), the
+														first entry 1 down and the view 455 high (1 + 6 x 65 + 64): the eighth starts under it, the same at the end of the list. -->
+									<rect name="listArea" depth="2" pos="-845,-167" width="470" height="480" on_scroll="true" gamepad_selectable="false" snap="false">
+										<sprite name="arrowUp" depth="6" pos="-60,13" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+										<sprite name="arrowDown" depth="6" pos="-60,-468" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+										<smx_scrollbar	pos="-66,0" barheight="455"
+														thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+														background_color="[smxmenu_scrollbar_background]"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+										<scrollview name="scrollviewModList" depth="2" pos="-20,0" width="490" height="455" clippingsoftness="0,0" maxboundsdepth="3">
+											<grid name="list" depth="2" pos="20,-1" rows="{% modCount }" cols="1" cell_width="450" cell_height="65" repeat_content="true" arrangement="horizontal">
+												<smx_gears_modlist_entry width="450" height="60" /> <!-- XUi_Menu/smx/templates/menu_gears.xml -->
+											</grid>
+										</scrollview>
+									</rect>
+								</rect>
+
+							</rect>
+						</rect>
+
+						<!--	// SMX // Gears - Right Panel (modPanel): the mod name, the tab row and the Info / Settings pages. -->
+
+						<rect name="modPanel" depth="4" controller="Gears.UI.ModPanel, Gears">
+							<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+								<rect pos="-918,-117">
+									<rect name="rightPanel" pos="0,-90" width="590" height="650">
+
+										<sprite	name="smx_panel_background" depth="1" pos="640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+												sprite="smx_background_menu" type="sliced" flip="horizontally"
+												color="7,7,7,219"
+											/>
+										<label	depth="4" pos="620,70" width="590" height="50" pivot="center"
+												style="smx_label_outline"
+												text="{% ModName }" font_size="50" justify="center" spacing_x="2" upper_case="true"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_full]"
+											/>
+										<sprite	name="smx_panel_separation" depth="4" pos="625,25" width="500" height="5" pivot="center"
+												sprite="smx_sepline_window"
+												color="[smx_separator_main]"
+											/>
+
+										<!--	// SMX Comment // The 2.6 tab row (the Continue Game tab places: 145 apart, 130x45): INFO and SETTINGS switch the page (vanilla
+															TabSelector), WEBSITE and OPEN FOLDER are the Gears buttons in the last two places. -->
+										<smx_button_panel name="ModWebsite" depth="32" pos="629,-3" width="130" height="45" caption_key="smxGearsWebsite" font_size="20" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+										<smx_button_panel name="ModFolder" depth="32" pos="774,-3" width="130" height="45" caption_key="smxGearsOpenFolder" font_size="20" gamepad_selectable="false" />
+
+										<rect name="tabs" controller="TabSelector" select_tab_contents_on_open="false" use_page_buttons="true">
+
+											<rect name="tabsHeader" depth="30" height="45">
+												<rect name="tabButtons" depth="2">
+													<rect name="1" depth="2" pos="339,-3" width="130" height="45" controller="TabSelectorButton">
+														<smx_button_panel	name="tabButton" width="130" height="45"
+																			caption="{tab_name_localized}" font_size="20"
+																			selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+																			sound_on_click="[paging_click]"
+																		/>
+													</rect>
+													<rect name="2" depth="2" pos="484,-3" width="130" height="45" controller="TabSelectorButton">
+														<smx_button_panel	name="tabButton" width="130" height="45"
+																			caption="{tab_name_localized}" font_size="20"
+																			selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+																			sound_on_click="[paging_click]"
+																		/>
+													</rect>
+												</rect>
+											</rect>
+
+											<rect name="tabsContents" depth="2" pos="300,-100">
+
+												<!--	// SMX // Gears - Info page (2.6 ModInfo): Created By and Mod Version (smx_gears_mod_info), the description box, the banner. -->
+
+												<rect controller="TabSelectorTab" tab_key="gearsUIModsModPanelInfo">
+													<grid name="modInfo" depth="4" pos="120,5" rows="2" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="vertical">
+														<smx_gears_mod_info title_key="smxGearsCreatedBy" text="{% ModAuthor }" /> <!-- XUi_Menu/smx/templates/menu_gears.xml -->
+														<smx_gears_mod_info title_key="smxGearsModVersion" text="{% ModVersion }" />
+													</grid>
+
+													<sprite depth="3" pos="60,-100" width="525" height="250" sprite="menu_empty" type="sliced" color="7,7,7,275" />
+													<smx_outline depth="5" pos="60,-100" width="525" height="250" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+													<label	depth="4" pos="70,-110" width="505" height="230" pivot="topleft"
+															style="smx_label_outline"
+															text="{% ModDescription }" font_size="24" justify="left"
+															overflow="ShrinkContent"
+														/>
+
+													<rect name="ModBannerRect" visible="{% HasBanner }">
+														<texture name="ModBanner" depth="3" pos="28,-400" width="584" height="127" keepsourceaspectratio="true" />
+													</rect>
+												</rect>
+
+												<!--	// SMX // Gears - Settings page (2.6 ModSettings): the line under the tab row, the mod's tabs centred between the arrows and kept
+																together with the gap of the tab row above (15; the table puts its padding on both sides of a cell, so padding 7: 14 apart);
+																three tabs span 110 - 528, clear of the arrows (inner edges 66 / 572); fewer tabs stay centred; Gears hides the ones it does
+																not use and pages with the arrows), the settings (2.6 rows: 525 wide, 45 high, 3 apart; the help text of a
+																setting is its tooltip). Gears finds backButton, forwardButton and tabButtons under the parent of ModSettings, so they are in
+																this tab with it. -->
+
+												<rect controller="TabSelectorTab" tab_key="gearsUIModsModPanelSettings">
+													<sprite	depth="4" pos="325,25" width="500" height="5" pivot="center"
+															sprite="smx_sepline_window"
+															color="[smx_separator_main]"
+														/>
+
+													<Gears_iconbutton	name="backButton" depth="6" pos="55,-24" width="22" height="22" pivot="center"
+																		sprite="ui_game_symbol_arrow_menu"
+																		color_default="[white]" color_hovered="[smx_indicator_red]" color_selected="[white]" color_disabled="[smx_button_disabled]"
+																		hoverscale="1.1"
+																	/> <!-- Gears XUi_Common/templates.xml -->
+													<table name="tabButtons" depth="5" pos="319,-1" cols="3" padding="7,0" reposition_twice="true" cell_alignment="center" pivot="top" hide_inactive="true">
+														<smx_gears_tabbutton name="tabButton1" /> <!-- XUi_Menu/smx/templates/menu_gears.xml -->
+														<smx_gears_tabbutton name="tabButton2" />
+														<smx_gears_tabbutton name="tabButton3" />
+													</table>
+													<Gears_iconbutton	name="forwardButton" depth="6" pos="583,-24" width="22" height="22" pivot="center" flip="Horizontally"
+																		sprite="ui_game_symbol_arrow_menu"
+																		color_default="[white]" color_hovered="[smx_indicator_red]" color_selected="[white]" color_disabled="[smx_button_disabled]"
+																		hoverscale="1.1"
+																	/>
+
+													<rect name="ModSettings" depth="4" controller="Gears.UI.ModSettings, Gears" on_scroll="true" gamepad_selectable="false" snap="false">
+														<sprite name="arrowUp" depth="6" pos="603,-45" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+														<sprite name="arrowDown" depth="6" pos="603,-552" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+														<smx_scrollbar pos="597,-60" barheight="478" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+
+														<scrollview name="scrollviewSettings" depth="2" pos="0,-52" width="590" height="495" clippingsoftness="0,10">
+															<table name="settingsList" depth="2" pos="40,-10" cols="1" padding="0,3" repeat_content="true" repeat_count="{% settingsCount }" arrangement="vertical">
+																<smx_gears_option /> <!-- XUi_Menu/smx/templates/menu_gears.xml -->
+															</table>
+														</scrollview>
+													</rect>
+
+													<!--	// SMX Comment // The hovered setting's description (Gears 2) shows as the row's tooltip instead (smx_gears_option); this box is hidden,
+																kept because Gears needs scrollviewDescription (ModPanelBase resets it without a null check). -->
+													<rect name="settingDescription" depth="4" visible="false">
+														<sprite depth="0" pos="60,-405" width="525" height="140" sprite="menu_empty" type="sliced" color="7,7,7,275" />
+														<smx_outline depth="2" pos="60,-405" width="525" height="140" />
+														<label	depth="3" pos="70,-412" width="505" height="28" pivot="topleft"
+																style="smx_label_outline"
+																text="{% SettingCaption }" font_size="24" justify="left" upper_case="true"
+																overflow="ShrinkContent" max_line_count="1"
+															/>
+														<!--	// SMX Comment // Every scrollview needs its scrollbar next to it (the game updates it without a null check). -->
+														<smx_scrollbar pos="573,-442" barheight="72" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+														<scrollview name="scrollviewDescription" depth="3" pos="65,-442" width="500" height="72" clippingsoftness="0,10">
+															<label	name="description" depth="3" pos="5,0" width="490" height="30" pivot="topleft"
+																	style="smx_label_outline"
+																	text="{% SettingDescription }" font_size="20" justify="left" spacing_y="3"
+																	overflow="ResizeHeight" on_scroll="true"
+																/>
+														</scrollview>
+														<label	depth="3" pos="70,-518" width="505" height="22" pivot="topleft"
+																style="smx_label_outline"
+																text_key="xuiOptionAppliedToNextGame" font_size="18" justify="left"
+																color="[smx_indicator_red]"
+																visible="{% SettingRequiresReload }"
+															/>
+														<label	depth="3" pos="70,-518" width="505" height="22" pivot="topleft"
+																style="smx_label_outline"
+																text_key="xuiOptionRequiresRestart" font_size="18" justify="left"
+																color="[smx_indicator_red]"
+																visible="{% SettingRequiresRestart }"
+															/>
+													</rect>
+												</rect>
+
+											</rect>
+										</rect>
+
+									</rect>
+								</rect>
+							</rect>
+						</rect>
+
+						<!--	// SMX // Gears - Buttons. Back as the top right diamond, Apply in the bottom centre slot (as Start), Defaults in the bottom right slot. -->
+
+						<rect name="buttons" depth="10">
+							<smx_menutop_back_button name="btnBack" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+							<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="0,916">
+									<smx_button_panel name="btnApply" depth="3" pos="-150,-790" width="300" height="85" caption_key="xuiApply" font_size="40" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								</rect>
+							</rect>
+							<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="-918,916">
+									<smx_button_panel name="btnDefaults" depth="3" pos="497,-800" width="230" height="65" caption_key="xuiDefaults" font_size="28" />
+								</rect>
+							</rect>
+						</rect>
+
+					</window>
+
+				</append>
+
+			</if>
+		</conditional>
+
+</SMXcore>

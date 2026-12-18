@@ -1,0 +1,62 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_hud_twitch_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the templates for the SMX 2.x twitch window, the files are loaded into the mod using include from the main templates.xml
+						file in XUi_InGame (SMXhud part, always: no Gears setting since 3.4.6.314). Window: XUi_InGame/smx/windows/windows_hud_twitch_2x.xml. -->
+
+
+	<!--	// SMX // Twitch Command Entry - The 2.6 smxhud_twitch_command_entry: one command and its cost on an SMX objective strip (vanilla
+						TwitchCommandEntry controller and bindings). -->
+
+			<append xpath="/templates">
+
+				<smxhud_twitch_command_entry depth="3" pos="0,0" width="200" height="32">
+					<rect width="300" height="33" controller="TwitchCommandEntry" visible="{hascommand}" positive_color="175,175,255" negative_color="255,175,175" disabled_color="[lightGrey]" default_cost_color="[white]" special_cost_color="[selectedColor]">
+						<sprite depth="0" pos="-15,11" width="340" height="36" sprite="smx_objective_background" color="${backgroundcolor}" globalopacitymod="1.6" />
+						<label depth="1" pos="0,8" width="298" style="smx_label_normal" text="{commandname}" font_size="22" justify="left" color="{commandcolor}" />
+						<label depth="1" pos="0,8" width="298" style="smx_label_normal" text="{commandcost}" font_size="22" justify="right" upper_case="true" color="{costcolor}" />
+					</rect>
+				</smxhud_twitch_command_entry>
+
+
+	<!--	// SMX // Twitch Vote Entries - The 2.6 vote strips with the vote progress filling the strip (vanilla TwitchVoteEntry controller): one line (attack,
+						buff, silly, supply votes), two lines (boss votes, with the extra line under the name) and three lines (the vote with two info lines). -->
+
+				<smxhud_twitch_vote_entry_one depth="3" pos="0,0" width="200" height="53">
+					<rect width="300" height="33" controller="TwitchVoteEntry" visible="{hasvote}" positive_color="0,124,0,160" negative_color="255,0,0,160" disabled_color="[lightGrey]">
+						<rect height="33">
+							<sprite depth="0" pos="-15,11" width="340" height="36" sprite="smx_objective_background" color="${backgroundcolor}" globalopacitymod="1.6" />
+							<sprite name="BarContent" depth="1" pos="-15,11" width="340" height="36" sprite="smx_objective_background" type="filled" fill="{votefill}" color="{votecolor}" globalopacitymod="0" />
+							<label depth="3" pos="0,7" width="298" style="smx_label_normal" text="{votecommand}" font_size="22" justify="left" upper_case="true" />
+							<label depth="3" pos="0,7" width="298" style="smx_label_normal" text="{votename}" font_size="22" justify="right" />
+						</rect>
+					</rect>
+				</smxhud_twitch_vote_entry_one>
+
+				<smxhud_twitch_vote_entry_two height="33">
+					<rect width="300" height="33" controller="TwitchVoteEntry" visible="{hasvote}" positive_color="0,124,0,160" negative_color="255,0,0,160" disabled_color="[lightGrey]">
+						<rect height="33">
+							<sprite depth="0" pos="-15,11" width="340" height="36" sprite="smx_objective_background" color="${backgroundcolor}" globalopacitymod="1.6" />
+							<sprite name="BarContent" depth="1" pos="-15,11" width="340" height="36" sprite="smx_objective_background" type="filled" fill="{votefill}" color="{votecolor}" globalopacitymod="0" />
+							<label depth="3" pos="0,7" width="298" style="smx_label_normal" text="{votecommand}" font_size="22" justify="left" upper_case="true" />
+							<label depth="3" pos="0,7" width="298" style="smx_label_normal" text="{votename}" font_size="22" justify="right" />
+							<label depth="3" pos="35,3" width="258" style="smx_label_normal" text="{voteline1}" font_size="16" justify="left" color="{line1textcolor}" />
+						</rect>
+					</rect>
+				</smxhud_twitch_vote_entry_two>
+
+				<smxhud_twitch_vote_entry height="33">
+					<rect width="300" height="53" controller="TwitchVoteEntry" visible="{hasvote}" positive_color="0,124,0,160" negative_color="255,0,0,160" text_bad="255,175,175" disabled_color="[lightGrey]">
+						<rect height="53">
+							<sprite depth="0" pos="-15,11" width="340" height="40" sprite="smx_objective_background" color="${backgroundcolor}" globalopacitymod="1.6" />
+							<sprite name="BarContent" depth="1" pos="-15,11" width="340" height="40" sprite="smx_objective_background" type="filled" fill="{votefill}" color="{votecolor}" globalopacitymod="0" />
+							<label depth="3" pos="0,5" width="298" style="smx_label_normal" text="{votecommand}" font_size="22" justify="left" upper_case="true" />
+							<label depth="3" pos="0,5" width="298" style="smx_label_normal" text="{votename}" font_size="22" justify="right" />
+							<label depth="3" pos="35,3" width="258" style="smx_label_normal" text="{voteline1}" font_size="16" justify="left" color="{line1textcolor}" />
+							<label depth="3" pos="0,-35" width="298" style="smx_label_normal" text="{voteline2}" font_size="22" justify="right" color="{line2textcolor}" />
+						</rect>
+					</rect>
+				</smxhud_twitch_vote_entry>
+
+			</append>
+
+</SMXcore>

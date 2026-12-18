@@ -1,0 +1,18 @@
+<SMXcore file="XUi_InGame/smx/compatibility/0-SCore_sphereii/windows_ui_inventory.xml">
+
+<!--	// SMX // Compatibility - SCore (by sphereii, not part of SMX) - Loaded only while the mod is installed, from the main windows.xml in XUi_InGame after the SMX inventory windows.
+					The mod's Broadcast button (remote crafting: whether this container shares its items) goes on the vanilla looting window, which SMX replaces, so it is added here, on the
+					row of the take buttons. Its controller shows it only while the mod's AdvancedRecipes broadcast feature is on, and selects it while the container does not share. -->
+
+			<append xpath="/windows/window[@name='windowLooting']/rect[@name='controls']/rect[@name='smx_anchor_bottomleft']/rect">
+				<button	name="btnBroadcast" depth="4" pos="-508,-812" size="30,30" pivot="center"
+						style="press, hover"
+						sprite="ui_game_symbol_bc"
+						defaultcolor="[white]" hovercolor="[lightGrey]" selectedcolor="[mediumGrey]"
+						tooltip_key="xuiPinGrab"
+						sound="[paging_click]" sound_play_on_hover="[default_hover]"
+						controller="BroadcastButton, SCore"
+					/>
+			</append>
+
+</SMXcore>

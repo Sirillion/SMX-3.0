@@ -1,0 +1,1116 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_debugmenu.xml">
+
+<!--	// SMX // SMXmenu - This file contains the in-game Debug Menu design, the files are loaded into the mod using include from the main windows.xml file in XUi_InGame. -->
+
+
+	<!--	// SMX // Debug Menu (ingameDebugMenu) - SMX right panel (same panel as the menu windows, anchored to the top right corner): title, the player modes as
+						toggle tab buttons under the separator, the action buttons left of the World Clock box and the other sections in boxes under it. Section headings in red like the Adv. Random Gen sections, SMX toggle rows and buttons.
+						Camera Positions opens as an SMX box left of the panel. Every name the controllers use is the vanilla one. -->
+
+			<remove xpath="/windows/window[@name='ingameDebugMenu']" />
+
+			<append xpath="/windows">
+
+				<window name="ingameDebugMenu" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="InGameDebugMenu" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="smxDebugMenu" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<!--	// SMX Comment // Fixed layout (panel content x 314..884): the player modes as toggle tab buttons right under the separator (menu tab row spot,
+												130x45 on a 140x50 grid like the Sandbox tabs). 35 under them the left column box (Suicide in a game, Chunks in the world editor,
+												Playtest in the prefab editor) next to the World Clock box, then the other sections in boxes, two side by side, 15 between them.
+												The action buttons sit in their own section under its entries (130x45, smaller font so the captions fit). -->
+							<rect name="content" depth="2">
+
+								<grid depth="3" pos="324,-80" rows="1" cols="4" cell_width="140" cell_height="50" repeat_content="false" arrangement="horizontal">
+									<smx_toggle_tabbutton name="toggleFlyMode" width="130" caption_key="xuiDebugMenuFlyMode" visible="{# !(is_prefab_editor or is_playtesting) }" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_toggle_tabbutton name="toggleGodMode" width="130" caption_key="xuiDebugMenuGodMode" visible="{# !(is_prefab_editor or is_playtesting) }" />
+									<smx_toggle_tabbutton name="toggleNoCollisionMode" width="130" caption_key="xuiDebugMenuNoCollision" visible="{# !(is_prefab_editor or is_playtesting) }" />
+									<smx_toggle_tabbutton name="toggleInvisibleMode" width="130" caption_key="xuiDebugMenuInvisible" visible="{# !(is_prefab_editor or is_playtesting) }" />
+								</grid>
+
+								<!--	// SMX // Suicide (in a game) - the skull from SMX 2.6 (smx_icon_zombie_normal) with the button under it. -->
+								<rect name="smxSuicide" depth="1" visible="{# !is_editmode }">
+									<sprite depth="1" pos="314,-160" width="150" height="214" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-160" width="150" height="214" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-170" width="130" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiDebugMenuSuicide" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<sprite depth="3" pos="389,-252" width="90" height="90" pivot="center" sprite="smx_icon_zombie_normal" color="[smx_label_white_dim]" />
+									<smx_button_menu_simple name="btnSuicide" depth="5" pos="324,-319" width="130" height="45" pivot="left" caption_key="xuiDebugMenuSuicide" font_size="15" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								</rect>
+
+								<!--	// SMX // Chunks (world editor only) - same spot as Suicide. -->
+								<rect name="chunks" depth="1" visible="{# is_editmode and !is_prefab_editor }">
+									<sprite depth="1" pos="314,-160" width="150" height="214" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-160" width="150" height="214" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-170" width="130" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiDebugMenuChunks" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<rect controller="LevelToolsGenericWindow">
+										<smx_togglebutton name="Special:ShowChunkBorders" pos="324,-198" width="130" font_size="16" parse_actions="true" />
+									</rect>
+									<smx_button_menu_simple name="btnReloadChunks" depth="5" pos="324,-319" width="130" height="45" pivot="left" caption_key="xuiDebugMenuReloadChunks" font_size="15" />
+								</rect>
+
+								<!--	// SMX // Playtest (prefab editor only) - same spot as Suicide, with the playtest biome. -->
+								<rect name="smxPlaytest" depth="1" visible="{# (is_prefab_editor or is_playtesting) and is_server }">
+									<sprite depth="1" pos="314,-160" width="150" height="214" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-160" width="150" height="214" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-170" width="130" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiDebugMenuPlaytest" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_button_menu_simple name="btnPlaytest" depth="5" pos="324,-198" width="130" height="45" pivot="left" caption_key="{# is_playtesting ? 'xuiDebugMenuPlaytestReset' : 'xuiDebugMenuPlaytest' }" font_size="15" />
+									<smx_button_menu_simple name="btnBackToEditor" depth="5" pos="324,-253" width="130" height="45" pivot="left" caption_key="xuiDebugMenuBackToEditor" font_size="15" visible="{# is_playtesting }" />
+									<rect pos="324,-312" width="130" height="32" visible="{is_playtesting}">
+										<smx_combobox_outline	name="cbxPlaytestBiome" depth="5" width="130" height="32" font_size="16"
+																type="ComboBoxList`1[BiomeDefinition+BiomeType]" value_wrap="false" localization_prefix="biome_" localization_key_caseinsensitive="true"
+																tooltip_key="xuiPlaytestBiome"
+															/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									</rect>
+								</rect>
+
+								<!--	// SMX // World Clock (479..884, 405 wide): centred day / time / speed rows, the time buttons spread over the full width under them. -->
+								<rect name="timeNew" pos="479,-160" width="405" height="214" depth="1" controller="InGameTimeControls" visible="{is_server}">
+									<sprite depth="1" pos="0,0" width="405" height="214" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="0,0" width="405" height="214" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="10,-10" width="385" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiDebugMenuTimeControls" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<label depth="4" pos="15,-41" width="85" height="30" pivot="topleft" style="smx_label_outline" text_key="xuiDebugDay" font_size="22" justify="right" />
+									<smx_combobox_outline	name="cbxDay" depth="5" pos="110,-40" width="280" height="32" font_size="22"
+															type="ComboBoxInt" value_min="1" value_max="50" value_wrap="false"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="15,-79" width="85" height="30" pivot="topleft" style="smx_label_outline" text_key="xuiDebugTime" font_size="22" justify="right" />
+									<smx_combobox_outline	name="cbxTime" depth="5" pos="110,-78" width="280" height="32" font_size="22"
+															type="ComboBoxFloat" value_increment="1" value_min="0" value_max="23.99" value_wrap="false" format_string="0.00"
+														/>
+									<label depth="4" pos="15,-117" width="85" height="30" pivot="topleft" style="smx_label_outline" text_key="xuiDebugSpeed" font_size="22" justify="right" />
+									<smx_combobox_outline	name="cbxSpeed" depth="5" pos="110,-116" width="280" height="32" font_size="22"
+															type="ComboBoxInt" value_min="0" value_max="500" value_wrap="false"
+														/>
+
+									<!--	// SMX Comment // Skip back / slower / play-pause / faster / skip forward spread evenly over the strip. Single arrows are the scrollbar arrow
+														(ui_game_symbol_arrow_menu), the skip buttons the doubled arrow (smx_icon_chevron_double); play / pause sits in its own square. -->
+									<sprite depth="2" pos="15,-158" width="375" height="44" sprite="menu_empty" type="sliced" color="20,20,20,255" />
+									<smx_outline depth="3" pos="15,-158" width="375" height="44" />
+									<button	name="btnTimeSkipBack" depth="5" pos="52,-180" width="26" height="26" pivot="center"
+											sprite="smx_icon_chevron_double" defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+											tooltip_key="xuiDebugMenuTimeSkipBack" use_selection_box="false" sound="[default_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<button	name="btnTimeSlower" depth="5" pos="127,-180" width="22" height="22" pivot="center"
+											sprite="ui_game_symbol_arrow_menu" defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+											tooltip_key="xuiDebugMenuTimeSlower" use_selection_box="false" sound="[default_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<sprite depth="4" pos="202,-180" width="36" height="36" pivot="center" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="4" pos="184,-162" width="36" height="36" />
+									<button	name="btnTimePlayPause" depth="5" pos="202,-180" width="20" height="20" pivot="center"
+											sprite="{# is_paused ? 'smx_icon_play' : 'smx_icon_pause' }" defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+											tooltip_key="xuiDebugMenuTimePlayPause" use_selection_box="false" sound="[default_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<button	name="btnTimeFaster" depth="5" pos="277,-180" width="22" height="22" pivot="center" flip="Horizontally"
+											sprite="ui_game_symbol_arrow_menu" defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+											tooltip_key="xuiDebugMenuTimeFaster" use_selection_box="false" sound="[default_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<button	name="btnTimeSkipForward" depth="5" pos="352,-180" width="26" height="26" pivot="center" flip="Horizontally"
+											sprite="smx_icon_chevron_double" defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+											tooltip_key="xuiDebugMenuTimeSkipForward" use_selection_box="false" sound="[default_click]" sound_play_on_hover="[default_hover]"
+										/>
+								</rect>
+
+								<!--	// SMX // Camera and Lighting, side by side under the World Clock (Recalc Light under the lighting entry). -->
+								<sprite depth="1" pos="314,-389" width="275" height="135" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="314,-389" width="275" height="135" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<label depth="4" pos="324,-399" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="smxDebugCamera" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+								<smx_togglebutton name="toggleCamPositions" pos="324,-427" width="255" caption_key="xuiDebugMenuCamPerspectives" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<rect name="lighting" depth="1">
+									<sprite depth="1" pos="609,-389" width="275" height="135" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-389" width="275" height="135" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="619,-399" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiDebugMenuLighting" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="toggleLightPerformance" pos="619,-427" width="255" caption_key="xuiDebugMenuShowLightPerf" />
+									<smx_button_menu_simple name="btnRecalcLight" depth="5" pos="681,-469" width="130" height="45" pivot="left" caption_key="xuiDebugMenuRecalcLight" font_size="15" />
+								</rect>
+
+								<!--	// SMX // Structural Integrity and General Options, side by side (Recalc Stability under the stability entries). -->
+								<rect name="stability" depth="1">
+									<sprite depth="1" pos="314,-539" width="275" height="171" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-539" width="275" height="171" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-549" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiDebugMenuStability" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="toggleDebugShaders" pos="324,-577" width="255" caption_key="xuiDebugMenuShowStability" />
+									<smx_togglebutton name="toggleStabilityGlue" pos="324,-613" width="255" caption_key="xuiDebugMenuShowStabilityGlue" />
+									<smx_button_menu_simple name="btnRecalcStability" depth="5" pos="386,-655" width="130" height="45" pivot="left" caption_key="xuiDebugMenuRecalcStability" font_size="15" />
+								</rect>
+								<rect name="general" depth="1">
+									<sprite depth="1" pos="609,-539" width="275" height="171" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-539" width="275" height="171" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="619,-549" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiDebugMenuGeneral" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="togglePhysics" pos="619,-577" width="255" caption_key="xuiDebugMenuPhysicsActive" visible="{is_server}" />
+									<smx_togglebutton name="toggleWaterSim" pos="619,-613" width="255" caption_key="xuiDebugMenuWaterSimActive" />
+								</rect>
+
+							</rect>
+
+							<!--	// SMX // Camera Positions - SMX box left of the panel (vanilla opens it left of the debug menu too). -->
+							<rect name="camPositions" depth="20" pos="-60,-82" controller="CamPositionsList" visible="{cam_positions_open}">
+								<sprite	depth="0" width="320" height="530" sprite="menu_empty" type="sliced" color="7,7,7,245" on_press="true" gamepad_selectable="false" snap="false" />
+								<smx_outline depth="1" width="320" height="530" />
+
+								<rect depth="4" name="searchControls">
+									<smx_textfield_outline	name="searchInput" depth="5" pos="10,-10" width="300" height="34"
+															font_size="18" clear_button="true" on_hover="true" use_selection_box="false"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite name="searchIcon" depth="7" pos="28,-27" size="22,22" pivot="center" sprite="ui_game_symbol_search" />
+								</rect>
+								<smx_pager name="pager" depth="4" pos="110,-52" contents_parent="camPositions" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+								<grid name="list" depth="2" pos="10,-92" rows="11" cols="1" cell_width="300" cell_height="36" repeat_content="true" arrangement="vertical">
+									<rect controller="XUiC_CamPositionsList+CamPositionsListEntryController" width="300" height="36" visible="{hasentry}">
+										<smx_button_menu_simple name="camButton" depth="3" width="262" height="32" pivot="left" caption_key="" caption="{name}{# length(comment) &gt; 0 ? '*' : '' } ({position})" tooltip_key="{comment}" font_size="16" upper_case="false" />
+										<button	name="btnDelete" depth="4" pos="284,-16" width="24" height="24" pivot="center"
+												sprite="ui_game_symbol_trash" defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+												tooltip_key="xuiDelete" use_selection_box="false" sound="[default_click]" sound_play_on_hover="[default_hover]"
+											/>
+									</rect>
+								</grid>
+
+								<button	name="btnAddCamPosition" depth="4" pos="160,-500" width="30" height="30" pivot="center"
+										sprite="ui_game_symbol_add" defaultcolor="[white]" hovercolor="[smx_indicator_red]" selectedcolor="[smx_indicator_red]"
+										tooltip_key="xuiAdd" selected="{cam_position_add_open}" use_selection_box="false" sound="[default_click]" sound_play_on_hover="[default_hover]"
+									/>
+
+								<!--	// SMX Comment // Add a camera position: box under the list. -->
+								<rect name="camPositionAdd" depth="21" pos="-290,-540" controller="XUiC_CamPositionAdd" visible="{cam_position_add_open}">
+									<sprite	depth="0" width="610" height="124" sprite="menu_empty" type="sliced" color="7,7,7,245" on_press="true" gamepad_selectable="false" snap="false" />
+									<smx_outline depth="1" width="610" height="124" />
+									<label depth="4" pos="126,-26" width="120" height="30" pivot="right" style="smx_label_outline" text_key="xuiCamPositionsName" font_size="20" justify="right" />
+									<smx_textfield_outline name="txtName" depth="5" pos="136,-10" width="464" height="32" font_size="18" clear_button="true" text_inset="10" justify="left" />
+									<label depth="4" pos="126,-64" width="120" height="30" pivot="right" style="smx_label_outline" text_key="xuiCamPositionsComment" font_size="20" justify="right" />
+									<smx_textfield_outline name="txtComment" depth="5" pos="136,-48" width="464" height="32" font_size="18" clear_button="true" text_inset="10" justify="left" />
+									<smx_button_menu_simple name="btnAdd" depth="5" pos="10,-86" width="590" height="30" pivot="left" caption_key="xuiAdd" font_size="20" enabled="{valid_input}" />
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Show Options (levelTools) - The editors' Show Options panel in the debug menu style: the SMX right panel with the title and separator, the
+					three sections as the debug menu boxes (black with the outline, the heading dim and upper case) with SMX toggle rows 36 apart: Bounds,
+					Markers, Volumes and Level Design Layers side by side (7 rows each) under the separator, Miscellaneous (3 rows) under the left one, 15 apart.
+					The toggles keep the vanilla names (SBM:... / Special:...): vanilla LevelToolsGenericWindow sets their captions and state. -->
+
+			<remove xpath="/windows/window[@name='levelTools']" />
+
+			<append xpath="/windows">
+
+				<window name="levelTools" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="LevelToolsGenericWindow" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiLevelTools" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="2">
+
+								<!--	// SMX // Bounds, Markers, Volumes (314..589). -->
+								<rect name="smxBoundsMarkersVolumes" depth="1">
+									<sprite depth="1" pos="314,-88" width="275" height="296" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-88" width="275" height="296" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiBoundsMarkersVolumes" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="SBM:DynamicPrefabs" pos="324,-126" width="255" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_togglebutton name="SBM:TraderTeleport" pos="324,-162" width="255" parse_actions="true" />
+									<smx_togglebutton name="SBM:SleeperVolume" pos="324,-198" width="255" parse_actions="true" />
+									<smx_togglebutton name="SBM:InfoVolume" pos="324,-234" width="255" parse_actions="true" />
+									<smx_togglebutton name="SBM:WallVolume" pos="324,-270" width="255" parse_actions="true" />
+									<smx_togglebutton name="SBM:TriggerVolume" pos="324,-306" width="255" parse_actions="true" />
+									<smx_togglebutton name="SBM:POIMarker" pos="324,-342" width="255" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Level Design Layers (609..884). -->
+								<rect name="smxLevelDesignLayers" depth="1">
+									<sprite depth="1" pos="609,-88" width="275" height="296" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-88" width="275" height="296" />
+									<label depth="4" pos="619,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiLevelDesignLayers" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="Special:Unpaintable" pos="619,-126" width="255" parse_actions="true" />
+									<smx_togglebutton name="Special:Paintable" pos="619,-162" width="255" parse_actions="true" />
+									<smx_togglebutton name="Special:Terrain" pos="619,-198" width="255" parse_actions="true" />
+									<smx_togglebutton name="Special:Decor" pos="619,-234" width="255" parse_actions="true" />
+									<smx_togglebutton name="Special:Loot" pos="619,-270" width="255" parse_actions="true" />
+									<smx_togglebutton name="Special:QuestLoot" pos="619,-306" width="255" parse_actions="true" />
+									<smx_togglebutton name="Special:BlockTriggers" pos="619,-342" width="255" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Miscellaneous (under Bounds, Markers, Volumes). -->
+								<rect name="smxMiscellaneous" depth="1">
+									<sprite depth="1" pos="314,-399" width="275" height="152" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-399" width="275" height="152" />
+									<label depth="4" pos="324,-409" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiLevelToolsMiscellaneous" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="SBM:Selection" pos="324,-437" width="255" parse_actions="true" />
+									<smx_togglebutton name="Special:SleeperXRay" pos="324,-473" width="255" parse_actions="true" />
+									<smx_togglebutton name="SBM:PrefabFacing" pos="324,-509" width="255" parse_actions="true" />
+								</rect>
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Prefab Tools (levelTools2b) - The prefab editor's Prefab Tools panel in the debug menu style: the SMX right panel with the title and separator,
+					the sections as the debug menu boxes in two columns, 15 apart, boxes side by side
+					as high as each other (the rows line up like the debug menu). Toggle rows 36 apart; the buttons 125x45 in pairs and 180x45 alone (the
+					editor panel selector size), font 15. Show Composition Grid (vanilla on its own) sits in the Ground Plane box; Prefab Properties centred under
+					both columns. Every name is the vanilla one (Special:...): vanilla LevelToolsGenericWindow sets the captions and the state. -->
+
+			<remove xpath="/windows/window[@name='levelTools2b']" />
+
+			<append xpath="/windows">
+
+				<window name="levelTools2b" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="LevelToolsGenericWindow" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiPrefabTools" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="2">
+
+								<!--	// SMX // Ground Plane Options (314..589): the ground level and composition grid toggles, Move Up / Move Down. -->
+								<rect name="smxGroundPlane" depth="1">
+									<sprite depth="1" pos="314,-88" width="275" height="171" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-88" width="275" height="171" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiPrefabGroundPlaneBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="Special:GroundGridToggle" pos="324,-126" width="255" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_togglebutton name="Special:CompositionGrid" pos="324,-162" width="255" parse_actions="true" />
+									<smx_button_menu_simple name="Special:GroundGridMoveUp" depth="5" pos="324,-204" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_button_menu_simple name="Special:GroundGridMoveDown" depth="5" pos="454,-204" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Move Prefab (under Ground Plane Options): Move Up / Move Down, Update Bounds under them. -->
+								<rect name="smxMovePrefab" depth="1">
+									<sprite depth="1" pos="314,-274" width="275" height="148" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-274" width="275" height="148" />
+									<label depth="4" pos="324,-284" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiMovePrefab" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_button_menu_simple name="Special:PrefabMoveUp" depth="5" pos="324,-312" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+									<smx_button_menu_simple name="Special:PrefabMoveDown" depth="5" pos="454,-312" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+									<smx_button_menu_simple name="Special:PrefabUpdateBounds" depth="5" pos="362,-367" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Rotation To Face North (under Move Prefab): Show Facing, Rotate. -->
+								<rect name="smxPrefabFacing" depth="1">
+									<sprite depth="1" pos="314,-437" width="275" height="135" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-437" width="275" height="135" />
+									<label depth="4" pos="324,-447" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiPrefabFacingBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="Special:PrefabFacingToggle" pos="324,-475" width="255" parse_actions="true" />
+									<smx_button_menu_simple name="Special:PrefabFacingUpdate" depth="5" pos="362,-517" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Performance (609..884): Show Light Perf., Measure Prefab Cost. -->
+								<rect name="smxPerformance" depth="1">
+									<sprite depth="1" pos="609,-88" width="275" height="171" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-88" width="275" height="171" />
+									<label depth="4" pos="619,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiPrefabPerformanceBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="Special:LightPerformance" pos="619,-126" width="255" parse_actions="true" />
+									<smx_button_menu_simple name="Special:CapturePrefabStats" depth="5" pos="657,-168" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Imposter Options (under Performance): Show Imposter, Update Imposter. -->
+								<rect name="smxImposter" depth="1">
+									<sprite depth="1" pos="609,-274" width="275" height="148" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-274" width="275" height="148" />
+									<label depth="4" pos="619,-284" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiPrefabImposterBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="Special:ImposterToggle" pos="619,-312" width="255" parse_actions="true" />
+									<smx_button_menu_simple name="Special:ImposterUpdate" depth="5" pos="657,-354" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Prefab Screenshot (under Imposter Options): Show Screenshot Bounds, Update Prefab Thumbnail. -->
+								<rect name="smxPrefabScreenshot" depth="1">
+									<sprite depth="1" pos="609,-437" width="275" height="135" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-437" width="275" height="135" />
+									<label depth="4" pos="619,-447" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiPrefabScreenshotBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="Special:PrefabScreenshotToggleBounds" pos="619,-475" width="255" parse_actions="true" />
+									<smx_button_menu_simple name="Special:PrefabScreenshotTake" depth="5" pos="657,-517" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Prefab Properties - centred under both columns. -->
+								<smx_button_menu_simple name="Special:PrefabProperties" depth="5" pos="509,-587" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Block Tools (levelTools2a) - The prefab editor's Block Tools panel in the debug menu style: Search & Replace in the left column (SMX dropdowns,
+					smx_dropdownbox, the swap icon left of the material Old / New labels), Undo / Redo under it; Block Texture Operations, Terrain
+					Block Operations and Blue Brush Operations in the right column. The dropdowns go from the top one down in depth so an open list covers the
+					ones under it. Every name is the vanilla one (Special:... / BTS:... / txt... / btn...): vanilla LevelToolsGenericWindow drives them. -->
+
+			<remove xpath="/windows/window[@name='levelTools2a']" />
+
+			<append xpath="/windows">
+
+				<window name="levelTools2a" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="LevelToolsGenericWindow" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiBlockTools" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="2">
+
+								<!--	// SMX // Search & Replace (314..589): Highlight Blocks with its dropdown, the block Old / New dropdowns and Replace Blocks, Show Paint
+													Textures, the material Old / New dropdowns and Replace Material. -->
+								<rect name="smxSearchReplace" depth="1">
+									<sprite depth="1" pos="314,-88" width="275" height="434" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-88" width="275" height="434" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiSearchAndReplaceBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+
+									<smx_togglebutton name="Special:HighlightBlocksToggle" pos="324,-126" width="255" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_dropdownbox name="txtHighlightBlockName" depth="28" pos="324,-166" width="255" height="32" dropdown_size="19" dropdown_lineheight="26" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+									<label name="oldIdLabel" depth="4" pos="356,-210" width="44" height="32" pivot="topleft" style="smx_label_outline" text_key="xuiReplaceBlockIdsOld" font_size="20" justify="right" />
+									<smx_dropdownbox name="txtOldBlockId" depth="24" pos="405,-210" width="174" height="32" dropdown_size="18" dropdown_lineheight="26" />
+									<label name="newIdLabel" depth="4" pos="356,-246" width="44" height="32" pivot="topleft" style="smx_label_outline" text_key="xuiReplaceBlockIdsNew" font_size="20" justify="right" />
+									<smx_dropdownbox name="txtNewBlockId" depth="20" pos="405,-246" width="174" height="32" dropdown_size="16" dropdown_lineheight="26" />
+									<smx_button_menu_simple name="btnReplaceBlockIds" depth="5" pos="362,-288" width="180" height="45" pivot="left" caption_key="xuiReplaceBlockIdsButton" font_size="15" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+									<smx_togglebutton name="Special:PaintTexturesToggle" pos="324,-345" width="255" parse_actions="true" />
+
+									<button	name="btnReplaceShapeMaterialSwitchInOut" depth="5" pos="338,-421" width="26" height="26" pivot="center"
+											sprite="ui_game_symbol_swap" defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+											tooltip_key="xuiReplaceShapeMaterialsSwitchInOut" use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<label name="oldIdLabel" depth="4" pos="356,-387" width="44" height="32" pivot="topleft" style="smx_label_outline" text_key="xuiReplaceBlockIdsOld" font_size="20" justify="right" />
+									<smx_dropdownbox name="txtOldShapeMaterial" depth="16" pos="405,-387" width="174" height="32" dropdown_size="11" dropdown_lineheight="26" />
+									<label name="newIdLabel" depth="4" pos="356,-423" width="44" height="32" pivot="topleft" style="smx_label_outline" text_key="xuiReplaceBlockIdsNew" font_size="20" justify="right" />
+									<smx_dropdownbox name="txtNewShapeMaterial" depth="12" pos="405,-423" width="174" height="32" dropdown_size="9" dropdown_lineheight="26" />
+									<smx_button_menu_simple name="btnReplaceShapeMaterials" depth="5" pos="362,-467" width="180" height="45" pivot="left" caption_key="xuiReplaceShapeMaterialsButton" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Undo / Redo - under Search & Replace. -->
+								<smx_button_menu_simple name="BTS:undo" depth="5" pos="324,-537" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								<smx_button_menu_simple name="BTS:redo" depth="5" pos="454,-537" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+
+								<!--	// SMX // Block Texture Operations (609..884): Strip Textures, Strip Internal Textures. -->
+								<rect name="smxBlockTextures" depth="1">
+									<sprite depth="1" pos="609,-88" width="275" height="148" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-88" width="275" height="148" />
+									<label depth="4" pos="619,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiBlockTextureOperationsBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_button_menu_simple name="Special:TexturesStrip" depth="5" pos="657,-126" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+									<smx_button_menu_simple name="Special:TexturesStripInternal" depth="5" pos="657,-181" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Terrain Block Operations (under Block Texture Operations): Smooth Land / Smooth Air, Clean Densities under them. -->
+								<rect name="smxTerrainDensities" depth="1">
+									<sprite depth="1" pos="609,-251" width="275" height="148" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-251" width="275" height="148" />
+									<label depth="4" pos="619,-261" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiTerrainDensitiesBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_button_menu_simple name="Special:DensitiesSmoothLand" depth="5" pos="619,-289" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+									<smx_button_menu_simple name="Special:DensitiesSmoothAir" depth="5" pos="749,-289" width="125" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+									<smx_button_menu_simple name="Special:DensitiesClean" depth="5" pos="657,-344" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+								<!--	// SMX // Blue Brush Operations (under Terrain Block Operations): Copy Air Blocks, Fill / Random Decorate / Clear Selection. -->
+								<rect name="smxBlueBrush" depth="1">
+									<sprite depth="1" pos="609,-414" width="275" height="235" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-414" width="275" height="235" />
+									<label depth="4" pos="619,-424" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiBlueBrushOperationsBox" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="BTS:copyAirBlocks" pos="619,-452" width="255" parse_actions="true" />
+									<smx_button_menu_simple name="BTS:fillSelection" depth="5" pos="657,-494" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+									<smx_button_menu_simple name="BTS:randomFillSelection" depth="5" pos="657,-544" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+									<smx_button_menu_simple name="BTS:clearSelection" depth="5" pos="657,-594" width="180" height="45" pivot="left" caption_key="" font_size="15" parse_actions="true" />
+								</rect>
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Volume Tools (levelTools3) - The prefab editor's Volume Tools panel in the debug menu style: Volume Type Selection (the selected type's
+					name over the type icons, white, red on hover and when selected; Create Volume, Create from Selection, Show Type) and Global Features
+					(Confirm Deletion, Dupe Selected Volume) side by side, as high as each other. Every name is the vanilla one: vanilla LevelTools3Window
+					and CategoryList drive them. -->
+
+			<remove xpath="/windows/window[@name='levelTools3']" />
+
+			<append xpath="/windows">
+
+				<window name="levelTools3" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="LevelTools3Window" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiLevelTools3" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="2">
+
+								<!--	// SMX // Volume Type Selection (314..589). -->
+								<rect name="smxVolumeTypeSelection" depth="1">
+									<sprite depth="1" pos="314,-88" width="275" height="270" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="314,-88" width="275" height="270" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label depth="4" pos="324,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiVolumeTypeSelection" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+
+									<rect name="volumeTypeSelector" depth="3" controller="CategoryList" allow_key_paging="false">
+										<label	depth="4" pos="324,-126" width="255" height="28" pivot="topleft"
+												style="smx_label_outline"
+												text="{currentcategorydisplayname}" font_size="22" justify="center" parse_actions="true"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+										<!--	// SMX Comment // The icon centres sit on the cell corners (pivot center), 40 apart, centred in the box. -->
+										<grid name="volumeTypes" depth="3" pos="352,-176" rows="1" cols="6" cell_width="40" cell_height="40" arrangement="horizontal" repeat_content="false">
+											<button name="categoryIcon" controller="CategoryEntry" categoryname="SleeperVolume" displayname_key="xuiSleeper" spritename="ui_game_symbol_zombie" width="30" height="30" pivot="center" sprite="{categoryicon}" tooltip="{categorydisplayname}" defaultcolor="[white]" hovercolor="[smx_indicator_red]" selectedcolor="[smx_indicator_red]" collider_scale="1.25" sound="[paging_click]" sound_play_on_hover="[default_hover]" use_selection_box="false" />
+											<button name="categoryIcon" controller="CategoryEntry" categoryname="TriggerVolume" displayname_key="xuiTrigger" spritename="ui_game_symbol_electric_switch" width="30" height="30" pivot="center" sprite="{categoryicon}" tooltip="{categorydisplayname}" defaultcolor="[white]" hovercolor="[smx_indicator_red]" selectedcolor="[smx_indicator_red]" collider_scale="1.25" sound="[paging_click]" sound_play_on_hover="[default_hover]" use_selection_box="false" />
+											<button name="categoryIcon" controller="CategoryEntry" categoryname="InfoVolume" displayname_key="xuiInfo" spritename="ui_game_symbol_other" width="30" height="30" pivot="center" sprite="{categoryicon}" tooltip="{categorydisplayname}" defaultcolor="[white]" hovercolor="[smx_indicator_red]" selectedcolor="[smx_indicator_red]" collider_scale="1.25" sound="[paging_click]" sound_play_on_hover="[default_hover]" use_selection_box="false" />
+											<button name="categoryIcon" controller="CategoryEntry" categoryname="TraderTeleport" displayname_key="xuiTeleport" spritename="ui_game_symbol_teleport" width="30" height="30" pivot="center" sprite="{categoryicon}" tooltip="{categorydisplayname}" defaultcolor="[white]" hovercolor="[smx_indicator_red]" selectedcolor="[smx_indicator_red]" collider_scale="1.25" sound="[paging_click]" sound_play_on_hover="[default_hover]" use_selection_box="false" />
+											<button name="categoryIcon" controller="CategoryEntry" categoryname="WallVolume" displayname_key="xuiWall" spritename="ui_game_symbol_brick" width="30" height="30" pivot="center" sprite="{categoryicon}" tooltip="{categorydisplayname}" defaultcolor="[white]" hovercolor="[smx_indicator_red]" selectedcolor="[smx_indicator_red]" collider_scale="1.25" sound="[paging_click]" sound_play_on_hover="[default_hover]" use_selection_box="false" />
+											<button name="categoryIcon" controller="CategoryEntry" categoryname="audio" displayname_key="xuiAudio" spritename="ui_game_symbol_noise" width="30" height="30" pivot="center" sprite="{categoryicon}" tooltip="{categorydisplayname}" defaultcolor="[white]" hovercolor="[smx_indicator_red]" selectedcolor="[smx_indicator_red]" collider_scale="1.25" sound="[paging_click]" sound_play_on_hover="[default_hover]" use_selection_box="false" />
+										</grid>
+									</rect>
+
+									<smx_button_menu_simple name="btnVolumesCreate" depth="5" pos="362,-204" width="180" height="45" pivot="left" caption_key="xuiVolumesCreate" font_size="15" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_button_menu_simple name="btnVolumesCreateFromSelection" depth="5" pos="362,-259" width="180" height="45" pivot="left" caption_key="xuiVolumesCreateFromSelection" font_size="15" parse_actions="true" />
+									<smx_togglebutton name="toggleVolumesShow" pos="324,-316" width="255" caption_key="xuiVolumesToggleShow" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								</rect>
+
+								<!--	// SMX // Global Features (609..884). -->
+								<rect name="smxVolumeGlobalFeatures" depth="1">
+									<sprite depth="1" pos="609,-88" width="275" height="270" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_outline depth="2" pos="609,-88" width="275" height="270" />
+									<label depth="4" pos="619,-98" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiVolumeGlobalFeatures" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+									<smx_togglebutton name="toggleVolumesConfirmDelete" pos="619,-126" width="255" caption_key="xuiVolumesConfirmDelete" tooltip_key="xuiVolumesConfirmDeleteTooltip" parse_actions="true" />
+									<smx_button_menu_simple name="btnVolumesDupe" depth="5" pos="657,-168" width="180" height="45" pivot="left" caption_key="xuiVolumesDupe" font_size="15" parse_actions="true" />
+								</rect>
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Prefab Browser (prefabList) - The editors' prefab list in the debug menu style: the groups over the full width (search, pager, 3x3 grid),
+					the prefab files left under them and the preview with the editor buttons right of the files (prefab editor: Load / Props, Save / Load
+					Into, Place Prefab / Load to Clipboard, Create New Prefab; world editor: Place / Replace, Delete / Apply, Revert). SMX search fields,
+					pagers and list entries (smx_list_entry_text). Every name is the vanilla one: vanilla PrefabList, PrefabGroupList and PrefabFileList
+					drive them. -->
+
+			<remove xpath="/windows/window[@name='prefabList']" />
+
+			<append xpath="/windows">
+
+				<window name="prefabList" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="PrefabList" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiPrefabList" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="2">
+
+								<!--	// SMX // Groups (314..884): search field and pager, the groups in a 3x3 grid. -->
+								<sprite depth="1" pos="314,-88" width="570" height="172" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="314,-88" width="570" height="172" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<rect name="groups" depth="3" controller="PrefabGroupList" clear_selection_on_open="false">
+									<rect name="searchControls" depth="4">
+										<smx_textfield_outline	name="searchInput" depth="5" pos="324,-98" width="430" height="34"
+																font_size="18" clear_button="true" on_hover="true" use_selection_box="false"
+															/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+										<sprite name="searchIcon" depth="7" pos="342,-115" size="22,22" pivot="center" sprite="ui_game_symbol_search" />
+										<smx_pager name="pager" depth="4" pos="764,-99" contents_parent="groups" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									</rect>
+									<grid name="list" depth="2" pos="324,-142" rows="3" cols="3" cell_width="183" cell_height="36" repeat_content="true" arrangement="vertical">
+										<smx_list_entry_text controller="XUiC_PrefabGroupList+EntryController" width="183" height="32" font_size="18" justify="center" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									</grid>
+								</rect>
+
+								<!--	// SMX // Files (314..589): search field and pager, 11 prefab files. -->
+								<sprite depth="1" pos="314,-275" width="275" height="427" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="314,-275" width="275" height="427" />
+								<rect name="files" depth="3" controller="PrefabFileList" clear_selection_on_open="false" cursor_controllable="true">
+									<rect name="searchControls" depth="4">
+										<smx_textfield_outline	name="searchInput" depth="5" pos="324,-285" width="140" height="34"
+																font_size="18" clear_button="true" on_hover="true" use_selection_box="false"
+															/>
+										<sprite name="searchIcon" depth="7" pos="342,-302" size="22,22" pivot="center" sprite="ui_game_symbol_search" />
+										<smx_pager name="pager" depth="4" pos="469,-286" contents_parent="files" />
+									</rect>
+									<grid name="list" depth="2" pos="324,-329" rows="11" cols="1" cell_width="255" cell_height="32" repeat_content="true" arrangement="vertical">
+										<smx_list_entry_text controller="XUiC_PrefabFileList+EntryController" width="255" height="30" font_size="18" tooltip="{localizedname}" />
+									</grid>
+								</rect>
+
+								<!--	// SMX // Preview and buttons (609..884). -->
+								<sprite depth="1" pos="609,-275" width="275" height="427" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="609,-275" width="275" height="427" />
+								<rect name="previewFrame" depth="3" pos="619,-285" width="255" height="195">
+									<sprite depth="1" width="255" height="195" sprite="menu_empty" type="sliced" color="20,20,20,255" />
+									<texture name="prefabPreview" depth="2" width="255" height="195" material="Materials/Transparent Colored" globalopacitymod="0" />
+									<label	name="noPreview" depth="3" pos="0,-98" width="255" height="28" pivot="left"
+											style="smx_label_outline"
+											text="No preview image" font_size="22" justify="center"
+											color="[smx_indicator_red]"
+										/>
+									<smx_outline depth="4" width="255" height="195" />
+								</rect>
+
+								<rect name="prefabEditorButtons" depth="3" visible="{is_prefab_editor}">
+									<smx_button_menu_simple name="btnLoad" depth="5" pos="619,-492" width="125" height="45" pivot="left" caption_key="xuiPrefabsLoad" tooltip_key="xuiPrefabsLoadTooltip" font_size="15" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_button_menu_simple name="btnProperties" depth="5" pos="749,-492" width="125" height="45" pivot="left" caption_key="xuiPrefabsProperties" tooltip_key="xuiPrefabsPropertiesTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnSave" depth="5" pos="619,-542" width="125" height="45" pivot="left" caption_key="xuiPrefabsSave" tooltip_key="xuiPrefabsSaveTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnLoadIntoPrefab" depth="5" pos="749,-542" width="125" height="45" pivot="left" caption_key="xuiPrefabsLoadIntoPrefab" tooltip_key="xuiPrefabsLoadIntoPrefabTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnApplyLoadedPrefab" depth="5" pos="619,-592" width="125" height="45" pivot="left" caption_key="xuiPrefabsApplyLoadedPrefab" tooltip_key="xuiPrefabsApplyLoadedPrefabTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnLoadIntoClipboard" depth="5" pos="749,-592" width="125" height="45" pivot="left" caption_key="xuiPrefabsLoadIntoClipboard" tooltip_key="xuiPrefabsLoadIntoClipboardTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnNew" depth="5" pos="657,-647" width="180" height="45" pivot="left" caption_key="xuiPrefabsNew" tooltip_key="xuiPrefabsNewTooltip" font_size="15" />
+								</rect>
+
+								<rect name="worldEditorButtons" depth="3" visible="{# is_editmode and !is_prefab_editor}">
+									<smx_button_menu_simple name="btnWorldPlacePrefab" depth="5" pos="619,-492" width="125" height="45" pivot="left" caption_key="xuiWorldPrefabsPlace" tooltip_key="xuiWorldPrefabsPlaceTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnWorldReplacePrefab" depth="5" pos="749,-492" width="125" height="45" pivot="left" caption_key="xuiWorldPrefabsReplace" tooltip_key="xuiWorldPrefabsReplaceTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnWorldDeletePrefab" depth="5" pos="619,-542" width="125" height="45" pivot="left" caption_key="xuiWorldPrefabsDelete" tooltip_key="xuiWorldPrefabsDeleteTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnWorldApplyPrefabChanges" depth="5" pos="749,-542" width="125" height="45" pivot="left" caption_key="xuiWorldPrefabsApply" tooltip_key="xuiWorldPrefabsApplyTooltip" font_size="15" />
+									<smx_button_menu_simple name="btnWorldRevertPrefabChanges" depth="5" pos="657,-592" width="180" height="45" pivot="left" caption_key="xuiWorldPrefabsRevert" tooltip_key="xuiWorldPrefabsRevertTooltip" font_size="15" />
+								</rect>
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Editor Panel Selector (editorPanelSelector) - Opened with the in-game menu when debug mode is on; switches between the debug menu and, in the
+						editors, the level / prefab / block / world tools and the prefab list. SMX tab buttons (red, white when selected) under a bottom separator line of
+						the right panel, three per row on two rows so all seven possible entries fit (hidden ones take no cell). Vanilla grid name "buttons" and the
+						CategoryEntry buttons are kept (the controller needs each entry to be a button). -->
+
+			<remove xpath="/windows/window[@name='editorPanelSelector']" />
+
+			<append xpath="/windows">
+
+				<window name="editorPanelSelector" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="EditorPanelSelector" cursor_area="true">
+
+					<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="-918,916">
+							<sprite	name="smx_menu_separation" depth="1" pos="599,-735" width="301" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+							<grid name="buttons" depth="3" pos="319,-752" rows="3" cols="3" cell_width="190" cell_height="52" repeat_content="false" arrangement="horizontal" controller="CategoryList" hide_gamepad_callouts="true">
+								<button	name="categoryIcon" depth="3" width="180" height="45" controller="CategoryEntry" categoryname="ingameDebugMenu" displayname_key="xuiIngameDebugMenu" spritename="ui_game_symbol_tool_smithing"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_background_button" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255"
+										use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									>
+									<label depth="4" pos="90,-24" width="170" height="45" pivot="center" style="smx_label_outline" text="{categorydisplayname}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</button>
+								<button	name="categoryIcon" depth="3" width="180" height="45" controller="CategoryEntry" categoryname="levelTools" displayname_key="xuiLevelTools" spritename="ui_game_symbol_stealth" visible="{is_editmode}"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_background_button" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255"
+										use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									>
+									<label depth="4" pos="90,-24" width="170" height="45" pivot="center" style="smx_label_outline" text="{categorydisplayname}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</button>
+								<button	name="categoryIcon" depth="3" width="180" height="45" controller="CategoryEntry" categoryname="levelTools2b" displayname_key="xuiPrefabTools" spritename="ui_game_symbol_tool" visible="{is_prefab_editor}"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_background_button" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255"
+										use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									>
+									<label depth="4" pos="90,-24" width="170" height="45" pivot="center" style="smx_label_outline" text="{categorydisplayname}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</button>
+								<button	name="categoryIcon" depth="3" width="180" height="45" controller="CategoryEntry" categoryname="levelTools2a" displayname_key="xuiBlockTools" spritename="ui_game_symbol_resource" visible="{is_prefab_editor}"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_background_button" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255"
+										use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									>
+									<label depth="4" pos="90,-24" width="170" height="45" pivot="center" style="smx_label_outline" text="{categorydisplayname}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</button>
+								<button	name="categoryIcon" depth="3" width="180" height="45" controller="CategoryEntry" categoryname="levelTools3" displayname_key="xuiLevelTools3" spritename="ui_game_symbol_frames" visible="{is_prefab_editor}"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_background_button" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255"
+										use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									>
+									<label depth="4" pos="90,-24" width="170" height="45" pivot="center" style="smx_label_outline" text="{categorydisplayname}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</button>
+								<button	name="categoryIcon" depth="3" width="180" height="45" controller="CategoryEntry" categoryname="worldTools" displayname_key="xuiWorldTools" spritename="ui_game_symbol_resource" visible="{# is_editmode and !is_prefab_editor}"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_background_button" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255"
+										use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									>
+									<label depth="4" pos="90,-24" width="170" height="45" pivot="center" style="smx_label_outline" text="{categorydisplayname}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</button>
+								<button	name="categoryIcon" depth="3" width="180" height="45" controller="CategoryEntry" categoryname="prefabList" displayname_key="xuiPrefabList" spritename="ui_game_symbol_map_town" visible="{# is_editmode and is_server}"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_background_button" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="255,255,255,255" selectedcolor="255,255,255,255"
+										use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									>
+									<label depth="4" pos="90,-24" width="170" height="45" pivot="center" style="smx_label_outline" text="{categorydisplayname}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</button>
+							</grid>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Spawn Entities (spawnMenu) - The debug spawn menu in the debug menu style, under top menu 1 (the top band with the title plate and the
+					back diamond), as two SMX panels: the entities on the left (SMX left panel: search field, pager and the list, two columns of the localized
+					names with the class name under them), the category tabs and the spawn options on the right (SMX right panel: Entity Control, the tabs as toggle
+					tab buttons under the separator, Spawn Options with Spawn Filtered, Spawner Source, the Shift / Alt shortcuts). Vanilla SpawnMenu drives the toggles and Spawn Filtered (every entity in the filtered list: the tab and the search);
+					SMXcore.XUi.SpawnEntitiesList (Source/XUi/SpawnEntitiesList.cs) the names, the search and the tabs. Every other name is the vanilla one. -->
+
+			<remove xpath="/windows/window[@name='spawnMenu']" />
+
+			<append xpath="/windows">
+
+				<window name="spawnMenu" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SpawnMenu, SMXcore" cursor_area="true">
+
+					<!--	// SMX Comment // Top menu 1 (as the in-game Sandbox Options, windows_ingame_sandbox.xml): the top band with the red title plate (as
+									smx_menutop_title) and the back diamond in the top right corner (as smx_menutop_back), SMXcore.XUi.SpawnMenu closes the window
+									with it, like ESC. -->
+					<rect name="smx_anchor_topcenter" depth="30" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="0,-117">
+							<sprite	name="smx_window_top_background" depth="1" pos="0,118" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+									sprite="smx_background_title"
+									color="[smx_background_full]" globalopacitymod="0"
+								/>
+							<sprite	name="smx_window_top_separator" depth="2" pos="0,70" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+									sprite="smx_sepline_title" flip="vertically"
+									color="[smx_separator_full]" globalopacitymod="0"
+								/>
+							<sprite	name="smx_window_top_title_background" depth="10" pos="0,90" width="415" height="88" pivot="center"
+									sprite="smx_background_button"
+									color="[smx_button_foreground]" globalopacitymod="0"
+								/>
+							<label	name="smx_window_top_title_label" depth="11" pos="0,85" width="360" height="40" pivot="center"
+									style="smx_label_normal"
+									text_key="xuiSpawnEntities" font_size="42" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+								/>
+						</rect>
+					</rect>
+
+					<rect name="smx_menutop_button" depth="40" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<smx_button_back	name="btnBack" depth="3" pos="-100,-21" width="55" height="55" pivot="center"
+											tooltip_key="xuiBack"
+											sprite="ui_game_symbol_add" size="24,24" rotation="45"
+										/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+					</rect>
+
+					<!--	// SMX Comment // Left panel (content x -880..-310): the entities. -->
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="sandboxOptionCategoryEntities" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<!--	// SMX Comment // Search field and pager, 14 rows of two entries (275x40 cells). -->
+							<sprite depth="1" pos="-880,-88" width="570" height="624" sprite="menu_empty" type="sliced" color="[black]" />
+							<smx_outline depth="2" pos="-880,-88" width="570" height="624" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<rect name="entities" depth="3" controller="SMXcore.XUi.SpawnEntitiesList, SMXcore">
+								<rect name="searchControls" depth="4">
+									<smx_textfield_outline	name="searchInput" depth="5" pos="-870,-98" width="430" height="34"
+															font_size="18" clear_button="true" on_hover="true" use_selection_box="false"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite name="searchIcon" depth="7" pos="-852,-115" size="22,22" pivot="center" sprite="ui_game_symbol_search" />
+									<smx_pager name="pager" depth="4" pos="-430,-99" contents_parent="entities" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+								<grid name="list" depth="2" pos="-870,-142" rows="14" cols="2" cell_width="275" cell_height="40" repeat_content="true" arrangement="horizontal">
+									<rect	width="271" height="38" style="press, hover, scroll" on_doubleclick="true" use_selection_box="false"
+											sound="[recipe_click]" sound_play_on_hover="[default_hover]" controller="SMXcore.XUi.SpawnEntityEntryController, SMXcore"
+										>
+										<sprite	name="background" depth="2" width="271" height="38"
+												sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+												color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+											/>
+										<smx_outline depth="3" width="271" height="38" visible="{% hasentry }" />
+										<label	name="Name" depth="4" pos="10,-13" width="251" height="22" pivot="left"
+												style="smx_label_outline"
+												text="{name}" font_size="18" justify="left" support_bb_code="false"
+												overflow="ShrinkContent" max_line_count="1"
+												visible="{% hasentry }"
+											/>
+										<label	depth="4" pos="10,-29" width="251" height="14" pivot="left"
+												style="smx_label_outline"
+												text="{classname}" font_size="12" justify="left" support_bb_code="false" effect="None"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+												visible="{% hasentry }"
+											/>
+									</rect>
+								</grid>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // Right panel (content x 314..884): the category tabs and the spawn options. -->
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="smxEntityControl" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="2">
+
+								<!--	// SMX Comment // The category tabs (SpawnEntitiesList, one always on) under the panel title (Entity Control) and separator, 130x45 on a
+												140x50 grid as the debug menu's player modes, two rows. -->
+								<grid depth="3" pos="324,-80" rows="2" cols="4" cell_width="140" cell_height="50" repeat_content="false" arrangement="horizontal">
+									<smx_toggle_tabbutton name="smxTabAll" width="130" caption_key="lblAll" font_size="18" toggle_value="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_toggle_tabbutton name="smxTabAnimals" width="130" caption_key="xuiAnimals" font_size="18" />
+									<smx_toggle_tabbutton name="smxTabZombieAnimals" width="130" caption_key="smxSpawnZombieAnimals" font_size="18" />
+									<smx_toggle_tabbutton name="smxTabZombies" width="130" caption_key="xuiZombies" font_size="18" />
+									<smx_toggle_tabbutton name="smxTabTraders" width="130" caption_key="sandboxOptionCategoryTraders" font_size="18" />
+									<smx_toggle_tabbutton name="smxTabVehicles" width="130" caption_key="lblCategoryVehicles" font_size="18" />
+									<smx_toggle_tabbutton name="smxTabOther" width="130" caption_key="xuiCategoryPlayerReportOther" font_size="18" />
+								</grid>
+
+								<!--	// SMX // Spawn Options (314..589): Look At You, Spawn 25, Spawn Filtered under them. -->
+								<sprite depth="1" pos="314,-210" width="275" height="171" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="314,-210" width="275" height="171" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<label depth="4" pos="324,-220" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="smxSpawnOptions" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+								<smx_togglebutton name="toggleLookAtYou" pos="324,-248" width="255" caption_key="xuiSpawnEntitiesLookAtYou" font_size="18" toggle_value="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<smx_togglebutton name="toggleSpawn25" pos="324,-284" width="255" caption_key="xuiSpawnEntitiesSpawn25" font_size="18" />
+								<smx_button_menu_simple name="spawnFiltered" depth="5" pos="362,-326" width="180" height="45" pivot="left" caption_key="xuiSpawnEntitiesSpawnFiltered" font_size="15" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+								<!--	// SMX // Spawner Source (609..884): Dynamic / Static / Biome (vanilla SpawnMenu keeps one on). -->
+								<sprite depth="1" pos="609,-210" width="275" height="171" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="609,-210" width="275" height="171" />
+								<label depth="4" pos="619,-220" width="255" height="24" pivot="topleft" style="smx_label_outline" text_key="smxSpawnSource" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+								<smx_togglebutton name="toggleFromDynamic" pos="619,-248" width="255" caption_key="xuiSpawnEntitiesDynamicSpawner" font_size="18" />
+								<smx_togglebutton name="toggleFromStatic" pos="619,-284" width="255" caption_key="xuiSpawnEntitiesStaticSpawner" font_size="18" />
+								<smx_togglebutton name="toggleFromBiome" pos="619,-320" width="255" caption_key="xuiSpawnEntitiesBiomeSpawner" font_size="18" />
+
+								<!--	// SMX // Shortcuts (314..884, under both): the vanilla SpawnMenu click modifiers (Shift spawns 5, Alt spaces several 1 m apart
+												sideways instead of 1 cm). -->
+								<sprite depth="1" pos="314,-416" width="570" height="100" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="314,-416" width="570" height="100" />
+								<label depth="4" pos="324,-426" width="550" height="24" pivot="topleft" style="smx_label_outline" text_key="smxSpawnShortcuts" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+								<label depth="4" pos="324,-456" width="550" height="50" pivot="topleft" style="smx_label_outline" text_key="smxSpawnShortcutsText" font_size="18" justify="left" max_line_count="2" />
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // POI Teleport (poiTeleportMenu) - The debug POI teleporter as Spawn Entities: top menu 1 (the title plate and the back diamond), the
+					POIs on the left (SMX left panel: search field, pager and the list, two columns of the localized names with the prefab name under them
+					and the position and biome on the right), the filters on the right (SMX right panel: POI Control, the tier tabs under the separator in place of the vanilla
+					tier combo box, the biome tabs and Filter Small POIs under them). Vanilla PoiTeleportMenu teleports to the clicked POI and drives
+					Filter Small POIs (it needs cbxFilterTier: kept hidden, the tier tabs set it). SMXcore.XUi.PoiList (Source/XUi/PoiList.cs) the tabs,
+					SMXcore.XUi.PoiTeleportMenu the back diamond. Every other name is the vanilla one. -->
+
+			<remove xpath="/windows/window[@name='poiTeleportMenu']" />
+
+			<append xpath="/windows">
+
+				<window name="poiTeleportMenu" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.PoiTeleportMenu, SMXcore" cursor_area="true">
+
+					<!--	// SMX Comment // Top menu 1 (as Spawn Entities). -->
+					<rect name="smx_anchor_topcenter" depth="30" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="0,-117">
+							<sprite	name="smx_window_top_background" depth="1" pos="0,118" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+									sprite="smx_background_title"
+									color="[smx_background_full]" globalopacitymod="0"
+								/>
+							<sprite	name="smx_window_top_separator" depth="2" pos="0,70" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+									sprite="smx_sepline_title" flip="vertically"
+									color="[smx_separator_full]" globalopacitymod="0"
+								/>
+							<sprite	name="smx_window_top_title_background" depth="10" pos="0,90" width="415" height="88" pivot="center"
+									sprite="smx_background_button"
+									color="[smx_button_foreground]" globalopacitymod="0"
+								/>
+							<label	name="smx_window_top_title_label" depth="11" pos="0,85" width="360" height="40" pivot="center"
+									style="smx_label_normal"
+									text_key="xuiTeleportToPois" font_size="42" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+								/>
+						</rect>
+					</rect>
+
+					<rect name="smx_menutop_button" depth="40" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<smx_button_back	name="btnBack" depth="3" pos="-100,-21" width="55" height="55" pivot="center"
+											tooltip_key="xuiBack"
+											sprite="ui_game_symbol_add" size="24,24" rotation="45"
+										/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+					</rect>
+
+					<!--	// SMX Comment // Left panel (content x -880..-310): the POIs. -->
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+							<label	depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="smxPoiTitle" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<!--	// SMX Comment // Search field and pager, 14 rows of two entries (275x40 cells). Only the name has the Outline8 effect (9 copies of
+											every letter): with it on all three labels a page of long POI names went over NGUI's 65000 vertices and drew blank. -->
+							<sprite depth="1" pos="-880,-88" width="570" height="624" sprite="menu_empty" type="sliced" color="[black]" />
+							<smx_outline depth="2" pos="-880,-88" width="570" height="624" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<rect name="poilist" depth="3" controller="SMXcore.XUi.PoiList, SMXcore" clear_searchtext_on_open="false" clear_selection_on_open="false">
+								<rect name="searchControls" depth="4">
+									<smx_textfield_outline	name="searchInput" depth="5" pos="-870,-98" width="430" height="34"
+															font_size="18" clear_button="true" on_hover="true" use_selection_box="false"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite name="searchIcon" depth="7" pos="-852,-115" size="22,22" pivot="center" sprite="ui_game_symbol_search" />
+									<smx_pager name="pager" depth="4" pos="-430,-99" contents_parent="poilist" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+								<grid name="list" depth="2" pos="-870,-142" rows="14" cols="2" cell_width="275" cell_height="40" repeat_content="true" arrangement="horizontal">
+									<rect	width="271" height="38" style="press, hover, scroll" on_doubleclick="true" use_selection_box="false"
+											sound="[recipe_click]" sound_play_on_hover="[default_hover]" controller="XUiC_PoiList+EntryController"
+										>
+										<sprite	name="background" depth="2" width="271" height="38"
+												sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+												color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+											/>
+										<smx_outline depth="3" width="271" height="38" visible="{% hasentry }" />
+										<label	name="LocalizedName" depth="4" pos="10,-13" width="166" height="22" pivot="left"
+												style="smx_label_outline"
+												text="{localizedname}" font_size="18" justify="left" support_bb_code="false"
+												overflow="ShrinkContent" max_line_count="1"
+												visible="{% hasentry }"
+											/>
+										<label	name="Name" depth="4" pos="10,-29" width="166" height="14" pivot="left"
+												style="smx_label_outline"
+												text="{name}" font_size="12" justify="left" support_bb_code="false" effect="None"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+												visible="{% hasentry }"
+											/>
+										<!--	// SMX Comment // Vanilla coords: the position, the biome on the second line. -->
+										<label	name="Coordinates" depth="4" pos="263,-19" width="85" height="32" pivot="right"
+												style="smx_label_outline"
+												text="{coords}" font_size="12" justify="right" support_bb_code="false" effect="None"
+												overflow="ShrinkContent" max_line_count="2"
+												color="[smx_label_white_dim]"
+												visible="{% hasentry }"
+											/>
+									</rect>
+								</grid>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // Right panel (content x 314..884): the filters. -->
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+									on_press="true" gamepad_selectable="false" snap="false"
+								/>
+
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="smxPoiControl" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="2">
+
+								<!--	// SMX Comment // The tier tabs (PoiList, one always on) under the panel title (POI Control) and separator as Spawn Entities, two rows. -->
+								<grid depth="3" pos="324,-80" rows="2" cols="4" cell_width="140" cell_height="50" repeat_content="false" arrangement="horizontal">
+									<smx_toggle_tabbutton name="smxTierAll" width="130" caption_key="lblAll" font_size="18" toggle_value="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_toggle_tabbutton name="smxTier0" width="130" caption="{# localization('xuiTier') + ' 0' }" font_size="18" />
+									<smx_toggle_tabbutton name="smxTier1" width="130" caption="{# localization('xuiTier') + ' 1' }" font_size="18" />
+									<smx_toggle_tabbutton name="smxTier2" width="130" caption="{# localization('xuiTier') + ' 2' }" font_size="18" />
+									<smx_toggle_tabbutton name="smxTier3" width="130" caption="{# localization('xuiTier') + ' 3' }" font_size="18" />
+									<smx_toggle_tabbutton name="smxTier4" width="130" caption="{# localization('xuiTier') + ' 4' }" font_size="18" />
+									<smx_toggle_tabbutton name="smxTier5" width="130" caption="{# localization('xuiTier') + ' 5' }" font_size="18" />
+								</grid>
+
+								<!--	// SMX // Biomes (314..884): the biome tabs (PoiList, one always on). -->
+								<sprite depth="1" pos="314,-210" width="570" height="150" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="314,-210" width="570" height="150" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<label depth="4" pos="324,-220" width="550" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiBiomes" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+								<grid depth="3" pos="324,-252" rows="2" cols="4" cell_width="140" cell_height="50" repeat_content="false" arrangement="horizontal">
+									<smx_toggle_tabbutton name="smxBiomeAll" width="130" caption_key="lblAll" font_size="18" toggle_value="true" />
+									<smx_toggle_tabbutton name="smxBiomePineForest" width="130" caption_key="biome_pine_forest" font_size="18" />
+									<smx_toggle_tabbutton name="smxBiomeBurntForest" width="130" caption_key="biome_burnt_forest" font_size="18" />
+									<smx_toggle_tabbutton name="smxBiomeDesert" width="130" caption_key="biome_desert" font_size="18" />
+									<smx_toggle_tabbutton name="smxBiomeSnow" width="130" caption_key="biome_snow" font_size="18" />
+									<smx_toggle_tabbutton name="smxBiomeWasteland" width="130" caption_key="biome_wasteland" font_size="18" />
+								</grid>
+
+								<!--	// SMX // Filters (314..884): Filter Small POIs (vanilla, under 100 m³). The vanilla tier combo box is hidden (the tier tabs). -->
+								<sprite depth="1" pos="314,-395" width="570" height="86" sprite="menu_empty" type="sliced" color="[black]" />
+								<smx_outline depth="2" pos="314,-395" width="570" height="86" />
+								<label depth="4" pos="324,-405" width="550" height="24" pivot="topleft" style="smx_label_outline" text_key="xuiServerFilters" font_size="20" justify="left" spacing_x="1" upper_case="true" color="[smx_label_white_dim]" />
+								<smx_togglebutton name="filterSmall" pos="324,-433" width="550" caption_key="xuiFilterSmallPois" tooltip_key="xuiFilterSmallPoisTooltip" font_size="18" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<rect visible="false">
+									<smx_combobox_outline	name="cbxFilterTier" depth="5" width="120" height="32" font_size="18"
+															type="ComboBoxInt" format_string="0;'All';0" value_min="-1" value_max="5" value_wrap="true" value_increment="1"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Editor Info (editorInfo) - The prefab / world editor stats (prefab name, size, volume, loot, sleepers, render stats ...), vanilla right
+					aligned in a 400 wide window at the top right. Moved out from behind the SMX right panel to run down its left edge: the panel
+					background is 670 wide, centred 606 in from the -918 inner offset of the top right corner, so its left edge is 647 in from the
+					right screen edge; the text ends 10 left of it (-1057 + 400 = -657), and starts under the top band (-60), where the panel starts. -->
+
+			<setattribute xpath="/windows/window[@name='editorInfo']" name="pos">-1057,-60</setattribute>
+</SMXcore>

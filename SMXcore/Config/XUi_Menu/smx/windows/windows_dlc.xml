@@ -1,0 +1,120 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_dlc.xml">
+
+<!--	// SMX // SMXmenu - This file contains the DLC Windows design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // Opened from the DLC button on the main menu. Same treatment as Sandbox Options: opaque news background, the SMX top band with title and the Back diamond.
+						The DLC lists keep the vanilla geometry (the vanilla coordinates already match the SMX window coordinates: x 0 is the screen centre, y 0 is just below the top band)
+						and use the SMX entries and pager from XUi_Menu/smx/templates/menu_dlc.xml. -->
+
+
+	<!--	// SMX // DLC Window (paged grid of four) -->
+
+			<remove xpath="/windows/window[@name='dlcWindow']" />
+
+			<append xpath="/windows">
+
+				<window name="dlcWindow" depth="40" pos="0,400" width="1600" height="1000" anchor="CenterCenter" controller="DlcWindow" cursor_area="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="[smx_visibility_full]"
+							/>
+
+					<smx_menutop_title text_key="xuiMMDlc" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="dlcs" depth="5" pos="-800,-10" on_scroll="true" controller="DlcList">
+						<label	name="noEntries" depth="2" pos="800,-400" width="500" height="50" pivot="center"
+								style="smx_label_outline"
+								text_key="smxDlcNoEntries" font_size="34" justify="center"
+								color="[white]"
+								visible="{# entrycountfiltered == 0 }"
+							/>
+
+						<grid name="list" depth="1" pos="0,0" rows="1" cols="4" cell_width="410" cell_height="500" repeat_content="true" arrangement="horizontal">
+							<smx_dlc_list_entry width="370" height="720" caption_size="50" art_size="640" /> <!-- XUi_Menu/smx/templates/menu_dlc.xml -->
+						</grid>
+
+						<smx_dlc_pager pos="0,-760" width="1600" per_page="4" spacing="60" />
+
+						<gamepad_icon depth="1" name="LB_Icon" size="50,50" pos="-20,-764" pivot="Right" action="GUI Window Paging Up" />
+						<gamepad_icon depth="1" name="RB_Icon" size="50,50" pos="1620,-764" pivot="Left" action="GUI Window Paging Down" />
+					</rect>
+
+					<rect name="buttons" depth="10">
+						<smx_menutop_back_button /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // DLC Window New (horizontal carousel) -->
+
+			<remove xpath="/windows/window[@name='dlcWindowNew']" />
+
+			<append xpath="/windows">
+
+				<!--	// SMX Comment // Anchored to the screen centre (half a screen, 517 units, above it), so the cards keep their place with a UI size as with a UI margin. -->
+				<window name="dlcWindowNew" depth="40" pos="0,517" width="3000" height="2000" anchor="CenterCenter" controller="DlcWindowNew" cursor_area="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,0" />
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="[smx_visibility_full]"
+							/>
+
+					<smx_menutop_title text_key="xuiMMDlc" />
+
+					<rect name="dlcs" pos="0,0" depth="5" pivot="top" on_scroll="true" controller="DlcList" paging_step_size="SingleEntry" paging_overscroll="-4,4" selectable="false">
+						<label	name="noEntries" depth="2" pos="0,-400" width="500" height="50" pivot="center"
+								style="smx_label_outline"
+								text_key="smxDlcNoEntries" font_size="34" justify="center"
+								color="[white]"
+								visible="{# entrycountfiltered == 0 }"
+							/>
+
+						<table name="list" pos="0,-160" depth="2" pivot="top" cell_alignment="center" cols="20" padding="60,0" reposition_twice="true" controller="SMXcore.XUi.DlcCarouselCentre, SMXcore"> <!--	// SMX Comment // The DlcCarouselCentre controller (SMXcore.dll) moves the table so the active (centre) slot is in the middle of the screen. -->
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+							<smx_dlc_list_entry_new width="370" caption_size="50" has_callouts="true" />
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+							<smx_dlc_list_entry_new width="300" caption_size="44" />
+						</table>
+
+						<!--	// SMX Comment // Horizontal scroll line under the carousel: the thumb shows which DLC is active, placed by the DlcScrollLine controller (SMXcore.dll)
+											from the DLC list, so it follows every step and any number of DLC. -->
+						<rect name="smxDlcScrollLine" depth="4" pos="-592,-930" width="1185" height="8" controller="SMXcore.XUi.DlcScrollLine, SMXcore">
+							<sprite name="track" depth="1" width="1185" height="8" sprite="menu_empty" type="sliced" color="[smxmenu_scrollbar_background]" />
+							<sprite name="thumb" depth="2" width="100" height="8" sprite="menu_empty" type="sliced" color="[smx_indicator_red]" />
+						</rect>
+
+						<!--	// SMX Comment // Mouse wheel hint under the active (centre) entry. -->
+						<rect name="smxScrollHint" depth="4" pos="-185,-885" width="370" height="30" visible="{% !is_controller_input }" controller="SMXcore.XUi.ScreenCentreX, SMXcore">
+							<sprite	depth="2" pos="20,-15" width="16" height="16" pivot="center" sprite="ui_game_symbol_arrow_menu" color="[smx_indicator_red]" />
+							<label	depth="2" pos="185,-16" width="290" height="26" pivot="center"
+									style="smx_label_outline"
+									text_key="smxDlcScrollHint" font_size="20" justify="center"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_dim]"
+								/>
+							<sprite	depth="2" pos="350,-15" width="16" height="16" pivot="center" sprite="ui_game_symbol_arrow_menu" flip="Horizontally" color="[smx_indicator_red]" />
+						</rect>
+					</rect>
+
+					<rect name="buttons" depth="10">
+						<smx_menutop_back_button />
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

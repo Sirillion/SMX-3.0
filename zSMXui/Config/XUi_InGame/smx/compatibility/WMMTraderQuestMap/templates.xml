@@ -1,0 +1,42 @@
+<zSMXui file="XUi_InGame/smx/compatibility/WMMTraderQuestMap/templates.xml">
+
+<!--	// SMX // Compatibility - Trader Quest Map (WMMTraderQuestMap by w00kie n00kie, not part of SMX). Loaded only while the mod is installed, from the main templates.xml in XUi_InGame of this mod. -->
+
+
+			<append xpath="/templates">
+
+				<!--	// SMX Comment // A quest of the list: the quest icon, the name (one font size, the row is as wide as the list) and the distance. -->
+				<smx_wmm_quest_entry>
+					<rect width="570" height="40" controller="XUiC_WMMMapWaypointListEntry, WMMTraderQuestMap">
+						<sprite name="background" depth="1" width="570" height="40" style="scroll, press, hover" type="sliced" color="[darkGrey]" sound="[recipe_click]" sound_play_on_hover="[default_hover]" />
+						<sprite name="Icon" depth="4" pos="20,-20" size="22,22" pivot="center" sprite="ui_game_symbol_quest" foregroundlayer="true" />
+						<label name="Name" depth="4" pos="40,-20" width="380" height="28" pivot="left" style="smx_label_outline" text="" font_size="18" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+						<label name="Distance" depth="4" pos="558,-20" width="140" height="28" pivot="right" style="smx_label_outline" text="" font_size="18" spacing_x="2" justify="right" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+					</rect>
+				</smx_wmm_quest_entry>
+
+				<!--	// SMX Comment // A tier of the list ("Tier 1" ... set by the mod, only the tiers you reached show). -->
+				<smx_wmm_tier_entry>
+					<rect width="54" height="28" controller="XUiC_WMMMapTierListEntry, WMMTraderQuestMap">
+						<sprite name="background" depth="1" width="54" height="28" style="scroll, press, hover" type="sliced" color="[darkGrey]" sound="[recipe_click]" sound_play_on_hover="[default_hover]" />
+						<label name="Name" depth="4" pos="27,-14" width="50" height="22" pivot="center" style="smx_label_outline" text="" font_size="14" spacing_x="1" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+				</smx_wmm_tier_entry>
+
+				<!--	// SMX Comment // A tier toggle on the map (2.6: SMX button, grey, red while the tier shows). tier: 1-10, x: its left edge. -->
+				<smx_wmm_tier_toggle tier="1" x="0">
+					<panel name="tier${tier}panel" disableautobackground="true">
+						<rect depth="5" pos="${x},-6" width="44" height="24">
+							<button	name="tier${tier}Button" depth="1" width="44" height="24"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_foreground_button" type="sliced" hoverscale="1.02"
+									defaultcolor="[mediumGrey]" hovercolor="[white]" selectedcolor="175,30,25,255"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<label depth="2" pos="22,-12" width="40" height="20" pivot="center" style="smx_label_outline" text="T${tier}" font_size="16" spacing_x="1" justify="center" />
+						</rect>
+					</panel>
+				</smx_wmm_tier_toggle>
+
+			</append>
+
+</zSMXui>

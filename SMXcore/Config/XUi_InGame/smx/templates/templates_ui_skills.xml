@@ -1,0 +1,618 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_skills.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Skills windows (SMX 2.6 designs), the files are loaded into the mod using include from the
+						main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Character.Skills SMX2x). Windows: XUi_InGame/smx/windows/windows_ui_skills.xml.
+						C#: Source/XUi/Skills (SkillSlot, SkillList, SkillListWindow, SkillWindowGroup, SkillBookCoverLevel, SkillCover).
+						Changes from 2.6: SMX 3 sprite names, no force_hide (3.x has none), the texts localized, the slots filled by their group (smx_group) instead
+						of by their place in the list, and book / magazine covers through the SMX cover bindings (3.x gives the book groups and crafting skills
+						UI symbols as icons). -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Attribute Slot - The 2.6 smx_skills_attribute_entry: the attribute in a big SMX diamond with its name above and its level in the small
+						diamond below. group: the attribute (e.g. attPerception). -->
+
+				<smx_skills_attribute_entry name="" group="" pos="0,2" size="90,90" rotation="0">
+					<rect	name="${name}" depth="3" size="75,75" pivot="center"
+							style="press, hover, scroll"
+							controller="SMXcore.XUi.SkillSlot, SMXcore" smx_group="${group}" smx_rank_count="10" smx_rank_spacing="14" smx_rank_y="-62"
+							enabled_color="[iconColor]" disabled_color="[disabledLabelColor]" row_color="[lightGrey]" hover_color="[mediumGrey]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{groupname}"
+							visible="{hasskill}"
+						>
+						<sprite name="mainBackground" depth="2" pos="0,5" size="150,160" pivot="center" sprite="smx_background_menu" color="7,7,7,275" />
+						<sprite name="background" depth="3" pos="0,-4" size="100,100" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="0,-5" size="78,78" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="69,69,69,196" rotation="-45" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="80,80" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+						<sprite name="smallBackgroundMain" depth="9" pos="0,-44" size="30,30" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+						<sprite name="smallBackgroundMain2" depth="8" pos="0,-44" size="40,40" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+						<sprite name="groupIcon" depth="7" pos="${pos}" size="${size}" pivot="center" atlas="UIAtlas" sprite="{smx_icon}" color="{statuscolor}" foregroundlayer="true" rotation="${rotation}" />
+						<sprite name="textBackground" depth="3" pos="0,72" size="150,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<!--	// SMX Comment // A thin line where the title background ends, 10 in from each side. -->
+							<sprite depth="5" pos="0,59" width="130" height="2" pivot="center" sprite="smx_sepline_title" color="[smx_separator_main]" />
+							<label name="groupName" depth="4" pos="0,72" width="150" height="25" pivot="center" style="smx_label_outline" text="{smx_groupname}" font_size="16" spacing_x="3" justify="center" upper_case="true" color="255,255,255,225" />
+						<sprite depth="10" pos="0,-44" size="24,24" pivot="center" sprite="server_favorite" color="255,144,24,255" foregroundlayer="true" visible="{cannotpurchase}" />
+						<sprite depth="10" pos="60,45" size="20,20" pivot="center" sprite="ui_game_symbol_lock" color="175,30,25,225" foregroundlayer="true" visible="{islocked}" />
+						<label depth="10" pos="0,-44" width="30" pivot="center" style="smx_label_outline" text="{grouplevel}" font_size="14" justify="center" color="{statuscolor}" visible="{canpurchase}" />
+						<!--	// SMX Comment // One skewed indicator per level (10) at the bottom, as the perks, with the padlock on the next level when it cannot be
+										bought yet. -->
+						<sprite depth="10" pos="{smx_rankpos1}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit1 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow1}" />
+						<sprite depth="10" pos="{smx_rankpos2}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit2 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow2}" />
+						<sprite depth="10" pos="{smx_rankpos3}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit3 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow3}" />
+						<sprite depth="10" pos="{smx_rankpos4}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit4 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow4}" />
+						<sprite depth="10" pos="{smx_rankpos5}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit5 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow5}" />
+						<sprite depth="10" pos="{smx_rankpos6}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit6 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow6}" />
+						<sprite depth="10" pos="{smx_rankpos7}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit7 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow7}" />
+						<sprite depth="10" pos="{smx_rankpos8}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit8 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow8}" />
+						<sprite depth="10" pos="{smx_rankpos9}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit9 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow9}" />
+						<sprite depth="10" pos="{smx_rankpos10}" size="12,5" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit10 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow10}" />
+						<sprite depth="11" pos="{smx_ranklockpos}" size="10,10" pivot="center" sprite="ui_game_symbol_lock" color="128,128,128,255" foregroundlayer="true" visible="{smx_ranklock}" />
+					</rect>
+				</smx_skills_attribute_entry>
+
+
+	<!--	// SMX // General Perks Slot - The 2.6 smx_skills_attribute_entry_dummy: the attribute place of the General Perks row (the general perks have no
+						attribute to buy; 3.x keeps them under a hidden one), the gear icon and the name only. -->
+
+				<smx_skills_attribute_entry_dummy pos="0,2" size="90,90" rotation="0" text_key="smxuiSkillGeneralPerks">
+					<rect depth="3" size="75,75" pivot="center">
+						<sprite name="mainBackground" depth="2" pos="0,5" size="150,160" pivot="center" sprite="smx_background_menu" color="7,7,7,275" />
+						<sprite name="background" depth="3" pos="0,-4" size="100,100" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="0,-5" size="78,78" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="69,69,69,196" rotation="-45" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="80,80" pivot="center" sprite="smx_slot_frame_narrow" color="160,160,160,255" rotation="-45" />
+						<sprite name="groupIcon" depth="7" pos="${pos}" size="${size}" pivot="center" sprite="ui_game_symbol_modded" color="[iconColor]" foregroundlayer="true" rotation="${rotation}" />
+						<sprite name="textBackground" depth="3" pos="0,72" size="150,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<!--	// SMX Comment // A thin line where the title background ends, 10 in from each side. -->
+							<sprite depth="5" pos="0,59" width="130" height="2" pivot="center" sprite="smx_sepline_title" color="[smx_separator_main]" />
+							<label name="groupName" depth="4" pos="0,72" width="150" height="25" pivot="center" style="smx_label_outline" text_key="${text_key}" font_size="16" spacing_x="3" justify="center" upper_case="true" color="255,255,255,225" />
+					</rect>
+				</smx_skills_attribute_entry_dummy>
+
+
+	<!--	// SMX // Perk Slot - The 2.6 smx_skills_perk_entry: a perk in an SMX diamond with its level in the small diamond and a skewed indicator per rank at
+					the bottom (lit when bought; new in SMX 3, UIAtlas smx_rank_pip). group: the skill the perk
+						belongs to (e.g. skillPerceptionCombat). -->
+
+				<smx_skills_perk_entry name="" group="" order="" pos="0,6" size="70,70" rotation="0">
+					<rect	name="${name}" depth="3" size="60,60" pivot="center"
+							style="press, hover, scroll"
+							controller="SMXcore.XUi.SkillSlot, SMXcore" smx_group="${group}" smx_order="${order}"
+							enabled_color="[iconColor]" disabled_color="[disabledLabelColor]" row_color="[lightGrey]" hover_color="[mediumGrey]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{groupname}"
+							visible="{hasskill}"
+						>
+						<sprite name="mainBackground" depth="2" pos="0,5" size="100,160" pivot="center" sprite="smx_background_menu" color="7,7,7,275" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="0,-5" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+						<sprite name="smallBackgroundMain" depth="9" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+						<sprite name="smallBackgroundMain2" depth="8" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+						<sprite name="groupIcon" depth="7" pos="${pos}" size="${size}" pivot="center" atlas="UIAtlas" sprite="{smx_icon}" color="{statuscolor}" foregroundlayer="true" rotation="${rotation}" />
+						<sprite depth="10" pos="0,-35" size="22,22" pivot="center" sprite="server_favorite" color="255,144,24,255" foregroundlayer="true" visible="{cannotpurchase}" />
+						<sprite depth="10" pos="35,45" size="18,18" pivot="center" sprite="ui_game_symbol_lock" color="175,30,25,225" foregroundlayer="true" visible="{islocked}" />
+						<label depth="10" pos="0,-35" width="85" pivot="center" style="smx_label_outline" text="{grouplevel}" color="{statuscolor}" font_size="14" justify="center" visible="{canpurchase}" />
+						<!--	// SMX Comment // One skewed indicator per rank at the bottom of the slot area, lit for the ranks bought, dim for the rest (SkillSlot
+										smx_rankshowN / smx_ranklitN / smx_rankposN: centred, up to 5). -->
+						<sprite depth="10" pos="{smx_rankpos1}" size="15,6" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit1 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow1}" />
+						<sprite depth="10" pos="{smx_rankpos2}" size="15,6" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit2 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow2}" />
+						<sprite depth="10" pos="{smx_rankpos3}" size="15,6" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit3 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow3}" />
+						<sprite depth="10" pos="{smx_rankpos4}" size="15,6" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit4 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow4}" />
+						<sprite depth="10" pos="{smx_rankpos5}" size="15,6" pivot="center" sprite="smx_rank_pip" color="{# smx_ranklit5 ? '235,235,235,255' : '60,60,60,230' }" foregroundlayer="true" visible="{smx_rankshow5}" />
+						<!--	// SMX Comment // The padlock hanging from the next rank when it cannot be bought yet (its requirements not met; SkillSlot smx_ranklock). -->
+						<sprite depth="11" pos="{smx_ranklockpos}" size="11,11" pivot="center" sprite="ui_game_symbol_lock" color="128,128,128,255" foregroundlayer="true" visible="{smx_ranklock}" />
+					</rect>
+				</smx_skills_perk_entry>
+
+
+	<!--	// SMX // Perk Group - The 2.6 smx_skills_skill_grid / smx_skills_perk_grid: a skill's perks in a row under the skill name. skill: the skill (its
+						perks fill the slots in their sort order), perk_order: perks to put first (optional), count: number of slots, text_key: the name above. -->
+
+				<smx_skills_skill_grid pos="0,0" count="1" skill="" perk_order="" text_key="">
+					<rect depth="3" pos="${pos}" width="${100*count}" height="100"> <!--	// SMX Comment // Sized: a rect without a size takes its parent's, which made the scroll content far too tall. -->
+						<sprite name="textBackground" depth="6" pos="-50,-6" size="${100*count},25" pivot="topleft" sprite="menu_empty" type="sliced" color="7,7,7,325" />
+						<!--	// SMX Comment // A thin line where the title background ends, 10 in from each side. -->
+						<sprite depth="7" pos="-40,-31" width="${100*count-20}" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+						<label name="groupName" depth="7" pos="-50,-11" width="${100*count}" height="25" pivot="topleft" style="smx_label_outline" text_key="${text_key}" font_size="16" spacing_x="3" justify="center" upper_case="true" color="255,255,255,225" />
+						<grid name="grid" pos="0,-91" width="${100*count}" height="100" rows="1" cols="${count}" cell_width="100" cell_height="100" repeat_content="true">
+							<smx_skills_perk_entry group="${skill}" order="${perk_order}" />
+						</grid>
+					</rect>
+				</smx_skills_skill_grid>
+
+
+	<!--	// SMX // Level - The 2.6 smx_skills_perk_level: one level of the selected attribute / perk (vanilla SkillAttributeLevel / SkillPerkLevel) with its
+						text above, the level in the small diamond and the buy button. -->
+
+				<smx_skills_perk_level width="100" height="120" controller="SkillPerkLevel">
+					<rect	width="${width}" height="${height}" pivot="center"
+							style="hover"
+							controller="${controller}"
+							color_bg_bought="140,130,100,255" color_bg_available="[lightGrey]" color_bg_locked="[darkGrey]"
+							color_lbl_available="[white]" color_lbl_locked="[lightGrey]" color_lbl_nerfed="204,17,17" color_lbl_buffed="17,204,17"
+							visible="{nothiddenbypager}"
+						>
+						<sprite name="mainBackground" depth="2" pos="0,5" size="100,160" pivot="center" sprite="smx_background_menu" color="7,7,7,275" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" visible="{hasentry}" />
+						<sprite name="backgroundArt" depth="4" pos="0,-5" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="69,69,69,196" rotation="-45" visible="{hasentry}" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="-45" visible="{hasentry}" />
+						<sprite name="smallBackgroundMain" depth="9" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{hasentry}" />
+						<sprite name="smallBackgroundMain2" depth="8" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{hasentry}" />
+						<sprite name="groupIcon" depth="7" size="75,75" pivot="center" atlas="UIAtlas" sprite="{groupicon}" color="{color_bg}" foregroundlayer="true" visible="{hasentry}" />
+						<sprite name="textBackground" depth="3" pos="0,72" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label name="groupName" depth="4" pos="0,72" width="100" height="25" pivot="center" style="smx_label_outline" text="{text}" font_size="12" spacing_x="3" justify="center" upper_case="true" color="{color_fg}" visible="{hasentry}" />
+						<label depth="10" pos="-1,-35" width="85" pivot="center" style="smx_label_outline" text="{level}" color="{color_fg}" font_size="18" justify="center" visible="{hasentry}" />
+						<button name="btnBuy" depth="11" pos="30,-${Round(height/2,0)}" size="20,20" pivot="center" style="press, hover, smx_icon_colors" sprite="{buyicon}" defaultcolor="{buycolor}" manualcolors="true" tooltip="{buytooltip}" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{buyvisible}" />
+					</rect>
+				</smx_skills_perk_level>
+
+
+	<!--	// SMX // Book Filter - One filter of the book list: an icon in the style of the Challenges categories (white when selected), its name in the tooltip (SkillListWindow). -->
+
+				<smx_skills_book_filter name="" pos="0,0" sprite="" tooltip_key="" visible="true">
+					<button	name="${name}" depth="1" pos="${pos}" size="28,28" pivot="center" visible="${visible}"
+							style="smx_icon_colors"
+							sprite="${sprite}"
+							tooltip_key="${tooltip_key}"
+							collider_scale="1.5"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							use_selection_box="false"
+						/>
+				</smx_skills_book_filter>
+
+
+	<!--	// SMX // Book Series Row - One series in the book list, as a quest in the quest list (smx_quest_entry): the slot with the cover and the volumes read in the small diamond, the frame showing normal / hover / selected, the name, the series' text indented under it (without the name some of them start with), and on the right half at the bottom an indicator per volume with the last for the collector's (SkillSlot). -->
+
+				<smx_skills_book_row name="">
+					<rect	name="${name}" width="556" height="115" pivot="center"
+							style="press, hover, scroll"
+							controller="SMXcore.XUi.SkillSlot, SMXcore"
+							enabled_color="[iconColor]" disabled_color="[disabledLabelColor]" row_color="[lightGrey]" hover_color="[mediumGrey]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							visible="{hasskill}"
+						>
+						<sprite name="mainBackground" depth="0" pos="0,-7" width="556" height="115" pivot="center" sprite="smx_background_menu" color="{smx_bookbackground}" />
+						<rect name="slot" depth="1" pos="-228,-2">
+							<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+							<sprite name="backgroundArt" depth="4" pos="0,-5" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+							<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+							<sprite name="Cover" depth="8" pos="0,0" size="74,74" pivot="center" atlas="{smx_coveratlas}" sprite="{smx_covericon}" color="[iconColor]" foregroundlayer="true" />
+							<rect depth="9">
+								<sprite depth="1" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" globalopacitymod="0" />
+								<sprite depth="2" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+								<label depth="3" pos="0,-35" width="40" pivot="center" style="smx_label_outline" text="{smx_bookcount}" color="{smx_bookcountcolor}" font_size="14" justify="center" />
+							</rect>
+						</rect>
+						<rect name="info" depth="1">
+							<label depth="2" pos="-167,35" width="435" height="24" pivot="left" style="smx_label_outline" text="{groupname}" font_size="20" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="{smx_booktitlecolor}" />
+							<label depth="2" pos="-147,-4" width="415" height="52" pivot="left" style="smx_label_outline" text="{smx_bookdescription}" font_size="15" justify="left" overflow="ShrinkContent" max_line_count="3" color="[lightGrey]" />
+							<sprite depth="2" pos="97,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip1}" foregroundlayer="true" />
+							<sprite depth="2" pos="117,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip2}" foregroundlayer="true" />
+							<sprite depth="2" pos="137,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip3}" foregroundlayer="true" />
+							<sprite depth="2" pos="157,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip4}" foregroundlayer="true" />
+							<sprite depth="2" pos="177,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip5}" foregroundlayer="true" />
+							<sprite depth="2" pos="197,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip6}" foregroundlayer="true" />
+							<sprite depth="2" pos="217,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip7}" foregroundlayer="true" />
+							<sprite depth="2" pos="237,-45" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip8}" foregroundlayer="true" />
+						</rect>
+					</rect>
+				</smx_skills_book_row>
+
+	<!--	// SMX // Book Volume Row - One book of the selected series in the info panel's list (SkillBookCoverLevel, the vanilla book level): the volume (the collector's mark for the last), the book's bonus icon in a small diamond, its name, and an open or closed padlock for read or not. Hovering shows its text in the box above; pressing keeps it there. -->
+
+				<smx_skills_book_volume>
+					<rect	depth="3" width="480" height="37" pivot="center"
+							style="press, hover"
+							controller="SMXcore.XUi.SkillBookCoverLevel, SMXcore"
+							color_bg_bought="[iconColor]" color_bg_available="[lightGrey]" color_bg_locked="[mediumGrey]"
+							color_lbl_available="[white]" color_lbl_locked="[mediumGrey]" color_lbl_nerfed="204,17,17" color_lbl_buffed="17,204,17"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							visible="{hasentry}"
+						>
+						<sprite depth="1" width="480" height="37" pivot="center" sprite="menu_empty" type="sliced" color="7,7,7,275" globalopacitymod="0" />
+						<smx_outline depth="2" pos="-240,18" width="480" height="37" color="{smx_volumeframe}" />
+						<label depth="3" pos="-220,0" width="28" height="26" pivot="center" style="smx_label_outline" text="{level}" font_size="18" justify="center" color="{color_fg}" />
+						<sprite depth="3" pos="-220,0" size="22,22" pivot="center" sprite="ui_game_symbol_perk" color="{color_fg}" foregroundlayer="true" visible="{iscomplete}" />
+						<sprite depth="3" pos="-178,0" size="38,38" pivot="center" sprite="smx_background_diamond" color="7,7,7,255" rotation="45" globalopacitymod="0" />
+						<sprite depth="4" pos="-178,0" size="26,26" pivot="center" sprite="smx_slot_frame_narrow" color="{smx_bonusframe}" rotation="-45" />
+						<sprite depth="5" pos="-178,0" size="32,32" pivot="center" atlas="{smx_bonusatlas}" sprite="{smx_bonussprite}" color="{smx_bonuscolor}" foregroundlayer="true" />
+						<label depth="3" pos="-144,0" width="340" height="30" pivot="left" style="smx_label_outline" text="{smx_volumename}" font_size="22" justify="left" overflow="ShrinkContent" max_line_count="1" color="{color_fg}" />
+						<sprite depth="3" pos="218,0" size="24,24" pivot="center" sprite="{smx_volumeicon}" color="{buycolor}" foregroundlayer="true" />
+					</rect>
+				</smx_skills_book_volume>
+
+	<!--	// SMX // Book Bonus Box - Bottom of the book info, a box as the quests' with a subtitle: an indicator per book read, the numeric bonuses that always apply from the books read as rows, summed, and under them the volume's icon in greyscale for what else the books read give, also when it depends on something, with the book's text in the tooltip (dim: the book under the mouse, not read yet; SkillBookInfo, SkillBookEffects). -->
+
+<smx_skills_book_bonus_wide index="1" y="0">
+					<rect depth="2" pos="-95,${y}" width="480" height="19" visible="{smx_bookbonusshow${index}}">
+						<sprite depth="1" width="480" height="19" sprite="smx_chat_background" color="[darkestGrey]" globalopacitymod="0" />
+						<label depth="2" pos="8,-9" width="340" height="18" pivot="left" style="smx_label_outline" text="{smx_bookbonusname${index}}" font_size="15" justify="left" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+						<label depth="2" pos="472,-9" width="120" height="18" pivot="right" style="smx_label_outline" text="{smx_bookbonusvalue${index}}" font_size="15" justify="right" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+					</rect>
+				</smx_skills_book_bonus_wide>
+
+				<smx_skills_book_effect_icon index="1">
+					<rect depth="1" pos="{smx_bookeffectpos${index}}" size="38,38" pivot="center" on_hover="true" tooltip="{smx_bookeffecttip${index}}" visible="{smx_bookeffectshow${index}}">
+						<sprite depth="1" size="34,34" pivot="center" atlas="{smx_bookeffectatlas${index}}" sprite="{smx_bookeffecticon${index}}" color="{smx_bookeffectcolor${index}}" foregroundlayer="true" />
+					</rect>
+				</smx_skills_book_effect_icon>
+
+				<smx_skills_book_bonus_box>
+					<rect name="smxBookBonuses" depth="1">
+						<sprite depth="1" pos="-105,-622" width="500" height="186" sprite="smx_background_menu" color="0,0,0,190" />
+						<label depth="3" pos="-95,-632" width="240" height="20" pivot="topleft" style="smx_label_outline" text_key="smxuiSkillBonuses" font_size="16" justify="left" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" />
+						<sprite depth="3" pos="236,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip1}" foregroundlayer="true" />
+						<sprite depth="3" pos="256,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip2}" foregroundlayer="true" />
+						<sprite depth="3" pos="276,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip3}" foregroundlayer="true" />
+						<sprite depth="3" pos="296,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip4}" foregroundlayer="true" />
+						<sprite depth="3" pos="316,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip5}" foregroundlayer="true" />
+						<sprite depth="3" pos="336,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip6}" foregroundlayer="true" />
+						<sprite depth="3" pos="356,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip7}" foregroundlayer="true" />
+						<sprite depth="3" pos="376,-638" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_bookpip8}" foregroundlayer="true" />
+						<sprite depth="3" pos="-95,-654" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+						<smx_skills_book_bonus_wide index="1" y="-660" />
+						<smx_skills_book_bonus_wide index="2" y="-680" />
+						<smx_skills_book_bonus_wide index="3" y="-700" />
+						<smx_skills_book_bonus_wide index="4" y="-720" />
+						<smx_skills_book_bonus_wide index="5" y="-740" />
+						<label depth="3" pos="-95,-664" width="480" height="60" pivot="topleft" style="smx_label_outline" text_key="smxuiSkillBookNoBonuses" font_size="16" justify="center" color="[smx_label_white_dim]" visible="{smx_bookbonusnone}" />
+						<rect depth="3" pos="0,-783" width="10" height="10">
+							<smx_skills_book_effect_icon index="1" />
+							<smx_skills_book_effect_icon index="2" />
+							<smx_skills_book_effect_icon index="3" />
+							<smx_skills_book_effect_icon index="4" />
+							<smx_skills_book_effect_icon index="5" />
+							<smx_skills_book_effect_icon index="6" />
+							<smx_skills_book_effect_icon index="7" />
+							<smx_skills_book_effect_icon index="8" />
+						</rect>
+					</rect>
+				</smx_skills_book_bonus_box>
+
+	<!--	// SMX // Magazine Row - One magazine in the list, as a book series: the slot with the cover, the frame showing normal / hover / selected, the name with an indicator per stage on its line, the magazine's text indented under it, and a bar of the magazines read with the count at its end (SkillSlot). -->
+
+				<smx_skills_magazine_row name="">
+					<rect	name="${name}" width="556" height="115" pivot="center"
+							style="press, hover, scroll"
+							controller="SMXcore.XUi.SkillSlot, SMXcore"
+							enabled_color="[iconColor]" disabled_color="[disabledLabelColor]" row_color="[lightGrey]" hover_color="[mediumGrey]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							visible="{hasskill}"
+						>
+						<sprite name="mainBackground" depth="0" pos="0,-7" width="556" height="115" pivot="center" sprite="smx_background_menu" color="{smx_magbackground}" />
+						<rect name="slot" depth="1" pos="-228,-2">
+							<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+							<sprite name="backgroundArt" depth="4" pos="0,-5" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+							<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+							<sprite name="Cover" depth="8" pos="0,0" size="74,74" pivot="center" atlas="{smx_coveratlas}" sprite="{smx_covericon}" color="[iconColor]" foregroundlayer="true" />
+						</rect>
+						<rect name="info" depth="1">
+							<label depth="2" pos="-167,35" width="320" height="24" pivot="left" style="smx_label_outline" text="{groupname}" font_size="20" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="{smx_magtitlecolor}" />
+							<sprite depth="2" pos="{smx_magpippos1}" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_magpip1}" foregroundlayer="true" />
+							<sprite depth="2" pos="{smx_magpippos2}" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_magpip2}" foregroundlayer="true" />
+							<sprite depth="2" pos="{smx_magpippos3}" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_magpip3}" foregroundlayer="true" />
+							<sprite depth="2" pos="{smx_magpippos4}" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_magpip4}" foregroundlayer="true" />
+							<sprite depth="2" pos="{smx_magpippos5}" width="18" height="7" pivot="center" sprite="smx_rank_pip" color="{smx_magpip5}" foregroundlayer="true" />
+							<label depth="2" pos="-147,-4" width="415" height="52" pivot="left" style="smx_label_outline" text="{smx_magdescription}" font_size="15" justify="left" overflow="ShrinkContent" max_line_count="3" color="[lightGrey]" />
+							<sprite depth="1" pos="16,-45" width="366" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" />
+							<sprite depth="2" pos="16,-45" width="366" height="7" pivot="center" sprite="smx_item_durability_bar" color="0,128,128,255" fill="{smx_magfill}" type="filled" foregroundlayer="true" visible="{#!smx_magdone}" />
+							<sprite depth="2" pos="16,-45" width="366" height="7" pivot="center" sprite="smx_item_durability_bar" color="[smx_element_accentcolor_green]" fill="{smx_magfill}" type="filled" foregroundlayer="true" visible="{smx_magdone}" />
+							<label depth="3" pos="268,-45" width="60" height="18" pivot="right" style="smx_label_outline" text="{smx_magcount}" font_size="14" justify="right" max_line_count="1" color="{smx_magcountcolor}" />
+						</rect>
+					</rect>
+				</smx_skills_magazine_row>
+
+	<!--	// SMX // Magazine Stage Slot - One stage of the selected magazine in the row of slots (SkillCraftingStage, the vanilla stage entry; centred by smx_stagepos): the item in a slot with its frame in the quality's colour as the inventory slots, the quality in the small diamond (the mark for done or locked without one) and the name under it. The diamond shows normal / hover / selected. Pressing it shows the stage in the panel. -->
+
+				<smx_skills_magazine_stage>
+					<rect	depth="3" pos="{smx_stagepos}" width="96" height="150" pivot="center"
+							style="press, hover"
+							controller="SMXcore.XUi.SkillCraftingStage, SMXcore"
+							color_bg_bought="[iconColor]" color_bg_available="[iconColor]" color_bg_locked="[mediumGrey]"
+							color_lbl_available="[white]" color_lbl_locked="[mediumGrey]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							visible="{hasentry}"
+						>
+						<sprite depth="3" pos="0,12" size="75,75" pivot="center" sprite="smx_background_diamond" color="{smx_stagediamond}" rotation="45" />
+						<sprite depth="4" pos="0,11" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" pos="0,12" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{smx_stageframe}" rotation="-45" />
+						<sprite depth="7" pos="0,14" size="62,62" pivot="center" atlas="{iconatlas}" sprite="{itemicon}" color="{itemcolor}" foregroundlayer="true" />
+						<sprite depth="8" pos="0,-22" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" globalopacitymod="0" />
+						<sprite depth="9" pos="0,-22" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="{smx_stageframe}" rotation="-45" />
+						<label depth="10" pos="0,-23" width="24" height="20" pivot="center" style="smx_label_outline" text="{currentqualitytext}" font_size="14" justify="center" color="{color_fg}" visible="{showquality}" />
+						<sprite depth="10" pos="0,-22" size="16,16" pivot="center" sprite="{smx_stageicon}" color="{color_fg}" foregroundlayer="true" visible="{#!showquality}" />
+						<label depth="3" pos="0,-55" width="92" height="36" pivot="center" style="smx_label_outline" text="{text}" font_size="15" justify="center" overflow="ShrinkContent" max_line_count="2" color="{color_fg}" />
+					</rect>
+				</smx_skills_magazine_stage>
+
+
+	<!--	// SMX // Magazine Quality Row - At which level of the magazine a quality of a stage unlocks (SkillCraftingQualityRow): the level, the item in a small diamond (never the greyscale atlas: its material is not clipped by the scroll view, so a locked one is dimmed), its name, the quality and an open or closed padlock. The frame marks what unlocks next. -->
+
+				<smx_skills_magazine_quality>
+					<rect	depth="3" width="480" height="37" pivot="center"
+							style="scroll"
+							controller="SMXcore.XUi.SkillCraftingQualityRow, SMXcore"
+							visible="{smx_qshow}"
+						>
+						<sprite depth="1" width="480" height="37" pivot="center" sprite="menu_empty" type="sliced" color="7,7,7,275" globalopacitymod="0" />
+						<smx_outline depth="2" pos="-240,18" width="480" height="37" color="{smx_qframe}" />
+						<label depth="3" pos="-212,0" width="44" height="26" pivot="center" style="smx_label_outline" text="{smx_qlevel}" font_size="18" justify="center" color="{smx_qcolor}" />
+						<sprite depth="3" pos="-168,0" size="38,38" pivot="center" sprite="smx_background_diamond" color="7,7,7,255" rotation="45" globalopacitymod="0" />
+						<sprite depth="4" pos="-168,0" size="26,26" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="-45" />
+						<sprite depth="5" pos="-168,0" size="32,32" pivot="center" atlas="ItemIconAtlas" sprite="{smx_qicon}" color="{smx_qiconcolor}" foregroundlayer="true" />
+						<label depth="3" pos="-136,0" width="210" height="30" pivot="left" style="smx_label_outline" text="{smx_qname}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" color="{smx_qcolor}" />
+						<label depth="3" pos="196,0" width="110" height="26" pivot="right" style="smx_label_outline" text="{smx_qtext}" font_size="16" justify="right" overflow="ShrinkContent" max_line_count="1" color="{smx_qtextcolor}" />
+						<sprite depth="3" pos="218,0" size="24,24" pivot="center" sprite="{smx_qlock}" color="{smx_qcolor}" foregroundlayer="true" />
+					</rect>
+				</smx_skills_magazine_quality>
+
+	<!--	// SMX // Magazine Step - One unlock of the selected stage on the step line, the quest tracker's objective diamond: its centre in the quality's colour when reached (white: the next one, dark: later), the level in it; the next one larger. -->
+
+				<smx_skills_magazine_step index="1">
+					<rect depth="4" pos="{smx_steppos${index}}" visible="{smx_stepshow${index}}">
+						<rect visible="{#!smx_stepcurrent${index}}">
+							<sprite depth="1" size="44,44" pivot="center" sprite="smx_background_diamond" color="[smxhud_element_background]" rotation="45" globalopacitymod="0" />
+							<sprite depth="2" size="40,40" pivot="center" sprite="smx_foreground_diamond" color="[smx_element_accentcolor_3]" rotation="45" globalopacitymod="0" />
+							<sprite depth="3" size="28,28" pivot="center" sprite="smx_background_diamond" color="{smx_stepframe${index}}" rotation="45" globalopacitymod="0" />
+							<label depth="4" pos="0,-1" width="32" height="18" pivot="center" style="smx_label_outline" text="{smx_steplevel${index}}" font_size="14" justify="center" overflow="ShrinkContent" max_line_count="1" color="{smx_steptextcolor${index}}" visible="{#!smx_stepnext${index}}" />
+							<!--	// SMX Comment // The next one: larger, grey with the outline, on its white centre. -->
+							<label depth="4" pos="0,-1" width="36" height="22" pivot="center" style="smx_label_outline" text="{smx_steplevel${index}}" font_size="17" justify="center" overflow="ShrinkContent" max_line_count="1" color="112,112,112,255" visible="{smx_stepnext${index}}" />
+						</rect>
+						<!--	// SMX Comment // The next one to unlock: larger, its level too, grey with the outline on its white centre. -->
+						<rect visible="{smx_stepcurrent${index}}">
+							<sprite depth="1" size="56,56" pivot="center" sprite="smx_background_diamond" color="[smxhud_element_background]" rotation="45" globalopacitymod="0" />
+							<sprite depth="2" size="51,51" pivot="center" sprite="smx_foreground_diamond" color="[smx_element_accentcolor_3]" rotation="45" globalopacitymod="0" />
+							<sprite depth="3" size="36,36" pivot="center" sprite="smx_background_diamond" color="{smx_stepframe${index}}" rotation="45" globalopacitymod="0" />
+							<label depth="4" pos="0,-1" width="40" height="24" pivot="center" style="smx_label_outline" text="{smx_steplevel${index}}" font_size="20" justify="center" overflow="ShrinkContent" max_line_count="1" color="112,112,112,255" />
+						</rect>
+					</rect>
+				</smx_skills_magazine_step>
+
+
+	<!--	// SMX // Magazine Bonus Box - Bottom of the magazine info, two boxes as the books' box: the selected stage's unlocks as small diamonds on a line (SkillCraftingInfo smx_step*), and the perk that finds more of the magazine, its rank, its loot odds now and at the next rank; press it to open the perk (smx_perk*). -->
+
+				<smx_skills_magazine_bonus_box>
+					<rect name="smxMagazineBoxes" depth="1"> <!--	// SMX Comment // One root: a template keeps only its first element. -->
+					<rect name="smxStepBox" depth="1">
+						<sprite depth="1" pos="-105,-622" width="500" height="89" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite depth="2" pos="-85,-666" width="460" height="4" pivot="left" sprite="smx_sepline_1" color="[smxui_element_separation_1]" />
+						<smx_skills_magazine_step index="1" />
+						<smx_skills_magazine_step index="2" />
+						<smx_skills_magazine_step index="3" />
+						<smx_skills_magazine_step index="4" />
+						<smx_skills_magazine_step index="5" />
+						<smx_skills_magazine_step index="6" />
+					</rect>
+					<!--	// SMX Comment // The perk as a row of the book list: its skills icon in a slot, the name, the loot odds under it, an indicator per rank at the bottom right. -->
+					<rect name="smxPerkBox" depth="1">
+						<sprite name="smxPerkLink" depth="1" pos="-105,-719" width="500" height="89" sprite="smx_background_menu" color="0,0,0,190" on_press="true" style="press" sound="[recipe_click]" />
+						<rect depth="2" visible="{smx_perkhas}">
+							<rect depth="1" pos="-55,-760">
+								<sprite depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+								<sprite depth="4" pos="0,-5" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+								<sprite depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="-45" />
+								<sprite depth="7" pos="0,6" size="70,70" pivot="center" sprite="{smx_perkicon}" color="[iconColor]" foregroundlayer="true" />
+							</rect>
+							<label depth="3" pos="5,-738" width="370" height="24" pivot="left" style="smx_label_outline" text="{smx_perkname}" font_size="20" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+						<sprite depth="3" pos="{smx_perkpippos1}" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_perkpip1}" foregroundlayer="true" />
+						<sprite depth="3" pos="{smx_perkpippos2}" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_perkpip2}" foregroundlayer="true" />
+						<sprite depth="3" pos="{smx_perkpippos3}" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_perkpip3}" foregroundlayer="true" />
+						<sprite depth="3" pos="{smx_perkpippos4}" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_perkpip4}" foregroundlayer="true" />
+						<sprite depth="3" pos="{smx_perkpippos5}" size="18,7" pivot="center" sprite="smx_rank_pip" color="{smx_perkpip5}" foregroundlayer="true" />
+							<label depth="3" pos="25,-764" width="360" height="22" pivot="left" style="smx_label_outline" text="{smx_perkodds}" font_size="16" justify="left" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+						</rect>
+						<label depth="3" pos="-95,-742" width="480" height="24" pivot="topleft" style="smx_label_outline" text_key="smxuiSkillNoMagazinePerk" font_size="16" justify="center" color="[smx_label_white_dim]" visible="{smx_perknone}" />
+					</rect>
+					</rect>
+				</smx_skills_magazine_bonus_box>
+
+
+	<!--	// SMX // Info Icon - The 2.6 info window header icon: the selected attribute / perk in the big SMX diamond with its level in the small diamond.
+						Placed on the left end of the title (header coordinates). -->
+
+				<smx_skills_info_icon level="">
+					<rect name="smx_skill_icon" depth="3" pos="318,33" controller="SMXcore.XUi.SkillCover, SMXcore">
+						<sprite depth="3" pos="0,-4" size="120,120" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" />
+						<sprite depth="2" pos="0,-5" size="110,110" pivot="center" sprite="smx_background_diamond" color="96,96,96" rotation="45" />
+						<sprite depth="4" pos="0,-5" size="98,98" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" pos="0,-4" size="100,100" pivot="center" sprite="smx_slot_frame_narrow" color="160,160,160,255" rotation="-45" />
+						<sprite depth="9" pos="0,-52" size="40,40" pivot="center" sprite="smx_slot_frame_narrow" color="160,160,160,255" rotation="-45" />
+						<sprite depth="8" pos="0,-52" size="50,50" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+						<sprite name="groupIcon" depth="7" pos="0,6" size="110,110" pivot="center" atlas="UIAtlas" sprite="{smx_icon}" color="[iconColor]" foregroundlayer="true" />
+						<label depth="4" pos="297,32" width="450" height="52" pivot="center" style="smx_label_outline" text="{smx_groupname}" font_size="50" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_full]" />
+						<label depth="10" pos="0,-54" width="40" height="34" pivot="center" style="smx_label_outline" text="${level}" font_size="32" justify="center" />
+					</rect>
+				</smx_skills_info_icon>
+
+
+	<!--	// SMX // Info Cover - The 2.6 book / magazine info header icon: the cover of the selected book group / magazine in the big SMX diamond
+						(SkillCover, the item that unlocks it; the UI icon when it has none). -->
+
+				<smx_skills_info_cover>
+					<rect name="smx_skill_cover" depth="3" pos="318,33" controller="SMXcore.XUi.SkillCover, SMXcore">
+						<sprite depth="3" pos="0,-4" size="120,120" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" />
+						<sprite depth="2" pos="0,-5" size="110,110" pivot="center" sprite="smx_background_diamond" color="96,96,96" rotation="45" />
+						<sprite depth="4" pos="0,-5" size="98,98" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" pos="0,-4" size="100,100" pivot="center" sprite="smx_slot_frame_narrow" color="160,160,160,255" rotation="-45" />
+						<sprite name="groupIcon" depth="7" pos="0,6" size="110,110" pivot="center" atlas="{smx_coveratlas}" sprite="{smx_covericon}" color="[iconColor]" foregroundlayer="true" />
+					</rect>
+				</smx_skills_info_cover>
+
+
+	<!--	// SMX // Info Box - The 2.6 info window text box: dark box with the SMX outline. -->
+
+				<smx_skills_info_box name="" pos="0,0" height="160" text="">
+					<rect name="${name}" depth="1" pos="${pos}" width="500" height="${height}">
+						<sprite depth="1" sprite="menu_empty" type="sliced" color="7,7,7,275" globalopacitymod="0" />
+						<label depth="2" pos="10,-10" width="480" height="${height}" style="smx_label_outline" text="${text}" font_size="22" parse_actions="true" actions_default_format="( [e61a16]###[-] )" />
+						<smx_outline width="500" height="${height}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+					</rect>
+				</smx_skills_info_box>
+
+
+	<!--	// SMX // Rank Indicator - One rank in the bonus box of the attribute / perk info: the skewed indicator (lit when bought) in a larger hover area; hovering it
+					shows that rank in the slot and the middle box (SMXcore.XUi.SkillRankPip, the place and colour from SkillInfoPanel). -->
+
+				<smx_skills_rank_pip rank="1">
+					<rect	depth="2" pos="{smx_rankpos${rank}}" size="27,26" pivot="center" on_hover="true" snap="false"
+							controller="SMXcore.XUi.SkillRankPip, SMXcore" rank="${rank}" visible="{smx_rankshow${rank}}"
+						>
+						<sprite depth="1" size="23,9" pivot="center" sprite="smx_rank_pip" color="{smx_rankcolor${rank}}" foregroundlayer="true" />
+					</rect>
+				</smx_skills_rank_pip>
+
+
+	<!--	// SMX // Bonus Row - One bonus in the bonus box: its name, the value at the bought rank and what the next rank adds (coloured by SkillInfoPanel). -->
+
+				<smx_skills_bonus_row index="1" y="0">
+					<rect depth="2" pos="113,${y}" width="272" height="26" visible="{smx_bonusshow${index}}">
+						<sprite depth="1" width="272" height="26" sprite="smx_chat_background" color="[darkestGrey]" globalopacitymod="0" />
+						<label depth="2" pos="8,-13" width="135" height="24" pivot="left" style="smx_label_outline" text="{smx_bonusname${index}}" font_size="16" justify="left" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+						<label depth="2" pos="{smx_bonusvaluepos}" width="70" height="24" pivot="right" style="smx_label_outline" text="{smx_bonusvalue${index}}" font_size="16" justify="right" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+						<label depth="2" pos="266,-13" width="68" height="24" pivot="right" style="smx_label_outline" text="{smx_bonusdelta${index}}" font_size="16" justify="right" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+				</smx_skills_bonus_row>
+
+
+	<!--	// SMX // Weapon Row - On the line under an attribute's description: the weapon types its bonuses work with, each in a dark diamond that reaches a little into the boxes above
+						and below it, centered and spreading out to the sides (SkillInfoPanel). -->
+
+				<smx_skills_weapon_icon index="1">
+					<rect depth="1" pos="{smx_weaponpos${index}}" size="44,44" pivot="center" on_hover="true" tooltip="{smx_weapontip${index}}" visible="{smx_weaponshow${index}}">
+						<!--	// SMX Comment // Solid: no global opacity, so the lines behind do not show through. The frame art is weak in one corner (the slots hide it under the level diamond), so a second one, turned, closes the bottom tip. -->
+						<sprite depth="1" size="38,38" pivot="center" sprite="smx_background_diamond" color="7,7,7,255" rotation="45" globalopacitymod="0" />
+						<sprite depth="2" size="33,33" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="-45" />
+						<sprite depth="2" size="33,33" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="135" />
+						<sprite depth="3" size="32,32" pivot="center" atlas="UIAtlas" sprite="{smx_weaponicon${index}}" color="[iconColor]" foregroundlayer="true" />
+					</rect>
+				</smx_skills_weapon_icon>
+
+				<smx_skills_weapon_row pos="0,0">
+					<rect depth="120" pos="${pos}" width="300" height="44"> <!--	// SMX Comment // Over the boxes' outlines (smx_outline: depth 99). -->
+						<smx_skills_weapon_icon index="1" />
+						<smx_skills_weapon_icon index="2" />
+						<smx_skills_weapon_icon index="3" />
+						<smx_skills_weapon_icon index="4" />
+					</rect>
+				</smx_skills_weapon_row>
+
+
+	<!--	// SMX // Effect Icon - One icon of the row at the bottom of the bonus box: what the rank gives besides the bonus rows, the details in its tooltip (SkillInfoPanel). -->
+
+				<smx_skills_effect_icon index="1">
+					<rect depth="1" pos="{smx_effectpos${index}}" size="38,38" pivot="center" on_hover="true" tooltip="{smx_effecttip${index}}" visible="{smx_effectshow${index}}">
+						<sprite depth="1" size="24,24" pivot="center" atlas="{smx_effectatlas${index}}" sprite="{smx_effecticon${index}}" color="{smx_effectcolor${index}}" foregroundlayer="true" />
+						<label depth="2" pos="0,19" width="20" height="16" pivot="center" style="smx_label_outline" text="+" font_size="16" justify="center" color="130,130,130,255" visible="{smx_effectplus${index}}" />
+					</rect>
+				</smx_skills_effect_icon>
+
+
+	<!--	// SMX // Rank Text - The middle box of the attribute / perk info: the shown rank's title and its cost on one line over a thin line, and its text under them, set in from the title. Text longer than the
+					box shrinks. -->
+
+				<smx_skills_rank_text name="" pos="0,0" height="284">
+					<rect name="${name}" depth="1" pos="${pos}" width="500" height="${height}">
+						<sprite depth="1" sprite="menu_empty" type="sliced" color="7,7,7,275" globalopacitymod="0" />
+						<label depth="2" pos="10,-10" width="370" height="24" style="smx_label_outline" text="{smx_ranktitle}" font_size="22" overflow="ShrinkContent" max_line_count="1" color="222,206,163,255" />
+						<label depth="2" pos="490,-22" width="100" height="24" pivot="right" style="smx_label_outline" text="{smx_rankcost}" font_size="22" justify="right" overflow="ShrinkContent" max_line_count="1" color="222,206,163,255" />
+						<sprite depth="2" pos="10,-38" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" globalopacitymod="0" />
+						<label depth="2" pos="26,-46" width="462" height="${height-56}" style="smx_label_outline" text="{detailsdescription}" font_size="22" overflow="ShrinkContent" parse_actions="true" actions_default_format="( [e61a16]###[-] )" />
+						<smx_outline width="500" height="${height}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+					</rect>
+				</smx_skills_rank_text>
+
+
+	<!--	// SMX // Rank Panel - The lower part of the attribute / perk info (SkillInfoPanel, new in SMX 3): the slot of the shown rank in the shape of the perk list's
+					slots (1.5 times their size) with its own indicator (lit when bought, the padlock when it is the next rank and locked), the buy button
+					under it, on its own (the cost in its caption, red when a rank can be bought, grey when not, the reason in its tooltip), and the bonus box
+					beside them: the rank indicators and the bonus rows. The slot is the vanilla level entry (controller); its buy button stays for the
+					panel to press, hidden. Content coordinates of the info windows. -->
+
+				<smx_skills_rank_panel controller="SkillPerkLevel">
+					<rect name="smxRankPanel" depth="1">
+						<rect	depth="1" pos="-5,-628" width="150" height="180" pivot="center"
+								style="hover"
+								controller="${controller}"
+								color_bg_bought="140,130,100,255" color_bg_available="[iconColor]" color_bg_locked="[darkGrey]"
+								color_lbl_available="[white]" color_lbl_locked="[lightGrey]" color_lbl_nerfed="204,17,17" color_lbl_buffed="17,204,17"
+								visible="{nothiddenbypager}"
+							>
+							<sprite name="mainBackground" depth="2" pos="0,8" size="150,240" pivot="center" sprite="smx_background_menu" color="7,7,7,275" />
+							<sprite name="background" depth="3" pos="0,-6" size="112,112" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" visible="{hasentry}" />
+							<sprite name="backgroundArt" depth="4" pos="0,-7" size="92,92" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="69,69,69,196" rotation="45" visible="{hasentry}" />
+							<sprite name="foreground" depth="6" pos="0,-6" size="97,97" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="-45" visible="{hasentry}" />
+							<sprite name="smallBackgroundMain" depth="9" pos="0,-51" size="40,40" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{hasentry}" />
+							<sprite name="smallBackgroundMain2" depth="8" pos="0,-51" size="55,55" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{hasentry}" />
+							<sprite name="groupIcon" depth="7" size="112,112" pivot="center" atlas="UIAtlas" sprite="{groupicon}" color="{color_bg}" foregroundlayer="true" visible="{hasentry}" />
+							<sprite name="textBackground" depth="3" pos="0,112" size="150,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+							<label name="groupName" depth="4" pos="0,112" width="140" height="25" pivot="center" style="smx_label_outline" text="{text}" font_size="16" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="{color_fg}" visible="{hasentry}" />
+							<sprite depth="5" pos="0,99" width="130" height="2" pivot="center" sprite="smx_sepline_title" color="[smx_separator_main]" />
+							<label depth="10" pos="-1,-52" width="85" pivot="center" style="smx_label_outline" text="{level}" color="{color_fg}" font_size="24" justify="center" visible="{hasentry}" />
+							<sprite depth="10" pos="0,-92" size="23,9" pivot="center" sprite="smx_rank_pip" color="{smx_slotcolor}" foregroundlayer="true" visible="{hasentry}" />
+							<sprite depth="11" pos="0,-102" size="12,12" pivot="center" sprite="ui_game_symbol_lock" color="{smx_ranklockcolor}" foregroundlayer="true" visible="{smx_slotlock}" />
+							<button name="btnBuy" depth="11" pos="0,-92" size="20,20" pivot="center" style="press, hover, smx_icon_colors" sprite="{buyicon}" defaultcolor="{buycolor}" manualcolors="true" visible="false" />
+						</rect>
+
+						<smx_button_menu_simple name="smxBtnBuy" depth="5" pos="-80,-747" width="150" height="54" pivot="left" caption_key="" caption="{smx_buycaption}" font_size="22" enabled="{smx_canbuy}" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+						<sprite depth="1" pos="103,-500" width="292" height="308" sprite="menu_empty" type="sliced" color="7,7,7,275" globalopacitymod="0" />
+						<smx_outline depth="2" pos="103,-500" width="292" height="308" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<label depth="3" pos="113,-508" width="272" height="22" pivot="topleft" style="smx_label_outline" text_key="smxuiSkillBonuses" font_size="16" spacing_x="3" justify="center" upper_case="true" color="[smx_label_white_dim]" />
+						<rect depth="3" pos="249,-542" width="280" height="30">
+							<smx_skills_rank_pip rank="1" />
+							<smx_skills_rank_pip rank="2" />
+							<smx_skills_rank_pip rank="3" />
+							<smx_skills_rank_pip rank="4" />
+							<smx_skills_rank_pip rank="5" />
+							<smx_skills_rank_pip rank="6" />
+							<smx_skills_rank_pip rank="7" />
+							<smx_skills_rank_pip rank="8" />
+							<smx_skills_rank_pip rank="9" />
+							<smx_skills_rank_pip rank="10" />
+							<sprite depth="4" pos="{smx_ranklockpos}" size="12,12" pivot="center" sprite="ui_game_symbol_lock" color="{smx_ranklockcolor}" foregroundlayer="true" visible="{smx_ranklock}" />
+						</rect>
+						<label depth="3" pos="{smx_bonusheadpos}" width="100" height="20" pivot="right" style="smx_label_outline" text_key="smxuiSkillCurrent" font_size="13" spacing_x="1" justify="right" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_dim]" visible="{smx_bonusany}" />
+						<smx_skills_bonus_row index="1" y="-584" />
+						<smx_skills_bonus_row index="2" y="-612" />
+						<smx_skills_bonus_row index="3" y="-640" />
+						<smx_skills_bonus_row index="4" y="-668" />
+						<smx_skills_bonus_row index="5" y="-696" />
+						<smx_skills_bonus_row index="6" y="-724" />
+						<smx_skills_bonus_row index="7" y="-752" />
+						<smx_skills_bonus_row index="8" y="-780" />
+						<label depth="3" pos="113,-584" width="272" height="120" pivot="topleft" style="smx_label_outline" text_key="smxuiSkillBonusesInText" font_size="16" justify="center" color="[smx_label_white_dim]" visible="{smx_bonusnone}" />
+						<!--	// SMX Comment // In the bonus box, under the rows: no perk has more than 5 bonus rows of the 8 (vanilla data). -->
+						<rect depth="3" pos="249,-788" width="272" height="38">
+							<smx_skills_effect_icon index="1" />
+							<smx_skills_effect_icon index="2" />
+							<smx_skills_effect_icon index="3" />
+							<smx_skills_effect_icon index="4" />
+							<smx_skills_effect_icon index="5" />
+							<smx_skills_effect_icon index="6" />
+						</rect>
+					</rect>
+				</smx_skills_rank_panel>
+
+
+	<!--	// SMX // Unlock Icon - One of the items the hovered / selected magazine stage unlocks, as an ingredient cell of the crafting info (smaller: the most a stage unlocks is twelve, four by three), a padlock in the small diamond while locked (vanilla
+						SkillCraftingInfoWindow bindings unlock_icon*, its itemIcon1-14 open the recipe in the crafting window). index: 1-15. -->
+
+				<smx_skill_unlock_icon index="1">
+					<rect width="70" height="70" pivot="center" visible="{smx_unlockshow${index}}">
+						<sprite name="backgroundMain" depth="2" pos="0,0" size="70,70" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,0" size="53,53" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="0,-1" size="43,43" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,0" size="46,46" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite depth="7" size="53,53" pivot="center" atlas="{unlock_icon_atlas${index}}" sprite="{unlock_icon${index}}" foregroundlayer="true" />
+						<sprite depth="15" pos="0,-26" size="27,27" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" globalopacitymod="0" visible="{unlock_icon_locked${index}}" />
+						<sprite depth="16" pos="0,-26" size="20,20" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{unlock_icon_locked${index}}" />
+						<sprite depth="17" pos="0,-26" size="12,12" pivot="center" sprite="ui_game_symbol_lock" color="[lightGrey]" foregroundlayer="true" visible="{unlock_icon_locked${index}}" />
+						<sprite name="itemIcon${index}" depth="18" width="68" height="68" pivot="center" color="0,0,0,1" collider_scale="1.0" on_hover="true" on_press="true" tooltip="{unlock_icon_tooltip${index}}" />
+					</rect>
+</smx_skill_unlock_icon>
+
+			</append>
+
+</SMXcore>

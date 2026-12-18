@@ -1,0 +1,96 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_newsscreen.xml">
+
+<!--	// SMX // SMXmenu - This file contains the News Screen Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // News Box (news_box) - One news box of the news screen (vanilla NewsWindow: btnLink, imageOnlyNews / imageAndTextNews with newsImage,
+						headline1, headline2, date, text, readmore, entrySelection). Vanilla 3.x defines the news box once as the news_box template in
+						XUi_Menu/templates.xml and newsScreen uses it (2.6 had the boxes written out in windows.xml); SMX replaces that template with the SMX
+						design, so the SMX newsScreen (smx/windows/windows_newsscreen.xml) uses news_box the same way.
+						The vanilla parameters (name, pos, depth, header_key, sources, max_entries, auto_cycle_time_per_entry, gamepad_decrease / increase,
+						nav_*) plus the SMX ones: width, height, the label styles headline1, headline2, date, infotext, readmore (XUi_Common/styles.xml),
+						showlblbg (dark box behind the text), selectorpos (the entry selector), usetint (the image tint). Every parameter has a real default
+						(a news_box that leaves one out still loads), the defaults are the large box (smx_newsscreen_v* styles).
+						Only while the SMX newsScreen window is loaded (the same TFP_Harmony and SMXmenu checks as XUi_Menu/windows.xml). -->
+
+				<conditional>
+					<if cond="mod_loaded('TFP_Harmony') and mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<remove xpath="/templates/news_box" />
+
+						<append xpath="/templates">
+
+							<news_box	name="news" depth="1" pos="0,0" width="450" height="634"
+										headline1="smx_newsscreen_vheadline1" headline2="smx_newsscreen_vheadline2" date="smx_newsscreen_vdate" infotext="smx_newsscreen_vtext" readmore="smx_newsscreen_vreadmore"
+										showlblbg="false" selectorpos="-140,-175" usetint="[smx_image_tint_heavy]"
+										header_key="" sources=""
+										max_entries="7" auto_cycle_time_per_entry="0"
+										gamepad_decrease="" gamepad_increase=""
+										nav_up="" nav_down="" nav_left="" nav_right=""
+									>
+
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="NewsWindow"
+										sources="${sources}" max_entries="${max_entries}" auto_cycle_time_per_entry="${auto_cycle_time_per_entry}"
+									>
+
+									<button	name="btnLink" depth="10" pivot="center"
+											style="hover,scroll,press"
+											sprite="menu_empty" type="sliced" hoverscale="1.02"
+											defaultcolor="0,0,0,1" hovercolor="100,100,100,100" disabledcolor="0,0,0,1"
+											nav_up="${nav_up}" nav_down="${nav_down}" nav_left="${nav_left}" nav_right="${nav_right}"
+											gamepad_selectable="{has_news}"
+											sound_play_on_hover="[default_hover]"
+											enabled="{% news_count &gt; 0 }"
+										/>
+
+									<rect name="imageOnlyNews" depth="1" visible="{# !has_text }">
+										<texture	name="newsImage" depth="2" height="${height}" pivot="center"
+													color="[white]" keepsourceaspectratio="true" rect_size="0.996,0.996" rect_offset="0.002,0.002"
+												/>
+									</rect>
+
+									<rect name="imageAndTextNews" depth="2" visible="{has_text}">
+										<sprite name="smxNewsImageTint" depth="2" width="${width}" height="${height}" pivot="center"
+												sprite="menu_empty" type="sliced" globalopacitymod="0"
+												color="${usetint}"
+											/>
+
+										<texture	name="newsImage" depth="1" height="${height}" pivot="center"
+													color="[white]" keepsourceaspectratio="true" rect_size="0.996,0.996" rect_offset="0.002,0.002"
+												/>
+
+										<sprite	name="textBackground" depth="2" pos="0,-63" width="330" height="75" pivot="center"
+												sprite="menu_empty" type="sliced" globalopacitymod="0"
+												color="0,0,0,225"
+												visible="${showlblbg}"
+											/>
+
+										<label name="headline1" style="${headline1}" overflow="ClampContent" />
+										<label name="headline2" style="${headline2}" />
+										<label name="date" style="${date}" />
+										<label name="text" style="${infotext}" />
+										<label name="readmore" style="${readmore}" visible="{has_link}" />
+
+									</rect>
+
+									<sprite	name="border" depth="5" pivot="center"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											color="[mediumGrey]" globalopacitymod="0"
+										/>
+
+									<rect name="selectionButtons" depth="7" pos="${selectorpos}" width="280" height="20">
+										<smx_combobox	name="entrySelection" width="280" height="18" type="ComboBoxFloat" arrows_height="18" bar_height="5"
+														value_min="0.001" value_max="{news_count}" value_wrap="true" value_increment="1" scroll_by_increment="true" format_string=" "
+														index_markers="false" segmented_fill="true" segment_count="{news_count}" bg_color="35,31,31" enabled_fill_color="[red]"
+														gamepad_selectable="false" gamepad_default_hover_control="false" gamepad_decrease="${gamepad_decrease}" gamepad_increase="${gamepad_increase}"
+														gamepad_callout_size_increase="8" gamepad_shortcuts_hoveronly="false"
+												/>
+									</rect>
+								</rect>
+							</news_box>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

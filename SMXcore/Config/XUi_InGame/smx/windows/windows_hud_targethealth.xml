@@ -1,0 +1,140 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_targethealth.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX target health, the files are loaded into the mod using include from the main windows.xml file in
+						XUi_InGame (SMXhud part, only while its Gears switch in SMXcore is on). Gears setting zSMXhud TargetHealth.TargetHealth.Style:
+						SMX3x (default)	- a small SMX health bar over the head of zombies and animals near you (Source/XUi/OverheadHealthView.cs);
+										  the target frame then only shows twitch bosses.
+						SMX2x			- the SMX 2.6 target frame at the top of the screen for what you look at.
+						Off				- no target health (twitch bosses still show, they are part of the twitch events).
+						Vanilla			- this file is not loaded. -->
+
+
+	<!--	// SMX // Target Frame (windowTargetBar) - The SMX 2.6 target frame: name, a health bar that empties from both sides to the middle and current / max
+						health; the larger boss version (twitch) with the boss icon in a jagged ring and the minion count. Vanilla names and bindings;
+						SMXcore.XUi.TargetBar adds statmax and hides it while driving. -->
+
+			<conditional>
+				<if cond="not mod_loaded('Gears') or modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') != 'Off'">
+
+					<remove xpath="/windows/window[@name='windowTargetBar']" />
+
+					<append xpath="/windows">
+
+						<window name="windowTargetBar" anchor="CenterTop" controller="SMXcore.XUi.TargetBar, SMXcore" visibility="always" smx_boss_only="false" smx_timid_animals="false" smx_wild_animals="true"> <!-- visibility: never, godmode, always; smx_boss_only: only twitch bosses; smx_timid_animals / smx_wild_animals: also timid / wild animals -->
+							<rect name="smxhud_targetframe_normal_content" pos="0,-130" size="420,80" visible="{isnotboss}">
+								<sprite name="border" depth="1" width="400" height="50" sprite="smx_targetframe_background" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.8" />
+
+								<sprite name="smxhud_targetframe_frameseparator" depth="5" pos="0,7" width="375" height="3" sprite="smx_sepline_1" pivot="center" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+								<sprite name="smxhud_targetframe_frameseparator" depth="5" pos="0,-17" width="325" height="3" sprite="smx_sepline_1" pivot="center" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+
+								<sprite name="background" depth="2" pos="100,-5" width="200" height="20" sprite="smx_targetframe_healthbar_fill" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.2" />
+								<sprite name="background" depth="2" pos="-100,-5" width="200" height="20" sprite="smx_targetframe_healthbar_fill" pivot="center" flip="horizontally" color="[smxhud_element_background]" globalopacitymod="1.2" />
+
+								<filledsprite name="BarContent" depth="3" pos="99,-5" width="200" height="20" sprite="smx_targetframe_healthbar_fill" type="filled" fill="{fill}" pivot="center" color="[smxhud_targetframe_health_bar]" globalopacitymod="1.2" />
+								<filledsprite name="BarContent" depth="3" pos="-99,-5" width="200" height="20" sprite="smx_targetframe_healthbar_fill" type="filled" fill="{fill}" fillinvert="true" flip="horizontally" pivot="center" color="[smxhud_targetframe_health_bar]" globalopacitymod="1.2" />
+
+								<label name="TextContent" depth="4" pos="0,20" height="30" style="smx_label_normal" text="{name}" font_size="22" pivot="center" justify="center" color="[smxhud_element_labelcolor_1]" />
+								<label name="TextContent" depth="4" pos="0,-6" height="30" style="smx_label_normal" text="{currentwithmax}" font_size="16" pivot="center" justify="center" color="[smxhud_element_labelcolor_1]" />
+							</rect>
+
+							<rect name="smxhud_targetframe_boss_content" pos="0,-120" size="420,80" visible="{isboss}">
+								<sprite name="border" depth="1" width="500" height="50" sprite="smx_targetframe_background" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.8" />
+
+								<sprite name="smxhud_targetframe_frameseparator" depth="5" pos="0,7" width="475" height="5" sprite="smx_sepline_1" pivot="center" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+								<sprite name="smxhud_targetframe_frameseparator" depth="5" pos="0,-17" width="425" height="5" sprite="smx_sepline_1" pivot="center" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+
+								<sprite name="background" depth="2" pos="100,-5" width="250" height="20" sprite="smx_targetframe_healthbar_fill" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.2" />
+								<sprite name="background" depth="2" pos="-100,-5" width="250" height="20" sprite="smx_targetframe_healthbar_fill" pivot="center" flip="horizontally" color="[smxhud_element_background]" globalopacitymod="1.2" />
+
+								<filledsprite name="BarContent" depth="3" pos="124,-5" width="250" height="20" sprite="smx_targetframe_healthbar_fill" type="filled" fill="{fill}" pivot="center" color="[smxhud_targetframe_health_bar]" globalopacitymod="1.0" />
+								<filledsprite name="BarContent" depth="3" pos="-124,-5" width="250" height="20" sprite="smx_targetframe_healthbar_fill" type="filled" fill="{fill}" fillinvert="true" flip="horizontally" pivot="center" color="[smxhud_targetframe_health_bar]" globalopacitymod="1.0" />
+
+								<sprite name="Icon" depth="3" pos="0,-50" size="45,45" sprite="{boss_sprite}" pivot="center" globalopacitymod="0" />
+								<sprite name="smxhud_icon_overlay" depth="4" pos="0,-49" size="45,45" sprite="smx_jagged_circle" pivot="center" color="[smxhud_element_background]" globalopacitymod="0" />
+
+								<label name="MinionCount" depth="5" pos="-20,20" height="30" style="smx_label_normal" text="x{minioncount}" font_size="22" pivot="center" justify="right" color="[white]" />
+								<sprite name="smxhud_minion_icon" depth="5" pos="160,20" size="20,20" sprite="ui_game_symbol_map_waypoint46" pivot="center" globalopacitymod="0" />
+
+								<label name="TextContent" depth="4" pos="0,20" height="30" style="smx_label_normal" text="{name}" font_size="32" pivot="center" justify="center" upper_case="true" color="[smxhud_element_labelcolor_1]" />
+								<label name="TextContent" depth="4" pos="0,-6" height="30" style="smx_label_normal" text="{currentwithmax}" font_size="18" pivot="center" justify="center" color="[smxhud_element_labelcolor_1]" />
+							</rect>
+						</window>
+
+					</append>
+
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // SMX 3.x - The target frame only for twitch bosses, and the overhead health bars (SMXcore.XUi.OverheadHealthView draws them itself in a
+						window sized and anchored like onScreenIcons, in the compass window group through smx/xui/xui_hud.xml). -->
+
+			<conditional>
+				<if cond="not mod_loaded('Gears') or modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') == 'SMX3x'">
+
+					<setattribute xpath="/windows/window[@name='windowTargetBar']" name="smx_boss_only">true</setattribute>
+
+					<append xpath="/windows">
+						<window name="smxOverheadHealth" depth="-300" width="2080" height="1024" anchor="Center" cursor_area="false"
+								controller="SMXcore.XUi.OverheadHealthView, SMXcore" overhead_range="40" overhead_width="84" overhead_height="8" overhead_offset="0.45" overhead_min_scale="0.3" overhead_ref_distance="8" overhead_fill_color="175,30,25,255" overhead_outline_color="255,255,255,255" overhead_outline_size="2" overhead_type_mode="Both" overhead_type_icon_scale="4" overhead_color_feral="220,110,20,255" overhead_color_radiated="100,180,40,255" overhead_color_charged="45,140,230,255" overhead_color_infernal="245,180,30,255" overhead_icon_range="20" overhead_animal_icons="true" overhead_timid_animals="false" overhead_wild_animals="true"
+							/>
+					</append>
+
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Off - The vanilla target bar only for twitch bosses (SMX controller with smx_boss_only: the vanilla one shows every target when the
+						sandbox option Show Health Bars is on, and treats visibility="boss" like "always"). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') == 'Off'">
+					<setattribute xpath="/windows/window[@name='windowTargetBar']" name="controller">SMXcore.XUi.TargetBar, SMXcore</setattribute>
+					<setattribute xpath="/windows/window[@name='windowTargetBar']" name="smx_boss_only">true</setattribute>
+				</if>
+			</conditional>
+
+	<!--	// SMX // SMX 3.x - Zombie type (Gears zSMXhud TargetHealth.TargetHealth.TypeDisplay): Both (default, skull and bar colour), Skull, Color or Off. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') == 'SMX3x' and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.TypeDisplay') == 'Skull'">
+					<setattribute xpath="/windows/window[@name='smxOverheadHealth']" name="overhead_type_mode">Skull</setattribute>
+				</if>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') == 'SMX3x' and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.TypeDisplay') == 'Color'">
+					<setattribute xpath="/windows/window[@name='smxOverheadHealth']" name="overhead_type_mode">Color</setattribute>
+				</if>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') == 'SMX3x' and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.TypeDisplay') == 'Off'">
+					<setattribute xpath="/windows/window[@name='smxOverheadHealth']" name="overhead_type_mode">Off</setattribute>
+				</if>
+			</conditional>
+
+	<!--	// SMX // SMX 3.x - Zombie animal emblems (Gears zSMXhud TargetHealth.Animals.AnimalIcons, default on): the bear / wolf / dog / boar / vulture emblem instead of the
+					skull on zombie animals (SMXcore.XUi.OverheadHealthView, by the animal tags). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') == 'SMX3x' and (modsetting('zSMXhud', 'global', 'TargetHealth.Animals.AnimalIcons') == 'False' or modsetting('zSMXhud', 'global', 'TargetHealth.Animals.AnimalIcons') == 'false')">
+					<setattribute xpath="/windows/window[@name='smxOverheadHealth']" name="overhead_animal_icons">false</setattribute>
+				</if>
+			</conditional>
+
+	<!--	// SMX // Timid animals (Gears zSMXhud TargetHealth.Animals.TimidAnimals, default off): the SMX health bars also on timid animals (deer, rabbits,
+					chickens: the animal tag without hostile, SMXcore.XUi.AnimalKinds). Off: no SMX 3.x bar over them, no SMX 2.x target frame for them. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'TargetHealth.Animals.TimidAnimals') == 'True' or modsetting('zSMXhud', 'global', 'TargetHealth.Animals.TimidAnimals') == 'true')">
+					<setattribute xpath="/windows/window[@name='smxOverheadHealth']" name="overhead_timid_animals">true</setattribute>
+					<setattribute xpath="/windows/window[@name='windowTargetBar']" name="smx_timid_animals">true</setattribute>
+				</if>
+			</conditional>
+	<!--	// SMX // Wild animals (Gears zSMXhud TargetHealth.Animals.WildAnimals, default on): the SMX health bars on wild animals that attack (wolves, bears,
+					mountain lions, coyotes, boars, snakes: animal and hostile without zombie, SMXcore.XUi.AnimalKinds). Off: no SMX 3.x bar over them, no
+					SMX 2.x target frame for them. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'TargetHealth.Animals.WildAnimals') == 'False' or modsetting('zSMXhud', 'global', 'TargetHealth.Animals.WildAnimals') == 'false')">
+					<setattribute xpath="/windows/window[@name='smxOverheadHealth']" name="overhead_wild_animals">false</setattribute>
+					<setattribute xpath="/windows/window[@name='windowTargetBar']" name="smx_wild_animals">false</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

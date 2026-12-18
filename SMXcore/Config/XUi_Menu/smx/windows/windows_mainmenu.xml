@@ -1,0 +1,510 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_mainmenu.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Main Menu Windows design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+	<!--	// SMX // Main Menu - Play Game Button & SMX Info. -->
+
+			<remove xpath="/windows/window[@name='mainMenu']" />
+
+			<append xpath="/windows">
+
+				<window name="mainMenu" depth="2" pos="230,540" width="408" height="1080" anchor="LeftBottom" controller="MainMenu" cursor_area="true" windows_to_open_globally="menuBackground,mainMenuDiscordButton,-discordInteractions">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<rect name="smx_playgame_button" depth="3" pos="60,-420" controller="MainMenuButtons">
+						<smx_button_menu	name="btnPlayGame" pos="0,0" width="300" height="85" pivot="center"
+											caption_key="xuiPlayGame" tooltip_key="xuiPlayGame" font_size="40" 
+											nav_up="{# !is_console ? 'btnQuit' : 'btnNews' }"
+										/>
+					</rect>
+
+					<rect name="smx_version_info" depth="3" pos="60,-500">
+						<label	name="smx_edition_info" depth="9" pos="0,-3" width="300" height="33" pivot="center"
+								style="smx_label_normal"
+								text_key="smxCoreCurrentVersionBranch2" font_size="14" justify="center" spacing_x="2" upper_case="true"
+								color="[smx_label_white_dim]"
+							/>
+						<label	name="smx_version_info" depth="9" pos="0,-20" width="200" height="33" pivot="center"
+								style="smx_label_normal"
+								text_key="smxCoreCurrentVersionNumber" font_size="14" justify="center" spacing_x="2" upper_case="false"
+								color="[smx_label_white_full]"
+							/>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Main Menu - Editing Tools Button, DLC Button, Options Button & Quit Button. Screen Top Artwork from template. -->
+
+			<append xpath="/windows">
+
+				<window name="mainMenuTop" depth="3" pos="0,0" width="5000" height="100" anchor="RightTop" controller="MainMenuButtons">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<smx_topmenu_nopaging depth="-2" text_key="smxCoreFTPCreditsTitle" artwork="true" title="false" button="false" />
+
+					<rect name="smx_menutop_buttons" depth="2" pos="0,-27">
+						<smx_button_back	name="btnEditingTools" depth="3" pos="-255,0" width="44" height="44" pivot="center"
+											tooltip_key="xuiEditingTools"
+											sprite="ui_game_symbol_hammer" size="20,20" rotation="0"
+										/>
+						<smx_button_back	name="btnDlc" depth="3" pos="-208,0" width="44" height="44" pivot="center"
+											tooltip_key="xuiMMDlc"
+											sprite="smx_button_dlc" size="20,20" rotation="0"
+										/>
+						<smx_button_back	name="btnOptions" depth="3" pos="-161,0" width="44" height="44" pivot="center"
+											tooltip_key="xuiOptions"
+											sprite="ui_game_symbol_modded" size="20,20" rotation="0"
+										/>
+						<smx_button_back	name="btnQuit" depth="3" pos="-101,6" width="55" height="55" pivot="center"
+											tooltip_key="xuiQuit"
+											sprite="ui_game_symbol_add" size="24,24" rotation="45"
+											platform="!CONSOLE"
+										/>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Main Menu - Game Logo -->
+
+			<append xpath="/windows">
+
+				<window name="mainMenuLogo" depth="2" pos="230,-495" width="408" height="1080" anchor="LeftTop">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<texture	name="gameLogo" depth="3" pos="70,220" height="400" pivot="center"
+								texture="@:Textures/UI/news_logo.png" keep_aspect_ratio="BasedOnHeight" aspect_ratio="0.608"
+								color="[smx_visibility_full]" 
+							/>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Main Menu - Game Version Info & Credits Button. -->
+
+			<remove xpath="/windows/window[@name='mainMenuVersion']" />
+
+			<append xpath="/windows">
+
+				<window name="mainMenuVersion" depth="2" pos="-45,20" width="300" height="200" anchor="RightBottom" controller="MainMenuButtons">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<rect name="smx_menubottom_buttons" depth="2" pos="-65,60">
+						<smx_button_credits		name="btnCredits" pos="0,0" width="160" height="56" pivot="center"
+												caption_key="xuiCredits" tooltip_key="xuiCredits"
+											/>
+						<label	name="version" depth="2" pos="10,-63" size="160,33" pivot="center"
+								style="smx_label_normal"
+								text="{version_long}" font_size="14" justify="center" spacing_x="2" upper_case="true"
+								color="[smx_label_white_dim]"
+							/>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Main Menu - Player Name --> <!-- !!REVISIT!! -->
+
+			<remove xpath="/windows/window[@name='mainMenuPlayerName']" />
+
+			<append xpath="/windows">
+
+				<window name="mainMenuPlayerName" depth="301" pos="580,-12" width="210" height="100" pivot="bottomleft" anchor="LeftTop" controller="MainMenuPlayerName">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<rect>
+						<label	name="mainMenuPlayerNameLabel" width="500"
+								style="smx_label_outline"
+								text="{name}" font_size="24" justify="left" upper_case="true"
+								support_bb_code="true"
+								color="[smx_label_white_full]"
+								visible="false"
+							/>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Main Menu - Discord Button, Discord Activity Indicator & Profile Name. NB! Gamepad Button! -->
+
+			<remove xpath="/windows/window[@name='mainMenuDiscordButton']" />
+
+			<append xpath="/windows">
+
+				<window name="mainMenuDiscordButton" depth="501" pos="35,-25" width="55" height="55" anchor="LeftTop" controller="DiscordMainMenuButton">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<rect name="discordButtonWrapper" visible="{discord_ready}">
+
+						<rect name="discordButton" depth="1" pos="0,0">
+							<button	name="button" depth="3" pos="0,0" width="40" height="30" pivot="center"
+									tooltip_key="smxMenuOpenDiscordWindow"
+									sprite="discord-mark-white_scaled" hoverscale="1.25" keepsourceaspectratio="true"
+									defaultcolor="[smx_icon_white]" hovercolor="[smx_icon_white]" selectedcolor="[smx_icon_discord]"
+									selected="{discord_open}" use_selection_box="false"
+									gamepad_selectable="false" snap="false"
+									sound="[default_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<label	name="lblActionCount" depth="6" pos="19,-17" height="30" pivot="center"
+									style="smx_label_outline"
+									text="{pending_actions}" font_size="18" justify="center"
+									overflow_width="260" overflow="resizefreely" max_line_count="1" 
+									color="[smx_label_white_full]"
+									visible="{# pending_actions &gt; 0}"
+								/>
+							<sprite	name="lblBg" depth="4" pos="0,-30" size="34,34" anchor_left="lblActionCount,0,-8" anchor_right="lblActionCount,1,8" anchor_bottom="lblActionCount,0,-4" anchor_top="lblActionCount,1,4" 
+									sprite="ui_game_filled_circle"
+									color="[smx_background_full]"
+									visible="{# pending_actions &gt; 0}"
+								/>
+							<sprite	name="lblBg" depth="5" pos="0,-30" size="30,30" anchor_left="lblActionCount,0,-6" anchor_right="lblActionCount,1,6" anchor_bottom="lblActionCount,0,-2" anchor_top="lblActionCount,1,2" 
+									sprite="ui_game_filled_circle"
+									color="[smx_indicator_red]"
+									visible="{# pending_actions &gt; 0}"
+								/>
+						</rect>
+
+						<label	name="profileName" depth="2" pos="80,0" width="500" height="30" pivot="center"
+								style="smx_label_outline"
+								text="{discord_name}" font_size="24" justify="left" upper_case="true"
+								overflow_width="500" overflow_height="30" overflow="ResizeFreely" max_line_count="1" support_bb_code="true"
+								color="[smx_label_white_full]"
+							/>
+
+						<gamepad_icon 	name="controllericon" depth="5" pivot="center" anchor_left="profileName,0,-70" anchor_right="profileName,0,-45" anchor_bottom="profileName,0.5,-15" anchor_top="profileName,0.5,35"
+										action="GUI Inspect"
+									/>
+
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Main Menu - Featured News & News Button. -->
+
+			<remove xpath="/windows/window[@name='mainMenuNews']" />
+
+			<append xpath="/windows">
+
+				<window name="mainMenuNews" depth="2" pos="-50,-100" width="200" height="253" anchor="RightTop" controller="MainMenuButtons">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<rect name="game" depth="1" pos="-450,0" width="450" controller="NewsWindow" sources="rfs://News.xml" max_entries="1" visible="{% news_count &gt; 0 }">
+						<sprite name="background" depth="0"
+								sprite="menu_empty" type="sliced"
+								color="[black]" globalopacitymod="0"
+							/>
+						<texture	name="newsImage" depth="2"
+									keepsourceaspectratio="true" rect_size="0.996,0.996" rect_offset="0.002,0.002"
+									color="[smx_visibility_full]"
+								/>
+						<sprite name="smxNewsImageTint" depth="3" width="450" height="253"
+								sprite="menu_empty" type="sliced" globalopacitymod="0"
+								color="[smx_image_tint_heavy]"
+							/>
+						<sprite	name="border" depth="4"
+								sprite="menu_empty2px" type="sliced" fillcenter="false" 
+								color="[mediumGrey]" globalopacitymod="0"
+							/>
+						<button	name="btnLink" depth="10"
+								style="hover,scroll,press"
+								tooltip_key="xuiMMNews"
+								sprite="menu_empty" type="sliced" hoverscale="1"
+								defaultcolor="0,0,0,1" hovercolor="100,100,100,100" disabledcolor="0,0,0,1" 
+								nav_up="{# !is_console ? 'btnQuit' : 'btnNews' }" nav_down="btnPlayGame"
+								gamepad_selectable="true"
+								sound="[default_click]" sound_play_on_hover="[default_hover]"
+							/>
+					</rect>
+
+					<rect name="featured" depth="1" pos="-670,0" width="192" controller="NewsWindow" sources="rfs://NewsFeatured.xml" max_entries="1" visible="{% news_count &gt; 0 }">
+						<sprite	name="background" depth="0"
+								sprite="menu_empty" type="sliced"
+								color="[black]" globalopacitymod="0"
+							/>
+						<texture	name="newsImage" depth="2"
+									keepsourceaspectratio="true" rect_size="0.996,0.996" rect_offset="0.002,0.002"
+									color="[smx_visibility_full]"
+								/>
+						<sprite name="smxNewsImageTint" depth="3" width="192" height="253"
+								sprite="menu_empty" type="sliced" globalopacitymod="0"
+								color="[smx_image_tint_heavy]"
+							/>
+						<sprite	name="border" depth="4"
+								sprite="menu_empty2px" type="sliced" fillcenter="false"
+								color="[mediumGrey]" globalopacitymod="0"
+							/>
+						<button	name="btnLink" depth="10"
+								style="hover,scroll,press"
+								tooltip_key="xuiMMNews"
+								sprite="menu_empty" type="sliced" hoverscale="1"
+								defaultcolor="0,0,0,1" hovercolor="100,100,100,100" disabledcolor="0,0,0,1" 
+								nav_up="{# !is_console ? 'btnQuit' : 'btnNews' }" nav_down="btnPlayGame"
+								gamepad_selectable="true"
+								sound="[default_click]" sound_play_on_hover="[default_hover]"
+							/>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // EAC Warning - Passive notice at the top of the screen (no controller, no buttons). SMX panel look: dark background with outline,
+						red title with a separator line and the EAC icon, white text. Anchored to the top edge, just below the top band. -->
+
+			<remove xpath="/windows/window[@name='eacWarning']" />
+
+			<append xpath="/windows">
+
+				<window name="eacWarning" depth="207" pos="-300,-70" width="600" height="190" anchor="Top">
+					<rect name="smxScreenEdge" controller="SMXcore.XUi.ScreenEdge, SMXcore" /> <!--	// SMX Comment // Stays at its screen edges with a UI margin. -->
+
+					<rect name="smxEacWarning" depth="10">
+						<sprite	name="smxBackground" depth="1" pos="300,-95" width="600" height="190" pivot="center"
+								sprite="smx_background_menu" type="sliced"
+								color="7,7,7,235"
+							/>
+						<smx_outline depth="2" width="600" height="190" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+						<sprite	name="smxEacIcon" depth="4" pos="300,-30" width="30" height="30" pivot="center"
+								sprite="smx_icon_eac"
+								color="[smx_indicator_red]"
+							/>
+						<label	name="smxEacTitle" depth="4" pos="300,-62" width="560" height="36" pivot="center"
+								style="smx_label_outline"
+								text_key="vacTitle" font_size="32" justify="center" spacing_x="2" upper_case="true"
+								overflow="ShrinkContent" max_line_count="1"
+								color="[smx_indicator_red]"
+							/>
+						<sprite	name="smx_panel_separation" depth="4" pos="300,-87" width="400" height="5" pivot="center"
+								sprite="smx_sepline_window"
+								color="[smx_separator_main]"
+							/>
+						<label	name="smxEacText" depth="4" pos="300,-135" width="560" height="80" pivot="center"
+								style="smx_label_outline"
+								text_key="vacText" font_size="22" justify="center" upper_case="false"
+								overflow="ShrinkContent"
+								color="[smx_label_white_full]"
+							/>
+					</rect>
+
+				</window>
+
+			</append>
+
+	<!--	// SMX // Editing Tools - Top menu (window selector for Adv. Random Gen, Prefab Editor and World Editor). Same look and geometry as the Play Game and Options top menus:
+						buttons on a 200 grid in a table with fixed 208x50 bounds per cell (see the Options top menu in XUi_Menu/smx/windows/windows_options.xml). -->
+
+			<remove xpath="/windows/window[@name='editingTools']" />
+
+			<append xpath="/windows">
+
+				<window name="editingTools" depth="0" width="1840" height="100" anchor="top" controller="EditingTools">
+					<rect name="smxScreenEdgeTop" controller="SMXcore.XUi.ScreenEdgeTop, SMXcore" /> <!--	// SMX Comment // Stays on the screen top edge with a UI margin. -->
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="255,255,255,240"
+							/>
+
+					<rect name="selector" depth="2" width="2" controller="WindowSelector" name_based_windows="false">
+						<sprite	name="smxmenu_window_paging_background" depth="0" pos="0,1" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+								sprite="smx_background_title"
+								color="[smx_background_full]" globalopacitymod="1.8"
+							/>
+						<sprite	name="smxmenu_window_paging_separator" depth="1" pos="0,-47" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+								sprite="smx_sepline_title" flip="vertically"
+								color="[smx_separator_full]" globalopacitymod="1.8"
+							/>
+
+						<table name="tabButtons" depth="3" pos="0,1" cols="15" padding="-4,0" reposition_twice="true" pivot="top" cell_alignment="center">
+							<rect width="40" height="50">
+								<sprite name="bounds" depth="0" pos="0,3" width="40" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<gamepad_icon name="controllericonLeft" depth="2" pos="20,-22" width="35" height="35" pivot="center" action="GUI Window Paging Up" />
+							</rect>
+
+							<rect width="198" height="50">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="rwgPreviewer" x="99" y="-22" text_key="xuiRwgPreviewer" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50" platform="!CONSOLE">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="poiEditor" x="99" y="-22" text_key="xuiPrefabEditor" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50" platform="!CONSOLE">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="worldEditor" x="99" y="-22" text_key="xuiWorldEditor" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="40" height="50">
+								<sprite name="bounds" depth="0" pos="0,3" width="40" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<gamepad_icon name="controllericonRight" depth="2" pos="20,-22" width="35" height="35" pivot="center" action="GUI Window Paging Down" />
+							</rect>
+						</table>
+
+						<label name="lblWindowName" depth="5" pos="99999,99999" style="smx_label_normal" font_size="40" pivot="center" justify="center" upper_case="true" overflow="ShrinkContent" /> <!--	// SMX Comment // Hidden, same as the Play Game top menu. -->
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Discord Status Window - SMX panel centred at the top of the screen, between the two side panels (520 wide, anchored to the top centre).
+						Status, login buttons (SimpleButton controller like vanilla), disconnect and the account details. Vanilla names and bindings are kept. -->
+
+			<remove xpath="/windows/window[@name='discord']" />
+
+			<append xpath="/windows">
+
+				<window name="discord" depth="100" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="DiscordWindow" cursor_area="true">
+
+					<rect name="smx_anchor_topcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="0,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="0,-200" width="520" height="400" pivot="center"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,235"
+								/>
+							<smx_outline depth="2" pos="-260,0" width="520" height="400" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+							<label	depth="4" pos="0,-35" width="480" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiMpTabDiscord" font_size="44" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="0,-72" width="400" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="layoutTable" depth="4">
+								<label depth="4" pos="-10,-102" width="200" height="26" pivot="right" style="smx_label_outline" text_key="smxDiscordStatus" font_size="22" justify="right" overflow="ShrinkContent" color="[smx_label_white_dim]" />
+								<label depth="4" pos="10,-102" width="240" height="26" pivot="left" style="smx_label_outline" text="{status}" font_size="22" justify="left" overflow="ShrinkContent" color="[smx_indicator_red]" />
+
+								<rect name="statusButtons">
+									<rect name="loginButtons" visible="{# status == 'Disconnected'}">
+										<smx_button_menu_simple	name="btnLoginAccount" depth="3" pos="-235,-130" width="230" height="45" pivot="left"
+																caption_key="smxDiscordAccount" tooltip_key="smxDiscordAccountTip" font_size="20"
+																visible="{supports_full_accounts}"
+															/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+										<smx_button_menu_simple	name="btnLoginProvisional" depth="3" pos="5,-130" width="230" height="45" pivot="left"
+																caption_key="smxDiscordProvisional" tooltip_key="smxDiscordProvisionalTip" font_size="20"
+																visible="{supports_provisional_accounts}"
+															/>
+									</rect>
+									<smx_button_menu_simple	name="btnDisconnect" depth="3" pos="-235,-130" width="470" height="45" pivot="left"
+															caption_key="xuiOptionsTwitchDisconnect" font_size="20"
+															visible="{# status == 'Ready'}"
+														/>
+								</rect>
+
+								<rect name="readyOnly" visible="{is_ready}">
+									<label depth="4" pos="-10,-210" width="230" height="24" pivot="right" style="smx_label_outline" text_key="smxDiscordDisplayName" font_size="20" justify="right" overflow="ShrinkContent" color="[smx_label_white_dim]" />
+									<label depth="4" pos="10,-210" width="240" height="24" pivot="left" style="smx_label_outline" text="{displayname}" font_size="20" justify="left" overflow="ShrinkContent" />
+									<label depth="4" pos="-10,-245" width="230" height="24" pivot="right" style="smx_label_outline" text_key="smxDiscordDisplayNameDiscord" font_size="20" justify="right" overflow="ShrinkContent" color="[smx_label_white_dim]" />
+									<label depth="4" pos="10,-245" width="240" height="24" pivot="left" style="smx_label_outline" text="{discorddisplayname}" font_size="20" justify="left" overflow="ShrinkContent" />
+									<label depth="4" pos="-10,-280" width="230" height="24" pivot="right" style="smx_label_outline" text_key="smxDiscordUsername" font_size="20" justify="right" overflow="ShrinkContent" color="[smx_label_white_dim]" />
+									<label depth="4" pos="10,-280" width="240" height="24" pivot="left" style="smx_label_outline" text="{discordusername}" font_size="20" justify="left" overflow="ShrinkContent" />
+									<label depth="4" pos="-10,-315" width="230" height="24" pivot="right" style="smx_label_outline" text_key="smxDiscordId" font_size="20" justify="right" overflow="ShrinkContent" color="[smx_label_white_dim]" />
+									<label depth="4" pos="10,-315" width="240" height="24" pivot="left" style="smx_label_outline" text="{userid}" font_size="20" justify="left" overflow="ShrinkContent" />
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+	<!--	// SMX // Gears support - Gears gives mainMenu its own controller and adds a Mods button (btnMods) to the vanilla button grid; the SMX main menu
+						replaces both. When Gears is loaded the controller is put back and Mods becomes a diamond in the top band, left of Editing Tools with a wider gap (60, like Options to Quit) to set the mod button apart from the game buttons (double gear icon).
+						The controller looks the button up in the mainMenu window, so it lives there (window depth raised above mainMenuTop so the band does not cover it). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears')">
+
+					<setattribute xpath="/windows/window[@name='mainMenu']" name="controller">Gears.UI.MainMenu, Gears</setattribute>
+					<setattribute xpath="/windows/window[@name='mainMenu']" name="depth">4</setattribute>
+
+					<append xpath="/windows/window[@name='mainMenu']">
+						<rect name="smx_menutop_gears" depth="5" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<!--	// SMX Comment // The smx_button_back diamond written out: Gears looks up "btnMods" and needs that element to be the button itself,
+												while the template gives its outer rect the same name (Gears found the rect and failed). Same sprites, sizes and colours. -->
+							<rect name="smxModsDiamond" depth="3" pos="-315,-27" width="44" height="44">
+								<sprite	name="border" depth="5" pos="0,-22" pivot="center"
+										sprite="smx_background_diamond" type="sliced" fillcenter="false"
+										color="[smx_background_full]"
+										foregroundlayer="true" rotation="45"
+									/>
+								<button	name="btnMods" depth="6" pos="0,-22" pivot="center" controller="Button"
+										tooltip_key="smxGearsButton"
+										sprite="smx_foreground_diamond" hoversprite="smx_foreground_diamond" selectedsprite="smx_foreground_diamond" hoverscale="1.1"
+										defaultcolor="[smx_indicator_orange]" hovercolor="[smx_button_hover]" selectedcolor="[smx_indicator_orange]" disabledcolor="[darkGrey]"
+										sound="[default_click]" sound_play_on_hover="[default_hover]"
+										foregroundlayer="true" rotation="45"
+									/>
+								<sprite	name="icon" depth="10" pos="0,-22" size="20,20" pivot="center"
+										sprite="smx_button_mods"
+										color="[smx_icon_white]"
+										foregroundlayer="true"
+									/>
+							</rect>
+						</rect>
+					</append>
+
+				</if>
+			</conditional>
+
+	<!--	// SMX // Menu Background - The film (vanilla menuBackground window) keeps its full size whatever the UI margin and UI size.
+						Placed before the film, so the film measures itself at the right size. -->
+
+			<insertBefore xpath="/windows/window[@name='menuBackground']/video[@name='videoTexture']">
+				<rect name="smxIgnoreUiScale" controller="SMXcore.XUi.IgnoreUiScale, SMXcore" />
+			</insertBefore>
+
+
+	<!--	// SMX // Menu Background - Gears setting zSMXmenu General.Background.BackgroundImage (Off by default): the animated menu background (the video in the
+						vanilla menuBackground window) is replaced by the SMX background image, filling the screen. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXmenu', 'global', 'General.Background.BackgroundImage') == 'True' or modsetting('zSMXmenu', 'global', 'General.Background.BackgroundImage') == 'true')">
+
+					<remove xpath="/windows/window[@name='menuBackground']/video[@name='videoTexture']" />
+					<remove xpath="/windows/window[@name='menuBackground']/texture[@name='bgTexture']" />
+
+					<append xpath="/windows/window[@name='menuBackground']">
+						<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5" pivot="center" keep_aspect_ratio="BasedOnHeight" aspect_ratio="1.7778"
+									texture="@modfolder(SMXcore):/Textures/smx_mainmenu_background.png"
+									color="[white]"
+								/>
+					</append>
+
+				</if>
+			</conditional>
+</SMXcore>

@@ -1,0 +1,13 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_progress.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Progress Window Group, the files are loaded into the mod using include from the main xui.xml file in XUi_InGame. -->
+
+		<!--	// SMX // SMXmenu - Progress Window Group -->
+
+				<set xpath="/xui/window_group[@name='progress']">
+					<window name="progress" />
+				</set>
+
+				<setattribute xpath="/xui/window_group[@name='progress']" name="actionSet">false</setattribute>
+
+</SMXcore>

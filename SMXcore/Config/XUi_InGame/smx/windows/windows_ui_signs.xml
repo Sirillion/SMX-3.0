@@ -1,0 +1,287 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_signs.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX sign windows: the sign text popups (the 2.6 sign edit without its zombie art, as the SMX keypad) and the 3.x
+						sign gallery (gallery in the left panel, the selected sign's info and the placed sign's preview in the right panel). Loaded with the SMX
+						inventory windows from the main windows.xml file in XUi_InGame (zSMXui Windows.Inventory.Inventory). The sign editor (windowSignEditor)
+						stays vanilla. The confirmation and sharing prompts keep the vanilla templates (their controllers build them). -->
+
+
+	<!--	// SMX // Sign Text (windowSignEditMultiline, windowSignEditSeparateLines) - Writing on a simple sign: SIGN with the back diamond at its right end,
+					the text (one field with new lines, or three lines) centred between the title line and Close (a 2.6 menu button, centred at the bottom).
+					Vanilla SignWindow (input1..3, the close button "clickable"); SMXcore.XUi.SignWindow closes it with the diamond too. -->
+
+			<remove xpath="/windows/window[@name='windowSignEditMultiline']" />
+			<remove xpath="/windows/window[@name='windowSignEditSeparateLines']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSignEditMultiline" depth="1000" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SignWindow, SMXcore" cursor_area="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,160" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<sprite	depth="1" pos="-260,-120" width="520" height="560" sprite="menu_empty" type="sliced" color="7,7,7,245" />
+					<smx_outline depth="2" pos="-260,-120" width="520" height="560" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+					<label	depth="4" pos="-240,-148" width="480" height="34" pivot="left" style="smx_label_outline" text_key="xuiSign" font_size="26" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" />
+					<sprite	depth="4" pos="-240,-172" width="480" height="3" sprite="smx_sepline_title" color="[smx_separator_full]" />
+
+					<!--	// SMX Comment // The back diamond at the right end of the title (closes as Close; SMXcore.XUi.SignWindow). -->
+					<smx_button_back name="btnBack" depth="6" pos="232,-127" width="40" height="40" pivot="center" tooltip_key="xuiClose" sprite="ui_game_symbol_add" size="18,18" rotation="45" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+					<rect name="content" depth="5">
+						<smx_textfield_outline	name="input1" depth="5" pos="-190,-324" width="380" height="105"
+												font_size="24" on_return="NewLine" character_limit="50" virtual_keyboard_prompt="vkPromptSignText" focus_on_open="true" clear_button="true" close_group_on_tab="true"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+					</rect>
+
+					<rect name="btnClose" depth="5" pos="0,-610">
+						<button	name="clickable" depth="1" width="230" height="65" pivot="center"
+								sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+								defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]"
+								sound="[default_click]" sound_play_on_hover="[default_hover]"
+							/>
+						<label depth="2" pos="0,-2" width="210" height="60" pivot="center" style="smx_label_outline" text_key="xuiClose" font_size="28" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+
+				</window>
+
+				<window name="windowSignEditSeparateLines" depth="1000" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SignWindow, SMXcore" cursor_area="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,160" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<sprite	depth="1" pos="-260,-120" width="520" height="560" sprite="menu_empty" type="sliced" color="7,7,7,245" />
+					<smx_outline depth="2" pos="-260,-120" width="520" height="560" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+					<label	depth="4" pos="-240,-148" width="480" height="34" pivot="left" style="smx_label_outline" text_key="xuiSign" font_size="26" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" />
+					<sprite	depth="4" pos="-240,-172" width="480" height="3" sprite="smx_sepline_title" color="[smx_separator_full]" />
+
+					<!--	// SMX Comment // The back diamond at the right end of the title (closes as Close; SMXcore.XUi.SignWindow). -->
+					<smx_button_back name="btnBack" depth="6" pos="232,-127" width="40" height="40" pivot="center" tooltip_key="xuiClose" sprite="ui_game_symbol_add" size="18,18" rotation="45" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+					<rect name="content" depth="5">
+						<smx_textfield_outline	name="input1" depth="5" pos="-190,-322" width="380" height="32" font_size="24" character_limit="16" virtual_keyboard_prompt="vkPromptSignText" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<smx_textfield_outline	name="input2" depth="5" pos="-190,-360" width="380" height="32" font_size="24" character_limit="16" virtual_keyboard_prompt="vkPromptSignText" />
+						<smx_textfield_outline	name="input3" depth="5" pos="-190,-398" width="380" height="32" font_size="24" character_limit="16" virtual_keyboard_prompt="vkPromptSignText" />
+					</rect>
+
+					<rect name="btnClose" depth="5" pos="0,-610">
+						<button	name="clickable" depth="1" width="230" height="65" pivot="center"
+								sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+								defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]"
+								sound="[default_click]" sound_play_on_hover="[default_hover]"
+							/>
+						<label depth="2" pos="0,-2" width="210" height="60" pivot="center" style="smx_label_outline" text_key="xuiClose" font_size="28" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Sign Gallery (windowSignGallery) - The left panel: the gallery title and the number of signs, the library filters (default, own, allies,
+					this prefab, all prefabs; in the vanilla library colours), Create New and the search, the signs in SMX cells five a row (25 a page, as
+					vanilla), the bottom line and the pager. Vanilla SignGalleryWindow (resultCount, filter*, btnNew as SimpleButton, searchInput, Paging,
+					SignStackGrid / SignStack, the confirmation prompt). -->
+
+			<remove xpath="/windows/window[@name='windowSignGallery']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSignGallery" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="SignGalleryWindow">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="lblSignGallery" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<label name="resultCount" depth="4" pos="-362,-48" width="200" height="22" pivot="right" style="smx_label_outline" text="" font_size="16" justify="right" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" />
+
+							<!--	// SMX Comment // The library filters, centred, in the vanilla library colours (lit while on). -->
+							<grid name="filters" depth="5" pos="-688,-80" rows="1" cols="5" cell_width="38" cell_height="36" repeat_content="false" arrangement="horizontal">
+								<button name="filterDefault" size="28,28" pivot="center" style="press, hover" sprite="ui_game_symbol_bundle" defaultcolor="[signGalleryDefaultDisabled]" selectedcolor="[signGalleryDefault]" hovercolor="[signGalleryDefault]" tooltip_key="ttFilterDefault" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+								<button name="filterOwn" size="28,28" pivot="center" style="press, hover" sprite="ui_game_symbol_player" defaultcolor="[signGalleryOwnDisabled]" selectedcolor="[signGalleryOwn]" hovercolor="[signGalleryOwn]" tooltip_key="ttFilterOwnSigns" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+								<button name="filterAllies" size="28,28" pivot="center" style="press, hover" sprite="ui_game_symbol_allies" defaultcolor="[signGalleryAlliesDisabled]" selectedcolor="[signGalleryAllies]" hovercolor="[signGalleryAllies]" tooltip_key="ttFilterAllySigns" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+								<button name="filterPrefab" size="28,28" pivot="center" style="press, hover" sprite="ui_game_symbol_map_house" defaultcolor="[signGalleryPrefabDisabled]" selectedcolor="[signGalleryPrefab]" hovercolor="[signGalleryPrefab]" tooltip_key="ttFilterPrefab" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+								<button name="filterAllPrefabs" size="28,28" pivot="center" style="press, hover" sprite="ui_game_symbol_map_town" defaultcolor="[signGalleryAllPrefabsDisabled]" selectedcolor="[signGalleryAllPrefabs]" hovercolor="[signGalleryAllPrefabs]" tooltip_key="ttFilterAllPrefabSigns" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+							</grid>
+
+							<!--	// SMX Comment // Create New (a small 2.6 button, as Favorites) and the search beside it. -->
+							<rect name="btnNew" depth="5" pos="-802,-125" controller="SimpleButton">
+								<button	name="clickable" depth="1" width="130" height="45" pivot="center"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+										sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<label name="btnLabel" depth="2" pos="0,-1" width="120" height="43" pivot="center" style="smx_label_outline" text_key="btnSignCreateNew" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+							</rect>
+							<smx_textfield_outline	name="searchInput" depth="5" pos="-722,-105" width="355" height="40"
+													font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+												/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<sprite name="searchIcon" depth="7" pos="-702,-125" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+
+							<!--	// SMX Comment // The signs: five SMX cells a row, five rows (a page). -->
+							<grid name="queue" depth="4" pos="-817,-232" rows="5" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="SignStackGrid">
+								<smx_sign_stack name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</grid>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The bottom line and the pager, anchored to the bottom left corner like the other SMX pagers. -->
+					<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<sprite	depth="1" pos="-597,-774" width="301" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<smx_pager name="pager" depth="4" pos="-654,-794" contents_parent="windowSignGallery" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						</rect>
+					</rect>
+
+					<confirmation_prompt pos="-200,-250" width="400" height="220" />
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Sign Info (windowSignInfo), Sign Instance (windowSignInstance) - The right panel: the selected sign's name, its picture with the library
+					and the last change beside it, Edit / Duplicate / Save PNG / Delete (small 2.6 buttons), the sharing level with Sharing Settings; under
+					it PREVIEW (the placed sign: drag to look around, the light toggle, the block name) with its rotation, show on imposter and blend mode.
+					Vanilla SignInfoWindow (signMaterial, btn* as SimpleButtons, SignSharingPrompt, the confirmation prompt) and SignInstanceWindow
+					(previewArea, previewMaterial, btnToggleLight, cbxRotation, toggleShowOnImposter, the blend mode combobox). -->
+
+			<remove xpath="/windows/window[@name='windowSignInfo']" />
+			<remove xpath="/windows/window[@name='windowSignInstance']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSignInfo" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="SignInfoWindow">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="611,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{signname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // The picture (a cell's dark box and outline) with the library and the last change beside it. -->
+							<sprite depth="3" pos="359,-60" width="200" height="200" sprite="menu_empty" type="sliced" color="0,0,0,190" />
+							<smx_outline depth="4" pos="359,-60" width="200" height="200" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<texture name="signMaterial" depth="5" pos="362,-63" width="194" height="194" material="Materials/SignUI" size="194,194" globalopacitymod="0" />
+
+							<sprite depth="4" pos="595,-90" size="26,26" pivot="center" sprite="ui_game_symbol_map_cursor" color="[lightGrey]" />
+							<label depth="4" pos="618,-90" width="245" height="28" pivot="left" style="smx_label_outline" text="{libraryname}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" />
+							<sprite depth="4" pos="595,-130" size="26,26" pivot="center" sprite="ui_game_symbol_save_indicator" color="[lightGrey]" />
+							<label depth="4" pos="618,-130" width="245" height="28" pivot="left" style="smx_label_outline" text="{lastmodified}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" />
+
+							<!--	// SMX Comment // The sharing level and Sharing Settings (shared signs only), level with the bottom of the picture. -->
+							<rect name="sharingRow" depth="4" visible="{showsharing}">
+								<label depth="1" pos="595,-200" width="268" height="24" pivot="left" style="smx_label_outline" text="{sharinglevel}" font_size="18" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" tooltip_key="ttSignSharing" />
+								<rect name="btnSharing" depth="2" pos="729,-237" controller="SimpleButton">
+									<button	name="clickable" depth="1" width="268" height="40" pivot="center"
+											sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+											defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+											tooltip_key="ttSignSharing" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<label name="btnLabel" depth="2" pos="0,-1" width="258" height="38" pivot="center" style="smx_label_outline" text_key="btnSignSharingSettings" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+								</rect>
+							</rect>
+
+							<!--	// SMX Comment // Edit, Duplicate, Save PNG and Delete in a row under the picture (small 2.6 buttons, 120 x 42 in 125). -->
+							<sprite	depth="4" pos="611,-287" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<smx_sign_button button="btnEdit" x="424" caption_key="btnSignEdit" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							<smx_sign_button button="btnDuplicate" x="549" caption_key="btnSignDuplicate" />
+							<smx_sign_button button="btnExport" x="674" caption_key="btnSignSavePNG" />
+							<smx_sign_button button="btnDelete" x="799" caption_key="btnSignDelete" />
+
+						</rect>
+					</rect>
+
+					<confirmation_prompt pos="-200,-250" width="400" height="220" />
+
+					<panel name="sharingPrompt" pos="-230,-200" width="460" height="320" depth="50" on_hover="true" controller="SignSharingPrompt">
+						<fullscreencollider_new color="0,0,0,240" />
+						<boxshadow_new color="0,0,0,255" />
+
+						<rect name="header" pos="0,0" height="43" depth="2">
+							<headerbg />
+							<label style="header.name" name="headerText" pos="6,-6" width="460" text_key="lblSignSharing" globalopacitymod="0" />
+						</rect>
+
+						<rect name="body" pos="0,-50" height="270" depth="2">
+							<sprite depth="10" name="border" sprite="menu_empty2px" color="[black]" type="sliced" fillcenter="false" globalopacitymod="0" />
+							<sprite depth="0" name="backgroundMain" sprite="menu_empty3px" color="[mediumGrey]" type="sliced" fillcenter="true" globalopacitymod="0" />
+
+							<combobox name="cbxSharing" depth="3" height="38" pos="10,-8" width="440" type="ComboBoxEnum`1[SignData+SignSharing]" localization_prefix="lblSignSharing" value_wrap="false" />
+							<label name="descriptionText" pos="10,-60" width="440" height="142" pivot="topleft" justify="left" depth="2" text="{sharingdescription}" globalopacitymod="0" />
+
+							<rect name="buttons" pos="0,-212" height="48" depth="2">
+								<labeledbutton name="btnPromptCancel" depth="3" pos="10,0" width="180" height="48" font_size="32" caption_key="xuiCancel" upper_case="true" globalopacitymod="0" />
+								<labeledbutton name="btnPromptSave" depth="3" pos="270,0" width="180" height="48" font_size="32" caption_key="xuiSave" upper_case="true" globalopacitymod="0" />
+							</rect>
+						</rect>
+					</panel>
+				</window>
+
+				<window name="windowSignInstance" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="SignInstanceWindow">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<label depth="4" pos="364,-375" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiPreview" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="611,-387" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+
+							<!--	// SMX Comment // The placed sign (16:9 as the camera preview): drag to look around, the light toggle top right, the block name on the strip. -->
+							<rect name="previewArea" depth="5" pos="359,-397" width="505" height="284" style="drag, scroll">
+								<sprite depth="1" width="505" height="284" sprite="smx_chat_background" color="7,7,7,500" />
+								<texture name="previewMaterial" depth="2" width="505" height="284" globalopacitymod="0" />
+								<smx_outline depth="3" width="505" height="284" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite depth="4" pos="252,-266" width="505" height="36" pivot="center" sprite="smx_chat_background" color="7,7,7,325" />
+								<label depth="5" pos="252,-266" width="485" height="30" pivot="center" style="smx_label_outline" text="{blockname}" font_size="18" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+								<button name="btnToggleLight" depth="6" pos="480,-24" size="28,28" pivot="center" style="smx_icon_colors, press, hover" sprite="ui_game_symbol_lightbulb" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+							</rect>
+
+							<!--	// SMX Comment // The sign's settings under the preview (the vanilla option controls). -->
+							<rect depth="5" pos="364,-700">
+								<label depth="1" pos="0,-14" width="180" height="28" pivot="left" style="smx_label_outline" text_key="lblSignRotation" font_size="20" justify="left" upper_case="true" color="[white]" />
+								<combobox name="cbxRotation" depth="3" height="28" pos="215,0" width="280" type="ComboBoxInt" value_min="0" value_max="359" value_wrap="true" value_increment="90" />
+							</rect>
+							<rect name="imposterToggle" depth="5" pos="364,-740" visible="{allowedonimposter}">
+								<label depth="1" pos="0,-14" width="180" height="28" pivot="left" style="smx_label_outline" text_key="lblShowOnImposter" font_size="20" justify="left" upper_case="true" color="[white]" />
+								<checkbox name="toggleShowOnImposter" depth="3" height="28" pos="215,0" />
+							</rect>
+							<rect name="blendmode" depth="5" pos="364,-780" visible="{showblendmode}">
+								<label depth="1" pos="0,-14" width="180" height="28" pivot="left" style="smx_label_outline" text_key="lblSignBlendMode" font_size="20" justify="left" upper_case="true" color="[white]" />
+								<combobox name="cbxBlendMode" depth="3" height="28" pos="215,0" width="280" type="ComboBoxEnum`1[SignCanvas+SignBlendMode]" localization_prefix="lblSignBlendMode" value_wrap="false" />
+							</rect>
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

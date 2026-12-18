@@ -1,0 +1,284 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_sandbox.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Sandbox Options Windows design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // Opened from New/Continue Game. Opaque news background (it covers the game windows) and the SMX top band with title.
+						Depth 40 so it always draws above New/Continue Game (10) and the Server Browser (12). Save As Preset uses depth 60 to draw above it.
+						Presets on the left (wide 2.6 options panel), sandbox settings on the right (one column, 60 rows per tab, the same 60 slots as the vanilla 30x2 grid).
+						Same window size and coordinates as the other SMX menu windows. Every group is anchored to its screen edge, see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+
+
+	<!--	// SMX // Sandbox Options -->
+
+			<remove xpath="/windows/window[@name='sandboxOptions']" />
+
+			<append xpath="/windows">
+
+				<window name="sandboxOptions" depth="40" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SandboxOptions" cursor_area="true" lock_navigation="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="[smx_visibility_full]"
+							/>
+
+					<smx_menutop_title text_key="xuiSandboxOptions" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<smx_panel_bottomlines left_x="-597" right_x="597" /> <!--	// SMX Comment // Same axis as Paste Code / Defaults (±597), so Save sits the same distance from both. -->
+
+					<!--	// SMX // Sandbox Options - Left Panel, Presets -->
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+								/>
+
+							<label	name="smxPresetTitle" depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="goSandboxPreset" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="presetSelector" depth="4" controller="SandboxPresetSelector">
+								<texture name="icon" depth="3" pos="-685,-90" width="180" height="180" texture="{% icon }" keepsourceaspectratio="true" />
+
+								<rect name="difficulty" pos="-685,-278" width="180" height="32" visible="{% !userpreset and !custompreset and difficulty &gt; 0 }">
+									<sprite	depth="3" pos="88,-16" width="32" height="32" pivot="right"
+											sprite="ui_game_symbol_skull"
+											color="[smx_indicator_red]"
+										/>
+									<label	depth="3" pos="92,-17" width="80" height="30" pivot="left"
+											style="smx_label_outline"
+											text="{% 'x' + difficulty }" font_size="30"
+											color="[smx_indicator_red]"
+										/>
+								</rect>
+
+								<rect name="combos">
+									<smx_combobox_outline	name="cbxPresetGroup" pos="-795,-320" width="400" height="32" type="ComboBoxList`1[SandboxPresetGroupData]"
+															localization_prefix="sandboxPresetGroup" font_size="24" value_wrap="false"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<smx_combobox_outline	name="cbxPreset" pos="-795,-365" width="400" height="32" type="ComboBoxList`1[SandboxPresetInfo]"
+															font_size="24" value_wrap="false"
+														/>
+								</rect>
+
+								<label	name="presetDescription" depth="4" pos="-761,-425" width="328" height="55" pivot="topleft"
+										style="smx_label_outline"
+										text="{% description }" font_size="20" justify="left"
+										color="[smx_label_white_dim]"
+									/>
+							</rect>
+
+							<!--	// SMX Comment // Create, Duplicate and Delete in one row, same size as the tab buttons (130x45 on a 140 grid), centred on the panel (-595). -->
+							<smx_button_panel	name="btnCreatePreset" depth="3" pos="-800,-505" width="130" height="45"
+												caption_key="smxSandboxCreate" font_size="18"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_button_panel	name="btnCopy" depth="3" pos="-660,-505" width="130" height="45"
+												caption_key="smxSandboxDuplicate" font_size="18"
+												enabled="{% !is_custom }"
+											/>
+							<smx_button_panel	name="btnDelete" depth="3" pos="-520,-505" width="130" height="45"
+												caption_key="smxSandboxDelete" font_size="18"
+												enabled="{% is_userpreset }"
+											/>
+							<!--	// SMX Comment // Seed heading and the sandbox code row, centred on the panel axis (-595). -->
+							<label	name="smxSeedTitle" depth="4" pos="-595,-590" width="400" height="40" pivot="center"
+									style="smx_label_outline"
+									text_key="smxSandboxSeed" font_size="34" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="-595,-622" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="copyCode" depth="4">
+								<smx_icon_button name="btnCopyCode" depth="3" pos="-795,-666" size="40" icon_size="20" sprite="smx_icon_copy" tooltip_key="xuiCopyCode" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<sprite	depth="1" pos="-745,-668" width="350" height="36"
+										type="sliced"
+										color="[black]"
+									/>
+								<label	name="currentCode" depth="2" pos="-738,-686" width="336" height="32" pivot="left"
+										style="smx_label_normal"
+										text="{sandboxcode}" font_size="20" justify="left"
+										overflow="clampcontent" overflow_ellipsis="true"
+									/>
+								<smx_outline pos="-745,-668" width="350" height="36" />
+							</rect>
+
+
+						</rect>
+					</rect>
+
+					<!--	// SMX // Sandbox Options - Right Panel, Settings. 10 tab buttons in two rows, one scrolling column of options per tab, scrollbar on the right. -->
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+								/>
+
+							<rect name="settings" depth="4">
+								<rect name="tabs" controller="TabSelector" select_tab_contents_on_open="false">
+
+									<rect name="tabsHeader" depth="30">
+										<gamepad_icon name="controllericon" depth="2" pos="300,-68" width="40" height="40" pivot="center" action="GUI Window Paging Up" />
+
+										<!--	// SMX Comment // Two rows of four (130x45 on a 140x50 grid, centred on the panel axis 599). 10 tab slots like vanilla, the unused ones are hidden by the TabSelector. -->
+										<grid name="tabButtons" depth="2" pos="324,-20" cols="4" rows="3" cell_width="140" cell_height="50" arrangement="horizontal">
+												<rect name="1" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="2" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="3" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="4" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="5" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="6" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="7" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="8" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="9" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+												<rect name="10" width="130" height="45" controller="TabSelectorButton">
+													<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+												</rect>
+										</grid>
+
+										<gamepad_icon name="controllericon" depth="2" pos="898,-68" width="40" height="40" pivot="center" action="GUI Window Paging Down" />
+									</rect>
+
+									<rect name="tabsContents" depth="2" repeat_content="true" repeat_count="10">
+										<rect controller="TabSelectorTab">
+											<rect name="scrollArea" on_scroll="true" gamepad_selectable="false" snap="false">
+												<sprite name="arrowUp" depth="6" pos="905,-150" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+												<sprite name="arrowDown" depth="6" pos="905,-715" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+												<smx_scrollbar	pos="899,-170" barheight="525"
+																thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+																background_color="[smxmenu_scrollbar_background]"
+															/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+												<scrollview pos="305,-150" width="585" height="545" clippingsoftness="0,10">
+													<grid pos="10,-10" rows="60" cols="1" cell_width="560" cell_height="45" repeat_content="true" arrangement="horizontal">
+														<smx_sandbox_option /> <!-- XUi_Menu/smx/templates/menu_sandbox.xml -->
+													</grid>
+												</scrollview>
+											</rect>
+										</rect>
+									</rect>
+
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX // Sandbox Options - Buttons. Defaults on the right panel separator, Save centred. -->
+
+					<smx_menutop_back /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="0,916">
+							<smx_button_panel	name="btnSave" depth="3" pos="-150,-790" width="300" height="85"
+												caption_key="xuiSave" font_size="40"
+												enabled="{% (is_userpreset and has_changes) or is_custom }"
+											/>
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // Paste Code mirrors Defaults (-712 / 482, centres at ±597) on the panel separators. -->
+					<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<smx_button_panel	name="btnPasteCode" depth="3" pos="-712,-800" width="230" height="65"
+												caption_key="xuiPasteCode" font_size="28"
+											/>
+						</rect>
+					</rect>
+
+					<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="-918,916">
+							<smx_button_panel	name="btnDefaults" depth="3" pos="482,-800" width="230" height="65"
+												caption_key="xuiDefaults" font_size="28"
+												enabled="{% is_userpreset or is_custom }"
+											/>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Sandbox Options - Save As Preset, same style as the SMXcore messagebox (the delete windows). -->
+
+			<remove xpath="/windows/window[@name='sandboxSaveAsPreset']" />
+
+			<append xpath="/windows">
+
+				<window name="sandboxSaveAsPreset" depth="60" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SandboxSettingsSaveAsPreset" cursor_area="true" lock_navigation="true">
+
+					<smx_messagebox_frame text_key="xuiSandboxSaveAsPreset" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<!--	// SMX Comment // The input boxes are centred on the window (like the title and the button), the labels sit to their left. -->
+					<rect name="content" depth="10">
+						<label		depth="4" pos="-265,-540" width="300" height="30" pivot="right"
+									style="smx_label_outline"
+									text_key="xuiSandboxPresetName" font_size="24" justify="right"
+								/>
+						<textfield	name="presetName" depth="5" pos="-250,-520" width="500" height="40"
+									font_size="28" character_limit="30" select_on_tab="description" vk_propagates_events="false"
+									active_text_color="{% name_valid ? color(255,255,255,255) : color(175,30,25,255) }"
+									tooltip_key="{% !name_valid ? 'xuiSandboxEnterPresetName' : '' }"
+									backgroundcolor="[black]" bordercolor="[transparent]"
+								/>
+						<smx_outline depth="6" pos="-250,-520" width="500" height="40" />
+
+						<label		depth="4" pos="-265,-595" width="300" height="30" pivot="right"
+									style="smx_label_outline"
+									text_key="lblDescription" font_size="24" justify="right"
+								/>
+						<textfield	name="description" depth="5" pos="-250,-575" width="500" height="100"
+									font_size="24" character_limit="200" select_on_tab="presetName" vk_propagates_events="false"
+									backgroundcolor="[black]" bordercolor="[transparent]"
+								/>
+						<smx_outline depth="6" pos="-250,-575" width="500" height="100" />
+
+						<!--	// SMX Comment // Cancel is the top right Back diamond like in every other window, Save centred on the messagebox button row. -->
+						<rect name="buttons" depth="6">
+							<smx_menutop_back_button name="btnCancel" tooltip_key="xuiCancel" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+							<smx_button_glyph	name="btnConfirm" depth="4" pos="-115,-720" width="230" height="65"
+												caption_key="xuiSave" font_size="32" upper_case="true" glyph_size="25"
+												disabled_tooltip_key="xuiSandboxEnterPresetName" gamepad_selectable="false" snap="false" action="GUI Apply"
+												enabled="{% name_valid }"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

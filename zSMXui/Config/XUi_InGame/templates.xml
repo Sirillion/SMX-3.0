@@ -1,0 +1,15 @@
+<zSMXui file="XUi_InGame/templates.xml">
+
+<!--	// SMX // SMXui - Templates of the compatibility windows in XUi_InGame/windows.xml of this mod. -->
+
+
+<!--	// SMX // Trader Quest Map (WMMTraderQuestMap) - The quest row, the tier cell and the map tier toggle in SMX style (2.6 smx_quest_waypoint_entry).
+				The mod's entries recolour "background" themselves (dark, lighter on hover, the row highlight when selected), as in 2.6. -->
+
+	<conditional>
+		<if cond="mod_loaded('WMMTraderQuestMap') and (not mod_loaded('Gears') or modsetting('zSMXui', 'global', 'Windows.Character.Quests') != 'Vanilla')">
+			<include filename="smx/compatibility/WMMTraderQuestMap/templates.xml" />
+		</if>
+	</conditional>
+
+</zSMXui>

@@ -1,0 +1,169 @@
+<zSMXui file="XUi_InGame/smx/compatibility/WMMTraderQuestMap/windows.xml">
+
+<!--	// SMX // Compatibility - Trader Quest Map (WMMTraderQuestMap by w00kie n00kie, not part of SMX). Loaded only while the mod is installed, from the main windows.xml in XUi_InGame of this mod. -->
+
+
+			<remove xpath="/windows/window[@name='mapTraderQuests']" />
+			<remove xpath="/windows/window[@name='mapAreaTrader']" />
+
+			<append xpath="/windows">
+
+				<!--	// SMX Comment // The quest (left panel) and the quest list (middle column, under the map). XUiC_WMMMapTraderQuests. -->
+				<window name="mapTraderQuests" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="XUiC_WMMMapTraderQuests, WMMTraderQuestMap" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="questPanel" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,5" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="Trader Quest Map" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<label depth="4" pos="-612,-50" width="500" height="20" pivot="center" style="smx_label_outline" text="Mod by: w00kie n00kie" font_size="16" spacing_x="2" justify="center" color="[mediumGrey]" />
+
+							<!--	// SMX Comment // The quest name (left) and the tier points (right) over the line, as the offer's DIALOG row. -->
+							<label name="questname" depth="4" pos="-862,-85" width="330" height="22" pivot="left" style="smx_label_outline" text="" font_size="18" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+							<label name="tieradd" depth="4" pos="-368,-85" width="160" height="20" pivot="right" style="smx_label_outline" text="" font_size="16" spacing_x="2" justify="right" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-615,-97" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+
+							<!--	// SMX Comment // The POI preview (2.6 previewFrame, outlined), shown by the mod when the POI has one. -->
+							<panel name="previewFrame" depth="6" pos="-867,-107" width="505" height="284" disableautobackground="true" snap="false">
+								<sprite depth="1" width="505" height="284" sprite="smx_chat_background" color="7,7,7,500" />
+								<texture name="prefabPreview" depth="2" width="505" height="284" material="Materials/Transparent Colored" globalopacity="false" />
+								<smx_outline depth="3" width="505" height="284" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							</panel>
+
+							<!--	// SMX Comment // The offer in the dark box (as the quest offer). -->
+							<sprite depth="6" pos="-615,-545" width="505" height="270" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<label name="descriptionText" depth="7" pos="-852,-420" width="475" height="250" pivot="topleft" style="smx_label_outline" text="" font_size="20" spacing_x="2" spacing_y="2" justify="left" overflow="ShrinkContent" color="[white]" />
+
+							<rect name="btnAccept" depth="5" pos="-732,-712" width="230" height="65">
+								<button	name="clickable" depth="1" pos="115,-33" width="230" height="65" pivot="center"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+										defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]"
+										sound="[default_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<label depth="2" pos="115,-33" width="220" height="60" pivot="center" style="smx_label_outline" text_key="xuiAccept" font_size="28" spacing_x="2" justify="center" upper_case="true" />
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The quest list under the map: the tiers in a row, five quests a page, the pager only with more (shown by the mod). -->
+					<rect name="smx_anchor_topcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="listPanel" pos="-300,-148">
+
+							<sprite depth="2" pos="300,-690" width="600" height="320" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+
+							<rect name="tiers" depth="4">
+								<grid name="tierList" pos="15,-536" rows="1" cols="10" cell_width="57" cell_height="30" repeat_content="true" arrangement="horizontal" controller="XUiC_WMMMapTierList, WMMTraderQuestMap">
+									<smx_wmm_tier_entry name="0" /> <!-- zSMXui XUi_InGame/templates.xml -->
+								</grid>
+							</rect>
+
+							<rect name="questList" depth="4">
+								<grid name="traderQuestList" pos="15,-575" rows="5" cols="1" cell_width="570" cell_height="44" repeat_content="true" arrangement="vertical" controller="XUiC_WMMMapTraderQuestList, WMMTraderQuestMap">
+									<smx_wmm_quest_entry name="0" /> <!-- zSMXui XUi_InGame/templates.xml -->
+								</grid>
+								<rect name="searchControls" depth="4" pos="15,-805" width="570" height="32">
+									<label name="pagerLabel" depth="2" pos="0,-16" width="200" height="20" pivot="left" style="smx_label_outline" text_key="xuiPage" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+									<rect name="pagerPanel" depth="2" pos="430,0" width="140" height="32">
+										<smx_pager name="pager" pos="0,0" width="100" height="32" font_size="18" show_max_page="true" visible="true" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									</rect>
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+
+				<!--	// SMX Comment // The map (middle column, top): the map with the tier toggles on it, the map tools beside it (as the SMX map), the static
+									map overlay on the map while it is switched on. XUiC_WMMMapArea (vanilla MapArea plus the tiers). -->
+				<window name="mapAreaTrader" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="XUiC_WMMMapArea, WMMTraderQuestMap" cursor_area="true" enableDragAndDrop="true">
+
+					<rect name="smx_anchor_topcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="mapPanel" pos="-300,-148">
+
+							<sprite depth="1" pos="300,-255" width="600" height="510" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+
+							<panel name="mapView" depth="2" pos="15,-15" width="480" height="480" disableautobackground="true" on_drag="true" style="press, scroll, hover" sound="[craft_click]" snap="false">
+								<sprite name="backgroundMain" depth="1" sprite="menu_empty" color="[black]" type="sliced" fillcenter="true" globalopacity="false" />
+								<texture name="mapViewTexture" depth="2" width="480" height="480" material="Materials/MaskableMainmap" />
+								<sprite name="crosshair" depth="3" pos="240,-240" size="64,64" pivot="center" sprite="ui_game_symbol_map_cursor" color="255,255,255,160" globalopacity="false" foregroundlayer="true" />
+								<panel name="clippingPanel" depth="4" width="480" height="480" disableautobackground="true" createuipanel="true" clipping="SoftClip" clippingsoftness="4,4" clippingsize="480,480" clippingcenter="240,-240" />
+
+								<!--	// SMX Comment // The tier toggles along the top of the map (2.6: SMX buttons, red while the tier shows on the map). -->
+								<smx_wmm_tier_toggle tier="1" x="7" />
+								<smx_wmm_tier_toggle tier="2" x="54" />
+								<smx_wmm_tier_toggle tier="3" x="101" />
+								<smx_wmm_tier_toggle tier="4" x="148" />
+								<smx_wmm_tier_toggle tier="5" x="195" />
+								<smx_wmm_tier_toggle tier="6" x="242" />
+								<smx_wmm_tier_toggle tier="7" x="289" />
+								<smx_wmm_tier_toggle tier="8" x="336" />
+								<smx_wmm_tier_toggle tier="9" x="383" />
+								<smx_wmm_tier_toggle tier="10" x="430" />
+
+								<!--	// SMX Comment // Shown by MapArea while the static map is switched on. -->
+								<smx_combobox_outline	name="cbxStaticMapType" depth="6" pos="90,-440" width="300" height="32"
+														type="ComboBoxEnum`1[XUiC_MapArea+EStaticMapOverlay]" value_wrap="true" localization_prefix="xuiStaticMapType" font_size="20"
+														visible="false"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							</panel>
+
+							<!--	// SMX Comment // The map tools beside the map (as the SMX map toolbar): cursor, centre on player / bedroll, remove the quick waypoint
+												(hidden by the mod), the static map switch. -->
+							<rect name="toolbar" depth="3">
+								<sprite	name="cursorIconBackground" depth="2" pos="547,-40" width="80" height="36" pivot="center" sprite="smx_background_button" type="sliced" color="[smx_button_default]" tooltip_key="lblCursorPosition" />
+								<sprite name="cursorIcon" depth="3" pos="547,-40" size="26,26" pivot="center" sprite="ui_game_symbol_map_cursor" color="[white]" />
+								<label name="cursorPos" depth="3" pos="547,-70" width="90" height="20" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" overflow="ShrinkContent" max_line_count="1" />
+
+								<button	name="playerIcon" depth="2" pos="547,-115" width="80" height="36" pivot="center"
+										style="press, hover"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+										defaultcolor="[smx_button_default]" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+										tooltip_key="lblCenterOnPlayer" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<sprite depth="3" pos="547,-115" size="26,26" pivot="center" sprite="ui_game_symbol_map_player_arrow" color="[white]" />
+								<label name="playerPos" depth="3" pos="547,-145" width="90" height="20" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" overflow="ShrinkContent" max_line_count="1" />
+
+								<button	name="bedrollIcon" depth="2" pos="547,-190" width="80" height="36" pivot="center"
+										style="press, hover"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+										defaultcolor="[smx_button_default]" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+										tooltip_key="lblCenterOnSleepingBag" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<sprite depth="3" pos="547,-190" size="26,26" pivot="center" sprite="ui_game_symbol_map_bed" color="[white]" />
+								<label name="bedrollPos" depth="3" pos="547,-220" width="90" height="20" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" overflow="ShrinkContent" max_line_count="1" />
+
+								<button	name="waypointIcon" depth="2" pos="547,-265" width="80" height="36" pivot="center"
+										style="press, hover"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+										defaultcolor="[smx_button_default]" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+										tooltip_key="lblRemoveQuickWaypoint" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<label name="waypointDistance" depth="3" pos="547,-295" width="90" height="20" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" overflow="ShrinkContent" max_line_count="1" />
+
+								<button	name="switchStaticMap" depth="3" pos="547,-460" size="30,30" pivot="center"
+										style="press, hover, smx_icon_colors"
+										sprite="smx_icon_switch_off" selectedsprite="smx_icon_switch_on"
+										tooltip_key="lblSwitchStaticMap" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									/>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</zSMXui>

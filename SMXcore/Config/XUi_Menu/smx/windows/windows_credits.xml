@@ -1,0 +1,72 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_credits.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Credits Window design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+	<!--	// SMX // Credits Window -->
+
+			<remove xpath="/windows/window[@name='credits']" />
+
+			<append xpath="/windows">
+
+				<window name="credits" depth="12000" pos="0,400" width="1000" height="800" anchor="Center" controller="Credits" cursor_area="true">
+
+					<smx_fullscreencollider_12K depth="-2" color="0,0,0,250" />
+
+					<smx_topmenu_nopaging depth="1" text_key="smxCoreFTPCreditsTitle" artwork="true" title="true" button="true" />
+
+					<panel depth="2" pos="-5000,0" width="10000" clipping="softclip" clippingsoftness="0,40">
+
+						<rect name="categoryTemplates" width="1000">
+
+							<rect name="headerTemplate" height="90">
+								<label	name="caption" depth="2" pos="0,${-Round(parentinnerheight/2,0)-1}" pivot="left"
+										text="test" font_size="40" justify="center"
+									/>
+								<sprite	depth="1" pos="-4500,${-Round(parentinnerheight/2,0)}" width="10000" pivot="left"
+										type="sliced" sprite="ui3_borders"
+										color="228,18,21,200"
+									/>
+							</rect>
+
+						</rect>
+
+						<rect name="creditTemplates" width="1000">
+
+							<rect name="rowTemplate" height="46">
+								<label	name="name" depth="1" pos="0,${-Round(parentinnerheight/2,0)-1}" pivot="left"
+										text="test1" font_size="32" justify="left"
+									/>
+								<label	name="centertext" depth="1" pos="0,${-Round(parentinnerheight/2,0)-1}" pivot="left"
+										text="test2" font_size="32" justify="center"
+									/>
+								<label	name="contribution" depth="1" pos="0,${-Round(parentinnerheight/2,0)-1}" pivot="left"
+										text="test3" font_size="32" justify="right"
+									/>
+								<sprite	name="line" depth="1" pos="0,${-parentinnerheight}" height="1"
+										color="255,255,255,255"
+									/>
+							</rect>
+
+						</rect>
+					
+						<table	name="creditsGrid" pos="5000,${-parentinnerheight}" pivot="top"
+								rows="0" cell_width="590" cell_height="46" cell_alignment="top"
+								repeat_content="false" arrangement="vertical">
+						</table>
+
+					</panel>
+
+					<rect name="smx_menutop_buttons" depth="2" pos="921,90"> <!--	// SMX Comment // This button is here solely as a hack, it is not visible and only prevents a missing button check from failing. -->
+						<smx_button_back	name="btnBack" depth="3" pos="-101,6" width="55" height="55" pivot="center"
+											tooltip_key="xuiBack"
+											sprite="ui_game_symbol_add" size="24,24" rotation="45"
+											action="GUI Cancel"
+											visible="false"
+										/>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

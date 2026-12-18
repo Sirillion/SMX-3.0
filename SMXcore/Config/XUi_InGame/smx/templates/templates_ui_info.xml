@@ -1,0 +1,251 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_info.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Info panels (item, empty, crafting and status effect info; SMX 2.6 designs), the files
+						are loaded into the mod using include from the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.InfoPanels.InfoPanels SMX2x).
+						Windows: XUi_InGame/smx/windows/windows_ui_info.xml. C#: Source/XUi/Info/InfoControllers.cs. -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Info Panel Frame - The 2.6 info panel frame (300 x 800): the dark panel, the header tinted in the quality colour, the name and the line under
+						it, the 2.6 lines under the header and over the tabs (lines="true"). title / subtitle / subtitle_right: text, may be bindings (or
+						title_key / subtitle_key: localization keys); color: the header tint; subtitle_color: the subtitle. The title label is windowName
+						(vanilla info windows look it up). subtitle_x / subtitle_width, subtitle_right_x / subtitle_right_width: the subtitle labels (centre and
+						width; the tooltips keep them clear of the lock diamond in the middle). -->
+
+				<smx_info_panel_frame title="" title_key="" subtitle="" subtitle_key="" subtitle_right="" color="[white]" subtitle_color="[lightGrey]" lines="true" height="800" header_height="100" title_y="-25" title_size="26" subtitle_y="-50" line_top="-75" line_tabs="-425" subtitle_x="145" subtitle_width="260" subtitle_right_x="145" subtitle_right_width="260" side="0" line_width="260">
+					<rect name="smxInfoFrame" depth="1">
+						<sprite depth="1" pos="${0-side},0" width="${300+2*side}" height="${height}" sprite="smx_background_menu" type="sliced" flip="horizontally" color="7,7,7,235" globalopacitymod="0" />
+						<sprite depth="3" pos="${0-side},1" width="${300+2*side}" height="${header_height}" sprite="smx_info_header" color="${color}" flip="horizontally" globalopacitymod="0" />
+
+						<label	name="windowName" depth="4" pos="145,${title_y}" width="260" height="28" pivot="center"
+								style="smx_label_outline"
+								text="${title}" text_key="${title_key}" font_size="${title_size}" justify="left" spacing_x="3"
+								overflow="ShrinkContent" max_line_count="1"
+								color="[smx_label_white_full]"
+							/>
+						<label	depth="4" pos="${subtitle_x},${subtitle_y}" width="${subtitle_width}" height="28" pivot="center"
+								style="smx_label_outline"
+								text="${subtitle}" text_key="${subtitle_key}" font_size="16" justify="left" spacing_x="3" upper_case="true"
+								overflow="ShrinkContent" max_line_count="1"
+								color="${subtitle_color}"
+							/>
+						<label	depth="4" pos="${subtitle_right_x},${subtitle_y}" width="${subtitle_right_width}" height="28" pivot="center"
+								style="smx_label_outline"
+								text="${subtitle_right}" font_size="16" justify="right" spacing_x="3" upper_case="true"
+								overflow="ShrinkContent" max_line_count="1"
+								color="${subtitle_color}"
+							/>
+
+						<rect visible="${lines}">
+							<sprite depth="4" pos="150,${line_top}" width="${line_width}" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<sprite depth="4" pos="150,${line_tabs}" width="260" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+						</rect>
+					</rect>
+				</smx_info_panel_frame>
+
+
+	<!--	// SMX // Info Tooltip Lock - The lock state of an info panel as a tooltip (SMXcore.XUi.InfoTooltip, {smx_tooltiplocked}): the padlock in a small
+						diamond centred on the line under the header (the weapon row diamond's size), open while the panel follows the mouse, closed while it is locked (Alt held,
+						controller: L3), and then a solid backing under the see-through panel. height: the panel height; line_y: the header line. -->
+
+				<smx_info_tooltip_lock height="590" line_y="-60" side="0">
+					<rect>
+						<sprite depth="0" pos="${0-side},0" width="${300+2*side}" height="${height}" sprite="ui_game_header_fill" type="sliced" color="0,0,0,255" globalopacitymod="0" visible="{smx_tooltiplocked}" />
+						<!--	// SMX Comment // The weapon row diamond (smx_skills_weapon_icon): solid, so the line does not show through; the frame art is weak in
+										one corner, so a second one, turned, closes it. -->
+						<sprite depth="31" pos="150,${line_y}" size="38,38" pivot="center" sprite="smx_background_diamond" color="7,7,7,255" rotation="45" globalopacitymod="0" />
+						<sprite depth="32" pos="150,${line_y}" size="33,33" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="-45" />
+						<sprite depth="32" pos="150,${line_y}" size="33,33" pivot="center" sprite="smx_slot_frame_narrow" color="[lightGrey]" rotation="135" />
+						<sprite depth="33" pos="150,${line_y}" size="20,20" pivot="center" sprite="ui_game_symbol_lock" color="[white]" foregroundlayer="true" visible="{smx_tooltiplocked}" />
+						<sprite depth="33" pos="150,${line_y}" size="20,20" pivot="center" sprite="ui_game_symbol_unlock" color="[iconColor]" foregroundlayer="true" visible="{# !smx_tooltiplocked }" />
+					</rect>
+				</smx_info_tooltip_lock>
+
+
+	<!--	// SMX // Info Box - A dark box of the info panels (the 2.6 smx_chat_background boxes). x / y: the top left corner. -->
+
+				<smx_info_box x="0" y="0" width="290" height="100" visible="true">
+					<sprite depth="2" pos="${x},${y}" width="${width}" height="${height}" sprite="smx_chat_background" type="sliced" flip="horizontally" color="7,7,7,225" globalopacitymod="0" visible="${visible}" />
+				</smx_info_box>
+
+
+	<!--	// SMX // Info Tab Button - A red SMX tab of the info panels (vanilla looks Stats / Description / Ingredients up as buttons and selects them), the
+						caption on top. button: its name (a usage name would also name the wrapper rect, which vanilla would find first); x / y: the top left
+						corner. -->
+
+				<smx_info_tab_button button="" x="0" y="0" width="130" height="45" caption_key="" tooltip_key="" font_size="18" selected="false" visible="true">
+					<rect depth="4" visible="${visible}">
+						<button	name="${button}" depth="1" pos="${x},${y}" width="${width}" height="${height}"
+								style="press, hover"
+								sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+								defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+								tooltip_key="${tooltip_key}" selected="${selected}"
+								sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							/>
+						<label	depth="2" pos="${Round(width/2,0)+x},${0+y-Round(height/2,0)-1}" width="${width-10}" height="${height-2}" pivot="center"
+								style="smx_label_outline"
+								text_key="${caption_key}" font_size="${font_size}" justify="center" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1"
+							/>
+					</rect>
+				</smx_info_tab_button>
+
+
+	<!--	// SMX // Info Fake Tab - The 2.6 greyed Stats / Description tabs over a description-only item (no stats): a look only, no button. -->
+
+				<smx_info_fake_tab x="0" y="0" width="130" height="45" caption_key="" font_size="18">
+					<rect depth="4">
+						<sprite depth="1" pos="${x},${y}" width="${width}" height="${height}" sprite="smx_background_button" type="sliced" color="[lightGrey]" />
+						<label	depth="2" pos="${Round(width/2,0)+x},${0+y-Round(height/2,0)-1}" width="${width-10}" height="${height-2}" pivot="center"
+								style="smx_label_outline"
+								text_key="${caption_key}" font_size="${font_size}" justify="center" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1"
+							/>
+					</rect>
+				</smx_info_fake_tab>
+
+
+	<!--	// SMX // Info Part Stack - A dye / mod slot of the item info panel (the 2.6 smx_mod_stack): the part in a small SMX diamond, the slot type in the small
+						diamond under it. Vanilla ItemStack (the part list turns hover and press off). x / y: the slot centre; icon: the slot type. -->
+
+				<smx_info_part_stack x="0" y="0" icon="ui_game_symbol_modded">
+					<rect	pos="${x},${y}" width="54" height="54" pivot="center"
+							controller="ItemStack" style="smx_item_stack" collider_scale="1.0"
+							on_scroll="false" allow_dropping="false" prefix_id="false" show_favorites="false"
+							background_color="[mediumGrey]" highlight_color="[lightGrey]" select_color="255,255,255,255" holding_color="255,128,0,255"
+						>
+						<sprite name="background" depth="3" size="50,50" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="0,-1" size="39,39" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" size="40,40" pivot="center" sprite="smx_slot_frame_narrow" color="[mediumGrey]" rotation="-45" />
+						<sprite name="itemIcon" depth="7" size="40,40" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{iconcolor}" foregroundlayer="true" />
+						<sprite name="typeFrame" depth="19" pos="0,-22" size="16,16" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" />
+						<sprite name="typeBackground" depth="18" pos="0,-22" size="22,22" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+						<sprite name="typeIcon" depth="20" pos="0,-22" size="12,12" pivot="center" sprite="${icon}" color="255,255,255,196" foregroundlayer="true" />
+					</rect>
+				</smx_info_part_stack>
+
+
+	<!--	// SMX // Info Stat Row - One stat of the item info panel (the 2.6 stat rows): the SMX stat icon, the stat name and its value (with the compare colours).
+						SMXcore.XUi.ItemInfoWindow gives the icon, the value without the boosted star (smx_statvalueN, the star its own sprite by the value)
+						and hides the rows the item does not have. index: 1-7; x / y: the row top left. -->
+
+				<smx_info_stat_row index="1" x="10" y="0" row_height="34" back_height="30" mid="17" icon_size="28" font_size="16">
+					<rect pos="${x},${y}" width="290" height="${row_height}" visible="{smx_hasstat${index}}">
+						<sprite depth="3" pos="145,${0-mid}" width="280" height="${back_height}" pivot="center" sprite="smx_chat_background" color="[darkestGrey]" globalopacitymod="0" />
+						<sprite depth="4" pos="25,${0-mid}" size="${icon_size},${icon_size}" pivot="center" sprite="{smx_staticon${index}}" color="[white]" visible="{smx_hasstaticon${index}}" />
+						<label depth="4" pos="120,${0-mid-1}" width="140" height="${back_height}" pivot="center" style="smx_label_outline" text="{itemstattitle${index}}" font_size="${font_size}" justify="left" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="120,120,120,255" />
+						<label name="smxStatValue" depth="4" pos="225,${0-mid-1}" width="95" height="${back_height}" pivot="center" style="smx_label_outline" text="{smx_statvalue${index}}" font_size="${font_size}" justify="right" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+						<!--	// SMX Comment // The boosted star (vanilla puts it in the text as [sp=ui_stat], low and large): its own sprite 3 left of the value,
+										centred on the line (SMXcore.XUi.InlineLeadIcon). -->
+						<sprite depth="5" pos="160,${0-mid}" size="13,13" pivot="center" sprite="smx_icon_favorite" color="[white]" visible="{smx_statboost${index}}"
+								controller="SMXcore.XUi.InlineLeadIcon, SMXcore" label_id="smxStatValue" gap="4" offset_y="1"
+							/>
+					</rect>
+				</smx_info_stat_row>
+
+
+	<!--	// SMX // Info Action Diamond - An item action of the info panels and tooltips as a diamond on the action line (the magazine step diamonds): the action icon in
+						a dark diamond, the one under the mouse the size of the magazines' current step and lighter ({smx_actionhover}), the shortcut under it.
+						A 50 wide, 70 high cell (the grid's cell_width / cell_height; SMXcore.XUi.ItemActionList entry_width="50" square_inset="3"), the diamond
+						centred 24 down (the grid's top is 24 above the line). The vanilla child names, the press / hover target a square on the
+						diamond (default_background_color / hover_background_color). It looks clear but must keep an alpha over 0: NGUI's mouse ray skips
+						a widget with alpha 0, then neither hover nor click reaches it. globalopacitymod="0" keeps the menu opacity setting out of it. -->
+
+				<smx_info_action_diamond>
+					<rect	width="50" height="70"
+							controller="SMXcore.XUi.ItemActionEntry, SMXcore"
+							default_font_color="[labelColor]" disabled_font_color="[disabledLabelColor]"
+							default_background_color="0,0,0,2" hover_background_color="0,0,0,2"
+							visible="{smx_hasaction}"
+						>
+						<sprite name="background" depth="9" pos="25,-24" size="40,40" pivot="center"
+								style="press, hover" sprite="menu_empty" type="sliced" color="0,0,0,2" globalopacitymod="0"
+								sound_play_on_hover="[default_hover]" gamepad_selectable="false" tooltip="{actionname}"
+							/>
+						<rect visible="{# !smx_actionhover }">
+							<sprite depth="1" pos="25,-24" size="44,44" pivot="center" sprite="smx_background_diamond" color="[smxhud_element_background]" rotation="45" globalopacitymod="0" />
+							<sprite depth="2" pos="25,-24" size="40,40" pivot="center" sprite="smx_foreground_diamond" color="[smx_element_accentcolor_3]" rotation="45" globalopacitymod="0" />
+							<sprite depth="3" pos="25,-24" size="34,34" pivot="center" sprite="smx_background_diamond" color="7,7,7,255" rotation="45" globalopacitymod="0" />
+							<sprite name="icon" depth="4" pos="25,-24" size="20,20" pivot="center" sprite="{actionicon}" color="{statuscolor}" foregroundlayer="true" />
+						</rect>
+						<rect visible="{smx_actionhover}">
+							<sprite depth="5" pos="25,-24" size="56,56" pivot="center" sprite="smx_background_diamond" color="[smxhud_element_background]" rotation="45" globalopacitymod="0" />
+							<sprite depth="6" pos="25,-24" size="51,51" pivot="center" sprite="smx_foreground_diamond" color="[smx_element_accentcolor_3]" rotation="45" globalopacitymod="0" />
+							<sprite depth="7" pos="25,-24" size="43,43" pivot="center" sprite="smx_background_diamond" color="64,64,64,255" rotation="45" globalopacitymod="0" />
+							<sprite depth="8" pos="25,-24" size="26,26" pivot="center" sprite="{actionicon}" color="{statuscolor}" foregroundlayer="true" />
+						</rect>
+						<label name="name" depth="4" pos="25,-24" width="1" height="1" text="{actionname}" font_size="12" force_hide="true" />
+						<gamepad_icon name="gamepadIcon" depth="4" pos="25,-62" size="16,16" pivot="center" visible="{inspectheld}" />
+						<label name="keyboardButton" depth="4" pos="25,-62" width="50" height="20" pivot="center" style="smx_label_outline" font_size="16" justify="center" color="{statuscolor}" />
+					</rect>
+				</smx_info_action_diamond>
+
+
+	<!--	// SMX // Info Counter - The buy / sell and craft count of the info panels, a bar on the bottom line (the place of the price): down at the left, the
+						outlined count field over the middle, up and max at the right, in its own dark box. controller: Counter or RecipeCraftCount (the child
+						names are the vanilla ones). pos: the top left corner; cell: the width of one arrow; arrow: the arrow size. back="false": without its box. The number comes
+						first in 4+cell: a parameter is text, cell+4 gives 264. -->
+
+				<smx_info_counter name="counterControl" controller="Counter" pos="130,-581" width="165" height="26" cell="26" arrow="16" font_size="16" back="true">
+					<rect name="${name}" depth="3" pos="${pos}" width="${width}" height="${height}" controller="${controller}">
+						<sprite depth="0" width="${width}" height="${height}" sprite="smx_chat_background" type="sliced" flip="horizontally" color="7,7,7,225" globalopacitymod="0" visible="${back}" />
+						<button name="countDown" depth="3" pos="${Round(cell/2,0)},${0-Round(height/2,0)}" size="${arrow},${arrow}" pivot="center" collider_scale="1.4" style="press, held" sprite="ui_game_symbol_arrow_left" defaultcolor="[lightGrey]" hovercolor="[white]" disabledcolor="[darkGrey]" sound="[paging_click]" sound_play_on_hover="[default_hover]" enabled="{enablecountdown}" />
+						<smx_textfield_outline name="count_input" depth="2" pos="${4+cell},-3" width="${width-3*cell-8}" height="${height-6}" font_size="${font_size}" text_inset="4" character_limit="4" validation="integer" virtual_keyboard_prompt="vkPromptCount" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<button name="countUp" depth="3" pos="${width-cell-Round(cell/2,0)},${0-Round(height/2,0)}" size="${arrow},${arrow}" pivot="center" collider_scale="1.4" style="press, held" sprite="ui_game_symbol_arrow_right" defaultcolor="[lightGrey]" hovercolor="[white]" disabledcolor="[darkGrey]" sound="[paging_click]" sound_play_on_hover="[default_hover]" enabled="{enablecountup}" />
+						<button name="countMax" depth="3" pos="${width-Round(cell/2,0)},${0-Round(height/2,0)}" size="${arrow},${arrow}" pivot="center" collider_scale="1.4" style="press" sprite="ui_game_symbol_arrow_max" defaultcolor="[lightGrey]" hovercolor="[white]" disabledcolor="[darkGrey]" sound="[paging_click]" sound_play_on_hover="[default_hover]" enabled="{enablecountup}" />
+					</rect>
+				</smx_info_counter>
+
+
+	<!--	// SMX // Info Ingredient - A recipe ingredient of the crafting info panel (the 2.6 smx_ingredient_row): the ingredient in an SMX diamond, what the player
+						has bottom left, what the recipe needs bottom right. Vanilla IngredientEntry. The sizes default to a 90 cell; the crafting
+						panel uses an 80 cell and the crafting tooltip a 60 cell, over the craft count bar. -->
+
+				<smx_info_ingredient_entry cell="90" main_y="-7" diamond="68" diamond_y="-4" art="55" art_y="-3" frame="59" icon="68" label_y="-43" have_x="-20" need_x="16" have_width="40" need_width="30" font_size="16">
+					<rect width="${cell}" height="${cell}" pivot="center" controller="IngredientEntry" style="hover" tooltip="{itemname}" sound_play_on_hover="[default_hover]">
+						<sprite name="backgroundMain" depth="2" pos="0,${main_y}" size="${cell},${cell}" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,${diamond_y}" size="${diamond},${diamond}" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,${art_y}" size="${art},${art}" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,${diamond_y}" size="${frame},${frame}" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="icon" depth="7" size="${icon},${icon}" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+						<label name="havecount" depth="17" pos="${have_x},${label_y}" width="${have_width}" height="28" pivot="center" style="smx_label_outline" text="{havecount}" font_size="${font_size}" justify="left" color="96,96,96,196" />
+						<label name="needcount" depth="17" pos="${need_x},${label_y}" width="${need_width}" height="28" pivot="center" style="smx_label_outline" text="{needcount}" font_size="${font_size}" justify="right" color="255,255,255,255" />
+					</rect>
+				</smx_info_ingredient_entry>
+
+
+	<!--	// SMX // Info Unlocked By - What unlocks a recipe (the 2.6 smx_unlocked_by_row): its icon in an SMX diamond, the level under it. Vanilla UnlockByEntry.
+						The sizes as the ingredient above (the crafting tooltip: cell="70" main_y="-5" diamond="53" diamond_y="-3" art="43" art_y="-1" frame="46" icon="37"
+						label_y="-33" font_size="14"). -->
+
+				<smx_info_unlock_entry cell="90" main_y="-7" diamond="68" diamond_y="-4" art="55" art_y="-3" frame="59" icon="48" label_y="-43" font_size="16">
+					<rect width="${cell}" height="${cell}" pivot="center" controller="UnlockByEntry" style="hover" tooltip="{name}" sound_play_on_hover="[default_hover]">
+						<sprite name="backgroundMain" depth="2" pos="0,${main_y}" size="${cell},${cell}" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,${diamond_y}" size="${diamond},${diamond}" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,${art_y}" size="${art},${art}" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,${diamond_y}" size="${frame},${frame}" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="icon" depth="7" size="${icon},${icon}" pivot="center" atlas="{itemiconatlas}" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+						<label name="level" depth="17" pos="0,${label_y}" width="${cell-4}" height="28" pivot="center" style="smx_label_outline" text="{level}" font_size="${font_size}" justify="center" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+					</rect>
+				</smx_info_unlock_entry>
+
+
+	<!--	// SMX // Info Key Card - One mouse / key card of the empty info panel (the 2.6 instruction cards): the card with its outline, the key on the left and
+						the line beside it. y: the card top; height: the card; key: the key (an [action:...] tag); key_y: the key centre, down from the top. The
+						text lines go in the card with smx_info_key_line. -->
+
+				<smx_info_key_card y="0" height="105" key="" key_y="45">
+					<rect pos="10,${y}" width="280" height="${height}">
+						<sprite depth="1" width="280" height="${height}" sprite="smx_background_menu" color="7,7,7,275" />
+						<smx_outline depth="3" pos="0,0" width="280" height="${height}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<sprite depth="3" pos="60,${-Round(height/2,0)}" width="${height-30}" height="3" pivot="center" sprite="smx_sepline_title" rotation="90" color="[smx_separator_full]" />
+						<label depth="4" pos="35,-${key_y}" width="60" height="44" pivot="center" text="${key}" font_size="35" justify="center" parse_actions="true" max_line_count="1" />
+					</rect>
+				</smx_info_key_card>
+
+				<smx_info_key_line y="0" text_key="">
+					<label depth="5" pos="90,${y}" width="180" height="36" pivot="topleft" style="smx_label_outline" text_key="${text_key}" font_size="16" justify="left" upper_case="true" color="[white]" />
+				</smx_info_key_line>
+
+			</append>
+
+</SMXcore>

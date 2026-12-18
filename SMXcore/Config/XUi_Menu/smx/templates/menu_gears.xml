@@ -1,0 +1,200 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_gears.xml">
+
+<!--	// SMX // SMXmenu - This file contains the templates for the SMX version of the Gears Mods window, the files are loaded into the mod using include from the
+						main templates.xml file in XUi_Menu. Everything is inside a mod_loaded('Gears') conditional: without Gears nothing here is added.
+						The designs are the SMX 2.6 Gears designs (SMXcoreOLD XUi_Menu/controls.xml, XUi_Common/controls.xml) on the Gears 2 structure:
+						element names, controllers and bindings are the ones the Gears 2 code uses. -->
+
+		<conditional>
+			<if cond="mod_loaded('Gears')">
+
+				<append xpath="/templates">
+
+				<!--	// SMX // Gears Mod List Entry - 2.6 smx_gears_modlist_entry: the server list row look, mod icon on the left, name and author from x 72,
+									version on the right and an orange star in the top right corner when the mod has settings. Controller Gears.UI.XUiC_ModListEntry. -->
+
+					<smx_gears_modlist_entry width="540" height="60" controller="Gears.UI.XUiC_ModListEntry, Gears">
+						<rect	width="${width}" height="${height}" style="press, hover, scroll" use_selection_box="false"
+								sound="[recipe_click]" controller="${controller}" visible="{% hasentry }"
+							>
+							<sprite	name="background" depth="2" pos="2,0" width="${width-4}" height="${height}"
+									sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+									color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+								/>
+							<sprite	name="backgroundMain" depth="3" pos="2,0" width="${width-4}" height="${1+height}"
+									sprite="menu_empty2px" type="sliced" fillcenter="false"
+									color="[black]"
+								/>
+							<smx_outline pos="2,0" width="${width-4}" height="${height}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+							<texture name="ModIcon" depth="4" pos="15,-8" width="${height-16}" height="${height-16}" visible="{% HasIcon }" />
+
+							<label	name="ModName" depth="4" pos="72,-18" width="${width-180}" height="22" pivot="left"
+									style="smx_label_outline"
+									text="{% ModName }" font_size="20" justify="left" support_bb_code="false"
+									overflow="ShrinkContent" max_line_count="1"
+								/>
+							<label	name="ModAuthor" depth="4" pos="72,-45" width="${width-200}" height="20" pivot="left"
+									style="smx_label_outline"
+									text="{% ModAuthor }" font_size="18" justify="left" support_bb_code="false"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[mediumGrey]"
+								/>
+							<label	name="ModVersion" depth="4" pos="${width-12},-45" width="110" height="20" pivot="right"
+									style="smx_label_outline"
+									text="{% ModVersion }" font_size="18" justify="right"
+									overflow="ShrinkContent" max_line_count="1"
+								/>
+							<sprite	name="HasSettings" depth="5" pos="${width-20},-15" width="18" height="18" pivot="center"
+									sprite="smx_icon_favorite"
+									color="255,144,24,196"
+									visible="{% HasSettings }"
+								/>
+						</rect>
+					</smx_gears_modlist_entry>
+
+
+				<!--	// SMX // Gears Tab Button - 2.6 smx_gears_tab_button (130x45, red, white when selected or hovered, text 20). The label carries the
+									Gears.UI.ButtonSelectableAdvance controller (it binds the label itself and fills in the tab name). The background is a child of the
+									label: child depths add to the parent depth, so it gets a negative depth to stay under the text. -->
+
+					<smx_gears_tabbutton width="130" height="45" font_size="20">
+						<label	name="${name}" depth="3" width="${width}" height="${height}" pivot="left"
+								controller="Gears.UI.ButtonSelectableAdvance, Gears" auto_toggle_selected="false"
+								on_press="true" on_hover="true" gamepad_selectable="false" snap="false" collider_padding="0,0"
+								style="smx_label_outline"
+								font_size="${font_size}" justify="center" upper_case="true" spacing_x="1"
+								overflow="ShrinkContent" max_line_count="1"
+								color="{% !btn_enabled ? color(160,160,160,255) : color(255,255,255,255) }"
+								sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							>
+							<sprite	name="${name}Background" depth="-2" anchor_left="#parent,0,0" anchor_right="#parent,1,0" anchor_bottom="#parent,0,0" anchor_top="#parent,1,0"
+									sprite="{% btn_enabled and btn_hovered ? 'smx_foreground_button' : 'smx_background_button' }"
+									color="{% !btn_enabled ? color(64,64,64,255) : (defined('btn_selected') and btn_selected ? color(255,255,255,255) : (btn_hovered ? color(255,255,255,255) : color(175,30,25,255) ) ) }"
+								/>
+						</label>
+					</smx_gears_tabbutton>
+
+
+				<!--	// SMX // Gears Toggle Half - One side of the 2.6 smx_gears_togglebutton (smx_toggle_thumb: dark grey, red when selected, white on hover).
+									Gears 2 needs each side to be a Gears.UI.ButtonSelectableAdvance on a label (btnLeft / btnRight). -->
+
+					<smx_gears_togglehalf pos="0,0" width="140" height="32" font_size="24" text_key="">
+						<label	name="${name}" depth="3" pos="${pos}" width="${width}" height="${height}" pivot="left"
+								controller="Gears.UI.ButtonSelectableAdvance, Gears" auto_toggle_selected="false"
+								on_press="true" on_hover="true" gamepad_selectable="false" snap="false" collider_padding="0,0"
+								style="smx_label_outline"
+								text_key="${text_key}" font_size="${font_size}" justify="center"
+								overflow="ShrinkContent" max_line_count="1"
+								color="{% !btn_enabled ? color(160,160,160,255) : color(255,255,255,255) }"
+								sound="[default_click]" sound_play_on_hover="[default_hover]"
+							>
+							<sprite	name="${name}Thumb" depth="-2" anchor_left="#parent,0,0" anchor_right="#parent,1,0" anchor_bottom="#parent,0,0" anchor_top="#parent,1,0"
+									sprite="smx_toggle_thumb" type="sliced"
+									color="{% !btn_enabled ? color(48,48,48,255) : (defined('btn_selected') and btn_selected ? color(175,30,25,255) : (btn_hovered ? color(255,255,255,255) : color(64,64,64,255) ) ) }"
+								/>
+						</label>
+					</smx_gears_togglehalf>
+
+
+				<!--	// SMX // Gears Key Binding - 2.6 smx_gears_controlbinding: black field with the key (text 22), placed like the outlined combobox value box (between the arrow slots)`r`n									so it lines up with the other rows, and a small unbind X in the right arrow slot.
+									Gears names: bindingBackground, bindingValue, bindingUnbind. -->
+
+					<smx_gears_controlbinding pos="0,0" depth="1" width="285" height="32" visible="true">
+						<rect name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" visible="${visible}">
+							<sprite	name="bindingBackground" depth="0" pos="${2+height},${-Round(height/2,0)}" width="${width-height*2-4}" height="${height}" pivot="left"
+									sprite="menu_empty" type="sliced" color="[black]"
+									on_press="true" foregroundlayer="true"
+								/>
+							<smx_outline depth="1" pos="${2+height},0" width="${width-height*2-4}" height="${height}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<label	name="bindingValue" depth="2" pos="${2+height},${-Round(height/2,0)-1}" width="${width-height*2-4}" height="${height-2}" pivot="left"
+									style="smx_label_outline"
+									font_size="22" justify="center"
+									overflow="ShrinkContent" max_line_count="1"
+								/>
+							<button	name="bindingUnbind" depth="2" pos="${width-Round(height/2,0)},${-Round(height/2,0)}" width="14" height="14" pivot="center"
+									style="press, hover"
+									sprite="ui_game_symbol_x"
+									defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+									sound="[paging_click]" use_selection_box="false"
+								/>
+						</rect>
+					</smx_gears_controlbinding>
+
+				<!--	// SMX // Gears Setting Row - 2.6 smx_gears_modsettings_optioncombined on the Gears 2 structure (controller Gears.UI.GlobalSettingsOption,
+									the comboBoxFloat / comboBoxInt / comboBoxList / toggleButton / controlBinding / colorPicker names and the is* bindings): no row box,
+									the name right aligned in front of the value (SMX option row), categories as a centred white heading. The 2.6 sizes: 525 wide,
+									the name 220 (text 24), the lists from 235 to the end, the switch 238 wide centred on 387 (the Off / On halves), the key binding
+									from 270; the heading centred on the panel axis (category_x: 285 with the list at 340 in the panel). The setting's help text is
+									the tooltip of the row and its name (the mod panel's SettingDescription: the hovered setting, which is this row). -->
+
+					<smx_gears_option width="525" height="45" label_width="220" category_x="285" controller="Gears.UI.GlobalSettingsOption, Gears">
+						<rect depth="1" name="option" width="${width}" height="{% isColorPicker ? 255 : ${height} }" controller="${controller}" on_hover="true" tooltip="{% SettingDescription }">
+							<sprite name="background" depth="0" width="${width}" height="${height}" sprite="menu_empty" type="sliced" color="0,0,0,1" />
+
+							<label	name="categoryLabel" depth="2" pos="${category_x},-23" width="${width}" height="36" pivot="center"
+									style="smx_label_outline"
+									text_key="{% displayName }" font_size="26" justify="center"
+									overflow="ShrinkContent" max_line_count="1"
+									visible="{% isCategory }"
+								/>
+							<label	name="nameLabel" depth="2" pos="0,${-Round(height/2,0)}" width="${label_width}" height="30" pivot="left"
+									style="smx_label_outline"
+									text_key="{% displayName }" font_size="24" justify="right"
+									overflow="ShrinkContent" max_line_count="1"
+									visible="{% !isCategory }" on_hover="true" tooltip="{% SettingDescription }"
+								/>
+
+							<smx_combobox_outline	name="comboBoxFloat" depth="2" pos="${15+label_width},-6" width="${width-label_width-15}" height="32" font_size="24"
+													type="ComboBoxFloat" value_increment="2" value_min="0" value_max="100" value_wrap="false"
+													visible="{% isSliderFloat }"
+												/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<smx_combobox_outline	name="comboBoxInt" depth="2" pos="${15+label_width},-6" width="${width-label_width-15}" height="32" font_size="24"
+													type="ComboBoxInt" value_increment="2" value_min="0" value_max="100" value_wrap="false"
+													visible="{% isSliderInt }"
+												/>
+							<smx_combobox_outline	name="comboBoxList" depth="2" pos="${15+label_width},-6" width="${width-label_width-15}" height="32" font_size="24"
+													type="ComboBoxList`1[System.String]" values="{% selectorValues }" value_wrap="{wrap}"
+													visible="{% isSelector }"
+												/>
+
+							<rect name="toggleButton" depth="2" pos="${48+label_width},-6" width="238" height="32" controller="Gears.UI.ToggleButton, Gears" visible="{% isSwitch }">
+								<smx_gears_togglehalf name="btnLeft" pos="0,-16" width="119" text_key="gearsUIDisabled" />
+								<smx_gears_togglehalf name="btnRight" pos="119,-16" width="119" text_key="gearsUIEnabled" />
+							</rect>
+
+							<smx_gears_controlbinding name="controlBinding" depth="2" pos="${50+label_width},-6" width="${width-label_width-50}" height="32" visible="{% isBinding }" />
+							<gears_colorpicker name="colorPicker" depth="2" pos="${width-340},-6" width="340" height="240" visible="{% isColorPicker }" />
+						</rect>
+					</smx_gears_option>
+
+
+				<!--	// SMX // Gears Mod Info Row - 2.6 smx_mod_info (the Info page): the title right aligned in white, the value centred in grey on a dark stripe.
+									title_key: the title, text: the value (a Gears mod panel binding). Placed by its grid cell (the cell origin is the row's middle). -->
+
+					<smx_gears_mod_info title_key="" text="">
+						<rect width="525" height="32">
+							<label	depth="4" pos="10,0" width="262" height="30" pivot="center"
+									style="smx_label_outline"
+									text_key="${title_key}" font_size="24" justify="right"
+									color="[white]"
+								/>
+							<sprite	depth="5" pos="303,0" width="232" height="32" pivot="center"
+									sprite="menu_empty" type="sliced"
+									color="7,7,7,255"
+								/>
+							<label	depth="6" pos="303,0" width="262" height="30" pivot="center"
+									style="smx_label_outline"
+									text="${text}" font_size="24" justify="center"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[lightGrey]"
+								/>
+						</rect>
+					</smx_gears_mod_info>
+
+				</append>
+
+			</if>
+		</conditional>
+
+</SMXcore>

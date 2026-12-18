@@ -1,0 +1,286 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_options.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Options Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Template Inject - First we check if we are loaded (SMXmenu), then we load the Options templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // Options Combo - SMX version of the vanilla 3.3 options_combo template: 2.6 smx_video_option layout (label 262 wide, outlined combobox at 269).
+										Element names, controllers and the caption/description/preview attributes are kept identical. The description is shown as a mouseover tooltip
+										on the label and the combobox, and options that apply after a restart/reload get an info icon (with the notice as tooltip) left of the label. -->
+
+							<smx_options_combo	name_localization_prefix="" tooltip_key="" preview="" applies_after="" option_controller="OptionEntryLegacy" prefname="" apply_immediately="false" apply_defaults="true"
+												pos="0,0" width="570" height="32" visible="true" enabled="true" invert="false"
+												value_min="@DEF" value_max="@DEF" index_min="-1" index_max="-1" value_wrap="@DEF" value_increment="@DEF" values="@DEF" reverse_list="@DEF" localization_prefix="" format_string=""
+											>
+								<rect	name="Option${name}" pos="${pos}" width="${width}" height="${height}" controller="${option_controller}"
+										prefname="${prefname}" invert="${invert}" apply_immediately="${apply_immediately}" apply_defaults="${apply_defaults}" on_hover="true"
+										caption="{% localization('${name_localization_prefix}${name}') }" description="${tooltip_key == '' ? '${name_localization_prefix}' + name + 'Tooltip' : tooltip_key}" preview="${preview}" applies_after="${applies_after}"
+										visible="${visible}"
+									>
+									<sprite					name="background" depth="0" pos="-14,4" width="${18+width}" height="${8+height}"
+															sprite="smx_background_entry" type="sliced"
+															color="{% option_hovered ? '64,64,64,160' : '0,0,0,0' }"
+														/>
+									<label					depth="2" pos="-8,-4" width="262" height="30" pivot="topleft"
+															style="smx_label_outline"
+															text="{% localization('${name_localization_prefix}${name}') + (option_changed ? '*' : '') }" tooltip_key="${tooltip_key == '' ? '${name_localization_prefix}' + name + 'Tooltip' : tooltip_key}" font_size="24" justify="right"
+															overflow="ShrinkContent" max_line_count="1"
+															color="[white]"
+															on_hover="true" visible="${visible}"
+														/>
+									<sprite					name="appliesAfter" depth="3" pos="-12,-16" width="32" height="32" pivot="center"
+															sprite="ui_game_symbol_quest"
+															color="255,144,24,255"
+															tooltip_key="${applies_after == 'restart' ? 'xuiOptionRequiresRestart' : 'xuiOptionAppliedToNextGame'}" on_hover="true"
+															visible="${applies_after != ''}"
+														/>
+									<smx_combobox_outline	name="${name}" type="${type}" pos="269,0" width="${width-270}" height="${height}"
+															tooltip_key="${tooltip_key == '' ? '${name_localization_prefix}' + name + 'Tooltip' : tooltip_key}"
+															localization_prefix="${localization_prefix}" font_size="24"
+															value_min="${value_min}" value_max="${value_max}" index_min="${index_min}" index_max="${index_max}" value_wrap="${value_wrap}" value_increment="${value_increment}"
+															values="${values}" reverse_list="${reverse_list}" format_string="${format_string}" index_markers="true" index_marker_spacing="10"
+															enabled="${enabled}"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</smx_options_combo>
+
+							<smx_options_combo_int name_localization_prefix="" tooltip_key="" pos="0,0" preview="" applies_after="" visible="true" enabled="true" apply_immediately="false" apply_defaults="true" value_min="@DEF" value_max="@DEF" value_wrap="@DEF" value_increment="@DEF" localization_prefix="" format_string="0">
+								<smx_options_combo name_localization_prefix="${name_localization_prefix}" name="${name}" tooltip_key="${tooltip_key}" preview="${preview}" applies_after="${applies_after}" option_controller="OptionEntryGamePrefInt" prefname="${prefname}" apply_immediately="${apply_immediately}" apply_defaults="${apply_defaults}" type="ComboBoxInt" pos="0,0" visible="${visible}" enabled="${enabled}" value_min="${value_min}" value_max="${value_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" localization_prefix="${localization_prefix}" format_string="${format_string}" />
+							</smx_options_combo_int>
+
+							<smx_options_combo_intindex name_localization_prefix="" tooltip_key="" pos="0,0" preview="" applies_after="" visible="true" enabled="true" apply_immediately="false" apply_defaults="true" values="@DEF" index_min="-1" index_max="-1" value_wrap="@DEF" reverse_list="@DEF" localization_prefix="" allow_custom="false">
+								<smx_options_combo name_localization_prefix="${name_localization_prefix}" name="${name}" tooltip_key="${tooltip_key}" preview="${preview}" applies_after="${applies_after}" option_controller="OptionEntryGamePrefIntIndex" prefname="${prefname}" apply_immediately="${apply_immediately}" apply_defaults="${apply_defaults}" type="${type}" pos="0,0" visible="${visible}" enabled="${enabled}" values="${values}" index_min="${index_min}" index_max="${index_max}" value_wrap="${value_wrap}" reverse_list="${reverse_list}" localization_prefix="${localization_prefix}" />
+							</smx_options_combo_intindex>
+
+							<smx_options_combo_float name_localization_prefix="" tooltip_key="" pos="0,0" preview="" applies_after="" visible="true" enabled="true" apply_immediately="false" apply_defaults="true" value_min="@DEF" value_max="@DEF" value_increment="0.05" localization_prefix="" format_string="0%">
+								<smx_options_combo name_localization_prefix="${name_localization_prefix}" name="${name}" tooltip_key="${tooltip_key}" preview="${preview}" applies_after="${applies_after}" option_controller="OptionEntryGamePrefFloat" prefname="${prefname}" apply_immediately="${apply_immediately}" apply_defaults="${apply_defaults}" type="ComboBoxFloat" pos="0,0" visible="${visible}" enabled="${enabled}" value_min="${value_min}" value_max="${value_max}" value_wrap="false" value_increment="${value_increment}" localization_prefix="${localization_prefix}" format_string="${format_string}" />
+							</smx_options_combo_float>
+
+							<smx_options_combo_bool name_localization_prefix="" tooltip_key="" pos="0,0" preview="" applies_after="" visible="true" enabled="true" invert="false" apply_immediately="false" apply_defaults="true" value_wrap="@DEF" localization_prefix="">
+								<smx_options_combo name_localization_prefix="${name_localization_prefix}" name="${name}" tooltip_key="${tooltip_key}" preview="${preview}" applies_after="${applies_after}" option_controller="OptionEntryGamePrefBool" prefname="${prefname}" invert="${invert}" apply_immediately="${apply_immediately}" apply_defaults="${apply_defaults}" type="ComboBoxBool" pos="0,0" visible="${visible}" enabled="${enabled}" value_wrap="false" localization_prefix="${localization_prefix}" />
+							</smx_options_combo_bool>
+
+							<smx_options_combo_custom name_localization_prefix="" tooltip_key="" preview="" applies_after="" pos="0,0" visible="true" enabled="true" apply_immediately="false" apply_defaults="true" value_min="@DEF" value_max="@DEF" index_min="-1" index_max="-1" value_wrap="@DEF" value_increment="@DEF" values="@DEF" reverse_list="@DEF" localization_prefix="" format_string="">
+								<smx_options_combo name_localization_prefix="${name_localization_prefix}" name="${name}" tooltip_key="${tooltip_key}" preview="${preview}" applies_after="${applies_after}" option_controller="OptionEntryCustom" prefname="${prefname}" apply_immediately="${apply_immediately}" apply_defaults="${apply_defaults}" type="${type}" pos="0,0" visible="${visible}" enabled="${enabled}" value_min="${value_min}" value_max="${value_max}" index_min="${index_min}" index_max="${index_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" values="${values}" reverse_list="${reverse_list}" localization_prefix="${localization_prefix}" format_string="${format_string}" />
+							</smx_options_combo_custom>
+
+
+						<!--	// SMX // Options Tab Button - Left panel tab button (2.6 smx_menu_button look), vanilla TabSelectorButton controller. One per table cell:
+										cell_height is the row pitch, the button is centred vertically in its cell. auto_toggle_selected is off (same as vanilla), the TabSelector sets the selection.
+										NGUI tables place cells by the bounds of what is drawn in them, so the transparent "bounds" sprite (20 wider on each side than the button, full cell height)
+										keeps the cell size fixed while the button grows on hover. Without it the table shifts the buttons when one is clicked.
+										The table x is therefore 20 left of the buttons. -->
+
+							<smx_options_tabbutton width="300" height="65" cell_height="80" font_size="28">
+								<rect name="${name}" width="${width}" height="${cell_height}" controller="TabSelectorButton">
+									<sprite				name="bounds" depth="0" pos="-20,0" width="${40+width}" height="${cell_height}" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+									<smx_button_panel	name="tabButton" pos="0,${Round((height-cell_height)/2,0)}" width="${width}" height="${height}"
+														caption="{tab_name_localized}" font_size="${font_size}"
+														selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+														sound_on_click="[paging_click]"
+													/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								</rect>
+							</smx_options_tabbutton>
+
+
+						<!--	// SMX // Options Tab Button (titled) - Same button as smx_options_tabbutton, for windows whose tabs get their names from the controller
+										(Keyboard, Controller key bindings). Only the tab button knows the tab name ({tab_name_localized}), so the selected button also shows
+										the name as the right panel title (anchored to the top right corner, same spot as the other option titles).
+										Use it in a grid, not a table: a table would size the cell around the far away title. -->
+
+							<smx_options_tabbutton_titled width="300" height="65" cell_height="80" font_size="28">
+								<rect name="${name}" width="${width}" height="${cell_height}" controller="TabSelectorButton">
+									<smx_button_panel	name="tabButton" pos="0,${Round((height-cell_height)/2,0)}" width="${width}" height="${height}"
+														caption="{tab_name_localized}" font_size="${font_size}"
+														selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+														sound_on_click="[paging_click]"
+													/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+										<rect pos="-918,-117">
+											<label	name="smxTabTitle" depth="4" pos="599,-20" width="590" height="50" pivot="center"
+													style="smx_label_outline"
+													text="{tab_name_localized}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+													overflow="ShrinkContent" max_line_count="1"
+													color="[smx_label_white_full]"
+													visible="{tab_selected}"
+												/>
+										</rect>
+									</rect>
+								</rect>
+							</smx_options_tabbutton_titled>
+
+
+						<!--	// SMX // Key Binding Entry - SMX version of the vanilla 3.3 keyboard_binding_entry with exactly the option row geometry (smx_options_combo):
+										570x32 row, label 262 wide right aligned, the binding in the outlined value box of a combobox (303, 232 wide) and the unbind cross where
+										the right arrow sits. Names, controller and bindings are kept identical. -->
+
+							<smx_keyboard_binding_entry binding_font_size="24" for_controller="false">
+								<rect name="bindingEntry" width="570" height="32" controller="XUiC_OptionsControlsBase+XUiC_BindingEntry" visible="{% has_action }" for_controller="${for_controller}">
+									<sprite		name="border" depth="0" pos="-14,4" width="588" height="40"
+												sprite="smx_background_entry" type="sliced"
+												color="{% defined('option_hovered') and option_hovered ? '64,64,64,160' : '0,0,0,0' }"
+											/>
+									<label		name="label" depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+												style="smx_label_outline, hover"
+												text="{% action_label }" font_size="24" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[white]"
+											/>
+									<iconbutton	name="background" depth="4" pos="303,-16" width="232" height="32" pivot="left"
+												sprite="menu_empty" type="sliced" hoverscale="1.0"
+												color_default="[black]" color_hovered="64,64,64,255"
+												use_selection_box="true" tooltip="{% action_description }"
+											/>
+									<label		name="value" depth="5" pos="303,-17" width="232" height="30" pivot="left"
+												style="smx_label_outline"
+												text="{% action_binding }" font_size="${binding_font_size}" justify="center"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									<smx_outline depth="6" pos="303,0" width="232" height="32" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<iconbutton	name="unbind" depth="6" pos="553,-16" width="20" height="20"
+												sprite="ui_game_symbol_x"
+												tooltip_key="xuiRemoveBinding"
+												visible="{% allow_rebind }"
+											/>
+								</rect>
+							</smx_keyboard_binding_entry>
+
+
+						<!--	// SMX // Key Bindings Tab - SMX version of the vanilla 3.3 options_bindings_tab: scrolling list of 40 binding entries in the right panel (the Toolbelt tab has 24 with the SMX second bar keys),
+										same scroll area and row grid as the option lists (rows start at -18, 45 apart). The title comes from the tab button (smx_options_tabbutton_titled).
+										Anchored to the top right screen corner itself, so it goes straight into a window level tabsContents. -->
+
+							<smx_options_bindings_tab binding_font_size="24" for_controller="false">
+								<rect controller="TabSelectorTab">
+									<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+										<rect pos="-918,-117">
+											<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+												<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+												<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+												<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+												<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+													<grid pos="35,-14" cols="1" rows="40" cell_width="525" cell_height="45" repeat_content="true" arrangement="horizontal">
+														<smx_keyboard_binding_entry binding_font_size="${binding_font_size}" for_controller="${for_controller}" />
+													</grid>
+												</scrollview>
+											</rect>
+										</rect>
+									</rect>
+								</rect>
+							</smx_options_bindings_tab>
+
+
+						<!--	// SMX // Control Option - SMX version of the vanilla 3.3 controloption (label + outlined combobox). -->
+
+							<smx_controloption pos="0,0" visible="true" enabled="true" value_min="@DEF" value_max="@DEF" value_wrap="@DEF" value_increment="@DEF" values="@DEF" reverse_list="@DEF" localization_prefix="" format_string="">
+								<rect pos="${pos}" width="570" height="32">
+									<label					depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+															style="smx_label_outline, hover"
+															text_key="xuiOptionsControls${name}" tooltip_key="xuiOptionsControls${name}Tooltip" font_size="24" justify="right"
+															color="[white]"
+															visible="${visible}"
+														/>
+									<smx_combobox_outline	name="${name}" type="${type}" pos="269,0" width="300" height="32"
+															tooltip_key="xuiOptionsControls${name}Tooltip" font_size="24"
+															value_min="${value_min}" value_max="${value_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" values="${values}" reverse_list="${reverse_list}"
+															localization_prefix="${localization_prefix}" format_string="${format_string}"
+															visible="${visible}" enabled="${enabled}"
+														/>
+								</rect>
+							</smx_controloption>
+
+
+						<!--	// SMX // Controller Layout Captions - SMX versions of controller_button_caption_right / _left. -->
+
+							<smx_controller_caption_right>
+								<label name="${name}" depth="4" pos="${pos}" width="190" height="28" pivot="left" style="smx_label_outline" font_size="18" justify="left" overflow="ShrinkContent" on_hover="true" />
+							</smx_controller_caption_right>
+
+							<smx_controller_caption_left>
+								<label name="${name}" depth="4" pos="${pos}" width="190" height="28" pivot="right" style="smx_label_outline" font_size="18" justify="right" overflow="ShrinkContent" on_hover="true" />
+							</smx_controller_caption_left>
+
+
+						<!--	// SMX // Twitch Option Rows - Label + outlined combobox, and label + button (2.6 option row layout). The combobox/button names are the ones the Twitch controller looks for.
+												The button row takes button_name, not name: a template's name also lands on its outer rect, which GetChildById finds first
+												(not a button, so the controller never hooked up its press). The button is an SMX panel button at 160 x 45 (the 230 x 65 aspect),
+												centred in the value column. -->
+
+							<smx_twitch_option label_key="" tooltip_key="" visible="true" localization_prefix="" format_string="" value_min="@DEF" value_max="@DEF" value_wrap="@DEF" value_increment="@DEF" reverse_list="@DEF">
+								<rect width="570" height="32" visible="${visible}">
+									<label					depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+															style="smx_label_outline, hover"
+															text_key="${label_key}" tooltip_key="${tooltip_key}" font_size="24" justify="right"
+															overflow="ShrinkContent" max_line_count="1"
+															color="[white]"
+														/>
+									<smx_combobox_outline	name="${name}" type="${type}" pos="269,0" width="300" height="32"
+															font_size="24" localization_prefix="${localization_prefix}" format_string="${format_string}"
+															value_min="${value_min}" value_max="${value_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" reverse_list="${reverse_list}"
+														/>
+								</rect>
+							</smx_twitch_option>
+
+							<smx_twitch_button button_name="" label_key="" tooltip_key="" caption="" caption_key="" visible="true">
+								<rect width="570" height="32" visible="${visible}">
+									<label				depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+														style="smx_label_outline, hover"
+														text_key="${label_key}" tooltip_key="${tooltip_key}" font_size="24" justify="right"
+														overflow="ShrinkContent" max_line_count="1"
+														color="[white]"
+													/>
+									<smx_button_panel	name="${button_name}" depth="3" pos="339,6" width="160" height="45"
+														caption="${caption}" caption_key="${caption_key}" font_size="18"
+													/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								</rect>
+							</smx_twitch_button>
+
+							<smx_twitch_value text="">
+								<rect width="570" height="32">
+									<sprite	depth="2" pos="269,0" width="300" height="32" sprite="menu_empty" type="sliced" color="[black]" />
+									<label	depth="4" pos="269,-17" width="300" height="30" pivot="left" style="smx_label_outline" text="${text}" font_size="22" justify="center" />
+									<smx_outline pos="269,0" width="300" height="32" />
+								</rect>
+							</smx_twitch_value>
+
+						<!--	// SMX // Discord Blocked Users Entry - SMX version of the vanilla 3.3 discord_blockedusers_list_entry (server/profile list look). Controller and element names are the same as vanilla. -->
+
+							<smx_discord_blockedusers_list_entry width="580" height="40">
+								<rect	width="${width}" height="${height}" depth="5" controller="XUiC_DiscordBlockedUsersList+DiscordBlockedUsersListEntryController"
+										style="press, scroll, hover" use_selection_box="false"
+										visible="{hasentry}" enabled="{hasentry}"
+									>
+									<sprite		name="rowBackground" depth="1" pos="2,0" width="${width-4}" height="${height}"
+												sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+												color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+											/>
+									<sprite		name="rowBorder" depth="2" pos="2,0" width="${width-4}" height="${1+height}"
+												sprite="menu_empty2px" type="sliced" fillcenter="false"
+												color="[black]"
+											/>
+									<texture	name="avatar" depth="3" pos="${8+Round(height/2,0)},${-Round(height/2,0)}" width="${height-8}" height="${height-8}" pivot="center"
+												color="[white]"
+											/>
+									<label		name="name" depth="5" pos="${12+height},${-Round(height/2,0)-1}" width="${width-height-60}" height="${height-4}" pivot="left"
+												style="smx_label_outline"
+												text="{displayname}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									<sprite		name="sprSignalButton" depth="5" pos="${width-24},${-Round(height/2,0)}" width="26" height="26" pivot="center"
+												sprite="ui_game_symbol_more_options"
+											/>
+									<smx_outline pos="2,0" width="${width-4}" height="${height}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</smx_discord_blockedusers_list_entry>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

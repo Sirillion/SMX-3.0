@@ -1,0 +1,71 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_profiles.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Player Profiles Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Template Inject - First we check if we are loaded (SMXmenu), then we load the Player Profiles templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // Profiles List Entry - The 2.6 list entry look (black border, red when selected, outline) with the vanilla 3.3 controller and bindings.
+										Dark background (same as the inactive top menu buttons), dark grey on hover. Empty rows are hidden so the scrolling list ends at the last profile. -->
+
+							<smx_profiles_list_entry width="450" height="44">
+								<rect	width="${width}" height="${height}" controller="XUiC_ProfilesList+EntryController"
+										style="press, hover, scroll" on_doubleclick="true"
+										disabled_font_color="[smx_label_disabled]" enabled_font_color="[smx_label_white_full]"
+										sound="[recipe_click]"
+										visible="{hasentry}"
+									>
+									<sprite	name="background" depth="2" pos="2,0" width="${width-4}" height="${height}"
+											sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+											color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+										/>
+									<sprite	name="border" depth="3" pos="2,0" width="${width-4}" height="${1+height}"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											color="[black]"
+											visible="{hasentry}"
+										/>
+
+									<label	name="Name" depth="4" pos="20,${Round(-height/2,0)-1}" width="${width-40}" pivot="left"
+											style="smx_label_outline"
+											text="{name}" font_size="26" justify="left" spacing_x="1" support_bb_code="false"
+											overflow="ShrinkContent"
+											color="[smx_label_white_full]"
+										/>
+
+									<smx_outline pos="2,0" width="${width-4}" height="${height}" visible="{hasentry}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</smx_profiles_list_entry>
+
+
+						<!--	// SMX // Character Option - SMX version of the vanilla 3.3 customplayerprofile_combo template (outlined combobox and lock button). Element names are kept identical. -->
+
+							<smx_customplayerprofile_combo width="520" visible="true">
+								<rect name="${name}" width="${width}" height="40" visible="${visible}">
+									<label					depth="4" pos="0,-21" width="160" height="26" pivot="left"
+															style="smx_label_outline"
+															text_key="xuiCharacter${name}" font_size="24" justify="right"
+															overflow="ShrinkContent" max_line_count="1"
+															color="[white]"
+														/> <!--	// SMX Comment // Vanilla xuiCharacter<name> keys (Gender, Race, Face, EyeColor, HairStyle, HairColor, Mustaches, Chops, Beards), localized in every language.
+																	Vertically centred on the combobox arrows, ShrinkContent keeps long translations inside the 160 width. -->
+									<smx_combobox_outline	name="cbx${name}" type="ComboBoxList`1[XUiC_CustomCharacterWindowGroup+NameData]" pos="170,-4" width="${width-220}" height="32"
+															font_size="24"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<iconbutton	name="btnLock${name}" pos="${width-16},-20" width="26" height="26" hoverscale="1.1"
+												sprite="{% btn_selected ? 'ui_game_symbol_lock' : 'ui_game_symbol_unlock' }"
+												color_default="180,180,180,255" color_hovered="[white]" color_selected="175,30,25,255"
+												selectable="true" tooltip_key="lblToggleActive"
+											/>
+								</rect>
+							</smx_customplayerprofile_combo>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

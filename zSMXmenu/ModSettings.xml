@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--	// SMX // SMXmenu Gears settings (Gears ModSettings.xml version 2). The SMXmenu part itself is switched on / off in SMXcore (SMXmenu tab).
+						One tab: General, the categories after the first are gaps between the groups (heading smxmenuSettingGap, blank). Each SMX switch
+						turns an SMX part on (true, the default) or back to vanilla (false); they are the SMX parts that stand on their own (nothing else of
+						SMX depends on them): General.General.GearsWindow, General.Windows.LoadingScreen / ProgressWindow / MessageBox / PopupMenu /
+						SpawnSelection / InGameMenu / DebugMenu. General.Background.BackgroundImage shows an image instead of the animated menu background
+						(off by default). The XML reads them inside conditionals that only call modsetting() when Gears is loaded (without Gears: the SMX
+						parts and the animated background). A change needs a game restart. The old V1 file is kept as ModSettings_V1_backup.xml. -->
+
+<ModSettings version="2">
+	<Global>
+		<Tab name="General" displayKey="smxmenuSettingTabGeneral">
+			<Category name="General" displayKey="smxmenuSettingTabGeneral">
+				<Switch name="GearsWindow" displayKey="smxmenuSettingSmxGearsWindow" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxGearsWindowDesc" />
+				</Switch>
+			</Category>
+
+			<Category name="Background" displayKey="smxmenuSettingGap">
+				<Switch name="BackgroundImage" displayKey="smxmenuSettingBackgroundImage" type="bool" defaultValue="false">
+					<Description key="smxmenuSettingBackgroundImageDesc" />
+				</Switch>
+			</Category>
+
+			<Category name="Windows" displayKey="smxmenuSettingGap">
+				<Switch name="LoadingScreen" displayKey="smxmenuSettingSmxLoadingScreen" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxLoadingScreenDesc" />
+				</Switch>
+				<Switch name="ProgressWindow" displayKey="smxmenuSettingSmxProgress" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxProgressDesc" />
+				</Switch>
+				<Switch name="MessageBox" displayKey="smxmenuSettingSmxMessageBox" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxMessageBoxDesc" />
+				</Switch>
+				<Switch name="PopupMenu" displayKey="smxmenuSettingSmxPopupMenu" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxPopupMenuDesc" />
+				</Switch>
+				<Switch name="SpawnSelection" displayKey="smxmenuSettingSmxSpawnSelection" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxSpawnSelectionDesc" />
+				</Switch>
+				<Switch name="InGameMenu" displayKey="smxmenuSettingSmxInGameMenu" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxInGameMenuDesc" />
+				</Switch>
+				<Switch name="DebugMenu" displayKey="smxmenuSettingSmxDebugMenu" type="bool" defaultValue="true">
+					<Description key="smxmenuSettingSmxDebugMenuDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+	</Global>
+</ModSettings>

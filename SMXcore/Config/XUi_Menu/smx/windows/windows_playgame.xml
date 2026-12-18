@@ -1,0 +1,57 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_playgame.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Play Game Windows design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+	<!--	// SMX // Main Menu - Play Game Paging Menu. Same look as the in-game SMX Window Paging Header. Opens behind Profiles, New Game, Continue Game and Server Browser. -->
+
+			<remove xpath="/windows/window[@name='playGamePaging']" />
+
+			<append xpath="/windows">
+
+				<window name="playGamePaging" depth="0" width="1840" height="100" anchor="top" controller="PlayGameMenu">
+					<rect name="smxScreenEdgeTop" controller="SMXcore.XUi.ScreenEdgeTop, SMXcore" /> <!--	// SMX Comment // Stays on the screen top edge with a UI margin. -->
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml --> <!--	// SMX Comment // Transparent (2.6 had no dark layer), only blocks clicks. The main menu background shows faintly through the texture below. -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="255,255,255,240"
+							/>
+
+					<rect name="selector" depth="2" width="2" controller="WindowSelector" name_based_windows="false">
+
+						<sprite	name="smxmenu_window_paging_background" depth="0" pos="0,1" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+								sprite="smx_background_title"
+								color="[smx_background_full]" globalopacitymod="1.8"
+							/>
+						<sprite	name="smxmenu_window_paging_separator" depth="1" pos="0,-47" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+								sprite="smx_sepline_title" flip="vertically"
+								color="[smx_separator_full]" globalopacitymod="1.8"
+							/>
+
+						<grid name="smxmenu_window_paging_separation" depth="4" pos="-399,-2" rows="1" cols="5" cell_width="200" cell_height="50" arrangement="horizontal" repeat_content="true"> <!--	// SMX Comment // Rotated -90, so the line runs down from its position: -2 to -46, the button height above the separator line. -->
+							<sprite	name="smxmenu_window_paging_separator" depth="4" pos="0,0" width="44" height="2" rotation="-90"
+									sprite="smx_sepline_title"
+									color="255,255,255,255" globalopacitymod="1.8"
+								/>
+						</grid>
+
+						<rect name="tabButtons" depth="2"> <!--	// SMX Comment // Buttons on a 200 grid (same as in-game), centred at -24 so the visible part ends at the separator line (-47). -->
+							<smx_pagingheader_button name="playerProfiles" x="-300" y="-24" text_key="xuiBtnOptionsProfiles" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_pagingheader_button name="newGame" x="-100" y="-24" text_key="xuiNewGame" enabled="{% has_profile }" />
+							<smx_pagingheader_button name="continueGame" x="100" y="-24" text_key="xuiContinueGame" enabled="{% has_profile and has_saved_game }" />
+							<smx_pagingheader_button name="serverBrowser" x="300" y="-24" text_key="xuiConnectToServer" enabled="{% has_profile and online_mode }" />
+						</rect>
+
+						<gamepad_icon name="controllericonLeft" depth="9" pos="-440,-24" size="35,35" pivot="center" action="GUI Window Paging Up" />
+						<gamepad_icon name="controllericonRight" depth="9" pos="440,-24" size="35,35" pivot="center" action="GUI Window Paging Down" />
+
+						<label name="lblWindowName" depth="5" pos="99999,99999" style="smx_label_normal" font_size="40" pivot="center" justify="center" upper_case="true" overflow="ShrinkContent" /> <!--	// SMX Comment // Hidden, same as in-game. Only here in case the controller looks for it. -->
+
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

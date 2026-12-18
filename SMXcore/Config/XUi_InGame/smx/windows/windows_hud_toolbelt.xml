@@ -1,0 +1,182 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_toolbelt.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX Toolbelt (SMX 2.x: the 2.6 toolbelt; SMX 3.x: the inventory slots), the files are loaded into the mod using
+						include from the main windows.xml file in XUi_InGame (SMXhud part, only while its Gears switch in SMXcore is on). Gears setting zSMXhud
+						General.Toolbelt.Style: SMX 2.x S, SMX 2.x L, SMX 3.x S, SMX 3.x L (default) or Vanilla; Vanilla does not load this file (see the include in
+						XUi_InGame/windows.xml), any other value gets SMX 3.x. The number of slots (General.Toolbelt.Slots) is set in Config/toolbelt.xml and works
+						with all SMX styles. -->
+
+			<remove xpath="/windows/window[@name='windowToolbelt']" />
+
+
+	<!--	// SMX // Toolbelt (windowToolbelt) - SMX 2.x (Gears Toolbelt Style SMX 2.x S / L): the 2.6 toolbelt: 86 x 86 SMX slots side by side on a black
+						background, the clear inventory trash button (creative menu open) on the left of each bar. Built like the 3.3 toolbelt so it follows the
+						toolbelt config: one bar per beltCount with beltslots slots (bars go up, the second bar above the first). SMXcore.XUi.ToolbeltLayout
+						centres it, sizes the window and the XP bar and with two bars shrinks it a little (70 px slots, exactly the room between the side panels)
+						and lowers it (the keys of the lower bar still fit under it) to near the screen edge (the info panels end above it). The thin XP bar under
+						the slots is hidden for now.
+						Vanilla names and bindings (ToolbeltWindow, Toolbelt, btnClearInventory0/1, inventory0/1, showxp / xp / xpcolor). -->
+
+		<conditional>
+			<if cond="mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') == 'SMX2xS' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') == 'SMX2xL')">
+
+			<append xpath="/windows">
+
+				<!--	// SMX Comment // Depth 5 (as in 2.6): in front of the windows shown with the backpack (depth 4, items can be dragged to it), behind every
+								other screen (depth 12+, their full screen background covers it). See windows_ui_inventory.xml. -->
+				<window name="windowToolbelt" depth="5" pos="-440,130" width="880" height="100" anchor="CenterBottom" controller="ToolbeltWindow" backgroundcolor="[black]" cursor_area="true" xp_fill_speed="2.5">
+
+					<rect name="smxToolbelt" pos="440,-88" width="880" height="88" controller="SMXcore.XUi.ToolbeltLayout, SMXcore" cell_size="88" one_bar_scale="1" two_bar_scale="0.8" bottom="4" two_bar_bottom="8" xp_height="12" auto_hide="false" auto_hide_delay="5" auto_hide_time="0.35" auto_hide_fade="0.25">
+
+						<rect name="toolbelt" pos="-440,88" controller="Toolbelt">
+							<rect name="bars" repeat_content="true" repeat_count="{%beltCount}">
+								<rect name="bar${repeat_i}" pos="0,${repeat_i * 88}">
+									<!--	// SMX Comment // The trash button must stay before the grid: the grid's own repeat leaves repeat_i on its last slot, the button then
+														got the name btnClearInventory9 and the game (btnClearInventory0 / 1) never found it. -->
+									<sprite name="smx_clearinventory_bg${repeat_i}" depth="2" pos="-36,-44" size="50,50" pivot="center" sprite="ui_game_header_fill" type="sliced" color="[smxcore_element_backdrop_1]" visible="{creativewindowopen}" />
+									<button name="btnClearInventory${repeat_i}" depth="3" pos="-36,-44" pivot="center" style="icon32px, press, hover" sprite="ui_game_symbol_trash" tooltip_key="lblClearInventory" sound="[paging_click]" visible="{creativewindowopen}" />
+
+									<grid name="inventory${repeat_i}" depth="10" pos="44,-44" rows="1" cols="{%beltslots}" cell_width="88" cell_height="88" repeat_content="true">
+										<smxhud_toolbelt_item_stack name="0" />
+									</grid>
+								</rect>
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // Hidden for now (a new SMX 3 XP display will come); the SMX 2.x unit frames have no XP either (2.6 had it in its top left LevelXP window). -->
+						<rect name="smxToolbeltXp" pos="-440,-4" width="880" height="8" visible="false">
+							<sprite depth="1" width="880" height="8" sprite="menu_empty" color="[black]" globalopacitymod="0" />
+							<sprite depth="2" width="880" height="8" sprite="menu_empty" type="filled" fill="{xp}" color="{xpcolor}" globalopacitymod="0" />
+							<sprite depth="3" width="880" height="8" sprite="menu_empty2px" type="sliced" fillcenter="false" color="[black]" globalopacitymod="0" />
+						</rect>
+
+					</rect>
+
+				</window>
+
+			</append>
+
+			</if>
+		</conditional>
+
+
+	<!--	// SMX // Toolbelt (windowToolbelt) - SMX 3.x (Gears Toolbelt Style SMX 3.x S / L, the default; also without Gears): the toolbelt as the inventory
+						slots (smxhud_toolbelt_item_stack_3x: the backpack slot with its cell lines), 101 apart as in the backpack and scaled to the SMX 2.x sizes
+						(SMXcore.XUi.ToolbeltLayout: 3.x L 0.871 = 88 px cells as 2.x L, two bars 0.697 = 70 px). The trash button (creative) left of each bar
+						as 2.x. Same names, bindings and layout as the SMX 2.x toolbelt above. -->
+
+		<conditional>
+			<if cond="not mod_loaded('Gears') or (modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') != 'SMX2xS' and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') != 'SMX2xL')">
+
+			<append xpath="/windows">
+
+				<window name="windowToolbelt" depth="5" pos="-505,130" width="1010" height="101" anchor="CenterBottom" controller="ToolbeltWindow" backgroundcolor="[black]" cursor_area="true" xp_fill_speed="2.5">
+
+					<rect name="smxToolbelt" pos="505,-101" width="1010" height="101" controller="SMXcore.XUi.ToolbeltLayout, SMXcore" cell_size="101" numbers_above="53" one_bar_scale="0.871" two_bar_scale="0.697" bottom="4" two_bar_bottom="8" xp_height="12" auto_hide="false" auto_hide_delay="5" auto_hide_time="0.35" auto_hide_fade="0.25">
+
+						<rect name="toolbelt" pos="-505,101" controller="Toolbelt">
+							<rect name="bars" repeat_content="true" repeat_count="{%beltCount}">
+								<rect name="bar${repeat_i}" pos="0,${repeat_i * 101}">
+									<!--	// SMX Comment // The trash button must stay before the grid: the grid's own repeat leaves repeat_i on its last slot, the button then
+														got the name btnClearInventory9 and the game (btnClearInventory0 / 1) never found it. -->
+									<sprite name="smx_clearinventory_bg${repeat_i}" depth="2" pos="-36,-50" size="50,50" pivot="center" sprite="ui_game_header_fill" type="sliced" color="[smxcore_element_backdrop_1]" visible="{creativewindowopen}" />
+									<button name="btnClearInventory${repeat_i}" depth="3" pos="-36,-50" pivot="center" style="icon32px, press, hover" sprite="ui_game_symbol_trash" tooltip_key="lblClearInventory" sound="[paging_click]" visible="{creativewindowopen}" />
+
+									<grid name="inventory${repeat_i}" depth="10" pos="50,-43" rows="1" cols="{%beltslots}" cell_width="101" cell_height="101" repeat_content="true">
+										<smxhud_toolbelt_item_stack_3x name="0" />
+									</grid>
+								</rect>
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // Hidden for now, as in SMX 2.x (a new SMX 3 XP display will come). -->
+						<rect name="smxToolbeltXp" pos="-505,-4" width="1010" height="8" visible="false">
+							<sprite depth="1" width="1010" height="8" sprite="menu_empty" color="[black]" globalopacitymod="0" />
+							<sprite depth="2" width="1010" height="8" sprite="menu_empty" type="filled" fill="{xp}" color="{xpcolor}" globalopacitymod="0" />
+							<sprite depth="3" width="1010" height="8" sprite="menu_empty2px" type="sliced" fillcenter="false" color="[black]" globalopacitymod="0" />
+						</rect>
+
+					</rect>
+
+				</window>
+
+			</append>
+
+			</if>
+		</conditional>
+
+
+	<!--	// SMX // Toolbelt - Small sizes: SMX 2.x S (Gears Toolbelt Style SMX2xS) the SMX 2.x design at about the vanilla slot size (75 instead of 88),
+						two bars a little smaller again; SMX 3.x S (SMX3xS) the same sizes for the 3.x toolbelt (0.741 = 75 px cells, two bars 0.61 = 62 px).
+						The L styles are the 2.6 size. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') == 'SMX2xS'">
+					<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="one_bar_scale">0.85</setattribute>
+					<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="two_bar_scale">0.7</setattribute>
+				</if>
+			</conditional>
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') == 'SMX3xS'">
+					<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="one_bar_scale">0.741</setattribute>
+					<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="two_bar_scale">0.61</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Toolbelt - Auto hide (Gears zSMXhud Toolbelt.AutoHide.AutoHide, AutoHideDelay in seconds): the toolbelt slides under the screen edge
+					after the delay without activity and fades out once there (slots and key numbers), the buffs follow it down (SMXcore.XUi.ToolbeltLayout,
+					AboveToolbelt). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHide') == 'True' or modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHide') == 'true')">
+					<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide">true</setattribute>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '2'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">2</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '3'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">3</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '4'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">4</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '6'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">6</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '8'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">8</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '10'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">10</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '15'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">15</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '20'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">20</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="modsetting('zSMXhud', 'global', 'Toolbelt.AutoHide.AutoHideDelay') == '30'">
+							<setattribute xpath="/windows/window[@name='windowToolbelt']/rect[@name='smxToolbelt']" name="auto_hide_delay">30</setattribute>
+						</if>
+					</conditional>
+				</if>
+			</conditional>
+
+</SMXcore>

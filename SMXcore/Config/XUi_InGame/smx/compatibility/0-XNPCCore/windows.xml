@@ -1,0 +1,16 @@
+<SMXcore file="XUi_InGame/smx/compatibility/0-XNPCCore/windows.xml">
+
+<!--	// SMX // Compatibility - XNPC Core (by Dave Taylor, not part of SMX) - Loaded only while the mod is installed, from the main windows.xml in XUi_InGame.
+					The NPC's name in the mod's subtitles in the SMX colour instead of the mod's own. -->
+
+			<setattribute xpath="/windows/window[@name='windowNPCSubtitles']/label[@name='lblName']" name="color">[smx_indicator_orange]</setattribute>
+
+<!--	// SMX Comment // The mod's NPCs built like the player, live in the respondent's frame (between its background and frame), turned to look at the text, mirroring the player's portrait. SMXcore.XUi.XNPCPortrait. -->
+
+			<insertAfter xpath="/windows/window[@name='smxDialogRespondent']//sprite[@name='smx_respondent_portrait']">
+				<rect name="smxNpcPortrait" depth="7" pos="446,-156" controller="SMXcore.XUi.XNPCPortrait, SMXcore" turn="-35" framing="0.5" distance="1.6">
+					<texture name="portrait" depth="1" size="165,165" pivot="center" material="Materials/Transparent Colored" globalopacitymod="0" />
+				</rect>
+			</insertAfter>
+
+</SMXcore>

@@ -1,0 +1,124 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_trackers_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX 2.x Quest Tracker and Recipe Tracker (SMX 2.6 designs), the files are loaded into the mod using include
+						from the main windows.xml file in XUi_InGame (SMXhud part, only while its Gears switch in SMXcore is on). Gears setting zSMXhud
+						General.Trackers.Style: SMX2x (default) or Vanilla; Vanilla does not load this file. Entry templates:
+						XUi_InGame/smx/templates/templates_hud_trackers_2x.xml. C#: Source/XUi/TrackerLayout.cs.
+						Both trackers hang off the minimap (same window position, each its own window, so one never moves the other): the quest objectives
+						go down from under it, the recipe ingredients go left along the top. They are in the compass window group (smx/xui/xui_hud.xml,
+						taken out of the vanilla toolbelt group), so they hide with the HUD when a UI window opens.
+						Without the minimap (no Quartz, or switched off with the Quartz minimap toggle key) the tracker hub takes its place: a diamond like
+						the North one with the temperature, and the quest tracker moves up under it. -->
+
+
+	<!--	// SMX // Tracker Hub (smxTrackerHub) - Only while the minimap is not shown: the diamond at the minimap North place that both trackers hang off,
+						showing the temperature in place of the minimap's temperature diamond (vanilla CompassWindow bindings through SMXcore.XUi.CompassBindings, which draws no compass markers). Depth above the
+						trackers, so their lines run behind it. -->
+
+			<append xpath="/windows">
+
+				<window name="smxTrackerHub" depth="-90" pos="-145,-147" width="700" height="700" anchor="RightTop">
+					<rect controller="SMXcore.XUi.TrackerLayout, SMXcore" tracker="hub">
+						<rect name="smx_tracker_hub_diamond" depth="6" pos="1,100" visible="{smx_hubmode}">
+							<sprite depth="19" width="57" height="57" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+							<sprite depth="20" width="53" height="53" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smxhud_element_accentcolor_2]" globalopacitymod="1.2" />
+							<rect depth="21" controller="SMXcore.XUi.CompassBindings, SMXcore">
+								<label depth="1" pos="-1,0" width="53" height="53" style="smx_label_outline" text=" [{outsidetempcolor}]{outsidetemp}[-]" font_size="15" pivot="center" justify="center" upper_case="true" tooltip_key="smxhudTooltipAmbientTemp" />
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quest Tracker (windowQuestTracker) - Under the minimap: a line down to a diamond with the quest icon, the objective diamonds below it on
+						a vertical line, and the quest title (Detailed) or hint in a dark panel beside it. Vanilla QuestTrackerWindow controller and bindings
+						(quests and challenges). In hub mode the content moves up 175 under the hub diamond, with its own line up to it. -->
+
+			<remove xpath="/windows/window[@name='windowQuestTracker']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestTracker" depth="-98" pos="-145,-147" width="700" height="700" anchor="RightTop" controller="QuestTrackerWindow" visible="{showquest}">
+					<rect name="smxQTcontent" controller="SMXcore.XUi.TrackerLayout, SMXcore" tracker="quest" hub_offset="0,175">
+
+						<sprite name="smxQThubLine" pos="0,-120" width="89" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" rotation="90" visible="{smx_hubmode}" />
+						<sprite name="verticalArt" pos="0,-200" width="50" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" rotation="90" />
+
+						<rect name="smx_questtracker_icon_diamond" depth="6" pos="-29,68">
+							<sprite name="smxhud_artbox_background_45" depth="19" pos="30,-232" width="54" height="54" style="hover" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" tooltip="{questtitle}" />
+							<sprite name="smxhud_artbox_foreground_45" depth="20" pos="30,-232" width="48" height="48" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smxhud_element_accentcolor_2]" globalopacitymod="1.2" />
+							<sprite name="windowIcon" depth="21" pos="30,-230" size="24,24" pivot="center" sprite="{questicon}" color="[smxhud_element_iconcolor_1]" />
+						</rect>
+
+						<grid name="objectiveList" depth="6" pos="0,-215" rows="12" cols="1" cell_width="40" cell_height="40" repeat_content="true" arrangement="vertical" controller="QuestTrackerObjectiveList" complete_icon="ui_game_symbol_check" incomplete_icon="ui_game_symbol_x" complete_color="[green]" incomplete_color="[smxhud_quest_incomplete_color]">
+							<smx_quest_objective_tracker_entry /> <!-- XUi_InGame/smx/templates/templates_hud_trackers_2x.xml -->
+						</grid>
+
+						<!--	// SMX Comment // Quest title (Detailed, when there is no hint). 3.x panels draw no background any more: a sprite does. -->
+						<rect name="smxQTdetailed" pos="-270,-138" width="200" height="100" visible="{#!questhintavailable}">
+							<rect name="bgPanel" depth="1" width="270" height="50">
+								<sprite name="background" depth="0" sprite="ui_game_panel_header" type="sliced" color="[black_threequarters_alpha]" globalopacitymod="0" />
+								<label name="smx_questtracker_title" depth="3" pos="113,-27" width="210" height="50" pivot="center" style="smx_label_outline" text="{questtitle}" parse_actions="true" font_size="18" justify="left" actions_default_format="( [e61a16]###[-] )" spacing_y="5" />
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // Quest hint. -->
+						<rect name="smxQThint" pos="-270,-136" width="200" height="100" visible="{questhintavailable}">
+							<rect name="bgPanel" depth="1" pos="-30,0" width="300" height="55">
+								<sprite name="background" depth="0" sprite="ui_game_panel_header" type="sliced" color="[black_threequarters_alpha]" globalopacitymod="0" />
+								<label name="smx_questtracker_hints" depth="3" pos="138,-29" width="270" height="57" pivot="center" style="smx_label_outline" text="{questhint}" parse_actions="true" font_size="18" justify="left" actions_default_format="( [e61a16]###[-] )" spacing_y="5" />
+							</rect>
+						</rect>
+
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Recipe Tracker (windowRecipeTracker) - Along the top of the minimap (or the hub), going left: the ingredients in diamonds with their
+						counts, each with its own piece of the line, and the diamond with the hammer after the last one. SMXcore.XUi.TrackerLayout places the
+						row by the number of ingredients (first ingredient at -120, just past the minimap ink, 40 apart, hammer 48 past the last), so no line or
+						space is left over. In front of the minimap (depth), so its line runs from the North diamond over the minimap ink.
+						Vanilla RecipeTrackerWindow controller and bindings. -->
+
+			<remove xpath="/windows/window[@name='windowRecipeTracker']" />
+
+			<append xpath="/windows">
+
+				<window name="windowRecipeTracker" depth="-98" pos="-145,-147" width="700" height="700" anchor="RightTop" controller="RecipeTrackerWindow" visible="{showrecipe}">
+					<rect name="smxRTcontent" controller="SMXcore.XUi.TrackerLayout, SMXcore" tracker="recipe" first_x="-120" spacing="40" icon_gap="48" icon_offset="0,100">
+
+						<!--	// SMX Comment // The line from the North / hub diamond to the first ingredient. -->
+						<sprite name="smxRTlink" depth="1" pos="-79,100" width="82" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" />
+						<!--	// SMX Comment // In hub mode the line goes on under the hub diamond (the North diamond of the minimap would be covered by it). -->
+						<sprite name="smxRTlinkHub" depth="1" pos="-22,100" width="34" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" visible="{smx_hubmode}" />
+
+						<rect name="smx_recipetracker_icon_diamond" depth="6" pos="-168,100">
+							<sprite name="smxRTtail" depth="1" pos="-32,0" width="44" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" /> <!--	// SMX Comment // The line goes on past the recipe diamond, like under the quest objectives. -->
+							<sprite name="smxhud_artbox_background_45" depth="19" width="54" height="54" style="hover" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" tooltip="{recipetitle}" />
+							<sprite name="smxhud_artbox_foreground_45" depth="20" width="48" height="48" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smxhud_element_accentcolor_2]" globalopacitymod="1.2" />
+							<sprite name="windowIcon" depth="21" pos="1,1" size="24,24" pivot="center" sprite="ui_game_symbol_hammer" color="[smxhud_element_iconcolor_1]" />
+						</rect>
+
+						<grid name="recipeList" depth="6" pos="-120,100" rows="1" cols="12" cell_width="40" cell_height="40" repeat_content="true" arrangement="horizontal" controller="RecipeTrackerIngredientsList" complete_icon="ui_game_symbol_check" incomplete_icon="ui_game_symbol_x" complete_color="[green]" incomplete_color="[smxhud_quest_incomplete_color]">
+							<smx_recipe_ingredient_tracker_entry /> <!-- XUi_InGame/smx/templates/templates_hud_trackers_2x.xml -->
+						</grid>
+
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quest Tracker - Minimalistic (Gears zSMXhud Trackers.Trackers.QuestDetail = Minimalistic): no quest title panel. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Trackers.Trackers.QuestDetail') == 'Minimalistic'">
+					<setattribute xpath="/windows/window[@name='windowQuestTracker']//rect[@name='smxQTdetailed']" name="visible">false</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

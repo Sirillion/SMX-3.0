@@ -1,0 +1,13 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_serverinfowindow.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Server Info Window Group, the files are loaded into the mod using include from the main xui.xml file in XUi_InGame. -->
+
+		<!--	// SMX // SMXmenu - Server Info Window Group. Vanilla ships this group commented out; when it exists the in-game menu opens it together with the menu. -->
+
+				<append xpath="/xui">
+					<window_group name="serverinfowindow">
+						<window name="serverinfowindow" />
+					</window_group>
+				</append>
+
+</SMXcore>

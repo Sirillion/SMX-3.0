@@ -1,0 +1,51 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_ui_crafting.xml">
+
+<!--	// SMX // SMXui - Basic crafting window group (SMX 2.6 design), loaded from xui.xml in XUi_InGame (SMXui part, zSMXui Windows.Crafting.Crafting SMX2x).
+						The player crafting uses the SMX list and queue (smx/windows/windows_ui_crafting.xml); the workbench the SMX workstation list, queue and output; the campfire, chemistry station, cement mixer and forges their SMX workstation windows;
+						every vanilla workstation group now uses the SMX windows (a mod's own workstation group keeps windowCraftingList / windowCraftingQueue). -->
+
+			<set xpath="/xui//window_group[@name='crafting']/window[@name='windowCraftingList']/@name">smxCraftingList</set>
+			<set xpath="/xui//window_group[@name='crafting']/window[@name='windowCraftingQueue']/@name">smxCraftingQueue</set>
+
+			<!--	// SMX Comment // Workbench (2.6 windowCraftingListWorkstation / windowCraftingQueueWorkstation / windowOutput). -->
+			<set xpath="/xui//window_group[@name='workstation_workbench']/window[@name='windowCraftingList']/@name">smxWorkstationList</set>
+			<set xpath="/xui//window_group[@name='workstation_workbench']/window[@name='windowCraftingQueue']/@name">smxWorkstationQueue</set>
+			<set xpath="/xui//window_group[@name='workstation_workbench']/window[@name='windowOutput']/@name">smxWorkstationOutput</set>
+
+			<!--	// SMX Comment // Campfire (2.6 windowCraftingListCampfire / windowToolsCampfire / windowFuel): the fuel list (three recipe rows, fuel and tools above them). -->
+			<set xpath="/xui//window_group[@name='workstation_campfire']/window[@name='windowCraftingList']/@name">smxWorkstationListFuel</set>
+			<set xpath="/xui//window_group[@name='workstation_campfire']/window[@name='windowCraftingQueue']/@name">smxWorkstationQueue</set>
+			<set xpath="/xui//window_group[@name='workstation_campfire']/window[@name='windowToolsCampfire']/@name">smxWorkstationToolsCampfire</set>
+			<set xpath="/xui//window_group[@name='workstation_campfire']/window[@name='windowFuel']/@name">smxWorkstationFuel</set>
+			<set xpath="/xui//window_group[@name='workstation_campfire']/window[@name='windowOutput']/@name">smxWorkstationOutput</set>
+
+			<!--	// SMX Comment // Cement mixer: as the workbench. -->
+			<set xpath="/xui//window_group[@name='workstation_cementMixer']/window[@name='windowCraftingList']/@name">smxWorkstationList</set>
+			<set xpath="/xui//window_group[@name='workstation_cementMixer']/window[@name='windowCraftingQueue']/@name">smxWorkstationQueue</set>
+			<set xpath="/xui//window_group[@name='workstation_cementMixer']/window[@name='windowOutput']/@name">smxWorkstationOutput</set>
+
+			<!--	// SMX Comment // Chemistry station: the fuel list and the fuel, no tools. -->
+			<set xpath="/xui//window_group[@name='workstation_chemistryStation']/window[@name='windowCraftingList']/@name">smxWorkstationListFuel</set>
+			<set xpath="/xui//window_group[@name='workstation_chemistryStation']/window[@name='windowCraftingQueue']/@name">smxWorkstationQueue</set>
+			<set xpath="/xui//window_group[@name='workstation_chemistryStation']/window[@name='windowFuel']/@name">smxWorkstationFuel</set>
+			<set xpath="/xui//window_group[@name='workstation_chemistryStation']/window[@name='windowOutput']/@name">smxWorkstationOutput</set>
+
+			<!--	// SMX Comment // Forge without smelting: as the campfire with the forge tools. -->
+			<set xpath="/xui//window_group[@name='workstation_forge_nosmelting']/window[@name='windowCraftingList']/@name">smxWorkstationListFuel</set>
+			<set xpath="/xui//window_group[@name='workstation_forge_nosmelting']/window[@name='windowCraftingQueue']/@name">smxWorkstationQueue</set>
+			<set xpath="/xui//window_group[@name='workstation_forge_nosmelting']/window[@name='windowToolsForge']/@name">smxWorkstationToolsForge</set>
+			<set xpath="/xui//window_group[@name='workstation_forge_nosmelting']/window[@name='windowFuel']/@name">smxWorkstationFuel</set>
+			<set xpath="/xui//window_group[@name='workstation_forge_nosmelting']/window[@name='windowOutput']/@name">smxWorkstationOutput</set>
+
+			<!--	// SMX Comment // Forge: the forge list (two recipe rows) and the smelting row between the fuel / tools and the recipes. -->
+			<set xpath="/xui//window_group[@name='workstation_forge']/window[@name='windowCraftingList']/@name">smxWorkstationListForge</set>
+			<set xpath="/xui//window_group[@name='workstation_forge']/window[@name='windowCraftingQueue']/@name">smxWorkstationQueue</set>
+			<set xpath="/xui//window_group[@name='workstation_forge']/window[@name='windowToolsForge']/@name">smxWorkstationToolsForge</set>
+			<set xpath="/xui//window_group[@name='workstation_forge']/window[@name='windowFuel']/@name">smxWorkstationFuel</set>
+			<set xpath="/xui//window_group[@name='workstation_forge']/window[@name='windowForgeInput']/@name">smxWorkstationForgeInput</set>
+			<set xpath="/xui//window_group[@name='workstation_forge']/window[@name='windowOutput']/@name">smxWorkstationOutput</set>
+
+			<!--	// SMX Comment // Combine station: the SMX combine panel. -->
+			<set xpath="/xui//window_group[@name='combine']/window[@name='windowCombine']/@name">smxCombine</set>
+
+</SMXcore>

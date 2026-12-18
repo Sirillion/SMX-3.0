@@ -1,0 +1,172 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_editingtools.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Editing Tools Templates (Adv. Random Gen, World Editor), the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Template Inject - First we check if we are loaded (SMXmenu), then we load the Editing Tools templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // RWG Section Heading - Red heading row inside the Adv. Random Gen settings list (570 wide row). -->
+
+							<smx_rwg_section>
+								<rect width="570" height="40">
+									<label	depth="4" pos="280,-20" width="560" height="34" pivot="center"
+											style="smx_label_outline"
+											text_key="${text_key}" font_size="28" justify="center" spacing_x="2" upper_case="true"
+											color="[smx_indicator_red]"
+										/>
+									<sprite	depth="4" pos="280,-42" width="400" height="5" pivot="center"
+											sprite="smx_sepline_window"
+											color="[smx_separator_main]"
+										/>
+								</rect>
+							</smx_rwg_section>
+
+
+						<!--	// SMX // RWG Option - SMX version of the vanilla 3.3 rwg_label + rwg_combo row (2.6 option row layout: label 262 wide, outlined combobox at 269). -->
+
+							<smx_rwg_option tooltip_key="" localization_prefix="" value_min="@DEF" value_max="@DEF" value="@DEF" values="@DEF" visible="true">
+								<rect width="570" height="32" visible="${visible}">
+									<label					depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+															style="smx_label_outline, hover"
+															text_key="${text_key}" tooltip_key="${tooltip_key}" font_size="24" justify="right"
+															overflow="ShrinkContent" max_line_count="1"
+															color="[white]"
+														/>
+									<smx_combobox_outline	name="${name}" type="${type}" pos="269,0" width="300" height="32"
+															tooltip_key="${tooltip_key}" font_size="24" value_wrap="false"
+															localization_prefix="${localization_prefix}" value_min="${value_min}" value_max="${value_max}" value="${value}" values="${values}"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</smx_rwg_option>
+
+
+						<!--	// SMX // RWG Biome - SMX version of the vanilla 3.3 rwg_biome (biome weight row). Controller and names are the same as vanilla, the biome colour swatch sits left of the label. -->
+
+							<smx_rwg_biome>
+								<rect width="570" height="32" depth="1" controller="XUiC_WorldGenerationWindow+XUiC_RwgBiome">
+									<sprite					name="color" depth="4" pos="2,-16" width="22" height="22" pivot="center"
+															sprite="menu_empty" type="sliced" globalopacitymod="0"
+															color="{% biomecolor }"
+														/>
+									<label					depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+															style="smx_label_outline"
+															text_key="{% biomename }" font_size="24" justify="right"
+															overflow="ShrinkContent" max_line_count="1"
+															color="[white]"
+														/>
+									<smx_combobox_outline	name="cb" type="ComboBoxInt" pos="269,0" width="300" height="32"
+															font_size="24" value_wrap="false" value_min="5" value_max="50" value="0"
+														/>
+								</rect>
+							</smx_rwg_biome>
+
+
+						<!--	// SMX // World List Entry - SMX version of the vanilla 3.3 world_list_entry (World Editor). Same two line look as the server list entries
+											(name and size on the first line, storage location and version on the second), vanilla controller and bindings. -->
+
+							<smx_world_list_entry width="540" height="60" width_right="140"
+													matching_version_color="160,160,160,255" compatible_version_color="255,216,0,255" incompatible_version_color="175,30,25,255"
+												>
+								<rect	width="${width}" height="${height}" style="press, hover, scroll" on_doubleclick="true" use_selection_box="false"
+										sound="[recipe_click]" controller="XUiC_WorldList+EntryController"
+									>
+									<sprite	name="background" depth="2" pos="2,0" width="${width-4}" height="${height}"
+											sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+											color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+										/>
+									<sprite	name="border" depth="3" pos="2,0" width="${width-4}" height="${1+height}"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											color="[black]"
+											visible="{% hasentry }"
+										/>
+									<smx_outline pos="2,0" width="${width-4}" height="${height}" visible="{% hasentry }" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+									<rect depth="4" visible="{% hasentry }">
+										<rect name="WorldName">
+											<label	pos="14,-18" width="${width-width_right-30}" height="22" pivot="left"
+													style="smx_label_outline"
+													text="{name}" font_size="20" justify="left" upper_case="true" support_bb_code="false"
+													overflow="ShrinkContent" max_line_count="1"
+												/>
+										</rect>
+										<rect name="WorldSize">
+											<label	pos="${width-width_right-14},-18" width="${width_right}" height="22" pivot="left"
+													style="smx_label_outline"
+													text="{worldsize}" font_size="20" justify="right"
+													overflow="ShrinkContent" max_line_count="1"
+												/>
+										</rect>
+										<rect name="WorldLocation">
+											<label	pos="14,-45" width="${width-width_right-30}" height="18" pivot="left"
+													style="smx_label_outline"
+													text="{location}" font_size="18" justify="left"
+													overflow="ShrinkContent" max_line_count="1"
+													color="[mediumGrey]"
+												/>
+										</rect>
+										<rect name="WorldVersion">
+											<label	pos="${width-width_right-14},-45" width="${width_right}" height="18" pivot="left"
+													style="smx_label_outline"
+													text="{version}" font_size="18" justify="right"
+													overflow="ShrinkContent" max_line_count="1"
+													color="{% !hasentry ? color(0,0,0,0) : (versionstate = 'same' ? color(${matching_version_color}) : (versionstate = 'compatible' ? color(${compatible_version_color}) : color(${incompatible_version_color}) ) ) }"
+												/>
+										</rect>
+									</rect>
+								</rect>
+							</smx_world_list_entry>
+
+						<!--	// SMX // World Selection List Entry - SMX version of the vanilla 3.3 world_selection_list_entry (world picker popup). Same look as smx_world_list_entry, no size column. -->
+
+							<smx_world_selection_list_entry width="960" height="52" width_location="300" width_version="180" font_size="24">
+								<rect	width="${width}" height="${height}" style="press, hover, scroll" on_doubleclick="true" use_selection_box="false"
+										sound="[recipe_click]" controller="XUiC_WorldSelectionList+EntryController"
+									>
+									<sprite	name="background" depth="2" pos="2,0" width="${width-4}" height="${height}"
+											sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+											color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+										/>
+									<sprite	name="border" depth="3" pos="2,0" width="${width-4}" height="${1+height}"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											color="[black]"
+											visible="{% hasentry }"
+										/>
+									<smx_outline pos="2,0" width="${width-4}" height="${height}" visible="{% hasentry }" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+									<rect depth="4" visible="{% hasentry }">
+										<rect name="WorldName" pos="12,${-Round(height/2,0)-1}" width="${width-width_version-width_location-20}">
+											<label	width="${width-width_version-width_location-20}" height="${height-6}" pivot="left"
+													style="smx_label_outline"
+													text="{name}" font_size="${font_size}" justify="left" support_bb_code="false"
+													overflow="ShrinkContent" max_line_count="1"
+												/>
+										</rect>
+										<rect name="WorldLocation" pos="${width-width_version-width_location},${-Round(height/2,0)-1}" width="${width_location}">
+											<label	width="${width_location-10}" height="${height-6}" pivot="left"
+													style="smx_label_outline"
+													text="{location}" font_size="${font_size}" justify="left"
+													overflow="ShrinkContent" max_line_count="1"
+													color="160,160,160,255"
+												/>
+										</rect>
+										<rect name="WorldVersion" pos="${width-width_version},${-Round(height/2,0)-1}" width="${width_version}">
+											<label	width="${width_version-14}" height="${height-6}" pivot="left"
+													style="smx_label_outline"
+													text="{version}" font_size="${font_size}" justify="left"
+													color="160,160,160,255"
+												/>
+										</rect>
+									</rect>
+								</rect>
+							</smx_world_selection_list_entry>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

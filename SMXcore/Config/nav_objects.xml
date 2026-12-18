@@ -1,0 +1,29 @@
+<SMXcore file="nav_objects.xml">
+
+<!--	// SMX // SMXhud - Minimap zombies (the 2.6 hearing impaired option): nearby zombies as red pulsing marks on the Quartz minimap only (Quartz reads
+						minimap_only). Used by the zombie entity classes in entityclasses.xml. Gears setting zSMXhud Minimap.Minimap.Zombies (default off). -->
+
+		<conditional>
+			<if cond="mod_loaded('zSMXhud') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'true')">
+				<conditional>
+					<if cond="mod_loaded('Quartz') and mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'Minimap.Minimap.Zombies') == 'True' or modsetting('zSMXhud', 'global', 'Minimap.Minimap.Zombies') == 'true')">
+
+						<append xpath="/nav_object_classes">
+							<nav_object_class name="smxZombieMinimap">
+								<map_settings>
+									<property name="sprite_name" value="ui_game_symbol_zombie" />
+									<property name="min_distance" value="0" />
+									<property name="max_distance" value="110" />
+									<property name="color" value="175,30,25,255" />
+									<property name="has_pulse" value="true" />
+									<property name="minimap_only" value="true" />
+								</map_settings>
+							</nav_object_class>
+						</append>
+
+					</if>
+				</conditional>
+			</if>
+		</conditional>
+
+</SMXcore>

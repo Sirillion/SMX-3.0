@@ -1,0 +1,126 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_newcontinuegame.xml">
+
+<!--	// SMX // SMXmenu - This file contains the New/Continue Game Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Template Inject - First we check if we are loaded (SMXmenu), then we load the New/Continue Game templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // Game Option - The 2.6 smx_game_option layout on top of the vanilla 3.3 gameoption template. Element names and controller are kept identical. -->
+
+							<smx_game_option	pos="0,0" width="570" visible="true"
+												is_textinput="false" display_names="" value_localization_prefix="" password_field="false" has_default="true" always_show="false"
+												value_min="@DEF" value_max="@DEF" value_wrap="@DEF" value_increment="@DEF" values="@DEF" values_enforced="false" reverse_list="@DEF"
+												localization_prefix="" format_string="" character_limit="0" tooltip_key=""
+											>
+								<rect	name="${name}" pos="${pos}" width="${width}" height="32" controller="GamePrefSelector"
+										is_textinput="${is_textinput}" value_type="${value_type}" has_default="${has_default}" always_show="${always_show}"
+										values="${values}" values_enforced="${values_enforced}" display_names="${display_names}" value_localization_prefix="${value_localization_prefix}"
+										color_default="[smx_label_white_full]" color_changed="[smx_indicator_red]" color_disabled="[smx_label_disabled]"
+										visible="${visible}"
+									>
+									<label					name="ControlLabel" depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+															style="smx_label_outline, hover"
+															text_key="${title}" tooltip_key="${tooltip_key == '' ? title + 'Desc' : tooltip_key}" font_size="24" justify="right"
+															color="[smx_label_white_full]"
+														/>
+									<smx_combobox_outline	name="ControlCombo" type="ComboBoxList`1[XUiC_GamePrefSelector+GameOptionValue]" pos="269,0" width="${width-270}" height="32"
+															tooltip_key="${tooltip_key == '' ? title + 'Desc' : tooltip_key}" font_size="24"
+															value_min="${value_min}" value_max="${value_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" reverse_list="${reverse_list}"
+															localization_prefix="${localization_prefix}" format_string="${format_string}"
+														/>
+									<textfield				name="ControlText" depth="5" pos="303,0" width="${password_field ? width-338+32+10 : width-338}" height="32"
+															tooltip_key="${tooltip_key == '' ? title + 'Desc' : tooltip_key}" font_size="24"
+															password_field="${password_field}" character_limit="${character_limit}"
+															backgroundcolor="[black]" bordercolor="[transparent]"
+														/>
+								</rect>
+							</smx_game_option>
+
+
+						<!--	// SMX // Savegames List Entry - The 2.6 smx_savegames_list_entry look (version diamond, large name, outline) with the vanilla 3.3 controller and bindings. -->
+
+							<smx_savegames_list_entry	width="450" height="90" simplified="false"
+														matching_version_color="[smx_element_accentcolor_green]" compatible_version_color="255,216,0,255" incompatible_version_color="[smx_indicator_red]"
+													>
+								<rect	width="${width}" height="${height}" controller="XUiC_SavegamesList+EntryController"
+										style="press, doubleclick, hover, scroll" use_selection_box="false"
+										sound="[recipe_click]"
+										visible="{hasentry}"
+									>
+									<sprite	name="background" depth="2" pos="2,0" width="${width-4}" height="${height}"
+											sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+											color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+										/>
+									<sprite	name="border" depth="3" pos="2,0" width="${width-4}" height="${1+height}"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											color="[black]"
+											visible="{hasentry}"
+										/>
+
+									<!--	// SMX Comment // The 2.6 smx_indicator_version stroke just inside the left edge, its alpha doubled in 3.4.10 (it was about 40% opaque at best and looked blurry). -->
+									<sprite	name="versionindicator" depth="9" pos="4,-2" width="5" height="${height-4}"
+											sprite="smx_indicator_version"
+											color="{% versionstate = 'same' ? color(${matching_version_color}) : (versionstate = 'compatible' ? color(${compatible_version_color}) : color(${incompatible_version_color}) ) }"
+											visible="{hasentry}"
+										/>
+
+									<sprite	name="diamondb" depth="4" pos="50,-45" size="70,70" pivot="center" rotation="45"
+											sprite="smx_background_diamond"
+											color="[smx_background_full]"
+											visible="{hasentry}"
+										/>
+									<sprite	name="diamondf" depth="5" pos="50,-45" size="70,70" pivot="center" rotation="45"
+											sprite="smx_foreground_diamond"
+											color="255,144,24,196"
+											visible="{hasentry}"
+										/>
+
+									<label	name="Name" depth="4" pos="${width-180},-28" width="${width-120}" height="36" pivot="center"
+											style="smx_label_outline"
+											text="{savename}" font_size="36" justify="left" spacing_x="2"
+											overflow="ShrinkContent"
+											visible="{hasentry}"
+										/>
+									<label	name="Version" depth="6" pos="50,-45" width="80" height="32" pivot="center"
+											style="smx_label_outline, press, doubleclick, hover, scroll"
+											text="{version}" tooltip="{versiontooltip}" font_size="18" justify="center"
+											color="{% !hasentry ? color(0,0,0,0) : (versionstate = 'same' ? color(${matching_version_color}) : (versionstate = 'compatible' ? color(${compatible_version_color}) : color(${incompatible_version_color}) ) ) }"
+											gamepad_selectable="false" snap="false"
+											sound="[recipe_click]"
+											visible="${!simplified}"
+										/>
+									<label	name="World" depth="4" pos="${width-180},${-height+34}" width="${width-120}" height="20" pivot="center"
+											style="smx_label_outline, press, doubleclick, hover, scroll"
+											text="{worldname} - {mode}" tooltip="{worldtooltip}" font_size="18" justify="left" spacing_x="1"
+											overflow="ShrinkContent"
+											color="{% !hasentry ? color(0,0,0,0) : (worldstate = 'missing' ? color(175,30,25,255) : color(255,255,255,255) ) }"
+											gamepad_selectable="false" snap="false"
+											sound="[recipe_click]"
+											visible="{hasentry}"
+										/>
+									<label	name="LastPlayed" depth="4" pos="${width-180},${-height+14}" width="${width-120}" height="16" pivot="center"
+											style="smx_label_outline"
+											text="{% localization('xuiDmLastPlayed') + ': ' + lastplayed }" font_size="14" justify="right" spacing_x="1"
+											color="255,255,255,128"
+											visible="{hasentry}"
+										/>
+
+									<rect name="smxOutline" depth="0" visible="{hasentry}">
+										<sprite name="smxOutlineTop" pos="-10,1" width="${30+width}" height="3" sprite="smx_sepline_title" />
+										<sprite name="smxOutlineLeft" pos="1,-100" width="${24+height}" height="3" sprite="smx_sepline_title" rotation="90" />
+										<sprite name="smxOutlineRight" pos="${width-5},-105" width="${32+height}" height="3" sprite="smx_sepline_title" rotation="90" />
+										<sprite name="smxOutlineBottom" pos="-18,${3-height}" width="${30+width}" height="3" sprite="smx_sepline_title" flip="Horizontally" />
+									</rect>
+								</rect>
+							</smx_savegames_list_entry>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

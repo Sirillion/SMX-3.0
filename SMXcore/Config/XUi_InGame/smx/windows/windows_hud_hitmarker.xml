@@ -1,0 +1,33 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_hitmarker.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX Hit Marker, the files are loaded into the mod using include from the main windows.xml file in XUi_InGame
+						(SMXhud part, only while its Gears switch in SMXcore is on). Gears setting zSMXhud TargetHealth.HitMarker.Enabled (default off).
+						The window is added to the compass window group in smx/xui/xui_hud.xml. C#: Source/HUD/HitMarker.cs (hit detection),
+						Source/XUi/HitMarkerView.cs. -->
+
+
+	<!--	// SMX // Hit Marker (smxHitMarker) - A thin red X around the centre of the screen that flashes (and pops a little) when you hit a living target with
+						a ranged attack, not with melee. Separate from the game's crosshair. -->
+
+			<append xpath="/windows">
+
+				<window name="smxHitMarker" depth="50" pos="-32,32" width="64" height="64" anchor="CenterCenter">
+					<sprite	name="smxHitMarkerX" depth="1" pos="32,-32" width="44" height="44" pivot="center"
+							sprite="smx_hitmarker"
+							color="220,20,20,255" foregroundlayer="true"
+							controller="SMXcore.XUi.HitMarkerView, SMXcore" hitmarker_on="false" hitmarker_duration="0.2" hitmarker_pop="1.3"
+						/>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Hit Marker on (Gears zSMXhud TargetHealth.HitMarker.Enabled = true). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'TargetHealth.HitMarker.Enabled') == 'True' or modsetting('zSMXhud', 'global', 'TargetHealth.HitMarker.Enabled') == 'true')">
+					<setattribute xpath="/windows/window[@name='smxHitMarker']/sprite[@name='smxHitMarkerX']" name="hitmarker_on">true</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

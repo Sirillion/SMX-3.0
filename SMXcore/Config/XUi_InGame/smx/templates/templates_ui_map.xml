@@ -1,0 +1,86 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_map.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Map windows (SMX 2.6 designs), the files are loaded into the mod using include from
+						the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Character.Map SMX2x, needs Quartz). Windows: XUi_InGame/smx/windows/windows_ui_map.xml.
+						Changes from 2.6: SMX 3 sprite names and controllers (Source/XUi/Map/MapEntries.cs: the row colours come from the color_* attributes instead
+						of the 2.6 Harmony patches, {isempty} from the SMX entry instead of the Quartz one), no tooltip on the cells (2.6 bound a recipe name). -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Waypoint Entry - The 2.6 smx_waypoint_entry: one waypoint as a tall cell, its name on top, the icon in an SMX diamond and the distance below.
+						The cell background ("background", vanilla looks it up) is the click / hover / scroll area; the frame shows normal / hover / selected on a fixed diamond like the quest and skills
+						slots, and a frame over it turns green while the waypoint is tracked ("Tracking", shown by vanilla). -->
+
+				<smx_map_waypoint_entry>
+					<rect	width="100" height="140" pivot="center"
+							controller="SMXcore.XUi.MapWaypointListEntry, SMXcore"
+							color_default="[lightGrey]" color_hover="[mediumGrey]" color_selected="255,255,255,255"
+						>
+						<sprite name="background" depth="1" pos="0,-7" size="100,140" pivot="center" sprite="smx_background_menu" color="7,7,7,275" on_hover="true" style="press, scroll" sound="[recipe_click]" sound_play_on_hover="[default_hover]" gamepad_selectable="false" />
+						<sprite name="slotBackground" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" visible="{#!isempty}" />
+						<sprite name="backgroundArt" depth="4" pos="0,-15" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" visible="{#!isempty}" />
+						<sprite name="slotForeground" depth="5" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{#!isempty}" />
+						<sprite name="Icon" depth="7" pos="0,-12" size="50,50" pivot="center" sprite="ui_game_symbol_pen" color="[iconColor]" foregroundlayer="true" />
+						<sprite name="Tracking" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[smx_element_accentcolor_green]" rotation="-45" visible="false" />
+						<sprite name="textBackground" depth="2" pos="0,50" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" visible="{#!isempty}" />
+						<sprite depth="3" pos="0,38" width="80" height="2" pivot="center" sprite="smx_sepline_title" color="[smx_separator_main]" visible="{#!isempty}" /> <!--	// SMX Comment // A thin line where the title background ends, 10 in from each side, as the skills. -->
+						<label name="Name" depth="4" pos="0,50" width="94" height="25" pivot="center" style="smx_label_outline" text="" font_size="16" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" />
+						<label name="Distance" depth="4" pos="0,-65" width="94" height="25" pivot="center" style="smx_label_outline" text="" font_size="14" spacing_x="2" justify="center" color="[lightGrey]" />
+					</rect>
+				</smx_map_waypoint_entry>
+
+
+	<!--	// SMX // Shared Waypoint Entry - The 2.6 smx_invites_entry: a shared waypoint as a tall cell, same look as the waypoint entry (no tracking frame). -->
+
+				<smx_map_invites_entry>
+					<rect	width="100" height="140" pivot="center"
+							controller="SMXcore.XUi.MapInvitesListEntry, SMXcore"
+							color_default="[lightGrey]" color_hover="[mediumGrey]" color_selected="255,255,255,255"
+						>
+						<sprite name="background" depth="1" pos="0,-7" size="100,140" pivot="center" sprite="smx_background_menu" color="7,7,7,275" on_hover="true" style="press" sound="[recipe_click]" sound_play_on_hover="[default_hover]" gamepad_selectable="false" />
+						<sprite name="slotBackground" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" visible="{#!isempty}" />
+						<sprite name="backgroundArt" depth="4" pos="0,-15" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" visible="{#!isempty}" />
+						<sprite name="slotForeground" depth="5" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{#!isempty}" />
+						<sprite name="Icon" depth="7" pos="0,-12" size="50,50" pivot="center" sprite="ui_game_symbol_pen" color="[iconColor]" foregroundlayer="true" />
+						<sprite name="textBackground" depth="2" pos="0,50" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" visible="{#!isempty}" />
+						<sprite depth="3" pos="0,38" width="80" height="2" pivot="center" sprite="smx_sepline_title" color="[smx_separator_main]" visible="{#!isempty}" /> <!--	// SMX Comment // A thin line where the title background ends, 10 in from each side, as the skills. -->
+						<label name="Name" depth="4" pos="0,50" width="94" height="25" pivot="center" style="smx_label_outline" text="" font_size="16" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" />
+						<label name="Distance" depth="4" pos="0,-65" width="94" height="25" pivot="center" style="smx_label_outline" text="" font_size="14" spacing_x="2" justify="center" color="[lightGrey]" />
+					</rect>
+				</smx_map_invites_entry>
+
+
+	<!--	// SMX // Popup Option - The 2.6 popup rows (Set Waypoint: Quick / Save, Share Waypoint: Allies / Everyone): red SMX button, grey on hover
+						(SMXcore.XUi.MapPopupEntry colours its "background"), the icon outside on its left (2.6) and the name centred. -->
+
+				<smx_map_popup_option name="" icon="" caption_key="" width="130" height="47">
+					<rect name="${name}" depth="3" width="${width}" height="${height}" style="press" on_hover="true" on_scroll="false"
+							controller="SMXcore.XUi.MapPopupEntry, SMXcore"
+							color_default="175,30,25,255" color_hover="96,96,96,255"
+							sound="[craft_click]" sound_play_on_hover="[default_hover]"
+						>
+						<sprite name="background" depth="2" width="${width}" height="${height-2}" sprite="smx_background_button" type="sliced" color="175,30,25,255" />
+						<sprite name="Icon" depth="4" pos="-23,${-Round(height/2,0)}" size="30,30" pivot="center" sprite="${icon}" color="[white]" />
+						<label name="Name" depth="4" pos="${Round(width/2,0)},${-Round(height/2,0)-1}" width="${width-10}" height="28" pivot="center" style="smx_label_outline" text_key="${caption_key}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+				</smx_map_popup_option>
+
+
+	<!--	// SMX // Waypoint Icon Choice - The 2.6 smx_map_popup_sub_line: one waypoint icon in a small dark cell (SMXcore.XUi.MapSubPopupEntry on the
+						cell sprite, vanilla wants it as the first child; the icons are set by SMXcore.XUi.MapSubPopupList). -->
+
+				<smx_map_popup_sub_line>
+					<rect depth="3" width="46" height="46">
+						<sprite name="background" depth="3" pos="2,-2" size="42,42" sprite="smx_background_menu" color="40,40,40,255" style="press" on_hover="true" on_scroll="false"
+								controller="SMXcore.XUi.MapSubPopupEntry, SMXcore"
+								color_default="40,40,40,255" color_hover="96,96,96,255"
+								sound="[craft_click]" sound_play_on_hover="[default_hover]"
+							/>
+						<sprite name="Icon" depth="4" pos="23,-23" size="30,30" pivot="center" sprite="ui_game_symbol_map_waypoint_set" color="[white]" />
+					</rect>
+				</smx_map_popup_sub_line>
+
+			</append>
+
+</SMXcore>

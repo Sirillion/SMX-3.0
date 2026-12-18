@@ -1,0 +1,65 @@
+<SMXcore file="XUi_Menu/templates.xml">
+
+<!--	// TERMS OF USE:	1. You are allowed to use this mod or modlet as is for your own personal use and/or on a server you run and/or administrate. This does
+							not include distributing this mod or modlet to your server users/clients.
+
+							2. You are under no circumstance allowed to distribute any SMX branded mods or modlets without written consent from the main developer.
+
+							3. If you wish to distribute SMX branded mods or modlets as part of your own project and consent have been given you are required
+							to do so in such a way so that all the files of the SMX mods or modlets in question remain unaltered and you cannot
+							under any circumstance claim credit for creating the mod or modlets or any of the files provided with it/them.
+
+							4. If consent is given you are required to make the changes as a new mod or modlet that injects into the mod or modlet in question and
+							keeping load order in mind it is to be named so that it loads AFTER the original mod or modlet. The original mod or modlet shall be distributed
+							as is with no change to its files what so ever.
+
+							5. If consent is given it is only given on a case to case basis and those that receive consent cannot pass that consent on to another
+							party or project. Nor will the consent pass on to other creators that opt to include consented work into their project.
+
+							6. You are not allowed to use any of the assets bundled with SMX branded mods or modlets in other projects. This restriction
+							applies to all files that the SMX mods or modlets consist of.
+							
+							7. You are required to seek special consent from the main developer should you wish to make changes to any asset files provided with the
+							SMX branded mods or modlets.
+
+							8. You are required to inform the main developer when your project that contains any SMX mods or modlets have been made available
+							to the public.
+
+		// CREDITS:			Sirillion (main developer/designer/xml frontend)
+							Laydor (developer/c# backend)
+
+		// CONTRIBUTORS:	Mumpfy (artwork)
+							sphereii (harmony/c# backend)
+							TormentedEmu (harmony/c# backend)
+-->
+
+<!--	// SMX // SMXmenu Check - First we check if we are loaded (SMXmenu) then we start loading SMXmenu specific templates. -->
+
+		<conditional>
+			<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+				<include filename="smx/templates/menu_buttons.xml" />
+				<include filename="smx/templates/menu_newsscreen.xml" />
+				<include filename="smx/templates/menu_elements.xml" />
+				<include filename="smx/templates/menu_newcontinuegame.xml" />
+				<include filename="smx/templates/menu_profiles.xml" />
+				<include filename="smx/templates/menu_serverbrowser.xml" />
+				<include filename="smx/templates/menu_sandbox.xml" />
+				<include filename="smx/templates/menu_options.xml" />
+				<include filename="smx/templates/menu_datamanagement.xml" />
+				<include filename="smx/templates/menu_dlc.xml" />
+				<include filename="smx/templates/menu_editingtools.xml" />
+				<include filename="smx/templates/menu_popups.xml" />
+				<include filename="smx/templates/menu_gears.xml" />
+
+			</if>
+		</conditional>
+
+
+<!--	// SMX // Key Bindings rows (always, with or without SMXmenu) - SMXcore adds ten key actions to the Toolbelt tab (the second toolbelt bar, Source/HUD/
+					ToolbeltBarKeys.cs); the game fills a tab's rows without checking how many there are (22), so the tab needs more. 40 rows, the list
+					scrolls. The SMX tab (smx/templates/menu_options.xml) has 40 rows too. -->
+
+		<setattribute xpath="/templates/options_bindings_tab/rect/rect/scrollview/grid" name="rows">40</setattribute>
+
+</SMXcore>

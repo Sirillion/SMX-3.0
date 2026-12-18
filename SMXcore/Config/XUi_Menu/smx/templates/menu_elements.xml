@@ -1,0 +1,217 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_elements.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Main Menu Element Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXcore Check and Element Inject - First we check if we are loaded (SMXcore), then we load the different element designs. -->
+
+				<conditional>
+					<if cond="mod_loaded('SMXcore')">
+
+						<append xpath="/templates">
+
+				<!--	// SMX // Menu Paging Header Design -->
+
+							<smx_menu_paging_header text_key="">
+
+								<rect name="header" pos="-900,-40" height="50">
+
+									<rect name="mainMenuTop" depth="4" pos="0,0" width="5000" height="100" anchor="Top" text_key="${text_key}" artwork="true" title="false" button="false">
+
+										<rect name="smx_menutop_artwork" depth="1" pos="0,-117" width="1185" height="780" anchor="CenterCenter">
+											<sprite	name="smx_window_top_background" depth="1" pos="0,118" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" 
+													sprite="smx_background_title"
+													color="[smx_background_full]"
+													visible="true"
+												/>
+											<sprite	name="smx_window_top_separator" depth="2" pos="0,70" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+													sprite="smx_sepline_title" flip="vertically"
+													color="[smx_separator_full]"
+													visible="true"
+												/>
+											<sprite name="smx_window_top_title_background" depth="4" pos="0,90" width="415" height="88" pivot="center"
+													sprite="smx_background_button"
+													color="[smx_button_foreground]"
+													visible="false"
+												/>
+
+											<label	name="smx_window_top_title_label" depth="5" pos="0,85" width="360" height="40" pivot="center"
+													style="smx_label_normal"
+													text_key="${text_key}" font_size="42" justify="center" spacing_x="2" upper_case="true"
+													overflow="ShrinkContent" max_line_count="1"
+													visible="false"
+												/>
+											<rect name="smx_menutop_button" depth="5" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0" visible="false">
+												<smx_button_back	name="btnBack" depth="3" pos="-100,-21" width="55" height="55" pivot="center"
+																	tooltip_key="xuiBack"
+																	sprite="ui_game_symbol_add" size="24,24" rotation="45"
+																/>
+											</rect>
+										</rect>
+
+									</rect>
+
+									<sprite	name="arrow" pos="10,0" width="20" height="20" pivot="center"
+											sprite="{% is_controller_input ? 'ui_game_symbol_arrow_menu' : '' }"
+											color="[mediumGrey]"
+										/>
+									<gamepad_icon	name="controllericonBack" pos="40,0" width="40" height="40" pivot="center"
+													action="GUI Cancel"
+												/>
+									<label	name="menuName" pos="70,-2" pivot="left"
+											text_key="${text_key}" font_size="40" justify="right" upper_case="true"
+											overflow="resizefreely" overflow_width="200" overflow_height="70" max_line_count="1"
+										/>
+								</rect>
+
+							</smx_menu_paging_header>
+
+
+
+
+				<!--	// SMX // Menu Top Back Button - Placed exactly like the Main Menu quit button (XUi_Menu/smx/windows/windows_mainmenu.xml, mainMenuTop),
+								anchored to the top right corner of the screen so the diamond corners line up with the top separator line in every window. -->
+
+							<smx_menutop_back name="btnBack" tooltip_key="xuiBack" visible="true">
+								<rect name="smx_menutop_button" depth="20" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0" visible="${visible}">
+									<smx_button_back	name="${name}" depth="3" pos="-100,-21" width="55" height="55" pivot="center"
+														tooltip_key="${tooltip_key}"
+														sprite="ui_game_symbol_add" size="24,24" rotation="45"
+													/>
+								</rect>
+							</smx_menutop_back>
+
+
+				<!--	// SMX // Menu Top Back Button (Button controller) - Same look and place as smx_menutop_back, but the named rect itself carries the 3.3 Button controller
+								(like the vanilla labeledglyphbutton btnBack). Used by the options windows, whose controllers look up btnBack as a Button.
+								Diamond centre at -100,-49 inside the top right anchor, the same spot as smx_menutop_back. -->
+
+							<smx_menutop_back_button name="btnBack" tooltip_key="xuiBack" action="GUI Cancel" enabled="true" visible="true">
+								<rect name="smx_menutop_button" depth="20" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0" visible="${visible}">
+									<rect	name="${name}" depth="3" pos="-127,-22" width="54" height="54" controller="Button"
+											on_press="true" on_hover="true" use_selection_box="false" gamepad_selectable="false" snap="false"
+											tooltip_key="${tooltip_key}" action="${action}"
+											sound="[default_click]" sound_play_on_hover="[default_hover]"
+											enabled="${enabled}"
+										>
+										<sprite	name="border" depth="5" pos="27,-27" width="55" height="55" pivot="center"
+												sprite="smx_background_diamond" type="sliced" fillcenter="false"
+												color="[smx_background_full]"
+												foregroundlayer="true" rotation="45"
+											/>
+										<sprite	name="background" depth="6" pos="27,-27" width="55" height="55" pivot="center"
+												sprite="smx_foreground_diamond"
+												color="{% !btn_enabled ? color(64,64,64,255) : (btn_hovered ? color(255,255,255,255) : color(255,144,24,255) ) }"
+												foregroundlayer="true" rotation="45"
+											>
+											<tween type="scale" end="1.1,1.1,1" duration="0.1" play_forward="{% btn_enabled and btn_hovered }" play_reverse="{% !btn_enabled or !btn_hovered }" />
+										</sprite>
+										<sprite	name="icon" depth="10" pos="27,-27" size="24,24" pivot="center"
+												sprite="ui_game_symbol_add"
+												color="[smx_icon_white]"
+												foregroundlayer="true" rotation="45"
+											/>
+									</rect>
+								</rect>
+							</smx_menutop_back_button>
+
+
+				<!--	// SMX // Screen Edge Anchoring - All menu panels follow the screen edges (any aspect ratio). The windows still use CenterCenter, 0,400, 1185x780 coordinates,
+								but every group of elements sits in a 1x1 rect anchored to a screen corner/edge with an inner offset rect, so the old window coordinates still work:
+									top left		anchor #cam,0 / #cam,1		inner pos  918,-117
+									top right		anchor #cam,1 / #cam,1		inner pos -918,-117
+									bottom left		anchor #cam,0 / #cam,0		inner pos  918,916
+									bottom centre	anchor #cam,0.5 / #cam,0	inner pos    0,916
+									bottom right	anchor #cam,1 / #cam,0		inner pos -918,916
+								The offsets are half the 16:9 screen in UI units (1836x1033, measured in game), so at 16:9 everything lands exactly where the window coordinates say. -->
+
+
+				<!--	// SMX // Menu Top Title - The SMX top band (same as the Main Menu top) with the red title plate, anchored to the top edge of the screen.
+								Uses the messagebox/credits title coordinates through a top centre container (inner offset 0,-117). -->
+
+							<smx_menutop_title text="" text_key="" title="true" depth="5">
+								<rect name="smx_anchor_topcenter" depth="${depth}" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+									<rect pos="0,-117">
+										<sprite	name="smx_window_top_background" depth="1" pos="0,118" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+												sprite="smx_background_title"
+												color="[smx_background_full]"
+											/>
+										<sprite	name="smx_window_top_separator" depth="2" pos="0,70" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+												sprite="smx_sepline_title" flip="vertically"
+												color="[smx_separator_full]"
+											/>
+										<sprite	name="smx_window_top_title_background" depth="4" pos="0,90" width="415" height="88" pivot="center"
+												sprite="smx_background_button"
+												color="[smx_button_foreground]"
+												visible="${title}"
+											/>
+										<label	name="smx_window_top_title_label" depth="5" pos="0,85" width="360" height="40" pivot="center"
+												style="smx_label_normal"
+												text="${text}" text_key="${text_key}" font_size="42" justify="center" spacing_x="2" upper_case="true"
+												overflow="ShrinkContent" max_line_count="1"
+												visible="${title}"
+											/>
+									</rect>
+								</rect>
+							</smx_menutop_title>
+
+
+				<!--	// SMX // Messagebox Frame - The look of the SMXcore messagebox (XUi_Common/smx/templates/common_windows.xml): opaque news background, SMX artwork,
+								Mumpfy watermark and the top band with title. Used by popups that should look like the delete windows (Create Profile, Save Preset). -->
+
+							<smx_messagebox_frame text="" text_key="">
+								<rect name="smx_messagebox_frame" depth="0">
+									<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+									<texture 	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+												texture="@:Textures/UI/news_background.jpg"
+												color="[smx_visibility_full]"
+											/>
+									<texture 	name="fgTexture" depth="2" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5" pivot="center" keep_aspect_ratio="BasedOnHeight" aspect_ratio="1.7778"
+												texture="@modfolder(SMXcore):/Textures/loadingerrors/smx_background_wfigure_wlogo.png"
+												color="[smx_visibility_full]"
+											/>
+									<smx_background_sides depth="2" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+									<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+										<rect pos="-918,-117">
+											<texture	name="smxMumpfyTag" depth="3" pos="900,-20" width="108" height="30" pivot="center"
+														texture="@modfolder(SMXcore)://Textures/loadingscreens/smx_mumpfy_watermark.png"
+														rotation="90"
+													/>
+										</rect>
+									</rect>
+
+									<smx_menutop_title text="${text}" text_key="${text_key}" />
+								</rect>
+							</smx_messagebox_frame>
+
+
+				<!--	// SMX // Panel Bottom Separators - The two 2.6 separator lines that mark the bottom of the left and right panels. Each line is anchored to its own bottom screen corner. -->
+
+							<smx_panel_bottomlines depth="5" left="true" right="true" left_x="-610" right_x="610">
+								<rect name="smx_panel_bottomlines" depth="${depth}">
+									<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1" visible="${left}">
+										<rect pos="918,916">
+											<sprite	name="smx_menu_separation" depth="1" pos="${left_x},-750" width="301" height="5" pivot="center"
+													sprite="smx_sepline_window"
+													color="[smx_separator_main]"
+												/>
+										</rect>
+									</rect>
+									<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1" visible="${right}">
+										<rect pos="-918,916">
+											<sprite	name="smx_menu_separation" depth="1" pos="${right_x},-750" width="301" height="5" pivot="center"
+													sprite="smx_sepline_window"
+													color="[smx_separator_main]"
+												/>
+										</rect>
+									</rect>
+								</rect>
+							</smx_panel_bottomlines>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

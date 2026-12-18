@@ -1,0 +1,425 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_skills.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x Skills windows (the SMX 2.6 design), the files are loaded into the mod using include from the main windows.xml
+						file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on). Gears setting zSMXui Windows.Character.Skills: SMX2x (default) or
+						Vanilla; Vanilla does not load this file (nor the window group in smx/xui/xui_ui_skills.xml). Templates: XUi_InGame/smx/templates/templates_ui_skills.xml.
+						C#: Source/XUi/Skills.
+						Same window size and coordinates as the 2.6 windows (CenterCenter, 0,400), every group in a rect anchored to its screen edge (left side
+						918,-117 / right side -918,-117, the 2.6 window origin at 16:9), so the panels follow the screen edges on other resolutions / aspect ratios.
+						Left: the Skills / Books / Magazines tabs, the skill points and the list of the selected tab (Skills: every attribute in a row with its perks
+						by skill, scrolling; Books: the book groups; Magazines: the crafting skills). Right: the info window of the selected entry (vanilla
+						controllers): attribute, perk, book group or magazine. The vanilla skill info window (windowSkillSkillInfo) stays as it is (never shown). -->
+
+
+	<!--	// SMX // Skills - List (windowSkillList) - The solid 2.6 background over the game and the left panel. -->
+
+			<remove xpath="/windows/window[@name='windowSkillList']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSkillList" depth="12" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SkillListWindow, SMXcore" cursor_area="true">
+
+					<!--	// SMX Comment // The 2.6 solid background: its own full screen panel (a layer of its own behind the windows, catching the clicks) with the
+										news screen background at 250 (globalopacitymod 0: not faded by the game's background opacity option). -->
+					<panel name="noclick" depth="-2" pos="-2000,2000" width="8000" height="8000" on_press="true" createuipanel="true" disableautobackground="true" gamepad_selectable="false">
+						<texture	name="bgTexture" depth="0" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+									texture="@:Textures/UI/news_background.jpg"
+									color="255,255,255,250" globalopacitymod="0"
+								/>
+					</panel>
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<!--	// SMX Comment // The whole left of the screen for the skills. Books and magazines: drawn in as the quests, as much background on each side of the tab buttons (61, the left edge is the screen's). -->
+							<sprite	name="smx_panel_background" depth="1" pos="-640,0" width="1850" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" visible="{isnormal}"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<sprite	name="smx_panel_background_books" depth="1" pos="-620,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" visible="{smx_hasfilter}"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<sprite	depth="4" pos="-320,-31" width="1150" height="5" pivot="center"
+									sprite="smx_sepline_window" visible="{isnormal}"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window" visible="{smx_hasfilter}"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // Tabs: SMX buttons that stay white while their list shows (SkillListWindow selects them). -->
+							<smx_button_panel name="tabSkills" depth="4" pos="-857,41" width="150" height="52" font_size="22" caption_key="xuiSkills" selectable="true" auto_toggle_selected="false" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_button_panel name="tabBooks" depth="4" pos="-687,41" width="150" height="52" font_size="22" caption_key="lblCategoryBooks" selectable="true" auto_toggle_selected="false" gamepad_selectable="false" />
+							<smx_button_panel name="tabMagazines" depth="4" pos="-517,41" width="150" height="52" font_size="22" caption_key="smxuiSkillTabMagazines" selectable="true" auto_toggle_selected="false" gamepad_selectable="false" />
+
+							<!--	// SMX Comment // Skill points (Skills tab). -->
+							<rect depth="4" pos="-40,41" width="300" height="48" visible="{isnormal}">
+								<sprite depth="0" width="200" height="48" sprite="menu_empty" type="sliced" color="7,7,7,325" globalopacitymod="0" />
+								<label depth="2" pos="90,-25" width="170" height="48" pivot="center" style="smx_label_outline" text_key="smxuiSkillPoints" font_size="32" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="255,255,255,255" />
+								<sprite depth="0" pos="201,0" width="100" height="48" sprite="menu_empty" type="sliced" color="7,7,7,275" globalopacitymod="0" />
+								<label depth="2" pos="250,-25" width="90" height="48" pivot="center" style="smx_label_outline" text="{smx_skillpoints}" font_size="40" justify="center" color="[lightestGrey]" />
+							</rect>
+
+							<!--	// SMX Comment // Skills: one row per attribute, the attribute and its skills' perks (group: the skill whose perks fill the slots). The
+												scrollbar is on the outer, left side; the mouse wheel scrolls over every slot (on_scroll backgrounds). The list starts 21 under the title
+												line and cuts hard at its edges (no fading), so the rows up to Intellect show whole. -->
+							<rect controller="SMXcore.XUi.SkillList, SMXcore" display="Standard" visible="{isnormal}">
+								<sprite name="arrowUp" depth="6" pos="-905,-62" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-905,-889" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-911,-82" barheight="787"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-890,-52" width="1180" height="847" clippingsoftness="0,0">
+									<rect name="skillRows" pos="78,-83" width="1180" height="935"> <!--	// SMX Comment // One row every 170 (the 2.6 row spacing); every rect sized, a rect without a size takes its parent's and stretches the scroll content. -->
+										<sprite name="scrollArea" depth="0" pos="-90,85" width="1290" height="1020" sprite="menu_empty" color="0,0,0,1" on_scroll="true" globalopacitymod="0" /> <!--	// SMX Comment // Behind the slots (lowest depth): the mouse wheel scrolls anywhere in the list, the slots keep their clicks. -->
+										<rect name="Perception" pos="0,0" width="1180" height="85">
+											<smx_skills_attribute_entry name="Perception" group="attPerception" />
+											<smx_skills_skill_grid pos="130,91" count="4" skill="skillPerceptionCombat" text_key="smxuiSkillGroupCombat" />
+											<smx_skills_skill_grid pos="535,91" count="4" skill="skillPerceptionGeneral" text_key="smxuiSkillGroupGeneral" />
+											<smx_skills_skill_grid pos="941,91" count="2" skill="skillPerceptionScavenging" text_key="smxuiSkillGroupScavenging" />
+										</rect>
+										<rect name="Strength" pos="0,-170" width="1180" height="85">
+											<smx_skills_attribute_entry name="Strength" group="attStrength" />
+											<smx_skills_skill_grid pos="130,91" count="5" skill="skillStrengthCombat" text_key="smxuiSkillGroupCombat" />
+											<smx_skills_skill_grid pos="636,91" count="2" skill="skillStrengthGeneral" text_key="smxuiSkillGroupGeneral" />
+											<smx_skills_skill_grid pos="840,91" count="3" skill="skillStrengthConstruction" text_key="smxuiSkillGroupConstruction" />
+										</rect>
+										<rect name="Fortitude" pos="0,-340" width="1180" height="85">
+											<smx_skills_attribute_entry name="Fortitude" group="attFortitude" />
+											<smx_skills_skill_grid pos="130,91" count="3" skill="skillFortitudeCombat" perk_order="perkMachineGunner" text_key="smxuiSkillGroupCombat" />
+											<smx_skills_skill_grid pos="435,91" count="3" skill="skillFortitudeSurvival" text_key="smxuiSkillGroupSurvival" />
+											<smx_skills_skill_grid pos="740,91" count="4" skill="skillFortitudeRecovery" text_key="smxuiSkillGroupRecovery" />
+										</rect>
+										<rect name="Agility" pos="0,-510" width="1180" height="85">
+											<smx_skills_attribute_entry name="Agility" group="attAgility" />
+											<smx_skills_skill_grid pos="130,91" count="4" skill="skillAgilityCombat" perk_order="perkGunslinger" text_key="smxuiSkillGroupCombat" />
+											<smx_skills_skill_grid pos="535,91" count="4" skill="skillAgilityAthletics" text_key="smxuiSkillGroupAthletics" />
+											<smx_skills_skill_grid pos="941,91" count="2" skill="skillAgilityStealth" text_key="smxuiSkillGroupStealth" />
+										</rect>
+										<rect name="Intellect" pos="0,-680" width="1180" height="85">
+											<smx_skills_attribute_entry name="Intellect" group="attIntellect" />
+											<smx_skills_skill_grid pos="130,91" count="3" skill="skillIntellectCombat" perk_order="perkTurrets" text_key="smxuiSkillGroupCombat" />
+											<smx_skills_skill_grid pos="435,91" count="3" skill="skillIntellectInfluence" text_key="smxuiSkillGroupInfluence" />
+											<smx_skills_skill_grid pos="740,91" count="4" skill="skillIntellectCraftsmanship" text_key="smxuiSkillGroupCraftsmanship" />
+										</rect>
+										<rect name="General" pos="0,-850" width="1180" height="85">
+											<smx_skills_attribute_entry_dummy />
+											<smx_skills_skill_grid pos="130,91" count="7" skill="skillGeneralPerks" text_key="smxuiSkillGroupGeneral" />
+										</rect>
+									</rect>
+								</scrollview>
+							</rect>
+
+							<!--	// SMX Comment // Books and magazines: the filters and the series as a list with their progress. The volumes are in windowSkillBookInfo, the stages beside the magazines in windowSkillCraftingInfo. -->
+							<rect depth="4" visible="{smx_hasfilter}">
+								<!--	// SMX Comment // Icons centred on the list's axis (-612), as the Challenges categories. -->
+								<smx_skills_book_filter name="filterAll" pos="{smx_filterallpos}" sprite="ui_game_symbol_book_stack" tooltip_key="smxuiSkillBookFilterAll" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+								<smx_skills_book_filter name="filterInProgress" pos="-589,-57" visible="{isbook}" sprite="ui_game_symbol_book_read" tooltip_key="smxuiSkillBookFilterInProgress" />
+								<smx_skills_book_filter name="filterUnread" pos="-635,-57" visible="{isbook}" sprite="ui_game_symbol_book" tooltip_key="smxuiSkillBookFilterUnread" />
+								<smx_skills_book_filter name="filterDone" pos="{smx_filterdonepos}" sprite="ui_game_symbol_challenge_category1" tooltip_key="smxuiSkillBookFilterDone" />
+							</rect>
+							<!--	// SMX Comment // The series in a scroll list, as the quests (scrollbar on the outer, left side, as the Skills tab), seven rows high. -->
+							<rect name="booksScroll" depth="4" visible="{isbook}">
+								<sprite name="arrowUp" depth="6" pos="-905,-94" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-905,-889" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-911,-114" barheight="755"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-890,-84" width="568" height="811" clippingsoftness="0,10">
+									<grid name="skillBooks" depth="2" pos="278,-60" rows="30" cols="1" cell_width="556" cell_height="116" repeat_content="true" arrangement="vertical" controller="SMXcore.XUi.SkillList, SMXcore" display="Book">
+										<smx_skills_book_row name="entry" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+							<!--	// SMX Comment // The magazines in a scroll list, as the books, seven rows high. -->
+							<rect name="magazinesScroll" depth="4" visible="{iscrafting}">
+								<sprite name="arrowUp" depth="6" pos="-905,-94" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-905,-889" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-911,-114" barheight="755"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-890,-84" width="568" height="811" clippingsoftness="0,10">
+									<grid name="skillMagazines" depth="2" pos="278,-60" rows="40" cols="1" cell_width="556" cell_height="116" repeat_content="true" arrangement="vertical" controller="SMXcore.XUi.SkillList, SMXcore" display="Crafting">
+										<smx_skills_magazine_row name="entry" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Skills - Attribute Info (windowSkillAttributeInfo) - The right panel for an attribute: its name, its icon in the 2.6 diamond with the
+						level, the cost of the next level and the number of levels, the description, the next or hovered rank's text, and the rank panel (vanilla
+						SkillAttributeInfoWindow / SkillAttributeLevel under SMXcore.XUi.SkillAttributeInfo, Source/XUi/Skills/SkillInfoPanel.cs). -->
+
+			<remove xpath="/windows/window[@name='windowSkillAttributeInfo']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSkillAttributeInfo" depth="40" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SkillAttributeInfo, SMXcore" cursor_area="true" hidden_entries_with_paging="0" smx_rank_count="10" smx_rank_spacing="27" smx_rank_lock_y="-10">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<rect name="window" pos="0,-90" width="590" height="650">
+
+								<sprite	name="smx_panel_background" depth="1" pos="640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219" globalopacitymod="0"
+									/>
+
+								<rect name="header" depth="0" pos="0,30" height="39">
+									<smx_skills_info_icon level="{skillLevel}" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml (with the title) -->
+									<label depth="10" pos="408,15" width="300" height="22" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiSkillCostNextLevel'), buycost) }" font_size="18" justify="right" color="[mediumGrey]" />
+									<label depth="10" pos="653,15" width="300" height="22" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiSkillLevelCount'), maxSkillLevel) }" font_size="18" justify="right" color="[mediumGrey]" />
+									<sprite depth="2" pos="615,30" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+								</rect>
+
+								<rect name="content" depth="1" pos="477,0" width="425" height="669">
+									<!--	// SMX Comment // Sized for the longest texts in the 13 languages: the description 6 lines, the details the rank's title and about 10 lines (longer texts shrink). Short lines between them and the rank panel, 15 from each. -->
+									<smx_skills_info_box name="descriptionBox" pos="-105,0" height="156" text="{groupdescription}" />
+									<sprite depth="2" pos="145,-171" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+									<smx_skills_rank_text name="detailsBox" pos="-105,-186" height="284" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+									<sprite depth="2" pos="145,-485" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+									<smx_skills_weapon_row pos="145,-171" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+									<smx_skills_rank_panel controller="SkillAttributeLevel" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+								</rect>
+
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Skills - Perk Info (windowSkillPerkInfo) - The right panel for a perk, as the attribute info (vanilla SkillPerkInfoWindow / SkillPerkLevel under SMXcore.XUi.SkillPerkInfo). -->
+
+			<remove xpath="/windows/window[@name='windowSkillPerkInfo']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSkillPerkInfo" depth="40" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SkillPerkInfo, SMXcore" cursor_area="true" hidden_entries_with_paging="0" smx_rank_count="5" smx_rank_spacing="27" smx_rank_lock_y="-10">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<rect name="window" pos="0,-90" width="590" height="650">
+
+								<sprite	name="smx_panel_background" depth="1" pos="640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219" globalopacitymod="0"
+									/>
+
+								<rect name="header" depth="0" pos="0,30" height="39">
+									<smx_skills_info_icon level="{skillLevel}" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml (with the title) -->
+									<label depth="10" pos="408,15" width="300" height="22" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiSkillCostNextLevel'), buycost) }" font_size="18" justify="right" color="[mediumGrey]" />
+									<label depth="10" pos="653,15" width="300" height="22" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiSkillLevelCount'), maxSkillLevel) }" font_size="18" justify="right" color="[mediumGrey]" />
+									<sprite depth="2" pos="615,30" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+								</rect>
+
+								<rect name="content" depth="1" pos="477,0" width="425" height="669">
+									<!--	// SMX Comment // Sized for the longest texts in the 13 languages: the description 6 lines, the details the rank's title and about 10 lines (longer texts shrink). Short lines between them and the rank panel, 15 from each. -->
+									<smx_skills_info_box name="descriptionBox" pos="-105,0" height="156" text="{groupdescription}" />
+									<sprite depth="2" pos="145,-171" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+									<smx_skills_rank_text name="detailsBox" pos="-105,-186" height="284" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+									<sprite depth="2" pos="145,-485" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+									<smx_skills_rank_panel controller="SkillPerkLevel" /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+								</rect>
+
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Skills - Book Info (windowSkillBookInfo) - The right panel for a book group: its name, "Skill Books", the cover of its first book, the text of the chosen or hovered volume (the collection text with none), the volumes as a list and the bonuses from the books read (vanilla SkillBookInfoWindow under SMXcore.XUi.SkillBookInfo, SMX SkillBookCoverLevel). -->
+
+			<remove xpath="/windows/window[@name='windowSkillBookInfo']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSkillBookInfo" depth="40" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SkillBookInfo, SMXcore" cursor_area="true" hidden_entries_with_paging="0">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<rect name="window" pos="0,-90" width="590" height="650">
+
+								<sprite	name="smx_panel_background" depth="1" pos="640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219" globalopacitymod="0"
+									/>
+
+								<rect name="header" depth="0" pos="0,30" height="39">
+									<label depth="4" pos="615,65" width="450" height="52" pivot="center" style="smx_label_outline" text="{groupname}" font_size="50" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_full]" />
+									<label depth="10" pos="615,15" width="590" height="22" pivot="center" style="smx_label_outline" text_key="smxuiSkillBooksTitle" font_size="18" justify="center" upper_case="true" spacing_x="4" color="[mediumGrey]" />
+									<smx_skills_info_cover />
+									<sprite depth="2" pos="615,30" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+								</rect>
+
+								<rect name="content" depth="1" pos="477,0" width="425" height="669">
+									<!--	// SMX Comment // Sized for the longest book text in the 13 languages, about 7 lines estimated from the characters, and one more (23 a line, 10 + 10 inside). The series' own text is in the list on the left. The bonus box has room for 5 rows, the most any series has is 3, and the icon row. Short lines between the boxes, 15 from each. -->
+									<smx_skills_info_box name="detailsBox" pos="-105,0" height="204" text="{detailsdescription}" />
+									<sprite depth="2" pos="145,-219" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+									<rect name="volumesBox" depth="1" pos="-105,-234" width="500" height="358">
+										<sprite depth="1" width="500" height="358" sprite="smx_background_menu" color="0,0,0,190" />
+										<label depth="4" pos="10,-10" width="300" height="20" pivot="topleft" style="smx_label_outline" text_key="smxuiSkillBookVolumes" font_size="16" justify="left" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" />
+										<sprite depth="4" pos="10,-32" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+									</rect>
+									<rect depth="3">
+										<grid name="smxSkillsGrid" pos="145,-292" rows="8" cols="1" cell_width="480" cell_height="39" repeat_content="true">
+											<smx_skills_book_volume /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+										</grid>
+									</rect>
+									<sprite depth="2" pos="145,-607" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+<smx_skills_book_bonus_box /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+								</rect>
+
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Skills - Magazine Info (windowSkillCraftingInfo) - In the middle of the screen a panel on the stage chosen or hovered, as the crafting info: its name, the item with arrows to step through the magazine's stages, the quality that can be made with its bar, where the stage stands, and the Unlocks / Description tabs (the most a stage unlocks is twelve, four by three; press one to open its recipe) and the hint to press them at the bottom; Description pages through the descriptions of everything the stage unlocks, the item in a slot in the corner. The right panel for a magazine: its name, its cover, the current level and the number of levels, the stages as a centred row of slots, every quality of the magazine by the level that unlocks it in a scroll list (where the books have their volumes), and what the stages reached give (vanilla SkillCraftingInfoWindow under SMXcore.XUi.SkillCraftingInfo, SMX SkillCraftingStage, SkillCraftingQualityRow). -->
+
+			<remove xpath="/windows/window[@name='windowSkillCraftingInfo']" />
+
+			<append xpath="/windows">
+
+				<window name="windowSkillCraftingInfo" depth="40" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.SkillCraftingInfo, SMXcore" cursor_area="true" hidden_entries_with_paging="0">
+					<rect name="smxMagazinePanel" depth="1" pos="-150,35" width="300" height="800">
+						<!--	// SMX Comment // As the crafting info (craftingInfoPanel): same places and sizes. -->
+						<smx_info_panel_frame title="" color="{smx_panelcolor}" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<!--	// SMX Comment // The name on up to two lines, not shrunk: some stages name three foods. -->
+						<label depth="5" pos="145,-34" width="260" height="56" pivot="center" style="smx_label_outline" text="{smx_panelname}" font_size="24" justify="left" spacing_x="2" overflow="ShrinkContent" max_line_count="2" color="[smx_label_white_full]" />
+
+						<smx_info_box x="5" y="-75" height="270" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<sprite depth="7" pos="150,-210" size="190,190" pivot="center" atlas="{smx_panelatlas}" sprite="{smx_panelicon}" foregroundlayer="true" />
+						<label depth="12" pos="275,-40" width="200" height="200" pivot="center" style="smx_label_outline" text="{smx_panelquality}" font_size="70" justify="center" color="255,255,255,69" visible="{smx_panelhasquality}" />
+						<button name="smxStagePrev" depth="12" pos="20,-200" size="22,22" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" defaultcolor="[lightGrey]" hovercolor="[white]" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{smx_canstep}" />
+						<button name="smxStageNext" depth="12" pos="280,-200" size="22,22" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" flip="Horizontally" defaultcolor="[lightGrey]" hovercolor="[white]" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{smx_canstep}" />
+						<label depth="12" pos="245,-100" width="80" height="32" pivot="center" style="smx_label_outline" text="{smx_panelpage}" font_size="22" justify="right" color="[beige]" visible="{smx_canstep}" />
+
+						<rect depth="22" visible="{smx_panelhasquality}">
+							<sprite depth="1" pos="150,-330" width="266" height="34" pivot="center" sprite="smx_info_bar_background" color="[darkGrey]" foregroundlayer="true" />
+							<sprite depth="2" pos="150,-330" width="260" height="32" pivot="center" sprite="smx_info_bar_fill" type="filled" fill="{smx_panelfill}" color="{smx_panelcolor}" foregroundlayer="true" />
+							<sprite depth="4" pos="150,-320" width="275" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+							<sprite depth="4" pos="150,-338" width="255" height="3" pivot="center" sprite="smx_sepline_window" flip="Horizontally" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+
+						<!--	// SMX Comment // Where the stage stands, in the place of the recipe actions. -->
+						<smx_info_box x="5" y="-345" height="75" />
+						<label depth="4" pos="150,-383" width="270" height="60" pivot="center" style="smx_label_outline" text="{smx_panelsubtitle}" font_size="20" justify="center" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="2" color="[lightGrey]" />
+
+						<smx_info_tab_button button="smxTabUnlocks" x="12" y="-443" caption_key="smxuiSkillStageUnlocks" tooltip_key="smxuiSkillStageUnlocks" selected="true" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<smx_info_tab_button button="smxTabDescription" x="157" y="-443" caption_key="lblBookDesc" tooltip_key="lblBookDesc" />
+
+						<smx_info_box x="5" y="-500" height="255" />
+						<rect visible="{smx_showunlocks}">
+							<grid name="unlockGrid" depth="5" pos="44,-543" rows="4" cols="4" cell_width="71" cell_height="71" arrangement="horizontal">
+								<smx_skill_unlock_icon index="1" />
+								<smx_skill_unlock_icon index="2" />
+								<smx_skill_unlock_icon index="3" />
+								<smx_skill_unlock_icon index="4" />
+								<smx_skill_unlock_icon index="5" />
+								<smx_skill_unlock_icon index="6" />
+								<smx_skill_unlock_icon index="7" />
+								<smx_skill_unlock_icon index="8" />
+								<smx_skill_unlock_icon index="9" />
+								<smx_skill_unlock_icon index="10" />
+								<smx_skill_unlock_icon index="11" />
+								<smx_skill_unlock_icon index="12" />
+								<smx_skill_unlock_icon index="13" />
+								<smx_skill_unlock_icon index="14" />
+								<smx_skill_unlock_icon index="15" />
+							</grid>
+						</rect>
+						<rect name="smxDescContent" visible="{smx_showdescription}">
+							<label depth="4" pos="20,-515" width="260" height="22" pivot="topleft" style="smx_label_outline" text="{smx_descname}" font_size="18" justify="left" spacing_x="2" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+							<label depth="4" pos="20,-543" width="260" height="158" pivot="topleft" style="smx_label_outline" text="{smx_paneltext}" font_size="18" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+							<!--	// SMX Comment // The item described, in a slot in the bottom right corner. -->
+							<rect depth="5" pos="252,-718" visible="{smx_desciconshow}">
+								<sprite depth="1" pos="0,-2" size="50,50" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+								<sprite depth="2" pos="-1,-1" size="40,40" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+								<sprite depth="3" pos="0,-2" size="43,43" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+								<sprite depth="4" size="50,50" pivot="center" atlas="ItemIconAtlas" sprite="{smx_descicon}" foregroundlayer="true" />
+							</rect>
+						</rect>
+						<!--	// SMX Comment // In the place of the item info's price: the hint on Unlocks (grey, centred), the page of the item described on Description. -->
+						<smx_pager name="smxDescPager" depth="6" pos="100,-762" contents_parent="smxDescContent" visible="{smx_descpaging}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<smx_info_box x="5" y="-760" height="36" />
+						<label depth="4" pos="150,-779" width="270" height="28" pivot="center" visible="{smx_showunlocks}" style="smx_label_outline" text_key="smxuiSkillPressToCraft" font_size="20" justify="center" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" />
+					</rect>
+
+<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<rect name="window" pos="0,-90" width="590" height="650">
+
+								<sprite	name="smx_panel_background" depth="1" pos="640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219" globalopacitymod="0"
+									/>
+
+								<rect name="header" depth="0" pos="0,30" height="39">
+									<label depth="4" pos="615,65" width="450" height="52" pivot="center" style="smx_label_outline" text="{groupname}" font_size="50" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_full]" />
+									<smx_skills_info_cover />
+									<label depth="10" pos="573,15" width="300" height="22" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiSkillCurrentLevel'), skillLevel) }" font_size="18" justify="left" color="[mediumGrey]" />
+									<label depth="10" pos="653,15" width="300" height="22" pivot="center" style="smx_label_outline" text="{% format(localization('smxuiSkillLevelCount'), maxSkillLevel) }" font_size="18" justify="right" color="[mediumGrey]" />
+									<sprite depth="2" pos="615,30" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+								</rect>
+
+								<rect name="content" depth="1" pos="477,0" width="425" height="669">
+									<!--	// SMX Comment // The stages in a box of the height the books' text has, the scroll list where the books have their volumes. -->
+									<rect name="stagesBox" depth="1" pos="-105,0" width="500" height="204">
+										<sprite depth="1" sprite="menu_empty" type="sliced" color="7,7,7,275" globalopacitymod="0" />
+										<smx_outline width="500" height="204" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									</rect>
+									<rect depth="3">
+										<smx_skills_magazine_stage />
+										<smx_skills_magazine_stage />
+										<smx_skills_magazine_stage />
+										<smx_skills_magazine_stage />
+										<smx_skills_magazine_stage />
+									</rect>
+									<sprite depth="2" pos="145,-219" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+
+									<rect name="qualitiesBox" depth="1" pos="-105,-234" width="500" height="358">
+										<sprite depth="1" width="500" height="358" sprite="smx_background_menu" color="0,0,0,190" />
+										<label depth="4" pos="10,-10" width="300" height="20" pivot="topleft" style="smx_label_outline" text_key="xuiUnlocksAt" font_size="16" justify="left" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" />
+										<sprite depth="4" pos="10,-32" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+										<rect name="qualitiesScroll" depth="4">
+											<sprite name="arrowUp" depth="6" pos="510,-44" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="510,-346" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar	name="scrollbar" pos="504,-62" barheight="266"
+															thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+															background_color="[smxmenu_scrollbar_background]"
+														/>
+											<scrollview name="scrollview" depth="5" pos="10,-38" width="480" height="312" clippingsoftness="0,4">
+												<grid name="qualityRows" depth="2" pos="240,-20" rows="40" cols="1" cell_width="480" cell_height="39" repeat_content="true" arrangement="vertical">
+													<smx_skills_magazine_quality />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+									<sprite depth="2" pos="145,-607" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+									<smx_skills_magazine_bonus_box /> <!-- XUi_InGame/smx/templates/templates_ui_skills.xml -->
+								</rect>
+
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

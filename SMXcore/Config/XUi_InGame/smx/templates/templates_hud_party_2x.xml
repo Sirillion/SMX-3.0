@@ -1,0 +1,72 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_hud_party_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the templates for the SMX 2.x party frames, the files are loaded into the mod using include from the main templates.xml
+						file in XUi_InGame (SMXhud part, zSMXhud General.General.PartyStyle SMX2x, the default). Window: XUi_InGame/smx/windows/windows_hud_party_2x.xml. -->
+
+
+	<!--	// SMX // Party Entry - The 2.6 smxhud_party_entry: SMX health and stamina bars on the unit frame background, the name and distance, the direction
+						arrow in a diamond (diamond coloured by the vanilla arrow colour), leader / twitch / death icons and the voice state. Vanilla PartyEntry
+						controller: it fills the bars named BarHealth, BarHealthModifiedMax, BarStamina and BarStaminaModifiedMax itself (3.x has no stamina
+						bindings any more). -->
+
+			<append xpath="/templates">
+
+				<smxhud_party_entry>
+					<rect width="168" height="45" controller="PartyEntry" default_health_color="[smxhud_partyframe_health_bar]" twitch_health_color="[smxhud_unitframe_health_bar_twitch]" visible="{partyvisible}">
+						<sprite name="smxhud_party_location_background" depth="5" pos="-10,-20" width="40" height="40" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+						<sprite name="smxhud_party_location_foreground" depth="6" pos="-10,-20" width="40" height="40" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="{arrowcolor}" globalopacitymod="1.2" />
+
+						<sprite name="smxhud_party_main_background" depth="3" pos="-10,-7" width="210" height="24" sprite="smx_unitframe_background" color="[smxhud_element_background]" globalopacitymod="1.5" />
+
+						<sprite depth="4" pos="0,-9" width="190" height="2" sprite="smx_sepline_1" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+						<sprite depth="4" pos="0,-19" width="180" height="2" sprite="smx_sepline_1" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+						<sprite depth="4" pos="0,-26" width="160" height="2" sprite="smx_sepline_1" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+
+						<filledsprite name="BarHealthModifiedMax" depth="4" pos="1,-12" width="185" height="8" sprite="smx_unitframe_healthbar_empty" type="filled" fill="{healthmodifiedmax}" color="[smxhud_unitframe_bar_background_1]" globalopacitymod="1.3" />
+						<filledsprite name="BarStaminaModifiedMax" depth="4" pos="1,-22" width="170" height="4" sprite="smx_unitframe_staminabar_empty" type="filled" color="[smxhud_unitframe_bar_background_1]" globalopacitymod="1.3" />
+
+						<filledsprite name="BarHealth" depth="5" pos="1,-12" width="185" height="8" sprite="smx_unitframe_healthbar_fill" type="filled" fill="{healthfill}" color="{healthcolor}" globalopacitymod="1.8" />
+						<filledsprite name="BarStamina" depth="5" pos="1,-22" width="170" height="4" sprite="smx_unitframe_staminabar_fill" type="filled" color="[smxhud_unitframe_stamina_bar]" globalopacitymod="1.8" />
+
+						<!--	// SMX Comment // The talking head (this member's voice state) right by the diamond, the name 9 after it, left justified; the leader /
+											twitch icons at the right end of the name row. -->
+						<sprite name="voiceStatus" depth="8" pos="12,0" size="16,16" sprite="ui_game_symbol_talk" pivot="center" color="{# voicemuted ? '200,0,0,255' : (voiceactive ? '255,255,255,255' : '128,128,128,255') }" visible="{voicevisible}" />
+						<label depth="6" pos="29,0" width="128" height="30" style="smx_label_normal" text="{name}" font_size="16" pivot="left" justify="left" overflow="ShrinkContent" max_line_count="1" color="[smxhud_element_labelcolor_1]" />
+						<label depth="6" pos="165,-18" width="175" height="30" style="smx_label_normal" text="{distance}" font_size="14" pivot="center" justify="right" color="{distancecolor}" />
+
+						<sprite depth="7" pos="171,0" size="26,26" sprite="smx_icon_background" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.8" visible="{showicon1}" />
+						<sprite depth="7" pos="193,0" size="26,26" sprite="smx_icon_background" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.8" visible="{showicon2}" />
+
+						<sprite name="icon1" depth="8" pos="162,9" size="18,18" sprite="{icon1}" visible="{showicon1}" />
+						<sprite name="icon2" depth="8" pos="184,9" size="18,18" sprite="{icon2}" visible="{showicon2}" />
+
+						<sprite name="arrowContent" depth="8" pos="-10,-20" size="16,16" sprite="ui_game_symbol_map_player_arrow" pivot="center" color="[smxhud_element_accentcolor_3]" visible="{showarrow}" />
+					</rect>
+				</smxhud_party_entry>
+
+
+	<!--	// SMX // Companion Entry - The 2.6 smxhud_companion_entry: as the party entry with only the health bar (vanilla CompanionEntry controller). -->
+
+				<smxhud_companion_entry>
+					<rect width="168" height="45" controller="CompanionEntry" visible="{partyvisible}">
+						<sprite depth="5" pos="-10,-20" width="40" height="40" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+						<sprite depth="6" pos="-10,-20" width="40" height="40" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="{arrowcolor}" globalopacitymod="1.2" />
+
+						<sprite depth="3" pos="-10,-7" width="210" height="18" sprite="smx_unitframe_background" color="[smxhud_element_background]" globalopacitymod="1.5" />
+
+						<sprite depth="4" pos="0,-9" width="190" height="2" sprite="smx_sepline_1" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+						<sprite depth="4" pos="0,-19" width="180" height="2" sprite="smx_sepline_1" color="[smxhud_unitframe_separation]" globalopacitymod="1.8" />
+
+						<filledsprite name="BarHealthModifiedMax" depth="4" pos="1,-12" width="185" height="8" sprite="smx_unitframe_healthbar_empty" type="filled" fill="{healthmodifiedmax}" color="[smxhud_unitframe_bar_background_1]" globalopacitymod="1.3" />
+						<filledsprite name="BarHealth" depth="5" pos="1,-12" width="185" height="8" sprite="smx_unitframe_healthbar_fill" type="filled" fill="{healthfill}" color="[smxhud_partyframe_health_bar]" globalopacitymod="1.8" />
+
+						<label depth="6" pos="29,0" width="128" height="30" style="smx_label_normal" text="{name}" font_size="16" pivot="left" justify="left" overflow="ShrinkContent" max_line_count="1" color="[smxhud_element_labelcolor_1]" />
+						<label depth="6" pos="165,-18" width="175" height="30" style="smx_label_normal" text="{distance}" font_size="14" pivot="center" justify="right" color="{distancecolor}" />
+
+						<sprite name="arrowContent" depth="8" pos="-10,-20" size="16,16" sprite="ui_game_symbol_map_player_arrow" pivot="center" color="[smxhud_element_accentcolor_3]" visible="{showarrow}" />
+					</rect>
+				</smxhud_companion_entry>
+
+			</append>
+
+</SMXcore>

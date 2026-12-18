@@ -1,0 +1,26 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_death_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX 2.x death bar, the files are loaded into the mod using include from the main windows.xml file in XUi_InGame
+						(SMXhud part, only while its Gears switch in SMXcore is on). Always the SMX death bar, the HUD cleared while dead (no Gears setting
+						since 3.4.6.314). C#: Source/XUi/DeathBar.cs. -->
+
+
+	<!--	// SMX // Death Bar (windowDeathBar) - The 2.6 death bar: the twitch death message in the SMX label style at the bottom of the screen. The SMX
+						controller also hides every HUD window (compass group with the SMX HUD windows, toolbelt group with the unit frames and trackers, chat
+						output, prompts, tooltips, twitch) while the player is dead, also behind the respawn screen; menus stay. -->
+
+			<remove xpath="/windows/window[@name='windowDeathBar']" />
+
+			<append xpath="/windows">
+
+				<window name="windowDeathBar" anchor="CenterBottom" controller="SMXcore.XUi.DeathBar, SMXcore" smx_hide_hud="true"
+						smx_hide_groups="compass,toolbelt,chatoutput,toolTip,interactionPrompt,focusedBlockHealth,throwpower,twitch,radial">
+					<rect pos="0,145" width="1200" height="86" visible="{visible}">
+						<sprite name="backgroundMain" width="1440" height="374" sprite="death_message_twitch" pivot="center" />
+						<label name="TextContent" depth="3" pos="0,-2" height="80" style="smx_label_normal" text="{death_text}" font_size="50" pivot="center" justify="center" color="[white]" />
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

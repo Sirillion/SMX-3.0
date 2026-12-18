@@ -1,0 +1,71 @@
+<SMXcore file="toolbelt.xml">
+
+<!--	// SMX // SMXhud - Toolbelt slots (Gears zSMXhud Toolbelt.Toolbelt.Slots: 4-10 on one bar, 12-20 on two bars, default 10 = vanilla, nothing added).
+						The game only reads <editorconfig> (prefab editor); SMXcore.dll also reads the <gameconfig> added here (Source/HUD/ToolbeltSlots.cs).
+						toolbelt.xml is sent from the server to the clients, so in multiplayer the server's setting is used by everyone. A change needs a
+						game restart; slots that no longer exist are moved to the backpack (or dropped when it is full) when the player loads.
+						Only with the SMX toolbelt (General.Toolbelt.Style SMX 2.x S / L or SMX 3.x S / L): the vanilla toolbelt cannot lay out other slot counts, so with
+						Vanilla it keeps the game's 10 slots (and the second bar keys of ToolbeltBarKeys do nothing). -->
+
+		<conditional>
+			<if cond="mod_loaded('zSMXhud') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'true') and (not mod_loaded('Gears') or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') != 'Vanilla')">
+
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '4'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="4" bar_per_page="1" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '5'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="5" bar_per_page="1" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '6'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="6" bar_per_page="1" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '7'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="7" bar_per_page="1" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '8'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="8" bar_per_page="1" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '9'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="9" bar_per_page="1" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '12'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="6" bar_per_page="2" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '14'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="7" bar_per_page="2" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '16'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="8" bar_per_page="2" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '18'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="9" bar_per_page="2" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+				<conditional>
+					<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '20'">
+						<append xpath="/toolbelt"><gameconfig><slots slot_per_bar="10" bar_per_page="2" page_count="1" /></gameconfig></append>
+					</if>
+				</conditional>
+			</if>
+		</conditional>
+
+</SMXcore>

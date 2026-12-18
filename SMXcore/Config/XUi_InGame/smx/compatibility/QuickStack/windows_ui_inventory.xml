@@ -1,0 +1,13 @@
+<SMXcore file="XUi_InGame/smx/compatibility/QuickStack/windows_ui_inventory.xml">
+
+<!--	// SMX // Compatibility - QuickStack (mod by Westwud, not part of SMX) - Loaded only while the mod is installed, from the main windows.xml in XUi_InGame after the SMX inventory windows.
+					The mod puts its Quick Restock and Quick Stack buttons in the vanilla backpack window, which SMX replaces, so they are added here, in the SMX stash buttons' place while no
+					container is open: its code finds them by name under the standard controls. Its icons come from its own atlas. Its slot locking needs nothing here: the SMX slots have the
+					iconSlotLock it colours and btnToggleLockMode. C#: Source/XUi/Compatibility/QuickStack (keeps the SMX colours on locked slots). -->
+
+			<append xpath="/windows/window[@name='windowBackpack']/rect[@name='controls']/rect[@name='smx_anchor_bottomright']/rect">
+				<smx_inventory_move_button name="btnMoveQuickRestock" pos="560,-790" sprite="ui_game_symbol_quickrestock" tooltip_key="lblStashQuickRestock" enabled="{% !filtering_active }" visible="{#!lootingorvehiclestorage}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+				<smx_inventory_move_button name="btnMoveQuickStack" pos="611,-790" sprite="ui_game_symbol_quickstack" tooltip_key="lblStashQuickStack" enabled="{% !filtering_active }" visible="{#!lootingorvehiclestorage}" />
+			</append>
+
+</SMXcore>

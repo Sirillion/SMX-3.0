@@ -1,0 +1,14 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_ingamemenu.xml">
+
+<!--	// SMX // SMXmenu - This file contains the InGame Menu Window Group, the files are loaded into the mod using include from the main xui.xml file in XUi_InGame. -->
+
+		<!--	// SMX // SMXmenu - InGame Menu Window Group -->
+
+				<set xpath="/xui/window_group[@name='ingameMenu']">
+					<window name="ingameMenu" />
+					<window name="ingameMenuLogo" />
+				</set>
+
+				<setattribute xpath="/xui/window_group[@name='ingameMenu']" name="close_compass_on_open">true</setattribute> <!--	// SMX Comment // The compass would show through the top band. -->
+
+</SMXcore>

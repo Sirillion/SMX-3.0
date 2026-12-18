@@ -1,0 +1,692 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_options.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Options Windows design (top menu, Video, Video Simplified, Audio), the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // Options top menu: same look as the Play Game top menu (smx_pagingheader_button, 200 grid), in a table so hidden categories leave no gap.
+						Options windows: 2.6 options layout with the wider 2.6 options panels (670, against the screen edge, left centre -606 / content -595, right centre 606 / content 599):
+						left panel = window name, tab buttons (2.6 menu buttons) and the option description, right panel = tab title and the scrolling option list (scrollbar on the right).
+						Apply centred at the bottom, Defaults on the right panel separator, back diamond top right. Every group is anchored to its screen edge,
+						see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+
+
+	<!--	// SMX // Options - Top Menu -->
+
+			<remove xpath="/windows/window[@name='optionsPaging']" />
+
+			<append xpath="/windows">
+
+				<window name="optionsPaging" depth="9" width="1840" height="100" anchor="top" controller="WindowSelector">
+					<rect name="smxScreenEdgeTop" controller="SMXcore.XUi.ScreenEdgeTop, SMXcore" /> <!--	// SMX Comment // Stays on the screen top edge with a UI margin. -->
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="255,255,255,240"
+							/>
+
+					<rect name="smx_menutop" depth="2">
+						<sprite	name="smxmenu_window_paging_background" depth="0" pos="0,1" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+								sprite="smx_background_title"
+								color="[smx_background_full]" globalopacitymod="1.8"
+							/>
+						<sprite	name="smxmenu_window_paging_separator" depth="1" pos="0,-47" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+								sprite="smx_sepline_title" flip="vertically"
+								color="[smx_separator_full]" globalopacitymod="1.8"
+							/>
+
+						<!--	// SMX Comment // Same geometry as the Play Game top menu: buttons on a 200 grid (198 click area, 208x50 sprite centred at -24), separators from -2 to -46
+												at both edges of every button. In a table so hidden categories leave no gap. NGUI tables place cells by the bounds of what is drawn in them,
+												so every cell has the same transparent 208x50 "bounds" sprite (the button sprite area) and the padding of -4 per side brings the pitch back to 200.
+												The table top (+1) is the top of the bounds, which puts the wrapper rects at -2. -->
+						<table name="tabButtons" depth="3" pos="0,1" cols="25" padding="-4,0" reposition_twice="true" pivot="top" cell_alignment="center" controller="OptionsMenuNew">
+							<rect width="40" height="50">
+								<sprite name="bounds" depth="0" pos="0,3" width="40" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<gamepad_icon name="controllericonLeft" depth="2" pos="20,-22" width="35" height="35" pivot="center" action="GUI Window Paging Up" />
+							</rect>
+
+							<rect width="198" height="50">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsGeneral" x="99" y="-22" text_key="xuiBtnOptionsGeneral" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50" visible="{% !video_options_simplified or is_unityeditor }">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsVideo" x="99" y="-22" text_key="xuiBtnOptionsVideo" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50" visible="{% video_options_simplified or is_unityeditor }">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsVideoSimplified" x="99" y="-22" text_key="xuiBtnOptionsVideo" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsAudio" x="99" y="-22" text_key="xuiBtnOptionsAudio" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsControls" x="99" y="-22" text_key="xuiBtnOptionsKeyboard" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsController" x="99" y="-22" text_key="xuiBtnOptionsController" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50" visible="{% has_block_list and !is_world_loaded}">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="blockedPlayersList" x="99" y="-22" text_key="xuiBlockedPlayers" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50" visible="{% !is_release and !is_world_loaded}">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsUsername" x="99" y="-22" text_key="xuiBtnOptionsAccount" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="198" height="50" visible="{% is_world_loaded and !is_editmode}">
+								<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+								<smx_pagingheader_button name="optionsTwitch" x="99" y="-22" text_key="xuiBtnOptionsTwitch" />
+								<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="1.8" />
+							</rect>
+
+							<rect width="40" height="50">
+								<sprite name="bounds" depth="0" pos="0,3" width="40" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+								<gamepad_icon name="controllericonRight" depth="2" pos="20,-22" width="35" height="35" pivot="center" action="GUI Window Paging Down" />
+							</rect>
+						</table>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Options - Video -->
+
+			<remove xpath="/windows/window[@name='optionsVideo']" />
+
+			<append xpath="/windows">
+
+				<window name="optionsVideo" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="OptionsVideo" cursor_area="true">
+
+					<rect name="tabs" controller="TabSelector" select_tab_contents_on_open="true" use_page_buttons="true">
+
+						<smx_panel_bottomlines left_x="-595" right_x="599" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+						<!--	// SMX // Video - Left Panel, tab buttons and option description -->
+
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced"
+										color="7,7,7,219"
+									/>
+								<label	name="smxOptionsTitle" depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="xuiBtnOptionsVideo" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="tabsHeader" depth="30">
+									<gamepad_icon name="controllericon" depth="2" pos="-775,-120" width="35" height="35" pivot="center" action="GUI Page Down" />
+									<table name="tabButtons" depth="2" pos="-765,-80" cols="1" padding="0,0" reposition_twice="true" pivot="topleft">
+										<smx_options_tabbutton name="1" cell_height="80" height="65" font_size="28" /> <!-- XUi_Menu/smx/templates/menu_options.xml -->
+										<smx_options_tabbutton name="2" cell_height="80" height="65" font_size="28" />
+										<smx_options_tabbutton name="3" cell_height="80" height="65" font_size="28" />
+										<smx_options_tabbutton name="4" cell_height="80" height="65" font_size="28" />
+									</table>
+									<gamepad_icon name="controllericon" depth="2" pos="-415,-120" width="35" height="35" pivot="center" action="GUI Page Up" />
+								</rect>
+
+
+							</rect>
+						</rect>
+
+						<!--	// SMX // Video - Right Panel, option lists -->
+
+						<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="-918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="tabsContents" depth="2">
+
+									<!--	// SMX // Video Tab - Display -->
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsVideoDisplay">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsVideoDisplay" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsVideo" name="Resolution" prefname="" type="ComboBoxList`1[XUiC_OptionsVideo+ResolutionInfo]" value_wrap="false" apply_defaults="false" />
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsVideo" name="Fullscreen" prefname="" type="ComboBoxList`1[System.String]" values="Off,On,Exclusive" localization_prefix="xuiOptionsVideoFullscreen" value_wrap="false" apply_defaults="false" />
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsVideo" name="Upscaler" prefname="" type="ComboBoxList`1[System.String]" values="Off,Dynamic,Scale,FSR3,DLSS" localization_prefix="xuiOptionsVideoUpscaler" value_wrap="false" apply_defaults="false" />
+													<rect visible="{% upscaler_mode == 'Dynamic' }">
+														<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="DyMinFPS" prefname="OptionsGfxDynamicMinFPS" value_min="10" value_max="60" value_increment="5" value_wrap="false" apply_defaults="false" />
+													</rect>
+													<rect visible="{% upscaler_mode == 'Scale' }">
+														<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="DyScale" prefname="OptionsGfxDynamicScale" value_min="0.2" value_max="1" apply_defaults="false" />
+													</rect>
+													<rect name="upscaler_mode_fsr" visible="{% upscaler_mode == 'FSR3' or upscaler_mode == 'DLSS' }">
+														<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="FSRPreset" prefname="OptionsGfxFSRPreset" type="ComboBoxList`1[System.String]" values="UltraPerformance,Performance,Balanced,Quality,UltraQuality,NativeAA" localization_prefix="{% upscaler_mode == 'DLSS' ? 'xuiOptionsVideoDLSSPreset' : 'xuiOptionsVideoFSRPreset' }" value_wrap="false" apply_defaults="false" />
+													</rect>
+
+													<rect />
+
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="VSync" prefname="{% vsync_count_pref }" type="ComboBoxList`1[System.String]" values="Off,On,Half" localization_prefix="xuiOptionsVideoVsync" value_wrap="false" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="FpsLimitInGame" prefname="OptionsGfxLimitFpsInGame" type="ComboBoxList`1[System.Int32]" values="-1,30,60,90,120,144" value_wrap="false" enabled="{# vsync_mode == 0 }" apply_defaults="false" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="Brightness" prefname="OptionsGfxBrightness" />
+
+													<rect />
+
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="defaultCamera" prefname="OptionsGfxDefaultFirstPersonCamera" localization_prefix="xuiOptionsVideoCameraMode" apply_defaults="false" />
+													<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="FieldOfView" prefname="OptionsGfxFOV" value_min="{% fov_min }" value_max="{% fov_max }" value_increment="2" value_wrap="false" />
+													<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="FieldOfView3P" prefname="OptionsGfxFOV3P" value_min="{% fov_min }" value_max="{% fov_max }" value_increment="2" value_wrap="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="3PCameraMode" prefname="OptionsGfx3PCameraMode" type="ComboBoxList`1[System.String]" values="Free,Locked,Ranged" localization_prefix="xuiOptions3PCameraMode" value_wrap="false" apply_defaults="false" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="CameraDistance3P" prefname="OptionsGfxCameraDistance3P" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+									<!--	// SMX // Video Tab - Quality -->
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsVideoQuality">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsVideoQuality" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="QualityPreset" prefname="OptionsGfxQualityPreset" type="ComboBoxList`1[System.String]" values="Lowest,Low,Medium,High,Ultra,Custom" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" apply_defaults="false" />
+
+													<rect />
+
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="AntiAliasing" prefname="OptionsGfxAA" type="ComboBoxList`1[System.String]" values="Off,Low,Medium,High,Temporal" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" enabled="{# upscaler_mode != 'FSR3' and upscaler_mode != 'DLSS' }" apply_defaults="false" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="AntiAliasingSharp" prefname="OptionsGfxAASharpness" value_increment="0.10" enabled="{# int(antialiasing_mode) &gt;= 4 or upscaler_mode == 'FSR3' or upscaler_mode == 'DLSS' }" apply_defaults="false" />
+													<rect>
+														<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="TextureQuality" prefname="OptionsGfxTexQuality" type="ComboBoxList`1[System.String]" values="Full,Half,Quarter,Eighth" index_min="{% texture_quality_min }" localization_prefix="xuiOptionsVideoTexQuality" value_wrap="false" reverse_list="true" apply_defaults="false" />
+														<sprite depth="8" pos="-12,-16" width="32" height="32" pivot="center" sprite="ui_game_symbol_quest" color="255,144,24,255" visible="{% texture_quality_min &gt; 0 }" on_hover="true" tooltip_key="xuiTextureQualityLimited" />
+													</rect>
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="TextureFilter" prefname="OptionsGfxTexFilter" type="ComboBoxList`1[System.String]" values="Low,Medium,High,Ultra,Ultra+" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" apply_defaults="false" />
+
+													<rect />
+
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="ReflectionQuality" prefname="OptionsGfxReflectQuality" type="ComboBoxList`1[System.String]" values="Off,Low,Medium,High,Ultra,Ultra+" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="ReflectedShadows" prefname="OptionsGfxReflectShadows" localization_prefix="xuiComboOnOff" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="ShadowsDistance" prefname="OptionsGfxShadowDistance" type="ComboBoxList`1[System.String]" values="Low,Medium,High,Ultra,Ultra+" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="ShadowsQuality" prefname="OptionsGfxShadowQuality" type="ComboBoxList`1[System.String]" values="Off,Low,Medium,High,Ultra,Ultra+" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="Particles" prefname="OptionsGfxWaterPtlLimiter" value_increment="0.10" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="ViewDistance" prefname="OptionsGfxViewDistance" type="ComboBoxList`1[System.String]" values="Low,Medium,High" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" applies_after="reload" apply_defaults="false" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="LODDistance" prefname="OptionsGfxLODDistance" apply_defaults="false" />
+
+													<rect />
+
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="TerrainQuality" prefname="OptionsGfxTerrainQuality" type="ComboBoxList`1[System.String]" values="Lowest,Low,Medium,High,Ultra" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="WaterQuality" prefname="OptionsGfxWaterQuality" type="ComboBoxList`1[System.String]" values="Low,High" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="GrassDistance" prefname="OptionsGfxGrassDistance" type="ComboBoxList`1[System.String]" values="Lowest,Low,Medium,High" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="ObjectQuality" prefname="OptionsGfxObjQuality" type="ComboBoxList`1[System.String]" values="Lowest,Low,Medium,High,Ultra" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="Occlusion" prefname="OptionsGfxOcclusion" localization_prefix="xuiComboOnOff" applies_after="reload" apply_defaults="false" />
+
+													<rect />
+
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="Bloom" prefname="OptionsGfxBloom" localization_prefix="xuiComboOnOff" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="MotionBlur" prefname="OptionsGfxMotionBlur" type="ComboBoxList`1[System.String]" values="Off,Simple,Normal" localization_prefix="xuiOptionsVideoComplexity" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="SSAO" prefname="OptionsGfxSSAO" localization_prefix="xuiComboOnOff" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="SSReflections" prefname="OptionsGfxSSReflections" type="ComboBoxList`1[System.String]" values="Off,Low,Medium,High,Ultra" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" allow_custom="true" apply_defaults="false" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="SunShafts" prefname="OptionsGfxSunShafts" localization_prefix="xuiComboOnOff" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="SignQuality" prefname="OptionsGfxSignQuality" type="ComboBoxList`1[System.String]" values="Lowest,Low,Medium,High,Ultra,Ultra+" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" applies_after="reload" apply_defaults="false" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+									<!--	// SMX // Video Tab - UI -->
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsVideoUI">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsVideoUI" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="UIBackgroundOpacity" prefname="OptionsBackgroundGlobalOpacity" value_min="{% ui_opacity_background_min }" value_max="1" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="UIForegroundOpacity" prefname="OptionsForegroundGlobalOpacity" value_min="{% ui_opacity_foreground_min }" value_max="1" />
+													<rect>
+														<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="UiSize" prefname="OptionsHudSize" value_min="0.7" value_max="1" value_increment="0.02" />
+														<sprite depth="8" pos="-12,-16" width="32" height="32" pivot="center" sprite="ui_game_symbol_quest" color="255,144,24,255" visible="{ui_size_limited}" on_hover="true" tooltip="{# format(localization('xuiUiSizeLimitedForAspectRatio'), float(ui_size_limit)) }" />
+													</rect>
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="ScreenBounds" prefname="OptionsScreenBoundsValue" value_min="0.8" value_max="1" value_increment="0.02" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="UiFpsScaling" prefname="OptionsUiFpsScaling" value_min="0.6" value_max="2.0" value_increment="0.2" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+									<!--	// SMX // Video Tab - Dynamic Mesh -->
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsDynamicMesh">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsDynamicMesh" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="DynamicMeshEnabled" prefname="DynamicMeshEnabled" localization_prefix="xuiComboYesNo" applies_after="reload" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="DynamicMeshDistance" prefname="DynamicMeshDistance" type="ComboBoxList`1[System.Int32]" value_wrap="false" values="100,500,1000,1500,2000" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="DynamicMeshHighQualityMesh" prefname="DynamicMeshUseImposters" invert="true" localization_prefix="xuiComboYesNo" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="DynamicMeshLandClaimOnly" prefname="DynamicMeshLandClaimOnly" localization_prefix="xuiComboYesNo" applies_after="reload" />
+													<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="DynamicMeshLandClaimBuffer" prefname="DynamicMeshLandClaimBuffer" value_min="1" value_max="6" value_wrap="false" />
+													<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="DynamicMeshMaxRegionLoads" prefname="DynamicMeshMaxRegionCache" value_min="1" value_max="3" value_wrap="false" />
+													<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="DynamicMeshMaxMeshCache" prefname="DynamicMeshMaxItemCache" value_min="1" value_max="6" value_wrap="false" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+								</rect>
+
+							</rect>
+						</rect>
+
+						<!--	// SMX // Video - Buttons -->
+
+						<!--	// SMX Comment // The 3.3 options controllers auto-bind buttons.btnBack, buttons.btnApply and buttons.btnDefaults, so all three sit in a rect named buttons. -->
+						<rect name="buttons">
+							<smx_menutop_back_button enabled="{allow_leaving_window}" />
+	
+							<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="0,916">
+									<smx_button_panel name="btnApply" depth="3" pos="-150,-790" width="300" height="85" caption_key="xuiApply" font_size="40" enabled="{unsaved_changes}" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								</rect>
+							</rect>
+	
+							<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="-918,916">
+									<smx_button_panel name="btnDefaults" depth="3" pos="484,-800" width="230" height="65" caption_key="xuiDefaults" font_size="28" visible="{% support_defaults}" />
+								</rect>
+							</rect>
+						</rect>
+
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Options - Video Simplified (consoles) -->
+
+			<remove xpath="/windows/window[@name='optionsVideoSimplified']" />
+
+			<append xpath="/windows">
+
+				<window name="optionsVideoSimplified" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="OptionsVideoSimplified" cursor_area="true">
+
+					<rect name="tabs" controller="TabSelector" select_tab_contents_on_open="true" use_page_buttons="true">
+
+						<smx_panel_bottomlines left_x="-595" right_x="599" />
+
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced"
+										color="7,7,7,219"
+									/>
+								<label	name="smxOptionsTitle" depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="xuiBtnOptionsVideo" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="tabsHeader" depth="30">
+									<gamepad_icon name="controllericon" depth="2" pos="-775,-120" width="35" height="35" pivot="center" action="GUI Page Down" />
+									<table name="tabButtons" depth="2" pos="-765,-80" cols="1" padding="0,0" reposition_twice="true" pivot="topleft">
+										<smx_options_tabbutton name="1" cell_height="80" height="65" font_size="28" /> <!-- XUi_Menu/smx/templates/menu_options.xml -->
+										<smx_options_tabbutton name="2" cell_height="80" height="65" font_size="28" />
+									</table>
+									<gamepad_icon name="controllericon" depth="2" pos="-415,-120" width="35" height="35" pivot="center" action="GUI Page Up" />
+								</rect>
+
+
+							</rect>
+						</rect>
+
+						<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="-918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="tabsContents" depth="2">
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsVideoDisplay">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsVideoDisplay" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="Brightness" prefname="OptionsGfxBrightness" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="MotionBlurToggle" prefname="OptionsGfxMotionBlurEnabled" localization_prefix="xuiComboOnOff" apply_defaults="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="QualityPreset" prefname="OptionsGfxQualityPreset" type="ComboBoxList`1[System.String]" values="ConsolePerformance, ConsoleQuality, Custom" localization_prefix="xuiOptionsVideoPresets" value_wrap="false" apply_defaults="false" />
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsVideo" name="ConsoleUpscaler" prefname="" type="ComboBoxList`1[System.String]" values="FSR3,Scale" localization_prefix="xuiOptionsVideoUpscaler" value_wrap="false" apply_defaults="false" />
+
+													<rect />
+
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsVideo" name="defaultCamera" prefname="OptionsGfxDefaultFirstPersonCamera" localization_prefix="xuiOptionsVideoCameraMode" apply_defaults="false" />
+													<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="FieldOfViewSimplified" prefname="OptionsGfxFOV" value_min="{% fov_min }" value_max="{% fov_max }" value_increment="2" value_wrap="false" />
+													<smx_options_combo_int name_localization_prefix="xuiOptionsVideo" name="FieldOfView3P" prefname="OptionsGfxFOV3P" value_min="{% fov_min }" value_max="{% fov_max }" value_increment="2" value_wrap="false" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsVideo" name="3PCameraMode" prefname="OptionsGfx3PCameraMode" type="ComboBoxList`1[System.String]" values="Free,Locked,Ranged" localization_prefix="xuiOptions3PCameraMode" value_wrap="false" apply_defaults="false" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="CameraDistance3P" prefname="OptionsGfxCameraDistance3P" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsVideoUI">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsVideoUI" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="UIBackgroundOpacity" prefname="OptionsBackgroundGlobalOpacity" value_min="{% ui_opacity_background_min }" value_max="1" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="UIForegroundOpacity" prefname="OptionsForegroundGlobalOpacity" value_min="{% ui_opacity_foreground_min }" value_max="1" />
+													<rect>
+														<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="UiSize" prefname="OptionsHudSize" value_min="0.7" value_max="1" value_increment="0.02" />
+														<sprite depth="8" pos="-12,-16" width="32" height="32" pivot="center" sprite="ui_game_symbol_quest" color="255,144,24,255" visible="{ui_size_limited}" on_hover="true" tooltip="{# format(localization('xuiUiSizeLimitedForAspectRatio'), float(ui_size_limit)) }" />
+													</rect>
+													<smx_options_combo_float name_localization_prefix="xuiOptionsVideo" name="ScreenBounds" prefname="OptionsScreenBoundsValue" value_min="0.8" value_max="1" value_increment="0.02" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+								</rect>
+
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // The 3.3 options controllers auto-bind buttons.btnBack, buttons.btnApply and buttons.btnDefaults, so all three sit in a rect named buttons. -->
+						<rect name="buttons">
+							<smx_menutop_back_button enabled="{allow_leaving_window}" />
+	
+							<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="0,916">
+									<smx_button_panel name="btnApply" depth="3" pos="-150,-790" width="300" height="85" caption_key="xuiApply" font_size="40" enabled="{unsaved_changes}" />
+								</rect>
+							</rect>
+	
+							<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="-918,916">
+									<smx_button_panel name="btnDefaults" depth="3" pos="484,-800" width="230" height="65" caption_key="xuiDefaults" font_size="28" visible="{% support_defaults}" />
+								</rect>
+							</rect>
+						</rect>
+
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Options - Audio -->
+
+			<remove xpath="/windows/window[@name='optionsAudio']" />
+
+			<append xpath="/windows">
+
+				<window name="optionsAudio" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="OptionsAudio" cursor_area="true">
+
+					<rect name="tabs" controller="TabSelector" select_tab_contents_on_open="true" use_page_buttons="true">
+
+						<smx_panel_bottomlines left_x="-595" right_x="599" />
+
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced"
+										color="7,7,7,219"
+									/>
+								<label	name="smxOptionsTitle" depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="xuiBtnOptionsAudio" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="tabsHeader" depth="30">
+									<gamepad_icon name="controllericon" depth="2" pos="-775,-120" width="35" height="35" pivot="center" action="GUI Page Down" />
+									<table name="tabButtons" depth="2" pos="-765,-80" cols="1" padding="0,0" reposition_twice="true" pivot="topleft">
+										<smx_options_tabbutton name="1" cell_height="80" height="65" font_size="28" /> <!-- XUi_Menu/smx/templates/menu_options.xml -->
+										<smx_options_tabbutton name="2" cell_height="80" height="65" font_size="28" />
+										<smx_options_tabbutton name="3" cell_height="80" height="65" font_size="28" />
+									</table>
+									<gamepad_icon name="controllericon" depth="2" pos="-415,-120" width="35" height="35" pivot="center" action="GUI Page Up" />
+								</rect>
+
+
+							</rect>
+						</rect>
+
+						<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="-918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="tabsContents" depth="2">
+
+									<!--	// SMX // Audio Tab - Game -->
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsAudioGame">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsAudioGame" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="OverallAudioVolumeLevel" prefname="OptionsOverallAudioVolumeLevel" apply_immediately="true" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="AmbientVolumeLevel" prefname="OptionsAmbientVolumeLevel" apply_immediately="true" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="InGameMusicVolumeLevel" prefname="OptionsMusicVolumeLevel" apply_immediately="true" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="MenuMusicVolumeLevel" prefname="OptionsMenuMusicVolumeLevel" apply_immediately="true" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="DynamicMusicEnabled" prefname="OptionsDynamicMusicEnabled" localization_prefix="xuiComboYesNo" apply_immediately="true" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="DynamicMusicDailyTimeAllotted" prefname="OptionsDynamicMusicDailyTime" apply_immediately="true" />
+
+													<rect />
+
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="SubtitlesEnabled" prefname="OptionsSubtitlesEnabled" localization_prefix="xuiComboYesNo" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="ProfanityFilter" prefname="OptionsFilterProfanity" localization_prefix="xuiComboYesNo" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+									<!--	// SMX // Audio Tab - Voice -->
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsAudioGameVoice" tab_visible="{% (commsallowed and voiceavailable) or !is_console }">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsAudioGameVoice" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="MumblePositionalAudioSupportEnabled" prefname="OptionsMumblePositionalAudioSupport" localization_prefix="xuiComboYesNo" platform="!CONSOLE" />
+
+													<rect />
+
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="VoiceChatEnabled" prefname="OptionsVoiceChatEnabled" localization_prefix="xuiComboYesNo" visible="{% commsallowed and voiceavailable}" apply_immediately="true" />
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsAudio" name="VoiceOutputDevice" prefname="OptionsVoiceOutputDevice" type="ComboBoxList`1[Platform.IPartyVoice+VoiceAudioDevice]" value_wrap="false" visible="{% commsallowed and voiceavailable}" platform="!PS5" />
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsAudio" name="VoiceInputDevice" prefname="OptionsVoiceInputDevice" type="ComboBoxList`1[Platform.IPartyVoice+VoiceAudioDevice]" value_wrap="false" visible="{% commsallowed and voiceavailable}" platform="!PS5" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="VoiceVolumeLevel" prefname="OptionsVoiceVolumeLevel" value_max="2" apply_immediately="true" visible="{% commsallowed and voiceavailable}" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+									<!--	// SMX // Audio Tab - Discord -->
+
+									<rect controller="TabSelectorTab" tab_key="xuiOptionsAudioDiscord" tab_visible="{% is_online and commsallowed and multiplayerallowed }">
+										<label	depth="4" pos="599,-20" width="590" height="50" pivot="center" style="smx_label_outline" text_key="xuiOptionsAudioDiscord" font_size="50" justify="center" spacing_x="2" upper_case="true" color="[smx_label_white_full]" />
+										<rect name="scrollarea" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-166" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-716" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar pos="899,-191" barheight="500" thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]" background_color="[smxmenu_scrollbar_background]" />
+											<scrollview pos="277,-151" width="610" height="553" clippingsoftness="0,10">
+												<grid pos="35,-14" cols="1" cell_width="525" cell_height="45" repeat_content="false" arrangement="horizontal">
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="DiscordEnabled" prefname="DiscordDisabled" invert="true" apply_defaults="false" localization_prefix="xuiComboYesNo" />
+
+													<rect width="570" height="120" visible="{% discord_enabled and !discord_is_ready }">
+														<label	depth="4" pos="0,-20" width="570" height="40" pivot="left"
+																style="smx_label_outline"
+																text_key="xuiOptionsAudioDiscordFurtherOptionsWhenInitialized" font_size="20" justify="center"
+																overflow="ShrinkContent"
+															/>
+														<smx_button_panel name="btnDiscordInitialize" depth="4" pos="135,-50" width="300" height="45" caption_key="xuiOptionsAudioDiscordInitializeNow" font_size="20" />
+													</rect>
+
+													<rect visible="{% discordinitialized and discord_supports_full_accounts and discord_supports_provisional_accounts}">
+														<discord_button name="btnDiscordLinkAccount" pos="303,0" width="232" height="32" caption_key="xuiOptionsAudioDiscordLinkAccount" visible="{% discord_is_ready and !discordaccountlinked}" />
+														<discord_button name="btnDiscordUnlinkAccount" pos="303,0" width="232" height="32" caption_key="xuiOptionsAudioDiscordUnlinkAccount" visible="{% discord_is_ready and discordaccountlinked}" gradient_start="135,135,135" gradient_end="116,116,116" />
+													</rect>
+													<rect visible="{% discordinitialized and discord_supports_full_accounts and discord_supports_provisional_accounts}">
+														<!-- just reserving a second grid entry so that the above buttons properly fit in the space -->
+													</rect>
+
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="DiscordDmPrivacyMode" prefname="DiscordDmPrivacyMode" localization_prefix="xuiComboOnOff" visible="{discord_is_ready}" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="DiscordMuteDmNotifications" prefname="DiscordMuteDmNotifications" localization_prefix="xuiComboOnOff" visible="{discord_is_ready}" />
+													<smx_options_combo_intindex name_localization_prefix="xuiOptionsAudio" name="DiscordAutoJoinVoice" prefname="DiscordAutoJoinVoiceMode" type="ComboBoxEnum`1[DiscordManager+EAutoJoinVoiceMode]" value_wrap="false" localization_prefix="xuiOptionsAudioDiscordAutoJoinVoice" visible="{discord_is_ready}" />
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsAudio" name="DiscordOutputDevice" prefname="DiscordSelectedOutputDevice" type="ComboBoxList`1[Platform.IPartyVoice+VoiceAudioDevice]" value_wrap="false" visible="{discord_is_ready}" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="DiscordOutputVolume" prefname="DiscordOutputVolume" value_max="2" apply_immediately="true" visible="{discord_is_ready}" />
+													<smx_options_combo_custom name_localization_prefix="xuiOptionsAudio" name="DiscordInputDevice" prefname="DiscordSelectedInputDevice" type="ComboBoxList`1[Platform.IPartyVoice+VoiceAudioDevice]" value_wrap="false" visible="{discord_is_ready}" />
+													<smx_options_combo_float name_localization_prefix="xuiOptionsAudio" name="DiscordInputVolume" prefname="DiscordInputVolume" value_max="2" apply_immediately="true" visible="{discord_is_ready}" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="DiscordVoiceButtonMode" prefname="DiscordVoiceModePtt" localization_prefix="xuiComboPttVa" visible="{discord_is_ready}" />
+													<smx_options_combo_bool name_localization_prefix="xuiOptionsAudio" name="DiscordVADThresholdAuto" prefname="DiscordVoiceVadModeAuto" apply_immediately="true" localization_prefix="xuiComboVADThresholdAuto" visible="{discord_is_ready}" enabled="{% !discord_ptt}" />
+													<rect name="VadThreshold">
+														<smx_options_combo_int name_localization_prefix="xuiOptionsAudio" name="DiscordVADThreshold" prefname="DiscordVoiceVadThreshold" value_increment="5" value_min="-100" value_max="0" value_wrap="false" format_string="0 'dB'" apply_immediately="true" visible="{discord_is_ready}" enabled="{% !discord_ptt and discord_vad_threshold_manual}" />
+														<sprite	name="vadTest" depth="8" pos="587,-16" width="30" height="30" pivot="center" on_hover="true" visible="{discord_is_ready}"
+																sprite="{% discord_in_call ? 'ui_game_symbol_mic' : 'ui_game_symbol_twitch_deafen' }"
+																tooltip_key="{% discord_in_call ? '' : 'xuiOptionsAudioDiscordNotInCall' }"
+																color="{% discord_is_speaking ? '255,255,255,255' : '160,160,160,255' }"
+															/>
+													</rect>
+
+													<rect visible="{discord_is_ready}" /> <!--	// SMX Comment // Extra gap between the Discord options and the manage buttons. -->
+
+													<!--	// SMX Comment // Manage buttons the same size as Defaults (230x65) in the combobox column, each takes two grid cells (the empty rect after it). -->
+													<rect visible="{% discord_is_ready and discordaccountlinked }">
+														<label	depth="4" pos="-8,-17" width="262" height="30" pivot="topleft"
+																style="smx_label_outline"
+																text_key="xuiOptionsAudioDiscordManageSocialLabel" tooltip_key="xuiOptionsAudioDiscordManageSocialLabelTooltip" font_size="24" justify="right"
+																overflow="ShrinkContent" max_line_count="1" on_hover="true"
+															/>
+														<smx_button_panel name="btnDiscordManageSocialSettings" depth="4" pos="304,0" width="230" height="65" caption_key="xuiOptionsAudioDiscordManageSocialButton" font_size="20" />
+													</rect>
+													<rect visible="{% discord_is_ready and discordaccountlinked }" />
+													<rect visible="{discord_is_ready}">
+														<label	depth="4" pos="-8,-17" width="262" height="30" pivot="topleft"
+																style="smx_label_outline"
+																text_key="xuiOptionsAudioDiscordManageBlockedUsers" tooltip_key="xuiOptionsAudioDiscordManageBlockedUsersTooltip" font_size="24" justify="right"
+																overflow="ShrinkContent" max_line_count="1" on_hover="true"
+															/>
+														<smx_button_panel name="btnDiscordManageBlockedUsers" depth="4" pos="304,0" width="230" height="65" caption_key="xuiOptionsAudioDiscordManageBlockedUsersButton" font_size="20" />
+													</rect>
+													<rect visible="{discord_is_ready}" />
+												</grid>
+											</scrollview>
+										</rect>
+									</rect>
+
+								</rect>
+
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // The 3.3 options controllers auto-bind buttons.btnBack, buttons.btnApply and buttons.btnDefaults, so all three sit in a rect named buttons. -->
+						<rect name="buttons">
+							<smx_menutop_back_button enabled="{allow_leaving_window}" />
+	
+							<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="0,916">
+									<smx_button_panel name="btnApply" depth="3" pos="-150,-790" width="300" height="85" caption_key="xuiApply" font_size="40" enabled="{unsaved_changes}" />
+								</rect>
+							</rect>
+	
+							<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="-918,916">
+									<smx_button_panel name="btnDefaults" depth="3" pos="484,-800" width="230" height="65" caption_key="xuiDefaults" font_size="28" visible="{% support_defaults}" />
+								</rect>
+							</rect>
+						</rect>
+
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

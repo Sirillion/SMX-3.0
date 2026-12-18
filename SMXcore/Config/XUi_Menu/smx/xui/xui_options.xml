@@ -1,0 +1,12 @@
+<SMXcore file="XUi_Menu/smx/xui/xui_options.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Options Window Groups, the files are loaded into the mod using include from the main xui.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu - General Options Window Group -->
+
+		<!--	// SMX Comment // Vanilla selects its "content" rect on open; the SMX General window (XUi_Menu/smx/windows/windows_options_other.xml) has none,
+								so the tab contents are selected instead ("Could not find selectable element content in WindowGroup optionsGeneral"). -->
+
+				<setattribute xpath="/xui/window_group[@name='optionsGeneral']" name="defaultselected">tabsContents</setattribute>
+
+</SMXcore>

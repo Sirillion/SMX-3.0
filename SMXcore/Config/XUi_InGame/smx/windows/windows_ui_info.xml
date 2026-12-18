@@ -1,0 +1,656 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_info.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x Info panels (item, empty, crafting, service and status effect info; the SMX 2.6 designs), the files are loaded into
+						the mod using include from the main windows.xml file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on). Gears setting
+						zSMXui Windows.InfoPanels.InfoPanels: SMX2x (default) or Vanilla; Vanilla does not load this file. Templates:
+						XUi_InGame/smx/templates/templates_ui_info.xml. C#: Source/XUi/Info/InfoControllers.cs.
+						The 2.6 centre panel: 300 x 800 in the middle of the screen (CenterCenter, -150,435 as 2.6; -150,465 with the two bar toolbelt so it and its keys fit under it, see the end of this file), the 2.6 coordinates: header to -75, the item box
+						-75 to -345, the actions -345 to -420, the line at -425, the tabs at -443, the stats / text box -500 to -760, the price -760 to -796.
+						Same window names as vanilla (vanilla finds emptyInfoPanel / itemInfoPanel by name, the others by type), so the workstations get them too.
+						Depth 4 like every window shown with the backpack (the toolbelt at 5 is in front, see windows_ui_inventory.xml).
+						3.x changes covered: no Quartz (the stat icons, the dye / mod slots and the item actions are SMXcore controllers), the price label and
+						markup, the permanent durability loss on the durability bar, the item stat group instead of the 2.6 weapon type (3.x items have none),
+						the buff stats tab, the vanilla controller text on the empty panel while playing with a controller. -->
+
+
+	<!--	// SMX // Empty Info (emptyInfoPanel) - Shows while nothing is selected: the 2.6 instructions and mouse / key cards (mouse and keyboard), the vanilla
+					controller text (controller). SMXcore.XUi.EmptyInfoWindow is the vanilla EmptyInfoWindow plus {smx_showkeys}. -->
+
+			<remove xpath="/windows/window[@name='emptyInfoPanel']" />
+
+			<append xpath="/windows">
+
+				<window name="emptyInfoPanel" depth="4" pos="-150,435" width="300" height="800" anchor="CenterCenter" controller="SMXcore.XUi.EmptyInfoWindow, SMXcore" cursor_area="true">
+
+					<smx_info_panel_frame title_key="smxuiInfoInstructions" subtitle_key="smxuiInfoInstructionsSub" subtitle_color="[white]" lines="false" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+					<rect visible="{smx_showkeys}">
+						<smx_info_key_card y="-125" height="150" key="[action:local:Primary] " key_y="45" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<smx_info_key_line y="-140" text_key="smxuiInfoKeysPrimary1" />
+						<smx_info_key_line y="-185" text_key="smxuiInfoKeysPrimary2" />
+						<smx_info_key_line y="-230" text_key="smxuiInfoKeysPrimary3" />
+
+						<smx_info_key_card y="-326" key="[action:local:Secondary] " key_y="44" />
+						<smx_info_key_line y="-340" text_key="smxuiInfoKeysSecondary1" />
+						<smx_info_key_line y="-385" text_key="smxuiInfoKeysSecondary2" />
+
+						<smx_info_key_card y="-482" key="[action:local:Primary] " key_y="43" />
+						<smx_info_key_line y="-495" text_key="smxuiInfoKeysShift" />
+						<!--	// SMX Comment // The 2.6 SHIFT tag on the bottom edge of the Shift card. -->
+						<rect depth="6" pos="43,-588">
+							<sprite depth="1" width="45" height="25" pivot="center" sprite="ui_game_header_fill" type="sliced" color="[white]" />
+							<sprite depth="2" width="43" height="23" pivot="center" sprite="ui_game_header_fill" type="sliced" color="[black]" />
+							<label depth="3" pos="0,-1" width="43" height="23" pivot="center" style="smx_label_outline" text="SHIFT" font_size="16" justify="center" upper_case="true" />
+						</rect>
+
+						<smx_info_key_card y="-642" key="[action:permanent:Reload] " key_y="48" /> <!-- The trailing space like the mouse keys, so it centres the same; a little lower (a letter sits higher than the mouse icons). -->
+						<smx_info_key_line y="-655" text_key="smxuiInfoKeysReload" />
+					</rect>
+
+					<rect visible="{# !smx_showkeys }">
+						<smx_info_box x="5" y="-125" height="622" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<label name="descriptionText" depth="4" pos="20,-140" width="260" height="592" pivot="topleft" style="smx_label_outline" font_size="18" justify="left" spacing_y="10" overflow="ShrinkContent" color="[lightGrey]" />
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Item Info (itemInfoPanel) - The selected item: the quality tinted header with its name, stat group and stack size, the loaded ammo, the item
+					in its box with the dye slot and mod slots round it and the durability bar, the item actions (or the trader actions and count), the
+					Stats / Description tabs with the SMX stat icons, the price. SMXcore.XUi.ItemInfoWindow / PartList / ItemActionEntry. -->
+
+			<remove xpath="/windows/window[@name='itemInfoPanel']" />
+
+			<append xpath="/windows">
+
+				<window name="itemInfoPanel" depth="4" pos="-150,435" width="300" height="800" anchor="CenterCenter" controller="SMXcore.XUi.ItemInfoWindow, SMXcore" cursor_area="true">
+
+					<smx_info_panel_frame title="{itemname}" subtitle="{smx_itemgroup}" subtitle_right="{# hasdurability ? '' : durabilitytext }" color="{durabilitycolor}" subtitle_color="{durabilitycolor}" line_tabs="-384" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+					<!--	// SMX Comment // The item: icon, quality, item type, the dye slot (as 2.6 on the header line at the left edge, 1,-75, only with a dye in it) and the mod
+										slots (as 2.6, same positions: the right column top down, then the left column bottom up, eight), the durability bar. -->
+					<smx_info_box x="5" y="-75" height="270" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					<label depth="4" pos="145,-90" width="260" height="28" pivot="center" style="smx_label_outline" text="{itemammoname}" font_size="12" justify="center" upper_case="true" spacing_x="3" color="96,96,96,196" visible="{hasdurability}" />
+					<sprite name="itemPreview" depth="7" pos="150,-205" size="170,170" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+					<!--	// SMX Comment // The 3D item preview (experimental, off by default: Gears zSMXui General.General.ItemModelPreview): the model turning in place of the icon (the
+									icon stays for items without a model). SMXcore.XUi.ItemModelPreview (Source/XUi/Info/ItemModelPreview.cs). -->
+					<texture name="smxItemModel" depth="7" pos="150,-205" size="200,200" pivot="center" material="Materials/Transparent Colored" globalopacitymod="0" visible="false"
+							controller="SMXcore.XUi.ItemModelPreview, SMXcore" icon_id="itemPreview" spin="30" tilt="15" tilt_flat="50" generic_meshes="sackPrefab,sack_droppedPrefab,parcelGenericPrefab"
+						/>
+					<label depth="12" pos="275,-40" width="200" height="200" pivot="center" style="smx_label_outline" text="{durabilitytext}" font_size="70" justify="center" color="255,255,255,69" visible="{hasdurability}" />
+					<sprite name="itemtypeicon" depth="12" pos="30,-95" size="16,16" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+					<sprite name="itemtypeiconStar" depth="12" pos="30,-95" size="16,16" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+
+					<rect name="parts" depth="8" controller="SMXcore.XUi.PartList, SMXcore">
+						<smx_info_part_stack x="1" y="-75" icon="ui_game_symbol_paint_brush" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<smx_info_part_stack x="265" y="-115" />
+						<smx_info_part_stack x="265" y="-170" />
+						<smx_info_part_stack x="265" y="-225" />
+						<smx_info_part_stack x="265" y="-280" />
+						<smx_info_part_stack x="35" y="-280" />
+						<smx_info_part_stack x="35" y="-225" />
+						<smx_info_part_stack x="35" y="-170" />
+						<smx_info_part_stack x="35" y="-115" />
+					</rect>
+
+					<rect depth="22" visible="{hasdurability}">
+						<sprite depth="1" pos="150,-330" width="266" height="34" pivot="center" sprite="smx_info_bar_background" color="175,30,25,255" foregroundlayer="true" />
+						<sprite depth="2" pos="150,-330" width="266" height="34" pivot="center" sprite="smx_info_bar_background" type="filled" fill="{removeddurabilityfill}" color="[darkGrey]" foregroundlayer="true" />
+						<sprite name="durability" depth="3" pos="150,-330" width="260" height="32" pivot="center" sprite="smx_info_bar_fill" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" />
+						<sprite depth="4" pos="150,-320" width="275" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+						<sprite depth="4" pos="150,-338" width="255" height="3" pivot="center" sprite="smx_sepline_window" flip="Horizontally" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />					</rect>
+
+					<!--	// SMX Comment // The item actions, or the trader actions while trading: diamonds on the line at -384, the shortcuts under them. -->
+					<rect visible="{shownormaloptions}">
+						<grid name="itemActions" depth="9" pos="38,-360" rows="1" cols="5" cell_width="50" cell_height="70" repeat_content="true" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+							<smx_info_action_diamond /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						</grid>
+					</rect>
+					<rect visible="{showtraderoptions}">
+						<grid name="vendorItemActions" depth="9" pos="10,-360" rows="1" cols="4" cell_width="50" cell_height="70" repeat_content="true" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+							<smx_info_action_diamond />
+						</grid>
+					</rect>
+
+					<!--	// SMX Comment // Stats / Description; items without stats show the description under greyed tabs (2.6). -->
+					<rect visible="{showstatanddescription}">
+						<smx_info_tab_button button="statButton" x="12" y="-443" caption_key="lblStats" tooltip_key="lblStats" selected="true" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<smx_info_tab_button button="descriptionButton" x="157" y="-443" caption_key="lblDescription" tooltip_key="lblDescription" />
+
+						<rect visible="{showstats}">
+							<smx_info_box x="5" y="-500" height="260" />
+							<smx_info_stat_row index="1" x="5" y="-513" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+							<smx_info_stat_row index="2" x="5" y="-546" />
+							<smx_info_stat_row index="3" x="5" y="-579" />
+							<smx_info_stat_row index="4" x="5" y="-612" />
+							<smx_info_stat_row index="5" x="5" y="-645" />
+							<smx_info_stat_row index="6" x="5" y="-678" />
+							<smx_info_stat_row index="7" x="5" y="-711" />
+						</rect>
+
+						<rect visible="{showdescription}">
+							<smx_info_box x="5" y="-500" height="260" />
+							<label depth="4" pos="20,-520" width="260" height="220" pivot="topleft" style="smx_label_outline" text="{itemdescription}" font_size="18" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+						</rect>
+					</rect>
+
+					<rect visible="{showonlydescription}">
+						<smx_info_fake_tab x="12" y="-443" caption_key="lblStats" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<smx_info_fake_tab x="157" y="-443" caption_key="lblDescription" />
+						<smx_info_box x="5" y="-500" height="260" />
+						<label depth="4" pos="20,-520" width="260" height="220" pivot="topleft" style="smx_label_outline" text="{itemdescription}" font_size="18" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+					</rect>
+
+					<!--	// SMX Comment // The price (with the markup of player vending machines), or the compare note while comparing. -->
+					<rect visible="{shownormaloptions}">
+						<smx_info_box x="5" y="-760" height="36" />
+						<rect visible="{isnotcomparing}">
+							<sprite name="costIcon" depth="4" pos="26,-778" size="24,24" pivot="center" sprite="ui_game_symbol_coin" color="[white]" foregroundlayer="true" />
+							<label depth="4" pos="46,-779" width="240" height="28" pivot="left" style="smx_label_outline" text="{pricelabel} {itemcost}{markup}" font_size="22" justify="left" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" />
+						</rect>
+						<rect visible="{iscomparing}">
+							<label depth="4" pos="150,-779" width="280" height="28" pivot="center" style="smx_label_outline" text_key="xuiCompareNoModded" font_size="16" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[smx_element_button_foreground]" />
+						</rect>
+					</rect>
+					<!--	// SMX Comment // While trading: the price of the count at the left (the coin says it is one), the count at the right. -->
+					<rect visible="{showtraderoptions}">
+						<smx_info_box x="5" y="-760" width="121" height="36" />
+						<rect visible="{isnotcomparing}">
+							<sprite depth="4" pos="26,-778" size="24,24" pivot="center" sprite="ui_game_symbol_coin" color="[white]" foregroundlayer="true" />
+							<label depth="4" pos="46,-779" width="76" height="28" pivot="left" style="smx_label_outline" text="{itemcost}{markup}" font_size="22" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" />
+						</rect>
+						<rect visible="{iscomparing}">
+							<label depth="4" pos="65,-779" width="113" height="28" pivot="center" style="smx_label_outline" text_key="xuiCompareNoModded" font_size="12" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="2" color="[smx_element_button_foreground]" />
+						</rect>
+						<smx_info_counter name="counterControl" controller="Counter" pos="130,-760" width="165" height="36" arrow="18" font_size="20" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					</rect>
+
+				</window>
+
+			</append>
+
+	<!--	// SMX // Item Info as a tooltip (new in SMX 3, test; Gears zSMXui General.General.InfoTooltip, on by default and without Gears while it is
+					tested): the item info panel shows beside the mouse over a slot and keeps inside the screen, Alt (controller: L3) locks it; the
+					empty info panel never shows. SMXcore.XUi.ItemInfoWindow (Source/XUi/Info/ItemInfoTooltip.cs).
+					The same 2.6 design compressed to 340 x 610 (the 2.6 panel above is 300 x 800; the content in a 300 wide rect, 20 in): header to -60 (the lock diamond centred on its line, the
+					subtitles kept to its sides), the item box -62 to -252 (120 icon, the mod slots half outside the right edge, the ammo over the
+					durability bar at the bottom), the actions as diamonds on the line at -288 (smx_info_action_diamond, the shortcuts under them at
+					-326), the tabs (130 x 37, the 2.6 main menu button ratio) at -340, the stats / text box -383 to -577 (7 rows of 26), the
+					price -581 to -607, with the count beside it while trading. In front of the toolbelt (depth 200, the dragged item is 300). -->
+
+			<conditional>
+				<if cond="not mod_loaded('Gears') or not (modsetting('zSMXui', 'global', 'General.General.InfoTooltip') == 'False' or modsetting('zSMXui', 'global', 'General.General.InfoTooltip') == 'false')">
+
+					<setattribute xpath="/windows/window[@name='emptyInfoPanel']" name="smx_tooltip">true</setattribute>
+
+					<remove xpath="/windows/window[@name='itemInfoPanel']" />
+
+					<append xpath="/windows">
+
+						<window name="itemInfoPanel" depth="200" pos="-170,305" width="340" height="610" anchor="CenterCenter" controller="SMXcore.XUi.ItemInfoWindow, SMXcore" smx_tooltip="true" smx_tooltip_delay="0.3" cursor_area="true">
+
+							<!--	// SMX Comment // The dye slot and the mod slots, half outside the left / right edge, the first of each on the top line. The mods 64 apart down the edge, nine; more go
+											into columns outside it (32 apart), each half a step (32) down from the last, so a diamond fits between two. Only the slots the item has show. -->
+							<rect name="parts" depth="8" controller="SMXcore.XUi.PartList, SMXcore">
+								<smx_info_part_stack x="1" y="-60" icon="ui_game_symbol_paint_brush" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+								<smx_info_part_stack x="339" y="-60" />
+								<smx_info_part_stack x="339" y="-124" />
+								<smx_info_part_stack x="339" y="-188" />
+								<smx_info_part_stack x="339" y="-252" />
+								<smx_info_part_stack x="339" y="-316" />
+								<smx_info_part_stack x="339" y="-380" />
+								<smx_info_part_stack x="339" y="-444" />
+								<smx_info_part_stack x="339" y="-508" />
+								<smx_info_part_stack x="339" y="-572" />
+								<smx_info_part_stack x="371" y="-92" />
+								<smx_info_part_stack x="371" y="-156" />
+								<smx_info_part_stack x="371" y="-220" />
+								<smx_info_part_stack x="371" y="-284" />
+								<smx_info_part_stack x="371" y="-348" />
+								<smx_info_part_stack x="371" y="-412" />
+								<smx_info_part_stack x="371" y="-476" />
+								<smx_info_part_stack x="371" y="-540" />
+								<smx_info_part_stack x="403" y="-60" />
+							</rect>
+
+							<!--	// SMX Comment // The content keeps its 300 wide coordinates, centred in the 340 wide panel. -->
+							<rect pos="20,0">
+								<smx_info_panel_frame title="{itemname}" subtitle="{smx_itemgroup}" subtitle_right="{# hasdurability ? '' : durabilitytext }" color="{durabilitycolor}" subtitle_color="{durabilitycolor}"
+									height="610" header_height="80" title_y="-20" title_size="24" subtitle_y="-42" line_top="-60" line_tabs="-288" subtitle_x="66" subtitle_width="102" subtitle_right_x="229" subtitle_right_width="92" side="20" line_width="296"
+								/> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+								<smx_info_tooltip_lock height="610" line_y="-60" side="20" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+								<!--	// SMX Comment // The dark background: one piece from the top line down, behind the actions and tabs too. -->
+								<smx_info_box x="-15" y="-62" width="330" height="545" />
+								<!--	// SMX Comment // The ammo of a weapon, centred just over the quality bar. -->
+								<label depth="13" pos="150,-215" width="250" height="18" pivot="center" style="smx_label_outline" text="{itemammoname}" font_size="14" justify="center" upper_case="true" spacing_x="3" overflow="ShrinkContent" max_line_count="1" color="96,96,96,196" visible="{hasdurability}" />
+								<sprite name="itemPreview" depth="7" pos="150,-152" size="120,120" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+								<texture name="smxItemModel" depth="7" pos="150,-152" size="140,140" pivot="center" material="Materials/Transparent Colored" globalopacitymod="0" visible="false"
+										controller="SMXcore.XUi.ItemModelPreview, SMXcore" icon_id="itemPreview" spin="30" tilt="15" tilt_flat="50" generic_meshes="sackPrefab,sack_droppedPrefab,parcelGenericPrefab"
+									/>
+								<label depth="12" pos="275,-32" width="200" height="200" pivot="center" style="smx_label_outline" text="{durabilitytext}" font_size="56" justify="center" color="255,255,255,69" visible="{hasdurability}" />
+								<sprite name="itemtypeicon" depth="12" pos="30,-78" size="16,16" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+								<sprite name="itemtypeiconStar" depth="12" pos="30,-78" size="16,16" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+
+								<rect depth="22" visible="{hasdurability}">
+									<sprite depth="1" pos="150,-234" width="266" height="26" pivot="center" sprite="smx_info_bar_background" color="175,30,25,255" foregroundlayer="true" />
+									<sprite depth="2" pos="150,-234" width="266" height="26" pivot="center" sprite="smx_info_bar_background" type="filled" fill="{removeddurabilityfill}" color="[darkGrey]" foregroundlayer="true" />
+									<sprite name="durability" depth="3" pos="150,-234" width="260" height="24" pivot="center" sprite="smx_info_bar_fill" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" />
+									<sprite depth="4" pos="150,-226" width="275" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+									<sprite depth="4" pos="150,-241" width="255" height="3" pivot="center" sprite="smx_sepline_window" flip="Horizontally" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+								</rect>
+
+								<rect visible="{shownormaloptions}">
+									<grid name="itemActions" depth="9" pos="38,-264" rows="1" cols="5" cell_width="50" cell_height="70" repeat_content="true" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+										<smx_info_action_diamond /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+									</grid>
+								</rect>
+								<rect visible="{showtraderoptions}">
+									<grid name="vendorItemActions" depth="9" pos="10,-264" rows="1" cols="4" cell_width="50" cell_height="70" repeat_content="true" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+										<smx_info_action_diamond />
+									</grid>
+								</rect>
+
+								<rect visible="{showstatanddescription}">
+									<smx_info_tab_button button="statButton" x="12" y="-340" height="37" font_size="16" caption_key="lblStats" tooltip_key="lblStats" selected="true" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+									<smx_info_tab_button button="descriptionButton" x="157" y="-340" height="37" font_size="16" caption_key="lblDescription" tooltip_key="lblDescription" />
+
+									<rect visible="{showstats}">
+										<smx_info_stat_row index="1" x="5" y="-389" row_height="26" back_height="24" mid="13" icon_size="22" font_size="14" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+										<smx_info_stat_row index="2" x="5" y="-415" row_height="26" back_height="24" mid="13" icon_size="22" font_size="14" />
+										<smx_info_stat_row index="3" x="5" y="-441" row_height="26" back_height="24" mid="13" icon_size="22" font_size="14" />
+										<smx_info_stat_row index="4" x="5" y="-467" row_height="26" back_height="24" mid="13" icon_size="22" font_size="14" />
+										<smx_info_stat_row index="5" x="5" y="-493" row_height="26" back_height="24" mid="13" icon_size="22" font_size="14" />
+										<smx_info_stat_row index="6" x="5" y="-519" row_height="26" back_height="24" mid="13" icon_size="22" font_size="14" />
+										<smx_info_stat_row index="7" x="5" y="-545" row_height="26" back_height="24" mid="13" icon_size="22" font_size="14" />
+									</rect>
+
+									<rect visible="{showdescription}">
+										<label depth="4" pos="20,-395" width="260" height="172" pivot="topleft" style="smx_label_outline" text="{itemdescription}" font_size="16" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+									</rect>
+								</rect>
+
+								<rect visible="{showonlydescription}">
+									<smx_info_fake_tab x="12" y="-340" height="37" font_size="16" caption_key="lblStats" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+									<smx_info_fake_tab x="157" y="-340" height="37" font_size="16" caption_key="lblDescription" />
+									<label depth="4" pos="20,-395" width="260" height="172" pivot="topleft" style="smx_label_outline" text="{itemdescription}" font_size="16" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+								</rect>
+
+								<rect visible="{shownormaloptions}">
+									<rect visible="{isnotcomparing}">
+										<sprite name="costIcon" depth="4" pos="24,-594" size="20,20" pivot="center" sprite="ui_game_symbol_coin" color="[white]" foregroundlayer="true" />
+										<label depth="4" pos="42,-595" width="244" height="24" pivot="left" style="smx_label_outline" text="{pricelabel} {itemcost}{markup}" font_size="18" justify="left" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" />
+									</rect>
+									<rect visible="{iscomparing}">
+										<label depth="4" pos="150,-595" width="280" height="24" pivot="center" style="smx_label_outline" text_key="xuiCompareNoModded" font_size="14" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[smx_element_button_foreground]" />
+									</rect>
+								</rect>
+								<!--	// SMX Comment // While trading: the price of the count at the left (the coin says it is one), the count at the right. -->
+								<rect visible="{showtraderoptions}">
+									<rect visible="{isnotcomparing}">
+										<sprite depth="4" pos="24,-594" size="20,20" pivot="center" sprite="ui_game_symbol_coin" color="[white]" foregroundlayer="true" />
+										<label depth="4" pos="42,-595" width="80" height="24" pivot="left" style="smx_label_outline" text="{itemcost}{markup}" font_size="18" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" />
+									</rect>
+									<rect visible="{iscomparing}">
+										<label depth="4" pos="65,-595" width="113" height="24" pivot="center" style="smx_label_outline" text_key="xuiCompareNoModded" font_size="10" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="2" color="[smx_element_button_foreground]" />
+									</rect>
+									<smx_info_counter name="counterControl" controller="Counter" pos="130,-581" width="165" height="26" arrow="16" font_size="16" back="false" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+								</rect>
+							</rect>
+
+						</window>
+
+						<!--	// SMX Comment // The lock hint (opens with the backpack, see xui.xml): a thin line over the toolbelt, between the lower lines of the
+											backpack / looting windows. Mouse and keyboard: Alt; controller: L3. SMXcore.XUi.InfoTooltipHint. -->
+						<window name="smxInfoTooltipHint" depth="6" pos="-200,160" width="400" height="26" anchor="CenterBottom" controller="SMXcore.XUi.InfoTooltipHint, SMXcore">
+							<sprite depth="1" width="400" height="26" sprite="smx_chat_background" type="sliced" flip="horizontally" color="7,7,7,225" globalopacitymod="0" />
+							<label depth="2" pos="200,-14" width="390" height="24" pivot="center" style="smx_label_outline" text_key="smxuiInfoTooltipHintKeys" font_size="16" justify="center" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" visible="{smx_showkeys}" />
+							<label depth="2" pos="200,-14" width="390" height="24" pivot="center" style="smx_label_outline" text_key="smxuiInfoTooltipHintPad" font_size="16" justify="center" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" visible="{# !smx_showkeys }" />
+						</window>
+
+					</append>
+
+					<!--	// SMX Comment // The delay before a tooltip shows (Gears General.General.InfoTooltipDelay: Off, Short (default, also without Gears),
+									Long), for all the info tooltips (SMXcore.XUi.InfoTooltip.ShowDelay, seconds). -->
+					<conditional>
+						<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'General.General.InfoTooltipDelay') == 'Off'">
+							<setattribute xpath="/windows/window[@name='itemInfoPanel']" name="smx_tooltip_delay">0</setattribute>
+						</if>
+					</conditional>
+					<conditional>
+						<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'General.General.InfoTooltipDelay') == 'Long'">
+							<setattribute xpath="/windows/window[@name='itemInfoPanel']" name="smx_tooltip_delay">0.6</setattribute>
+						</if>
+					</conditional>
+
+					<!--	// SMX Comment // With the two bar toolbelt (see the end of this file) the hint moves up with the info panels. -->
+					<conditional>
+						<if cond="mod_loaded('zSMXhud') and mod_loaded('Gears') and (modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'true') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') != 'Vanilla' and (modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '12' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '14' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '16' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '18' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '20')">
+							<setattribute xpath="/windows/window[@name='smxInfoTooltipHint']" name="pos">-200,190</setattribute>
+						</if>
+					</conditional>
+
+				</if>
+			</conditional>
+
+	<!--	// SMX // 3D Item Preview off (Gears zSMXui General.General.ItemModelPreview, experimental: off by default and without Gears): the icon only. -->
+
+			<conditional>
+				<if cond="not mod_loaded('Gears') or not (modsetting('zSMXui', 'global', 'General.General.ItemModelPreview') == 'True' or modsetting('zSMXui', 'global', 'General.General.ItemModelPreview') == 'true')">
+					<remove xpath="/windows/window[@name='itemInfoPanel']//texture[@name='smxItemModel']" />
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Crafting Info (craftingInfoPanel) -The selected recipe: the header with the recipe and the required tool / workstation, the item with its
+					craft quality (arrows), craft time and quality bar, the recipe actions and craft count, the Ingredients / Description tabs (the unlock
+					button under them when something unlocks the recipe). Vanilla CraftingInfoWindow (it needs every named element here). -->
+
+			<remove xpath="/windows/window[@name='craftingInfoPanel']" />
+
+			<append xpath="/windows">
+
+				<window name="craftingInfoPanel" depth="4" pos="-150,435" width="300" height="800" anchor="CenterCenter" controller="CraftingInfoWindow" style="crafting.info.window" cursor_area="true">
+
+					<smx_info_panel_frame title="{itemname}" color="{durabilitycolor}" line_tabs="-384" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+					<sprite name="windowIcon" depth="2" pos="0,0" size="1,1" sprite="{itemgroupicon}" force_hide="true" />
+					<rect name="requiredToolOverlay" depth="5" pos="0,0">
+						<sprite name="requiredToolCheckmark" depth="1" pos="10,-82" size="12,12" sprite="ui_game_symbol_check" color="[red]" />
+						<label name="requiredToolText" depth="1" pos="28,-84" width="260" height="28" style="smx_label_outline" text="Required" text_key="xuiRequired" font_size="12" justify="left" upper_case="true" spacing_x="3" overflow="ShrinkContent" max_line_count="1" color="96,96,96,196" />
+					</rect>
+
+					<!--	// SMX Comment // The item: icon, craft quality with its arrows, craft time, item type, the quality bar. -->
+					<smx_info_box x="5" y="-75" height="270" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					<sprite name="itemPreview" depth="7" pos="150,-210" size="190,190" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+					<label depth="12" pos="275,-40" width="200" height="200" pivot="center" style="smx_label_outline" text="{durabilitytext}" font_size="70" justify="center" color="255,255,255,69" visible="{hasdurability}" />
+					<button name="subtractQualityButton" depth="12" pos="20,-200" size="22,22" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" defaultcolor="[lightGrey]" hovercolor="[white]" disabledcolor="[darkGrey]" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{hasdurability}" enabled="{enablesubtractquality}" />
+					<button name="addQualityButton" depth="12" pos="280,-200" size="22,22" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" flip="Horizontally" defaultcolor="[lightGrey]" hovercolor="[white]" disabledcolor="[darkGrey]" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{hasdurability}" enabled="{enableaddquality}" />
+					<sprite name="itemtypeicon" depth="12" pos="40,-110" size="32,32" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+					<sprite name="itemtypeiconStar" depth="12" pos="40,-110" size="32,32" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+					<sprite name="clockIcon" depth="3" pos="210,-100" size="24,24" pivot="center" sprite="ui_game_symbol_clock" color="[iconColor]" foregroundlayer="true" />
+					<label name="craftingTime" depth="3" pos="280,-100" width="100" height="32" pivot="center" style="smx_label_outline" text="{craftingtime}" font_size="26" color="[beige]" />
+
+					<rect depth="22" visible="{hasdurability}">
+						<sprite depth="1" pos="150,-330" width="266" height="34" pivot="center" sprite="smx_info_bar_background" color="[darkGrey]" foregroundlayer="true" />
+						<sprite name="durabilityBar" depth="2" pos="150,-330" width="260" height="32" pivot="center" sprite="smx_info_bar_fill" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" />
+						<sprite depth="4" pos="150,-320" width="275" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+						<sprite depth="4" pos="150,-338" width="255" height="3" pivot="center" sprite="smx_sepline_window" flip="Horizontally" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />					</rect>
+
+					<!--	// SMX Comment // The recipe actions (craft, favourite, track), the craft count on the bottom line: the trader counter, its number centred on the panel. -->
+					<grid name="itemActions" depth="9" pos="35,-360" rows="1" cols="4" cell_width="50" cell_height="70" repeat_content="false" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+						<smx_info_action_diamond /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+						<smx_info_action_diamond />
+						<smx_info_action_diamond />
+						<smx_info_action_diamond />
+					</grid>
+					<smx_info_box x="5" y="-760" height="36" />
+					<smx_info_counter name="recipeCraftCountControl" controller="RecipeCraftCount" pos="80,-760" width="166" height="36" arrow="18" font_size="20" back="false" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+					<!--	// SMX Comment // Ingredients / Description; the 2.6 unlock button under the Ingredients tab when something unlocks the recipe. -->
+					<smx_info_tab_button button="ingredientsButton" x="12" y="-443" caption_key="ingredient" tooltip_key="ingredient" selected="true" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					<smx_info_tab_button button="descriptionButton" x="157" y="-443" caption_key="lblBookDesc" tooltip_key="lblBookDesc" />
+					<button name="showunlocksButton" depth="6" pos="77,-492" size="26,26" pivot="center" style="press, hover" sprite="ui_game_symbol_unlock" defaultcolor="[lightGrey]" hovercolor="[white]" selectedcolor="175,30,25,255" tooltip_key="xuiSkillUnlocks" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{showunlockedbytab}" />
+
+					<smx_info_box x="5" y="-500" height="256" />
+
+					<rect visible="{showingredients}">
+						<grid depth="5" pos="68,-540" rows="3" cols="3" cell_width="82" cell_height="82" repeat_content="false" arrangement="horizontal" controller="IngredientList">
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+							<smx_info_ingredient_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="60" label_y="-38" have_x="-18" need_x="19" have_width="38" need_width="36" font_size="15" />
+						</grid>
+					</rect>
+
+					<rect visible="{showdescription}">
+						<label name="descriptionText" depth="4" pos="20,-520" width="260" height="216" pivot="topleft" style="smx_label_outline" text="{itemdescription}" font_size="18" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+					</rect>
+
+					<rect visible="{showunlockedby}">
+						<grid depth="5" pos="68,-540" rows="3" cols="3" cell_width="82" cell_height="82" repeat_content="false" arrangement="horizontal" controller="UnlockByList">
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+							<smx_info_unlock_entry cell="80" main_y="-6" diamond="60" diamond_y="-4" art="49" art_y="-3" frame="52" icon="43" label_y="-38" font_size="15" />
+						</grid>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Service Info (serviceInfoPanel) - The selected trader service (vending machine rent and the like, 2.6 design): the header with its name,
+					the service icon in its box, its actions, the greyed tabs over the description and the stats under it, the price. Vanilla ServiceInfoWindow
+					(it needs servicePreview, windowName, windowIcon, descriptionText, statText and itemActions); 3.x adds the service icon (2.6 always showed
+					the vending machine) and the price label. -->
+
+			<remove xpath="/windows/window[@name='serviceInfoPanel']" />
+
+			<append xpath="/windows">
+
+				<window name="serviceInfoPanel" depth="4" pos="-150,435" width="300" height="800" anchor="CenterCenter" controller="ServiceInfoWindow" cursor_area="true">
+
+					<smx_info_panel_frame title="{servicename}" line_tabs="-384" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+					<sprite name="windowIcon" depth="2" pos="0,0" size="1,1" sprite="{servicegroupicon}" force_hide="true" />
+
+					<smx_info_box x="5" y="-75" height="270" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					<sprite name="servicePreview" depth="7" pos="150,-210" size="160,160" pivot="center" atlas="UIAtlas" sprite="{serviceicon}" color="{serviceicontint}" foregroundlayer="true" />
+
+					<grid name="itemActions" depth="9" pos="38,-360" rows="1" cols="5" cell_width="50" cell_height="70" repeat_content="true" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+						<smx_info_action_diamond /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					</grid>
+
+					<smx_info_fake_tab x="12" y="-443" caption_key="lblStats" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					<smx_info_fake_tab x="157" y="-443" caption_key="lblDescription" />
+
+					<smx_info_box x="5" y="-500" height="260" />
+					<label name="descriptionText" depth="4" pos="20,-520" width="260" height="180" pivot="topleft" style="smx_label_outline" text="{servicedescription}" font_size="18" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+					<label name="statText" depth="4" pos="20,-710" width="260" height="44" pivot="topleft" style="smx_label_outline" text="{servicestats}" font_size="18" justify="left" spacing_x="3" spacing_y="3" overflow="ShrinkContent" />
+
+					<smx_info_box x="5" y="-760" height="36" />
+					<sprite name="costIcon" depth="4" pos="26,-778" size="24,24" pivot="center" sprite="ui_game_symbol_coin" color="[white]" foregroundlayer="true" />
+					<label depth="4" pos="46,-779" width="240" height="28" pivot="left" style="smx_label_outline" text="{pricelabel} {servicecost}" font_size="22" justify="left" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" />
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Status Effect Info (buffInfoPanel) - The selected status effect: the header with its name and status, the effect icon in its colour, its
+					actions, the Stats / Description tabs. Vanilla BuffInfoWindow. -->
+
+			<remove xpath="/windows/window[@name='buffInfoPanel']" />
+
+			<append xpath="/windows">
+
+				<window name="buffInfoPanel" depth="4" pos="-150,435" width="300" height="800" anchor="CenterCenter" controller="BuffInfoWindow" cursor_area="true">
+
+					<smx_info_panel_frame title="{buffname}" subtitle="{buffstatus}" line_tabs="-384" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+					<sprite name="windowIcon" depth="2" pos="0,0" size="1,1" sprite="{bufficon}" force_hide="true" />
+
+					<smx_info_box x="5" y="-75" height="270" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					<sprite name="itemPreview" depth="7" pos="150,-210" size="190,190" pivot="center" sprite="{bufficon}" color="{buffcolor}" foregroundlayer="true" />
+
+					<grid name="itemActions" depth="9" pos="38,-360" rows="1" cols="5" cell_width="50" cell_height="70" repeat_content="true" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+						<smx_info_action_diamond /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					</grid>
+
+					<smx_info_tab_button button="statButton" x="12" y="-443" caption_key="lblStats" tooltip_key="lblStats" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+					<smx_info_tab_button button="descriptionButton" x="157" y="-443" caption_key="lblDescription" tooltip_key="lblDescription" selected="true" />
+
+					<smx_info_box x="5" y="-500" height="260" />
+					<label name="statText" depth="4" pos="20,-520" width="260" height="220" pivot="topleft" style="smx_label_outline" text="{buffstats}" font_size="18" justify="left" spacing_x="2" spacing_y="4" overflow="ShrinkContent" color="[lightGrey]" visible="{showstats}" />
+					<label name="descriptionText" depth="4" pos="20,-520" width="260" height="220" pivot="topleft" style="smx_label_outline" text="{buffdescription}" font_size="18" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" visible="{showdescription}" />
+
+					<smx_info_box x="5" y="-760" height="36" />
+
+				</window>
+
+			</append>
+
+	<!--	// SMX // Crafting and status effect info as tooltips (with Item Info as a tooltip above, the same Gears switch): the recipe under the mouse
+					(recipe lists of the crafting window and the workstations) and the status effect under the mouse (Character window) show their panel
+					beside the mouse, Alt (controller: L3) locks it so its buttons, tabs and craft count can be used. SMXcore.XUi.CraftingInfoTooltipWindow
+					and SMXcore.XUi.BuffInfoTooltipWindow (Source/XUi/Info/InfoTooltipWindows.cs). The trader's service panel stays where it is: it only
+					opens with the Rent button.
+					The 2.6 designs compressed like the item tooltip (the lock diamond centred on the header line, the subtitles kept to its sides, 130 x 37 tabs, the actions as diamonds on a line). Crafting
+					300 x 610: header to -60 (the required tool / workstation on the subtitle line), the item box -62 to -252 (item type, clock and time on
+					its top row, the 120 icon between the quality arrows, the quality bar at the bottom), the action diamonds on the line at
+					-288, the tabs at -340 (the unlock button under them), the ingredients / description / unlocked by box -383 to -577 (3 x 3 cells of 62), the craft count -581 to -607.
+					Status effect 300 x 538: header to -60, the icon box -62 to -232 (140 icon), the action diamonds on the line at -268, the tabs at -320,
+					the text box -363 to -533. -->
+
+			<conditional>
+				<if cond="not mod_loaded('Gears') or not (modsetting('zSMXui', 'global', 'General.General.InfoTooltip') == 'False' or modsetting('zSMXui', 'global', 'General.General.InfoTooltip') == 'false')">
+
+					<remove xpath="/windows/window[@name='craftingInfoPanel' or @name='buffInfoPanel']" />
+
+					<append xpath="/windows">
+
+						<window name="craftingInfoPanel" depth="200" pos="-170,305" width="340" height="610" anchor="CenterCenter" controller="SMXcore.XUi.CraftingInfoTooltipWindow, SMXcore" smx_tooltip="true" style="crafting.info.window" cursor_area="true">
+
+							<!--	// SMX Comment // The content keeps its 300 wide coordinates, centred in the 340 wide panel. -->
+							<rect pos="20,0">
+								<smx_info_panel_frame title="{itemname}" color="{durabilitycolor}"
+									height="610" header_height="80" title_y="-20" title_size="24" subtitle_y="-42" line_top="-60" line_tabs="-288" subtitle_x="66" subtitle_width="102" subtitle_right_x="229" subtitle_right_width="92" side="20" line_width="296"
+								/> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+								<smx_info_tooltip_lock height="610" line_y="-60" side="20" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+								<sprite name="windowIcon" depth="2" pos="0,0" size="1,1" sprite="{itemgroupicon}" force_hide="true" />
+								<rect name="requiredToolOverlay" depth="5" pos="0,0">
+									<sprite name="requiredToolCheckmark" depth="1" pos="15,-36" size="12,12" sprite="ui_game_symbol_check" color="[red]" />
+									<label name="requiredToolText" depth="1" pos="32,-32" width="86" height="20" style="smx_label_outline" text="Required" text_key="xuiRequired" font_size="12" justify="left" upper_case="true" spacing_x="3" overflow="ShrinkContent" max_line_count="1" color="96,96,96,196" />
+								</rect>
+
+								<!--	// SMX Comment // The item: item type, clock and time, the icon between the quality arrows, the quality bar. -->
+								<!--	// SMX Comment // The dark background: one piece from the top line down, behind the actions and tabs too. -->
+								<smx_info_box x="-15" y="-62" width="330" height="545" />
+								<sprite name="itemPreview" depth="7" pos="150,-152" size="120,120" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+								<label depth="12" pos="275,-32" width="200" height="200" pivot="center" style="smx_label_outline" text="{durabilitytext}" font_size="56" justify="center" color="255,255,255,69" visible="{hasdurability}" />
+								<button name="subtractQualityButton" depth="12" pos="25,-152" size="20,20" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" defaultcolor="[lightGrey]" hovercolor="[white]" disabledcolor="[darkGrey]" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{hasdurability}" enabled="{enablesubtractquality}" />
+								<button name="addQualityButton" depth="12" pos="275,-152" size="20,20" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" flip="Horizontally" defaultcolor="[lightGrey]" hovercolor="[white]" disabledcolor="[darkGrey]" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{hasdurability}" enabled="{enableaddquality}" />
+								<sprite name="itemtypeicon" depth="12" pos="30,-84" size="20,20" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+								<sprite name="itemtypeiconStar" depth="12" pos="30,-84" size="20,20" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+								<sprite name="clockIcon" depth="3" pos="222,-84" size="18,18" pivot="center" sprite="ui_game_symbol_clock" color="[iconColor]" foregroundlayer="true" />
+								<label name="craftingTime" depth="3" pos="264,-84" width="60" height="24" pivot="center" style="smx_label_outline" text="{craftingtime}" font_size="18" color="[beige]" />
+
+								<rect depth="22" visible="{hasdurability}">
+									<sprite depth="1" pos="150,-234" width="266" height="26" pivot="center" sprite="smx_info_bar_background" color="[darkGrey]" foregroundlayer="true" />
+									<sprite name="durabilityBar" depth="2" pos="150,-234" width="260" height="24" pivot="center" sprite="smx_info_bar_fill" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" />
+									<sprite depth="4" pos="150,-226" width="275" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+									<sprite depth="4" pos="150,-241" width="255" height="3" pivot="center" sprite="smx_sepline_window" flip="Horizontally" color="[smx_separator_main]" foregroundlayer="true" globalopacitymod="0" />
+								</rect>
+
+								<!--	// SMX Comment // The recipe actions (craft, favourite, track), the craft count on the bottom line: the trader counter, its number centred on the panel. -->
+								<grid name="itemActions" depth="9" pos="35,-264" rows="1" cols="4" cell_width="50" cell_height="70" repeat_content="false" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+									<smx_info_action_diamond /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+									<smx_info_action_diamond />
+									<smx_info_action_diamond />
+									<smx_info_action_diamond />
+								</grid>
+								<smx_info_counter name="recipeCraftCountControl" controller="RecipeCraftCount" pos="80,-581" width="166" height="26" arrow="16" font_size="16" back="false" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+								<!--	// SMX Comment // Ingredients / Description; the unlock button under the Ingredients tab when something unlocks the recipe. -->
+								<smx_info_tab_button button="ingredientsButton" x="12" y="-340" height="37" font_size="16" caption_key="ingredient" tooltip_key="ingredient" selected="true" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+								<smx_info_tab_button button="descriptionButton" x="157" y="-340" height="37" font_size="16" caption_key="lblBookDesc" tooltip_key="lblBookDesc" />
+								<button name="showunlocksButton" depth="6" pos="77,-381" size="20,20" pivot="center" style="press, hover" sprite="ui_game_symbol_unlock" defaultcolor="[lightGrey]" hovercolor="[white]" selectedcolor="175,30,25,255" tooltip_key="xuiSkillUnlocks" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{showunlockedbytab}" />
+
+
+								<rect visible="{showingredients}">
+									<grid depth="5" pos="88,-413" rows="3" cols="3" cell_width="62" cell_height="62" repeat_content="false" arrangement="horizontal" controller="IngredientList">
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+										<smx_info_ingredient_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="45" label_y="-28" have_x="-14" need_x="15" have_width="32" need_width="26" font_size="13" />
+									</grid>
+								</rect>
+
+								<rect visible="{showdescription}">
+									<label name="descriptionText" depth="4" pos="20,-395" width="260" height="172" pivot="topleft" style="smx_label_outline" text="{itemdescription}" font_size="16" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" />
+								</rect>
+
+								<rect visible="{showunlockedby}">
+									<grid depth="5" pos="88,-413" rows="3" cols="3" cell_width="62" cell_height="62" repeat_content="false" arrangement="horizontal" controller="UnlockByList">
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+										<smx_info_unlock_entry cell="60" main_y="-4" diamond="45" diamond_y="-3" art="37" art_y="-1" frame="39" icon="32" label_y="-28" font_size="13" />
+									</grid>
+								</rect>
+							</rect>
+
+						</window>
+
+						<window name="buffInfoPanel" depth="200" pos="-170,269" width="340" height="538" anchor="CenterCenter" controller="SMXcore.XUi.BuffInfoTooltipWindow, SMXcore" smx_tooltip="true" cursor_area="true">
+
+							<!--	// SMX Comment // The content keeps its 300 wide coordinates, centred in the 340 wide panel. -->
+							<rect pos="20,0">
+								<smx_info_panel_frame title="{buffname}" subtitle="{buffstatus}"
+									height="538" header_height="80" title_y="-20" title_size="24" subtitle_y="-42" line_top="-60" line_tabs="-268" subtitle_x="66" subtitle_width="102" subtitle_right_x="229" subtitle_right_width="92" side="20" line_width="296"
+								/> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+								<smx_info_tooltip_lock height="538" line_y="-60" side="20" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+
+								<sprite name="windowIcon" depth="2" pos="0,0" size="1,1" sprite="{bufficon}" force_hide="true" />
+
+								<!--	// SMX Comment // The dark background: one piece from the top line down, behind the actions and tabs too. -->
+								<smx_info_box x="-15" y="-62" width="330" height="471" />
+								<sprite name="itemPreview" depth="7" pos="150,-147" size="140,140" pivot="center" sprite="{bufficon}" color="{buffcolor}" foregroundlayer="true" />
+
+								<grid name="itemActions" depth="9" pos="38,-244" rows="1" cols="5" cell_width="50" cell_height="70" repeat_content="true" controller="SMXcore.XUi.ItemActionList, SMXcore" centre_x="150" entry_width="50" square_inset="3">
+									<smx_info_action_diamond /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+								</grid>
+
+								<smx_info_tab_button button="statButton" x="12" y="-320" height="37" font_size="16" caption_key="lblStats" tooltip_key="lblStats" /> <!-- XUi_InGame/smx/templates/templates_ui_info.xml -->
+								<smx_info_tab_button button="descriptionButton" x="157" y="-320" height="37" font_size="16" caption_key="lblDescription" tooltip_key="lblDescription" selected="true" />
+
+								<label name="statText" depth="4" pos="20,-375" width="260" height="146" pivot="topleft" style="smx_label_outline" text="{buffstats}" font_size="16" justify="left" spacing_x="2" spacing_y="4" overflow="ShrinkContent" color="[lightGrey]" visible="{showstats}" />
+								<label name="descriptionText" depth="4" pos="20,-375" width="260" height="146" pivot="topleft" style="smx_label_outline" text="{buffdescription}" font_size="16" justify="left" spacing_x="2" spacing_y="4" parse_actions="true" overflow="ShrinkContent" color="[lightGrey]" visible="{showdescription}" />
+							</rect>
+
+						</window>
+
+					</append>
+
+				</if>
+			</conditional>
+
+	<!--	// SMX // Info panels with the two bar toolbelt - 30 higher (-150,465), so the second bar and its key numbers fit under them. The toolbelt has two bars
+					with the SMX toolbelt (zSMXhud Toolbelt.Toolbelt.Style not Vanilla) and 12 - 20 slots (General.Toolbelt.Slots, see SMXcore/Config/toolbelt.xml). -->
+
+			<conditional>
+				<if cond="mod_loaded('zSMXhud') and mod_loaded('Gears') and (modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'true') and modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Style') != 'Vanilla' and (modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '12' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '14' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '16' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '18' or modsetting('zSMXhud', 'global', 'Toolbelt.Toolbelt.Slots') == '20')">
+					<setattribute xpath="/windows/window[@name='emptyInfoPanel' or @name='itemInfoPanel' or @name='craftingInfoPanel' or @name='serviceInfoPanel' or @name='buffInfoPanel']" name="pos">-150,465</setattribute>
+					<setattribute xpath="/windows/window[@width='340' and (@name='itemInfoPanel' or @name='craftingInfoPanel' or @name='buffInfoPanel')]" name="pos">-170,465</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

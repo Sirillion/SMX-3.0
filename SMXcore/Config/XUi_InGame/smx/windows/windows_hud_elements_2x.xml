@@ -1,0 +1,175 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_elements_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the smaller SMX 2.x HUD elements (SMX 2.6 designs): location, entering a POI, interaction prompt, loot timer,
+						throw / draw bar, block health and tooltip popups. The files are loaded into the mod using include from the main windows.xml file in XUi_InGame (SMXhud
+						part, only while its Gears switch in SMXcore is on). The windows keep their vanilla names, controllers, bindings and window groups. -->
+
+
+	<!--	// SMX // Location (windowLocation) - Under the compass: a separator line, the name of the place and its difficulty (SMX minion icons). -->
+
+			<remove xpath="/windows/window[@name='windowLocation']" />
+
+			<append xpath="/windows">
+
+				<window name="windowLocation" depth="-20" pos="-300,-40" width="600" height="60" anchor="CenterTop" controller="Location" tooltip_key="smxhudTooltipLocation">
+					<sprite name="smx_compasslocation_separator" depth="3" pos="0,-5" width="600" height="4" sprite="smx_sepline_1" color="[smxui_element_separation_1]" />
+					<label name="smx_compasslocation_name" depth="3" pos="0,-15" width="600" height="28" style="smx_label_outline" text="{locationname}" font_size="20" justify="center" />
+
+					<grid name="smx_compasslocation_difficulty" depth="3" pos="300,-45" width="100" height="20" pivot="center" rows="1" cols="8" cell_width="18" cell_height="16">
+						<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{difficultycolor1}" visible="{visible1}" />
+						<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{difficultycolor2}" visible="{visible2}" />
+						<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{difficultycolor3}" visible="{visible3}" />
+						<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{difficultycolor4}" visible="{visible4}" />
+						<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{difficultycolor5}" visible="{visible5}" />
+						<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{difficultycolor6}" visible="{visible6}" />
+						<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{difficultycolor7}" visible="{visible7}" />
+						<rect width="16" height="16" visible="{visible_half}">
+							<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" type="filled" fill="0.5" color="255,128,0" />
+							<sprite name="windowicon" depth="4" size="16,16" sprite="ui_game_symbol_map_waypoint46" type="filled" fill="0.5" fillinvert="true" color="[lightGrey]" />
+						</rect>
+					</grid>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX Comment // With Level and Time off (Gears zSMXhud LevelTime.LevelTime.Style = Off) the SMX compass keeps its day / time line, so the location
+						goes under it. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.Style') == 'Off' and modsetting('zSMXhud', 'global', 'Compass.Compass.Style') != 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowLocation']" name="pos">-300,-72</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Entering (windowEntering) - Big popup when entering a POI: name and message between smoke strokes and a separator, and the difficulty. -->
+
+			<remove xpath="/windows/window[@name='windowEntering']" />
+
+			<append xpath="/windows">
+
+				<window name="windowEntering" depth="99" anchor="CenterTop" controller="EnteringArea" difficulty_color="[red]" biome_color="[green]" inactive_color="[lightGrey]" difficulty_icon="ui_game_symbol_map_waypoint46" biome_icon="ui_game_symbol_foliage">
+					<rect pos="-150,-155" width="300" height="100">
+						<sprite name="smx_compasslocation_separator" depth="4" pos="0,-55" width="300" height="4" sprite="smx_sepline_1" color="[smxui_element_separation_1]" />
+						<sprite name="smx_compasslocation_smoke_up" depth="3" pos="0,-8" width="350" height="50" sprite="smx_element_background" color="[smxcore_element_backdrop_2]" />
+						<sprite name="smx_compasslocation_smoke_down" depth="3" pos="320,-105" width="350" height="50" rotation="180" sprite="smx_element_background" color="[smxcore_element_backdrop_2]" />
+						<label name="TextContent" depth="3" pos="0,-10" width="290" height="60" pivot="topleft" style="smx_label_outline" text="{locationname}" font_size="42" justify="center" />
+						<label name="MessageContent" depth="3" pos="0,-70" width="290" height="60" pivot="topleft" style="smx_label_outline" text="{messagename}" font_size="22" justify="center" />
+
+						<grid name="smx_location_entry" depth="3" padding="8,10" pos="150,-83" pivot="center" cols="8" cell_width="34" cell_height="32">
+							<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" color="{color1}" visible="{visible1}" />
+							<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" color="{color2}" visible="{visible2}" />
+							<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" color="{color3}" visible="{visible3}" />
+							<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" color="{color4}" visible="{visible4}" />
+							<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" color="{color5}" visible="{visible5}" />
+							<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" color="{color6}" visible="{visible6}" />
+							<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" color="{color7}" visible="{visible7}" />
+							<rect width="32" height="32" visible="{visible_half}">
+								<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" type="filled" fill="0.5" color="255,128,0" />
+								<sprite name="windowicon" depth="2" style="icon32px" sprite="ui_game_symbol_map_waypoint46" type="filled" fill="0.5" fillinvert="true" color="[lightGrey]" />
+							</rect>
+						</grid>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Interaction Prompt (interactionPrompt) - Dark bar between two accent lines with the prompt; key names in SMX red. -->
+
+			<remove xpath="/windows/window[@name='interactionPrompt']" />
+
+			<append xpath="/windows">
+
+				<window name="interactionPrompt" pos="0,50" width="480" height="50" anchor="CenterCenter" controller="InteractionPrompt" fade_delay="0.02">
+					<sprite name="smxhud_borderbar_1" depth="2" pos="0,23" width="480" height="5" sprite="smx_sepline_1" pivot="center" color="[smxhud_element_accentcolor_1]" globalopacitymod="1.8" />
+					<sprite name="background" depth="1" width="480" height="50" sprite="smx_timer_background" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.5" />
+					<sprite name="smxhud_borderbar_2" depth="2" pos="0,-23" width="480" height="5" sprite="smx_sepline_1" pivot="center" flip="horizontally" color="[smxhud_element_accentcolor_1]" globalopacitymod="1.8" />
+					<label name="lblText" depth="2" style="smx_label_normal" text="{text}" font_size="24" pivot="center" justify="center" parse_actions="true" actions_default_format="( [AF1E19]###[-] )" />
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Timer (windowTimer) - Loot / search timer: the action above, time left in a dark bar, the top accent line fills up. -->
+
+			<remove xpath="/windows/window[@name='windowTimer']" />
+
+			<append xpath="/windows">
+
+				<window name="windowTimer" anchor="CenterCenter">
+					<rect depth="15" width="250" height="50" style="hover" on_press="true" pivot="center" highlight_color="[lightGrey]" controller="Timer">
+						<label name="action" depth="3" pos="0,50" width="200" height="26" style="smx_label_normal" text="{caption}" font_size="24" pivot="center" justify="center" />
+						<sprite name="border" depth="1" sprite="smx_timer_background" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.2" />
+						<sprite name="background" depth="2" pos="0,23" width="250" height="5" sprite="smx_sepline_1" type="filled" fill="{percent}" filldirection="horizontal" pivot="center" color="[smxhud_element_accentcolor_1]" globalopacitymod="1.8" />
+						<sprite name="borderbar" depth="2" pos="0,-23" width="250" height="5" sprite="smx_sepline_1" pivot="center" color="[smxhud_element_accentcolor_1]" globalopacitymod="1.8" />
+						<label name="time" depth="3" width="250" height="50" style="smx_label_normal" text="{timeleft}" font_size="32" pivot="center" justify="center" color="[smxhud_element_labelcolor_1]" />
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Throw / Draw (windowThrow) - Vertical bar left of the crosshair that fills while throwing or drawing a bow. -->
+
+			<remove xpath="/windows/window[@name='windowThrow']" />
+
+			<append xpath="/windows">
+
+				<window name="windowThrow" anchor="CenterCenter" controller="ThrowPower">
+					<rect pos="0,-60">
+						<sprite name="background" depth="1" pos="-200,60" width="50" height="200" sprite="smx_throwdraw_barbg" pivot="center" color="[smxhud_element_background]" globalopacitymod="1.2" />
+						<sprite name="bar" depth="2" pos="-200,60" width="50" height="200" sprite="smx_throwdraw_barbg" type="filled" fill="{fill}" filldirection="vertical" pivot="center" color="[smxhud_unitframe_throwdraw_bar]" globalopacitymod="1.4" foregroundlayer="true" />
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Block Health (focusedBlockHealth) - Ring around the crosshair showing the health of the block you look at, the number beside it.
+						Sized for the crosshair icons at 60 percent (Gears zSMXhud General.General.CrosshairIcon, windows_hud_visibility.xml). -->
+
+			<remove xpath="/windows/window[@name='focusedBlockHealth']" />
+
+			<append xpath="/windows">
+
+				<window name="focusedBlockHealth" pos="0,-40" width="200" height="50" anchor="CenterCenter" controller="FocusedBlockHealth" fade_window="false">
+					<sprite name="background" depth="1" pos="0,40" width="46" height="46" sprite="smx_unitframe_wellness_foreground" pivot="center" color="[white]" globalopacitymod="1.2" />
+					<sprite name="bar" depth="2" pos="0,40" width="53" height="53" sprite="ui_game_symbol_twitch_overhead_hp_ring" type="filled" fill="{fill}" filldirection="radial360" pivot="center" color="[white]" globalopacitymod="1.8" />
+					<label name="lblText" pos="76,40" height="30" style="smx_label_normal" text="{text}" font_size="22" pivot="center" justify="center" />
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Tooltip Popups (toolTipPopups) - Game tips (e.g. "the Duke left you a note") above the left unit frame: the brush artwork between two
+					separator lines of the same length, closed by a third line at the right end (overlapping them a little), the text in it. A new tip:
+					the box slides in from the left, the brush swelling out of a squeeze to the frame like smoke with a faint copy puffing out past it,
+					the text following a moment later; when it ends the box slides out to the left, the brush squeezing back and puffing away, the text
+					trailing behind. SMXcore.XUi.PopupToolTip (Source/XUi/PopupToolTip.cs) on vanilla PopupToolTip (it fades everything itself, the
+					vanilla textalpha is not used). -->
+
+			<remove xpath="/windows/window[@name='toolTipPopups']" />
+
+			<append xpath="/windows">
+
+				<window name="toolTipPopups" depth="-100" pos="-5,205" width="340" height="92" anchor="LeftBottom" controller="SMXcore.XUi.PopupToolTip, SMXcore" slide="360" duration="0.45" out_duration="0.4" text_delay="0.08" squeeze="0.35,0.55" puff="1.25" puff_alpha="0.6">
+
+					<rect name="smxTipBack" depth="1">
+						<!--	// SMX Comment // The brush (swells out of a squeeze to the frame like smoke) and its faint copy (puffs out further and fades). -->
+						<sprite name="smxTipBrush" depth="1" pos="150,-42" width="340" height="80" sprite="smx_unitframe_background_cut" pivot="center" color="7,7,7,255" globalopacitymod="1.6" />
+						<sprite name="smxTipBrushPuff" depth="2" pos="150,-42" width="340" height="80" sprite="smx_unitframe_background_cut" pivot="center" color="20,20,20,0" globalopacitymod="1.6" />
+						<!--	// SMX Comment // The lines: the right end line at 300, 7 past top and bottom; they run past it, the top one furthest (to 314 and 308). -->
+						<sprite name="smxhud_poptip_separator_top" depth="3" pos="157,-10" width="314" height="3" sprite="smx_sepline_1" pivot="center" color="192,192,192,255" globalopacitymod="1.8" />
+						<sprite name="smxhud_poptip_separator_bottom" depth="3" pos="154,-75" width="308" height="3" sprite="smx_sepline_1" pivot="center" color="192,192,192,255" globalopacitymod="1.8" />
+						<sprite name="smxhud_poptip_separator_right" depth="3" pos="300,-42" width="79" height="3" sprite="smx_sepline_title" pivot="center" rotation="90" color="192,192,192,255" globalopacitymod="1.8" />
+					</rect>
+
+					<rect name="smxTipText" depth="5">
+						<label name="lblText" depth="1" pos="150,-43" width="280" height="60" style="smx_label_normal" text="{text}" color="255,255,255,255" font_size="22" pivot="center" justify="center" upper_case="true" overflow="ShrinkContent" parse_actions="true" />
+					</rect>
+				</window>
+			</append>
+
+</SMXcore>

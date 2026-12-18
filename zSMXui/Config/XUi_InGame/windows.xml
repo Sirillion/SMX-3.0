@@ -1,0 +1,18 @@
+<zSMXui file="XUi_InGame/windows.xml">
+
+<!--	// SMX // SMXui - Compatibility windows that must load after another mod (zSMXui loads after it, SMXcore before), SMX 2.6 adaptations.
+						Templates: XUi_InGame/templates.xml of this mod. -->
+
+
+<!--	// SMX // Trader Quest Map (WMMTraderQuestMap by w00kie n00kie) - The SMX 2.6 adaptation: while the trader lists his jobs, the quest you pick
+				in the left panel (quest name and tier points, the POI preview, the offer and Accept), the map and the quest list (tiers, five
+				quests a page) in the middle column between the panels; the trader stays on the right. Same element names as the mod's windows
+				(its controllers look them up); only with the SMX quest windows (zSMXui Windows.Character.Quests). -->
+
+	<conditional>
+		<if cond="mod_loaded('WMMTraderQuestMap') and (not mod_loaded('Gears') or modsetting('zSMXui', 'global', 'Windows.Character.Quests') != 'Vanilla')">
+			<include filename="smx/compatibility/WMMTraderQuestMap/windows.xml" />
+		</if>
+	</conditional>
+
+</zSMXui>

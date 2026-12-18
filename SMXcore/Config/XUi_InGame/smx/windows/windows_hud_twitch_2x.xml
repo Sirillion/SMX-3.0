@@ -1,0 +1,94 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_twitch_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX 2.x twitch window, the files are loaded into the mod using include from the main windows.xml file in XUi_InGame
+						(SMXhud part, only while its Gears switch in SMXcore is on). Always the SMX Twitch window (no Gears setting since
+						3.4.6.314). Entry templates: XUi_InGame/smx/templates/templates_hud_twitch_2x.xml. -->
+
+
+	<!--	// SMX // Twitch Integration (windowTwitch) - The 2.6 twitch window on the right: the twitch logo and status in an SMX panel, the history, pause
+						and options buttons in SMX circles, the cooldown as a filling SMX strip, the group title with its arrows, and the commands and votes as
+						SMX strips. Vanilla TwitchWindow controller and names (pauseButton, optionsButton, historyButton, leftButton, rightButton, the lists). -->
+
+			<remove xpath="/windows/window[@name='windowTwitch']" />
+
+			<append xpath="/windows">
+
+				<window name="windowTwitch" depth="-51" pos="-305,0" width="300" height="400" anchor="RightCenter" controller="TwitchWindow">
+					<sprite depth="0" pos="-40,14" width="360" height="182" sprite="smx_questtracker_background" color="[smxhud_element_background]" globalopacitymod="1.5" tooltip_key="xuiOptionsTwitchLogin" /> <!--	// SMX Comment // "Twitch Integration" (the 2.x key xuiTwitchIntegrationHUD is gone in 3.x) -->
+					<label depth="1" pos="155,-15" width="280" height="28" style="smx_label_normal" text="{status_title}" font_size="26" pivot="center" justify="center" upper_case="true" overflow="ShrinkContent" color="[smxhud_element_labelcolor_1]" />
+					<sprite depth="1" pos="-15,1" size="40,40" sprite="smx_icon_twitch_logo" color="[smxhud_element_iconcolor_1]" globalopacitymod="1.8" />
+
+					<sprite depth="1" pos="208,46" width="50" height="50" sprite="smx_icon_background" color="[smxhud_element_background]" globalopacitymod="1.8" />
+					<button name="historyButton" depth="2" pos="230,21" size="22,22" style="smx_icon_colors" sprite="ui_game_symbol_twitch_history" pivot="center" defaultcolor="[white]" collider_scale="1.5" tooltip_key="TwitchInfo_ActionHistory" sound="[paging_click]" />
+
+					<sprite depth="1" pos="238,46" width="50" height="50" sprite="smx_icon_background" color="[smxhud_element_background]" globalopacitymod="1.8" />
+					<button name="pauseButton" depth="2" pos="260,21" size="22,22" style="smx_icon_colors" sprite="ui_game_symbol_twitch_pause" pivot="center" defaultcolor="[white]" collider_scale="1.5" tooltip_key="TwitchInfo_PauseButton" sound="[paging_click]" />
+
+					<sprite depth="1" pos="268,46" width="50" height="50" sprite="smx_icon_background" color="[smxhud_element_background]" globalopacitymod="1.8" />
+					<button name="optionsButton" depth="2" pos="290,21" size="22,22" style="smx_icon_colors" sprite="ui_game_symbol_modded" pivot="center" defaultcolor="[white]" collider_scale="1.5" tooltip_key="TwitchInfo_InfoButton" sound="[paging_click]" />
+
+					<label depth="2" pos="155,-15" width="280" height="28" style="smx_label_normal" text="{potbalance}" font_size="26" pivot="center" justify="right" upper_case="true" overflow="ShrinkContent" color="[smxhud_element_labelcolor_1]" visible="{showpotbalance}" />
+
+					<rect name="cooldownBar" depth="1" pos="-8,-50" height="40">
+						<sprite depth="0" pos="-15,11" width="330" height="36" sprite="smx_objective_background" color="[smxhud_element_background]" globalopacitymod="1.8" />
+						<sprite name="BarContent" depth="1" pos="-15,11" width="330" height="36" sprite="smx_objective_background" type="filled" fill="{cooldownfill}" color="255,0,0,160" globalopacitymod="1.6" />
+						<label depth="2" pos="155,-4" width="280" height="28" style="smx_label_normal" text="{status}" font_size="22" pivot="center" justify="right" upper_case="true" overflow="ShrinkContent" color="{statuscolor}" />
+					</rect>
+
+					<rect name="titleHeader" depth="1" pos="0,-80" height="43" visible="{grouptitlevisible}">
+						<sprite depth="0" pos="-40,14" width="360" height="182" sprite="smx_questtracker_background" color="[smxhud_element_background]" globalopacitymod="1.5" />
+						<label depth="1" pos="155,-15" width="220" height="28" style="smx_label_normal" text="{grouptitle}" font_size="26" pivot="center" justify="center" upper_case="true" overflow="ShrinkContent" color="[smxhud_element_labelcolor_1]" />
+
+						<button name="leftButton" depth="2" pos="20,-18" width="24" height="24" style="smx_icon_colors" sprite="ui_game_symbol_arrow_left" pivot="center" defaultcolor="[white]" collider_scale="1.5" sound="[paging_click]" visible="{arrowvisible}" />
+						<button name="rightButton" depth="2" pos="277,-18" width="24" height="24" style="smx_icon_colors" sprite="ui_game_symbol_arrow_right" pivot="center" defaultcolor="[white]" collider_scale="1.5" sound="[paging_click]" visible="{arrowvisible}" />
+					</rect>
+
+					<rect name="content" depth="1" pos="0,-130" height="303" visible="{showcontent}">
+						<grid depth="0" pos="0,0" width="327" cols="1" cell_height="26" repeat_content="false" arrangement="vertical" controller="TwitchCommandList" visible="{showcommands}">
+							<smxhud_twitch_command_entry backgroundcolor="[darkGrey]"    index="1" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkestGrey]" index="2" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkGrey]"    index="3" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkestGrey]" index="4" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkGrey]"    index="5" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkestGrey]" index="6" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkGrey]"    index="7" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkestGrey]" index="8" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkGrey]"    index="9" />
+							<smxhud_twitch_command_entry backgroundcolor="[darkestGrey]" index="10" />
+						</grid>
+
+						<grid depth="0" pos="-8,0" width="327" cols="1" cell_height="26" repeat_content="false" arrangement="vertical" controller="TwitchVoteList" line_count="1" visible="{showvotes1}">
+							<smxhud_twitch_vote_entry_one backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="1" />
+							<smxhud_twitch_vote_entry_one backgroundcolor="[darkestGrey]" altbackgroundcolor="[darkGrey]"    index="2" />
+							<smxhud_twitch_vote_entry_one backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="3" />
+							<smxhud_twitch_vote_entry_one backgroundcolor="[darkestGrey]" altbackgroundcolor="[darkGrey]"    index="4" />
+							<smxhud_twitch_vote_entry_one backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="5" />
+						</grid>
+
+						<grid depth="0" pos="0,0" width="327" cols="1" cell_height="26" repeat_content="false" arrangement="vertical" controller="TwitchVoteList" line_count="2" visible="{showvotes2}">
+							<smxhud_twitch_vote_entry_two backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="1" />
+							<smxhud_twitch_vote_entry_two backgroundcolor="[darkestGrey]" altbackgroundcolor="[darkGrey]"    index="2" />
+							<smxhud_twitch_vote_entry_two backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="3" />
+							<smxhud_twitch_vote_entry_two backgroundcolor="[darkestGrey]" altbackgroundcolor="[darkGrey]"    index="4" />
+							<smxhud_twitch_vote_entry_two backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="5" />
+						</grid>
+
+						<grid depth="0" pos="0,0" width="327" cols="1" cell_height="53" repeat_content="false" arrangement="vertical" controller="TwitchVoteList" line_count="3" visible="{showvotes3}">
+							<smxhud_twitch_vote_entry backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="1" />
+							<smxhud_twitch_vote_entry backgroundcolor="[darkestGrey]" altbackgroundcolor="[darkGrey]"    index="2" />
+							<smxhud_twitch_vote_entry backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="3" />
+							<smxhud_twitch_vote_entry backgroundcolor="[darkestGrey]" altbackgroundcolor="[darkGrey]"    index="4" />
+							<smxhud_twitch_vote_entry backgroundcolor="[darkGrey]"    altbackgroundcolor="[darkestGrey]" index="5" />
+						</grid>
+
+						<!--	// SMX Comment // Vote tip (3.x): the hint under the votes, as an SMX strip. -->
+						<rect pos="0,{tip_offset}" height="86" visible="{show_vote_tip}">
+							<sprite depth="1" pos="-15,11" width="340" height="80" sprite="smx_objective_background" color="[smxhud_element_background]" globalopacitymod="1.8" />
+							<label depth="2" pos="150,-30" width="293" height="70" style="smx_label_normal" text="{vote_tip}" font_size="20" pivot="center" justify="center" overflow="ShrinkContent" color="[selectedColor]" />
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

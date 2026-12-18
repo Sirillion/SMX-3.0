@@ -1,0 +1,334 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_dialog.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x trader dialog and quest offer / turn-in windows (the SMX 2.6 designs), loaded with the SMX quest
+						windows from the main windows.xml file in XUi_InGame (zSMXui Windows.Character.Quests SMX2x). Templates: XUi_InGame/smx/templates/templates_ui_quests.xml.
+						The dialog panel (smxDialogRespondent) is added to the dialog window group in smx/xui/xui_ui_dialog.xml.
+						2.6 coordinates converted to the SMX 3 panels: left panel x - 917, y + 74 (anchor 918,-117); right panel x + 916, y + 74 (anchor -918,-117).
+						3.x changes covered: no Quartz, the dialog group only feeds the response list (SMXcore.XUi.DialogRespondent reads the name, portrait and
+						statement), the quest offer shows the rewards before accepting (SMXcore.XUi.QuestOfferWindow; 2.6 only showed them on turn-in). -->
+
+
+	<!--	// SMX // Dialog - Respondent (smxDialogRespondent) - The right panel while talking to a trader (2.6 windowRespondentName / windowStatement): the
+					trader's name, the portrait in its frame and what the trader says in the dark box beside it, the responses box with, new in SMX 3, the player's portrait in its lower right corner (SMXcore.XUi.PlayerPortrait); the panel background runs past the top and bottom screen edges (no top band here, as 2.6). SMXcore.XUi.DialogRespondent. -->
+
+			<append xpath="/windows">
+
+				<window name="smxDialogRespondent" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.DialogRespondent, SMXcore">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="627,0" width="627" pivot="center" anchor_top="#cam,1,5" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="611,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{respondentname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<sprite name="smx_statement_background" depth="6" pos="611,-196" width="530" height="275" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<sprite name="smx_respondent_background" depth="7" pos="446,-156" size="165,165" pivot="center" sprite="menu_empty" type="sliced" color="7,7,7,325" />
+							<sprite name="smx_respondent_portrait" depth="8" pos="446,-156" size="165,165" pivot="center" sprite="{npcportrait}" />
+							<sprite name="smx_respondent_frame" depth="9" pos="446,-156" size="178,178" pivot="center" sprite="smx_slot_frame_narrow" color="7,7,7,325" />
+							<label	name="statementLabel" depth="9" pos="551,-76" width="300" height="240" pivot="topleft"
+									style="smx_label_outline"
+									text="{statement}" font_size="20" justify="left" spacing_x="2" spacing_y="2" overflow="ShrinkContent"
+									color="[white]"
+								/>
+
+							<!--	// SMX Comment // The responses box and the player portrait stay for the whole dialog (also while the quest offer or Trader Quest Map
+												hide the responses, windowResponses); the responses are drawn on the box. The thin line under them, over the portrait and the quest tier. -->
+							<sprite name="smx_responses_background" depth="6" pos="611,-628" width="530" height="556" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<sprite depth="7" pos="621,-667" width="410" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<!--	// SMX Comment // The player's portrait in the lower right corner of the box, the trader's portrait art and padding mirrored (the
+												live head of the player in the current gear, turned to look left; SMXcore.XUi.PlayerPortrait). -->
+							<rect name="smxPlayerPortrait" depth="8" pos="776,-773" controller="SMXcore.XUi.PlayerPortrait, SMXcore" turn="35" framing="0.5" distance="1.6">
+								<sprite name="smx_player_background" depth="1" size="165,165" pivot="center" sprite="menu_empty" type="sliced" color="7,7,7,325" />
+								<texture name="portrait" depth="2" size="165,165" pivot="center" material="Materials/Transparent Colored" globalopacitymod="0" />
+								<sprite name="smx_player_frame" depth="3" size="178,178" pivot="center" sprite="smx_slot_frame_narrow" color="7,7,7,325" />
+								<label name="name" depth="2" pos="0,-100" width="165" height="30" pivot="center" style="smx_label_outline" text="" font_size="18" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="98,98,98,255" />
+							</rect>
+
+							<!--	// SMX Comment // The quest tier with this trader beside the player portrait: the tier, the next one, the points of this tier in a
+												bar and as numbers, the quests counted today against the daily limit, the red limited warning under them when no more points can be earned today (SMXcore.XUi.DialogRespondent smx_questtier...). -->
+							<rect name="smxQuestTier" depth="8" visible="{smx_questtiershow}">
+								<label depth="1" pos="366,-700" width="300" height="20" pivot="left" style="smx_label_outline" text_key="smxuiTitleQuestTier" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+								<sprite depth="1" pos="516,-712" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<label depth="1" pos="366,-745" width="180" height="40" pivot="left" style="smx_label_outline" text="{smx_questtier}" font_size="36" spacing_x="2" justify="left" upper_case="true" color="[white]" />
+								<label depth="1" pos="666,-750" width="150" height="22" pivot="right" style="smx_label_outline" text="{smx_questtiernext}" font_size="16" spacing_x="2" justify="right" upper_case="true" color="[lightGrey]" />
+								<sprite depth="1" pos="366,-780" width="300" height="10" pivot="left" sprite="smx_item_durability_bar" type="sliced" color="[darkGrey]" />
+								<sprite depth="2" pos="366,-780" width="300" height="10" pivot="left" sprite="smx_item_durability_bar" type="filled" fill="{smx_questtierfill}" color="[smx_element_accentcolor_2]" />
+								<label depth="1" pos="366,-802" width="150" height="20" pivot="left" style="smx_label_outline" text_key="smxuiQuestTierPoints" font_size="14" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" visible="{#!smx_questtiermax}" />
+								<label depth="1" pos="666,-802" width="150" height="22" pivot="right" style="smx_label_outline" text="{smx_questtierpoints}" font_size="18" spacing_x="2" justify="right" color="[white]" />
+								<label depth="1" pos="366,-828" width="150" height="20" pivot="left" style="smx_label_outline" text_key="smxuiQuestLimit" font_size="14" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+								<label depth="1" pos="666,-828" width="150" height="22" pivot="right" style="smx_label_outline" text="{smx_questtierlimit}" font_size="18" spacing_x="2" justify="right" color="[white]" />
+								<!--	// SMX Comment // The limit warning centred under the bar, on the line of the player's name. -->
+								<sprite depth="1" pos="394,-873" size="20,20" pivot="center" sprite="ui_game_symbol_quest_limited" color="[red]" visible="{smx_questtierlimited}" />
+								<label depth="1" pos="526,-873" width="232" height="20" pivot="center" style="smx_label_outline" text_key="smxuiQuestTierLimit" font_size="14" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[red]" visible="{smx_questtierlimited}" />
+							</rect>
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Dialog - Responses (windowResponses) - The responses under the dialog panel (2.6): a dark box with the responses in a scroll list
+					(five at a time) on the box in smxDialogRespondent (with the player's portrait).
+					Vanilla DialogResponseList (lblName and items), DialogResponseEntry. -->
+
+			<remove xpath="/windows/window[@name='windowResponses']" />
+
+			<append xpath="/windows">
+
+				<window name="windowResponses" depth="6" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true" controller="DialogResponseList">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<label name="lblName" depth="7" pos="366,-365" width="10" height="10" text="{respondentname}" visible="false" />
+
+							<!--	// SMX Comment // The responses from the top of the box down (15 in from its top as the trader portrait from its box), five at a time,
+												the rest by scrolling (the arrows and the bar only when there are more); the view ends 17 over the thin line, as the portrait frame is under it.
+												SMXcore.XUi.FillFromBottom (rows_shown 0: from the top) sizes the see-through fillSpacer to the shown rows; with the grid the only things
+												the scrollview measures (maxboundsdepth 1), and the grid reaches half a row below its last row, so the view is 285 high for five two line rows. -->
+							<rect name="responseScroll" depth="7" pos="366,-365" width="500" height="285" on_scroll="true" snap="false" gamepad_selectable="false">
+								<sprite name="arrowUp" depth="6" pos="490,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="490,-275" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="484,-25" barheight="235"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" width="470" height="285" clippingsoftness="0,0" maxboundsdepth="1">
+									<sprite name="fillSpacer" depth="1" width="10" height="282" color="0,0,0,0" />
+									<grid name="items" depth="5" pos="170,-22" rows="31" cols="1" cell_width="450" cell_height="46" repeat_content="true" arrangement="vertical" controller="SMXcore.XUi.FillFromBottom, SMXcore" rows_shown="0">
+										<smx_response_entry /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quest - Offer (windowQuestOffer) - The quest offer as the SMX left panel, styled as the quest turn-in (new in SMX 3; 2.6 had a popup):
+					the quest name, the DIALOG title and line with the tier points, the trader's portrait and name and the offer in the dark box (the
+					offer alone, full width, when it is not from a trader: a quest note, under the OFFER title), the experience and the rewards you
+					always get in the box as on turn-in, the REWARDS title and line, the reward options as the turn-in slots,
+					Accept (the 2.6 menu button) and Decline beside it, and the POI picture sliding down between the panels. The panel runs past the top
+					and bottom edges as the dialog panel (no top band).
+					SMXcore.XUi.QuestOfferWindow (vanilla QuestOfferWindow: btnAccept / btnDecline with their "clickable" buttons). -->
+
+			<remove xpath="/windows/window[@name='windowQuestOffer']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestOffer" depth="15" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.QuestOfferWindow, SMXcore" cursor_area="true">
+					<!--	// SMX Comment // The POI picture on a plate sliding down from the top of the screen between the panels (360 x 270, the 280 x 210 POI
+										pictures at 1.29), its name, the distance, the difficulty (skulls) and the direction under it, on the map info backdrop at the side panels' 219;
+										only when the quest's POI has a picture. SMXcore.XUi.PoiPreview. -->
+					<rect name="smx_anchor_topcenter" depth="20" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="poiPreview" controller="SMXcore.XUi.PoiPreview, SMXcore" slide="460" time="0.45">
+							<rect name="drop">
+								<sprite depth="1" pos="-200,10" width="400" height="420" sprite="smx_chat_background" type="sliced" color="7,7,7,219" globalopacitymod="0" />
+								<sprite depth="2" pos="-180,-25" width="360" height="270" sprite="smx_chat_background" color="7,7,7,500" />
+								<texture name="image" depth="3" pos="-180,-25" width="360" height="270" material="Materials/Transparent Colored" globalopacitymod="0" />
+								<smx_outline depth="4" pos="-180,-25" width="360" height="270" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<label name="name" depth="4" pos="0,-318" width="360" height="30" pivot="center" style="smx_label_outline" text="" font_size="24" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+								<sprite depth="4" pos="0,-340" width="340" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<label depth="4" pos="-120,-358" width="115" height="20" pivot="center" style="smx_label_outline" text_key="smxuiTitleDistance" font_size="14" spacing_x="2" justify="center" upper_case="true" color="[lightGrey]" />
+								<label name="distance" depth="4" pos="-120,-382" width="115" height="26" pivot="center" style="smx_label_outline" text="" font_size="20" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+								<!--	// SMX Comment // The difficulty as the SMX location HUD: the POI's skulls red, the biome's orange, a half biome skull split. -->
+								<label depth="4" pos="0,-358" width="115" height="20" pivot="center" style="smx_label_outline" text_key="smxuiTitleDifficulty" font_size="14" spacing_x="2" justify="center" upper_case="true" color="[lightGrey]" />
+								<grid name="difficulty" depth="4" pos="0,-374" rows="1" cols="8" cell_width="18" cell_height="16" visible="{smx_poihasdifficulty}">
+										<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{smx_poicolor1}" visible="{smx_poiskull1}" />
+										<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{smx_poicolor2}" visible="{smx_poiskull2}" />
+										<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{smx_poicolor3}" visible="{smx_poiskull3}" />
+										<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{smx_poicolor4}" visible="{smx_poiskull4}" />
+										<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{smx_poicolor5}" visible="{smx_poiskull5}" />
+										<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{smx_poicolor6}" visible="{smx_poiskull6}" />
+										<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" color="{smx_poicolor7}" visible="{smx_poiskull7}" />
+										<rect width="16" height="16" visible="{smx_poihalf}">
+											<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" type="filled" fill="0.5" color="255,128,0" />
+											<sprite depth="1" size="16,16" sprite="ui_game_symbol_map_waypoint46" type="filled" fill="0.5" fillinvert="true" color="[lightGrey]" />
+										</rect>
+								</grid>
+								<label depth="4" pos="0,-382" width="115" height="26" pivot="center" style="smx_label_outline" text="-" font_size="20" justify="center" color="[lightGrey]" visible="{#!smx_poihasdifficulty}" />
+								<label depth="4" pos="120,-358" width="115" height="20" pivot="center" style="smx_label_outline" text_key="smxuiTitleDirection" font_size="14" spacing_x="2" justify="center" upper_case="true" color="[lightGrey]" />
+								<label name="direction" depth="4" pos="120,-382" width="115" height="26" pivot="center" style="smx_label_outline" text="" font_size="20" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+							</rect>
+						</rect>
+					</rect>
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,5" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{questname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<sprite	depth="4" pos="-612,-424" width="301" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+
+							<!--	// SMX Comment // DIALOG (OFFER without a trader), the line, and the tier points on the right (the red limited icon when they do not count). -->
+							<label depth="4" pos="-862,-85" width="200" height="20" pivot="left" style="smx_label_outline" text_key="smxuiTitleDialog" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" visible="{smx_hasnpc}" />
+							<label depth="4" pos="-862,-85" width="200" height="20" pivot="left" style="smx_label_outline" text_key="smxuiTitleOffer" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" visible="{#!smx_hasnpc}" />
+							<sprite depth="4" pos="-615,-97" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<label depth="4" pos="-368,-85" width="250" height="20" pivot="right" style="smx_label_outline" text="{tieradd}" font_size="16" spacing_x="2" justify="right" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-378,-85" size="22,22" pivot="center" sprite="ui_game_symbol_quest_limited" color="[red]" visible="{tieraddlimited}" />
+
+							<sprite name="smx_statement_background" depth="6" pos="-615,-245" width="505" height="275" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<sprite name="smx_respondent_background" depth="7" pos="-777,-205" size="165,165" pivot="center" sprite="menu_empty" type="sliced" color="7,7,7,325" visible="{smx_hasnpc}" />
+							<sprite name="smx_respondent_portrait" depth="8" pos="-777,-205" size="165,165" pivot="center" sprite="{smx_npcportrait}" visible="{smx_hasnpc}" />
+							<sprite name="smx_respondent_frame" depth="9" pos="-777,-205" size="178,178" pivot="center" sprite="smx_slot_frame_narrow" color="7,7,7,325" visible="{smx_hasnpc}" />
+							<label depth="7" pos="-777,-305" width="165" height="30" pivot="center" style="smx_label_outline" text="{smx_npcname}" font_size="18" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="98,98,98,255" visible="{smx_hasnpc}" />
+							<label depth="7" pos="-677,-125" width="300" height="180" pivot="topleft" style="smx_label_outline" text="{questoffer}" font_size="20" spacing_x="2" spacing_y="2" justify="left" overflow="ShrinkContent" color="[white]" visible="{smx_hasnpc}" />
+							<label depth="7" pos="-852,-125" width="475" height="180" pivot="topleft" style="smx_label_outline" text="{questoffer}" font_size="20" spacing_x="2" spacing_y="2" justify="left" overflow="ShrinkContent" color="[white]" visible="{#!smx_hasnpc}" />
+
+							<!--	// SMX Comment // The experience and the rewards you always get, in the box as on turn-in (2.6). -->
+							<sprite depth="7" pos="-677,-315" size="30,30" sprite="ui_game_symbol_xp" visible="{smx_offerhasxp}" />
+							<label depth="7" pos="-642,-320" width="300" height="30" style="smx_label_outline" text="{smx_offerxp}" font_size="24" spacing_x="2" justify="left" visible="{smx_offerhasxp}" />
+							<sprite depth="7" pos="-677,-345" size="30,30" atlas="ItemIconAtlas" sprite="casinoCoin" foregroundlayer="true" visible="{smx_offerhasitems}" />
+							<label depth="7" pos="-642,-348" width="300" height="30" style="smx_label_outline" text="{smx_offeritems}" font_size="24" spacing_x="2" justify="left" overflow="ShrinkContent" max_line_count="1" visible="{smx_offerhasitems}" />
+
+							<!--	// SMX Comment // REWARDS, the line and the reward options as the turn-in slots (nothing to choose before accepting: no Choose one here). -->
+							<label depth="7" pos="-862,-469" width="200" height="20" pivot="left" style="smx_label_outline" text_key="xuiRewards" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="7" pos="-615,-481" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<grid name="rewardOptions" depth="4" pos="-817,-576" rows="1" cols="5" cell_width="101" cell_height="101" repeat_content="false" arrangement="horizontal">
+								<smx_quest_offer_reward index="1" /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+								<smx_quest_offer_reward index="2" />
+								<smx_quest_offer_reward index="3" />
+								<smx_quest_offer_reward index="4" />
+								<smx_quest_offer_reward index="5" />
+							</grid>
+
+							<!--	// SMX Comment // Accept and Decline: two red 2.6 menu buttons (230 x 65) where turn-in has Complete. -->
+							<rect name="btnAccept" depth="5" pos="-852,-712" width="230" height="65">
+								<button	name="clickable" depth="1" pos="115,-33" width="230" height="65" pivot="center"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+										defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]"
+										sound="[default_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<label depth="2" pos="115,-33" width="220" height="60" pivot="center" style="smx_label_outline" text_key="xuiAccept" font_size="28" spacing_x="2" justify="center" upper_case="true" />
+							</rect>
+							<rect name="btnDecline" depth="5" pos="-607,-712" width="230" height="65">
+								<button	name="clickable" depth="1" pos="115,-33" width="230" height="65" pivot="center"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+										defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]"
+										sound="[default_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<label depth="2" pos="115,-33" width="220" height="60" pivot="center" style="smx_label_outline" text_key="xuiDecline" font_size="28" spacing_x="2" justify="center" upper_case="true" />
+							</rect>
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+	<!--	// SMX // Quest - Turn-In Description (windowQuestTurnInDescription) - The left panel on quest turn-in (2.6): the quest name, who shared it,
+					the DIALOG title and line, the trader's portrait and name, and what the trader says in the dark box (505 wide, as the reward slots). Vanilla QuestTurnInDetailsWindow. -->
+
+			<remove xpath="/windows/window[@name='windowQuestTurnInDescription']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestTurnInDescription" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="QuestTurnInDetailsWindow" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{questsubtitle}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<sprite	depth="4" pos="-612,-424" width="301" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<label depth="4" pos="-862,-85" width="200" height="20" pivot="left" style="smx_label_outline" text_key="smxuiTitleDialog" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-615,-97" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<label depth="4" pos="-368,-85" width="200" height="20" pivot="right" style="smx_label_outline" text="{sharedbyname}" font_size="18" spacing_x="2" justify="right" color="[lightGrey]" />
+
+							<sprite name="smx_statement_background" depth="6" pos="-615,-245" width="505" height="275" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<sprite name="smx_respondent_background" depth="7" pos="-777,-205" size="165,165" pivot="center" sprite="menu_empty" type="sliced" color="7,7,7,325" />
+							<sprite name="smx_respondent_portrait" depth="8" pos="-777,-205" size="165,165" pivot="center" sprite="{npcportrait}" />
+							<sprite name="smx_respondent_frame" depth="9" pos="-777,-205" size="178,178" pivot="center" sprite="smx_slot_frame_narrow" color="7,7,7,325" />
+							<label depth="7" pos="-777,-305" width="165" height="30" pivot="center" style="smx_label_outline" text="{npcname}" font_size="18" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="98,98,98,255" />
+							<label depth="7" pos="-677,-125" width="300" height="240" pivot="topleft" style="smx_label_outline" text="{questcompletetext}" font_size="20" spacing_x="2" spacing_y="2" justify="left" overflow="ShrinkContent" color="[white]" />
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quest - Turn-In Rewards (windowQuestTurnInRewards) - The rewards on quest turn-in (2.6): the experience and the rewards you always
+					get, the REWARDS title and line with Choose one / two, the reward options as SMX slots (smx_quest_turnin_entry, pick one / two), Accept (the 2.6
+					menu button, disabled until a reward is picked; SMXcore.XUi.QuestTurnInRewards). Vanilla
+					QuestTurnInRewardsWindow (rectOptions / gridOptions and rectAccept / btnAccept). -->
+
+			<remove xpath="/windows/window[@name='windowQuestTurnInRewards']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestTurnInRewards" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.QuestTurnInRewards, SMXcore" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite depth="7" pos="-677,-315" size="30,30" sprite="ui_game_symbol_xp" visible="{questhasxpreward}" />
+							<label depth="7" pos="-642,-320" width="300" height="30" style="smx_label_outline" text="{questxpreward}" font_size="24" spacing_x="2" justify="left" visible="{questhasxpreward}" />
+							<sprite depth="7" pos="-677,-345" size="30,30" atlas="ItemIconAtlas" sprite="casinoCoin" foregroundlayer="true" visible="{questhasitemrewards}" />
+							<label depth="7" pos="-642,-348" width="300" height="30" style="smx_label_outline" text="{smx_turninitems}" font_size="24" spacing_x="2" justify="left" overflow="ShrinkContent" max_line_count="1" visible="{questhasitemrewards}" />
+
+							<label depth="7" pos="-862,-469" width="200" height="20" pivot="left" style="smx_label_outline" text_key="xuiRewards" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<label depth="7" pos="-368,-469" width="250" height="20" pivot="right" style="smx_label_outline" text="{chosentitle}" font_size="16" spacing_x="2" justify="right" upper_case="true" color="[lightGrey]" />
+							<sprite depth="7" pos="-615,-481" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+
+							<rect name="rectOptions" depth="4">
+								<grid name="gridOptions" pos="-817,-576" rows="1" cols="5" cell_width="101" cell_height="101" arrangement="horizontal">
+									<smx_quest_turnin_entry /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+									<smx_quest_turnin_entry />
+									<smx_quest_turnin_entry />
+									<smx_quest_turnin_entry />
+									<smx_quest_turnin_entry />
+								</grid>
+							</rect>
+
+							<rect name="rectAccept" depth="5">
+								<rect name="btnAccept" pos="-732,-712" width="230" height="65">
+									<button	name="clickable" depth="1" pos="115,-33" width="230" height="65" pivot="center"
+											sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+											defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+											sound="[default_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<label depth="2" pos="115,-33" width="220" height="60" pivot="center" style="smx_label_outline" text="{acceptbuttontext}" font_size="28" spacing_x="2" justify="center" upper_case="true" />
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

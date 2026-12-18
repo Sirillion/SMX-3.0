@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--	// SMX // SMXhud Gears settings (Gears ModSettings.xml version 2). The SMXhud part itself is switched on / off in SMXcore (SMXhud tab).
+						One tab (button) per part of the HUD; each tab starts with a category headed with its name, and every further category (heading
+						smxhudSettingGap, blank) is a gap between groups of settings (Gears 2 has no spacer element). Setting paths are Tab.Category.Name:
+						General: General.General.CrosshairIcon (Focused Block Icon Size 60 / 80 / 100 %), General.General.RadialStyle (SMX 3.x or Vanilla),
+						General.General.PartyStyle (SMX 2.x or Vanilla).
+						Compass: Compass.Compass.Style (Off, Vanilla, SMX, SMX Clean), Compass.Compass.BloodMoon.
+						Toolbelt: Toolbelt.Toolbelt.Style (SMX 2.x S / L, SMX 3.x S / L, Vanilla), Toolbelt.Toolbelt.Slots (4-10 one bar, 12-20 two bars),
+						Toolbelt.Numbers.Numbers (key under each slot), Toolbelt.Numbers.QualityNumbers (the quality number in the small diamond on the
+						SMX 3.x slots; the other slots: zSMXui General.General.QualityNumbers), Toolbelt.AutoHide.AutoHide / AutoHideDelay (slides away without activity).
+						Unit Frames: UnitFrames.UnitFrames.Style (SMX 2.x or Vanilla), UnitFrames.Stats.LootStage / CarryCapacity.
+						Minimap (needs Quartz): Minimap.Minimap.Shape (Round or Square), Minimap.Minimap.Zombies.
+						Level & Time: LevelTime.LevelTime.Style (SMX 2.x or Off), LevelTime.LevelTime.SkillPoints / Time.
+						Trackers: Trackers.Trackers.Style (quest and recipe trackers, SMX 2.x or Vanilla), Trackers.Trackers.QuestDetail (Detailed or
+						Minimalistic), Trackers.Trackers.BuffStyle (the buff row, SMX 2.x or Vanilla buff popouts).
+						Target Health: TargetHealth.TargetHealth.Style (SMX 3.x, SMX 2.x, Vanilla, Off), TypeDisplay, TargetHealth.Animals.AnimalIcons (the
+						zombie animal emblems), TimidAnimals (health bars on timid animals: deer, rabbits, chickens), WildAnimals (health bars on wild animals
+						that attack: wolves, bears, mountain lions ...), TargetHealth.HitMarker.Enabled.
+						HUD Elements (the 2.6 UIElements): Elements.ScreenshotMode.ScreenshotMode (whole HUD hidden), Elements.Popups.OnScreenIcons /
+						Entering / Location, Elements.Messages.TipPopups, Elements.ThrowBar.ThrowBar.
+						Chat, subtitles, Twitch and the death screen have no setting: they are always the SMX ones (the HUD hidden while dead).
+						Defaults: the SMX versions (SMX 3.x where there is one), every SMX part on; Toolbelt Numbers on, Auto Hide off, Zombies on Minimap off,
+						Hit Marker off, Timid Animals off, Wild Animals on. The XML reads them inside conditionals that only call modsetting() when Gears is loaded; without
+						Gears the same defaults apply. A change needs a game restart. The old V1 file is kept as ModSettings_V1_backup.xml. -->
+
+<ModSettings version="2">
+	<Global>
+
+		<Tab name="General" displayKey="smxhudSettingTabGeneral">
+			<Category name="General" displayKey="smxhudSettingTabGeneral">
+				<Selector name="CrosshairIcon" displayKey="smxhudSettingElementsCrosshairIcon" type="string" defaultValue="60">
+					<Description key="smxhudSettingElementsCrosshairIconDesc" />
+					<List allowedValues="60,80,100" />
+					<LocalizationPrefix prefix="smxhudSettingPercent" />
+				</Selector>
+				<Selector name="RadialStyle" displayKey="smxhudSettingRadialStyle" type="string" defaultValue="SMX3x">
+					<Description key="smxhudSettingRadialStyleDesc" />
+					<List allowedValues="SMX3x,Vanilla" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+				<Selector name="PartyStyle" displayKey="smxhudSettingPartyStyle" type="string" defaultValue="SMX2x">
+					<Description key="smxhudSettingPartyStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+			</Category>
+		</Tab>
+
+		<Tab name="Compass" displayKey="smxhudSettingCompass">
+			<Category name="Compass" displayKey="smxhudSettingCompass">
+				<Selector name="Style" displayKey="smxhudSettingCompassStyle" type="string" defaultValue="SMX">
+					<Description key="smxhudSettingCompassStyleDesc" />
+					<List allowedValues="Off,Vanilla,SMX,Clean" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+				<Switch name="BloodMoon" displayKey="smxhudSettingBloodMoon" type="bool" defaultValue="true">
+					<Description key="smxhudSettingBloodMoonDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="Toolbelt" displayKey="smxhudSettingToolbelt">
+			<Category name="Toolbelt" displayKey="smxhudSettingToolbelt">
+				<Selector name="Style" displayKey="smxhudSettingToolbeltStyle" type="string" defaultValue="SMX3xL">
+					<Description key="smxhudSettingToolbeltStyleDesc" />
+					<List allowedValues="SMX2xS,SMX2xL,SMX3xS,SMX3xL,Vanilla" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+				<Selector name="Slots" displayKey="smxhudSettingToolbeltSlots" type="string" defaultValue="10">
+					<Description key="smxhudSettingToolbeltSlotsDesc" />
+					<List allowedValues="4,5,6,7,8,9,10,12,14,16,18,20" />
+				</Selector>
+			</Category>
+			<Category name="Numbers" displayKey="smxhudSettingGap">
+				<Switch name="Numbers" displayKey="smxhudSettingToolbeltNumbers" type="bool" defaultValue="true">
+					<Description key="smxhudSettingToolbeltNumbersDesc" />
+				</Switch>
+				<Switch name="QualityNumbers" displayKey="smxhudSettingToolbeltQualityNumbers" type="bool" defaultValue="true">
+					<Description key="smxhudSettingToolbeltQualityNumbersDesc" />
+				</Switch>
+			</Category>
+			<Category name="AutoHide" displayKey="smxhudSettingGap">
+				<Switch name="AutoHide" displayKey="smxhudSettingToolbeltAutoHide" type="bool" defaultValue="false">
+					<Description key="smxhudSettingToolbeltAutoHideDesc" />
+				</Switch>
+				<Selector name="AutoHideDelay" displayKey="smxhudSettingToolbeltAutoHideDelay" type="string" defaultValue="5">
+					<Description key="smxhudSettingToolbeltAutoHideDelayDesc" />
+					<List allowedValues="2,3,4,5,6,8,10,15,20,30" />
+				</Selector>
+			</Category>
+		</Tab>
+
+		<Tab name="UnitFrames" displayKey="smxhudSettingUnitFrames">
+			<Category name="UnitFrames" displayKey="smxhudSettingUnitFrames">
+				<Selector name="Style" displayKey="smxhudSettingUnitFramesStyle" type="string" defaultValue="SMX2x">
+					<Description key="smxhudSettingUnitFramesStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+			</Category>
+			<Category name="Stats" displayKey="smxhudSettingGap">
+				<Switch name="LootStage" displayKey="smxhudSettingUnitFramesLootStage" type="bool" defaultValue="true">
+					<Description key="smxhudSettingUnitFramesLootStageDesc" />
+				</Switch>
+				<Switch name="CarryCapacity" displayKey="smxhudSettingUnitFramesCarryCapacity" type="bool" defaultValue="true">
+					<Description key="smxhudSettingUnitFramesCarryCapacityDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="Minimap" displayKey="smxhudSettingMinimap">
+			<Category name="Minimap" displayKey="smxhudSettingMinimap">
+				<Selector name="Shape" displayKey="smxhudSettingMinimapShape" type="string" defaultValue="Round">
+					<Description key="smxhudSettingMinimapShapeDesc" />
+					<List allowedValues="Round,Square" />
+					<LocalizationPrefix prefix="smxhudSettingShape" />
+				</Selector>
+				<Switch name="Zombies" displayKey="smxhudSettingMinimapZombies" type="bool" defaultValue="false">
+					<Description key="smxhudSettingMinimapZombiesDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="LevelTime" displayKey="smxhudSettingLevelXP">
+			<Category name="LevelTime" displayKey="smxhudSettingLevelXP">
+				<Selector name="Style" displayKey="smxhudSettingLevelXPStyle" type="string" defaultValue="SMX2x">
+					<Description key="smxhudSettingLevelXPStyleDesc" />
+					<List allowedValues="SMX2x,Off" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+				<Switch name="SkillPoints" displayKey="smxhudSettingLevelXPSkillPoints" type="bool" defaultValue="true">
+					<Description key="smxhudSettingLevelXPSkillPointsDesc" />
+				</Switch>
+				<Switch name="Time" displayKey="smxhudSettingLevelXPTime" type="bool" defaultValue="true">
+					<Description key="smxhudSettingLevelXPTimeDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="Trackers" displayKey="smxhudSettingTrackers">
+			<Category name="Trackers" displayKey="smxhudSettingTrackers">
+				<Selector name="Style" displayKey="smxhudSettingTrackersStyle" type="string" defaultValue="SMX2x">
+					<Description key="smxhudSettingTrackersStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+				<Selector name="QuestDetail" displayKey="smxhudSettingTrackersQuestDetail" type="string" defaultValue="Detailed">
+					<Description key="smxhudSettingTrackersQuestDetailDesc" />
+					<List allowedValues="Detailed,Minimalistic" />
+					<LocalizationPrefix prefix="smxhudSettingDetail" />
+				</Selector>
+				<Selector name="BuffStyle" displayKey="smxhudSettingBuffsStyle" type="string" defaultValue="SMX2x">
+					<Description key="smxhudSettingBuffsStyleDesc" />
+					<List allowedValues="SMX2x,Vanilla" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+			</Category>
+		</Tab>
+
+		<Tab name="TargetHealth" displayKey="smxhudSettingTargetHealth">
+			<Category name="TargetHealth" displayKey="smxhudSettingTargetHealth">
+				<Selector name="Style" displayKey="smxhudSettingTargetHealthStyle" type="string" defaultValue="SMX3x">
+					<Description key="smxhudSettingTargetHealthStyleDesc" />
+					<List allowedValues="SMX3x,SMX2x,Vanilla,Off" />
+					<LocalizationPrefix prefix="smxhudSettingStyle" />
+				</Selector>
+				<Selector name="TypeDisplay" displayKey="smxhudSettingTargetHealthTypeDisplay" type="string" defaultValue="Both">
+					<Description key="smxhudSettingTargetHealthTypeDisplayDesc" />
+					<List allowedValues="Both,Skull,Color,Off" />
+					<LocalizationPrefix prefix="smxhudSettingTypeDisplay" />
+				</Selector>
+			</Category>
+			<Category name="Animals" displayKey="smxhudSettingGap">
+				<Switch name="AnimalIcons" displayKey="smxhudSettingTargetHealthAnimalIcons" type="bool" defaultValue="true">
+					<Description key="smxhudSettingTargetHealthAnimalIconsDesc" />
+				</Switch>
+				<Switch name="TimidAnimals" displayKey="smxhudSettingTargetHealthTimid" type="bool" defaultValue="false">
+					<Description key="smxhudSettingTargetHealthTimidDesc" />
+				</Switch>
+				<Switch name="WildAnimals" displayKey="smxhudSettingTargetHealthWild" type="bool" defaultValue="true">
+					<Description key="smxhudSettingTargetHealthWildDesc" />
+				</Switch>
+			</Category>
+			<Category name="HitMarker" displayKey="smxhudSettingGap">
+				<Switch name="Enabled" displayKey="smxhudSettingHitMarker" type="bool" defaultValue="false">
+					<Description key="smxhudSettingHitMarkerDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="Elements" displayKey="smxhudSettingElements">
+			<Category name="ScreenshotMode" displayKey="smxhudSettingElements">
+				<Switch name="ScreenshotMode" displayKey="smxhudSettingElementsScreenshotMode" type="bool" defaultValue="false">
+					<Description key="smxhudSettingElementsScreenshotModeDesc" />
+				</Switch>
+			</Category>
+			<Category name="Popups" displayKey="smxhudSettingGap">
+				<Switch name="OnScreenIcons" displayKey="smxhudSettingElementsOnScreenIcons" type="bool" defaultValue="true">
+					<Description key="smxhudSettingElementsOnScreenIconsDesc" />
+				</Switch>
+				<Switch name="Entering" displayKey="smxhudSettingElementsEntering" type="bool" defaultValue="true">
+					<Description key="smxhudSettingElementsEnteringDesc" />
+				</Switch>
+				<Switch name="Location" displayKey="smxhudSettingElementsLocation" type="bool" defaultValue="true">
+					<Description key="smxhudSettingElementsLocationDesc" />
+				</Switch>
+			</Category>
+			<Category name="Messages" displayKey="smxhudSettingGap">
+				<Switch name="TipPopups" displayKey="smxhudSettingElementsTipPopups" type="bool" defaultValue="true">
+					<Description key="smxhudSettingElementsTipPopupsDesc" />
+				</Switch>
+			</Category>
+			<Category name="ThrowBar" displayKey="smxhudSettingGap">
+				<Switch name="ThrowBar" displayKey="smxhudSettingElementsThrowBar" type="bool" defaultValue="true">
+					<Description key="smxhudSettingElementsThrowBarDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+	</Global>
+</ModSettings>

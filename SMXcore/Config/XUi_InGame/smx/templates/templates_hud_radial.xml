@@ -1,0 +1,25 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_hud_radial.xml">
+
+<!--	// SMX // SMXhud - This file contains the radial entry template of the SMX 3.x radial menu, the files are loaded into the mod using include from the main
+						templates.xml file in XUi_InGame (SMXhud part, zSMXhud General.General.RadialStyle SMX3x). -->
+
+
+	<!--	// SMX // Radial Entry - One entry of the SMX ring: only the icon and the count label; the ring segment under it is drawn by SMXcore.XUi.RadialRing,
+						which also moves the label outside the ring. Vanilla RadialEntry controller and names (background, icon, text); the background is kept
+						but invisible (the segment shows the hover). The rect is 1 x 1: the whole segment is the activator (RadialRing picks by mouse angle). -->
+
+			<remove xpath="/templates/radial_entry" />
+
+			<append xpath="/templates">
+
+				<radial_entry>
+					<rect depth="15" width="1" height="1" pivot="center" style="hover" highlight_color="0,0,0,0" controller="RadialEntry" sound_play_on_hover="[default_hover]">
+						<sprite name="background" depth="1" width="1" height="1" pivot="center" sprite="menu_empty" color="0,0,0,0" />
+						<sprite name="icon" depth="3" width="54" height="54" pivot="center" atlas="UIAtlas" color="255,255,255,255" foregroundlayer="true" />
+						<label name="text" depth="4" width="90" height="30" pivot="center" style="smx_label_outline" font_size="22" justify="center" color="[white]" />
+					</rect>
+				</radial_entry>
+
+			</append>
+
+</SMXcore>

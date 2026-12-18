@@ -1,0 +1,678 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_newcontinuegame.xml">
+
+<!--	// SMX // SMXmenu - This file contains the New Game, Continue Game, Game Settings and Data Management Bar Windows design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // 2.6 had one window (newContinueGame). In 3.3 the game uses two window groups (newGame and continueGame) built from four windows:
+						newGame / continueGame (left panel), newContinueGameSettings (right panel) and newContinueGameDMBar (data management bar).
+						All four windows use the same position and size as the 2.6 window so the 2.6 coordinates can be reused as is.
+						The 2.6 background texture lives in the playGamePaging window (smx/windows/windows_playgame.xml). playGamePaging uses depth 0, so all windows below use depth 10 (same as vanilla playerProfiles) to always draw on top of it. -->
+
+
+	<!--	// SMX // New Game - Left Panel, New World Selection. -->
+
+			<remove xpath="/windows/window[@name='newGame']" />
+
+			<append xpath="/windows">
+
+				<window name="newGame" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+
+					<smx_panel_bottomlines right="false" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<!--	// SMX Comment // Screen edge anchoring, see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+					<rect pos="918,-117">
+
+					<rect name="leftPanel" pos="-600,-50" width="590" height="650">
+						<rect name="newContent">
+
+							<sprite	name="smx_panel_background" depth="1" pos="-40,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+								/>
+
+							<rect pos="-340,-40">
+
+								<label	name="newWorldSelect" depth="4" pos="315,70" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="smxNewWorldSelection" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="320,25" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<grid pos="150,-93" rows="2" cell_width="525" cell_height="45" repeat_content="false" arrangement="vertical">
+									<rect>
+										<label		name="gameName" depth="4" width="250" height="30" pivot="center"
+													style="smx_label_outline, hover"
+													text_key="goGameName" tooltip_key="goGameNameDesc" font_size="24" justify="right"
+													color="[smx_label_white_full]"
+												/>
+										<textfield	name="txtGameName" depth="5" pos="173,16" width="232" height="32"
+													tooltip="{% gamenametooltip }" font_size="24" character_limit="50" on_hover="true"
+													active_text_color="{% gamenamevalid ? color(255,255,255,255) : color(175,30,25,255) }"
+													backgroundcolor="[black]" bordercolor="[transparent]"
+												/>
+									</rect>
+									<rect>
+										<label					name="gameWorldType" depth="4" width="250" height="30" pivot="center"
+																style="smx_label_outline, hover"
+																text_key="goGameWorldType" tooltip_key="goGameWorldTypeDesc" font_size="24" justify="right"
+																color="[smx_label_white_full]"
+															/>
+										<smx_combobox_outline	name="cbxWorldType" pos="140,16" width="300" height="32" type="ComboBoxEnum`1[XUiC_NewGame+EWorldType]"
+																localization_prefix="xuiNewGameWorldType" value_wrap="false"
+															/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									</rect>
+								</grid>
+
+								<rect visible="false"> <!--	// SMX Comment // Hidden in vanilla as well. Kept outside the grid so it can never take up a row. -->
+									<label					name="gameMode" depth="4" width="250" height="30" pivot="center"
+															style="smx_label_outline, hover"
+															text_key="goGameMode" tooltip_key="goGameModeDesc" font_size="24" justify="right"
+															color="[smx_label_white_full]"
+														/>
+									<smx_combobox_outline	name="cbxGameMode" pos="140,16" width="300" height="32" type="ComboBoxList`1[GameMode]"
+															value_wrap="false"
+														/>
+								</rect>
+
+							</rect>
+
+							<!--	// SMX // New Game - Pregenerated World -->
+
+							<rect pos="-190,-223" visible="{% worldtype != 'CreateRandom' }">
+								<grid rows="4" cell_width="525" cell_height="45" repeat_content="false" arrangement="vertical">
+									<rect>
+										<label					name="gameWorld" depth="4" width="250" height="30" pivot="center"
+																style="smx_label_outline, hover"
+																text_key="goGameWorld" tooltip_key="goGameWorldDesc" font_size="24" justify="right"
+																color="[smx_label_white_full]"
+															/>
+										<smx_combobox_outline	name="cbxWorldName" pos="140,16" width="300" height="32" type="ComboBoxList`1[XUiC_NewGame+GameWorldInfo]"
+																tooltip_key="{% differentworldversion ? 'xuiWorldDifferentVersionTooltip' : '' }" value_wrap="false"
+																enabled_color="{% differentworldversion ? color(175,30,25,255) : color(255,255,255,255) }"
+															/>
+									</rect>
+									<rect>
+										<label	depth="4" width="250" height="30" pivot="center"
+												style="smx_label_outline, hover"
+												text_key="xuiMapSize" font_size="24" justify="right"
+												color="[smx_label_white_full]"
+											/>
+										<sprite	name="backgroundMain" depth="3" pos="289,0" width="232" height="32" pivot="center"
+												sprite="menu_empty3px" type="sliced" fillcenter="true"
+												color="[darkGrey]"
+											/>
+										<label	name="mapSize" depth="4" pos="289,-2" width="232" height="32" pivot="center"
+												style="smx_label_outline, hover"
+												text="{mapsize}" font_size="24" justify="center"
+												color="[smx_label_white_full]"
+											/>
+									</rect>
+									<rect>
+										<label					depth="4" width="250" height="30" pivot="center"
+																style="smx_label_outline, hover"
+																text_key="xuiSaveDataLimit" tooltip_key="xuiSaveDataLimitDesc" font_size="24" justify="right"
+																color="[smx_label_white_full]"
+															/>
+										<smx_combobox_outline	name="cbxSaveDataLimit" depth="108" pos="140,16" width="300" height="32" type="ComboBoxEnum`1[SaveDataLimitType]"
+																localization_prefix="xuiSaveDataLimitOptions" tooltip_key="{saveDataLimitTooltip}" value_wrap="true"
+															/>
+									</rect>
+									<rect visible="{% isroamingoptional }">
+										<label					depth="4" width="250" height="30" pivot="center"
+																style="smx_label_outline, hover"
+																text_key="xuiGameSaveStorage" tooltip_key="xuiGameSaveStorageDesc" font_size="24" justify="right"
+																color="[smx_label_white_full]"
+															/>
+										<smx_combobox_outline	name="cbxGameSaveStorage" depth="108" pos="140,16" width="300" height="32" type="ComboBoxEnum`1[Platform.UserDataStorageType]"
+																localization_prefix="xuiStorageTypeOptions" tooltip_key="{saveStorageTooltip}" value_wrap="true"
+															/>
+									</rect>
+								</grid>
+							</rect>
+
+							<!--	// SMX // New Game - Random World Generation -->
+
+							<rect pos="-190,-223" controller="WorldGenerationWindow" visible="{% worldtype = 'CreateRandom' }">
+								<grid rows="7" cell_width="525" cell_height="45" repeat_content="false" arrangement="vertical">
+									<rect>
+										<label	depth="4" width="250" height="30" pivot="center"
+												style="smx_label_outline, hover"
+												text_key="xuiRwgCountyName" tooltip_key="xuiRwgCountyNameDesc" font_size="24" justify="right"
+												color="[smx_label_white_full]"
+											/>
+										<sprite	name="backgroundMain" depth="3" pos="289,0" width="232" height="32" pivot="center"
+												sprite="menu_empty3px" type="sliced" fillcenter="true"
+												color="[darkGrey]"
+											/>
+										<label	name="countyName" depth="4" pos="289,-2" width="232" height="32" pivot="center"
+												style="smx_label_outline, hover"
+												text="{% countyname }" tooltip_key="{% countynamevalid ? '' : 'mmLblRwgSeedErrorWorldExists' }" font_size="24" justify="center" on_hover="true"
+												color="{% countynamevalid ? color(255,255,255,255) : color(175,30,25,255) }"
+											/>
+									</rect>
+									<rect>
+										<label		depth="4" width="250" height="30" pivot="center"
+													style="smx_label_outline, hover"
+													text_key="xuiRwgWorldSeed" tooltip_key="xuiRwgWorldSeedDesc" font_size="24" justify="right"
+													color="[smx_label_white_full]"
+												/>
+										<textfield	name="seedInput" depth="5" pos="173,16" width="232" height="32"
+													font_size="24" on_hover="true"
+													backgroundcolor="[black]" bordercolor="[transparent]"
+												/>
+									</rect>
+									<rect>
+										<label					depth="4" width="250" height="30" pivot="center"
+																style="smx_label_outline, hover"
+																text_key="xuiRwgWorldSize" tooltip_key="xuiRwgWorldSizeDesc" font_size="24" justify="right"
+																color="[smx_label_white_full]"
+															/>
+										<smx_combobox_outline	name="WorldSize" depth="108" pos="140,16" width="300" height="32" type="ComboBoxList`1[System.Int32]"
+																values="6144,8192,10240" value_wrap="false"
+															/>
+									</rect>
+									<rect>
+										<label					depth="4" width="250" height="30" pivot="center"
+																style="smx_label_outline, hover"
+																text_key="xuiSaveDataLimit" tooltip_key="xuiSaveDataLimitDesc" font_size="24" justify="right"
+																color="[smx_label_white_full]"
+															/>
+										<smx_combobox_outline	name="SaveDataLimitComboBox" depth="108" pos="140,16" width="300" height="32" type="ComboBoxEnum`1[SaveDataLimitType]"
+																localization_prefix="xuiSaveDataLimitOptions" tooltip_key="{saveDataLimitTooltip}" value_wrap="true"
+															/>
+									</rect>
+									<rect visible="{% isroamingoptional }">
+										<label					depth="4" width="250" height="30" pivot="center"
+																style="smx_label_outline, hover"
+																text_key="xuiGameSaveStorage" tooltip_key="xuiGameSaveStorageDesc" font_size="24" justify="right"
+																color="[smx_label_white_full]"
+															/>
+										<smx_combobox_outline	name="GameSaveStorageComboBox" depth="108" pos="140,16" width="300" height="32" type="ComboBoxEnum`1[Platform.UserDataStorageType]"
+																localization_prefix="xuiStorageTypeOptions" tooltip_key="{saveStorageTooltip}" value_wrap="true"
+															/>
+									</rect>
+									<rect />
+									<rect>
+										<smx_button_panel	name="btnGenerateWorld" pos="65,30" width="230" height="65"
+															caption_key="btnAdvancedGeneration" font_size="20"
+														/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									</rect>
+								</grid>
+							</rect>
+
+						</rect>
+					</rect>
+
+					</rect>
+					</rect>
+
+					<smx_menutop_back /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+					<rect pos="918,916">
+					<smx_button_panel	name="btnDataManagement" depth="3" pos="-725,-800" width="230" height="65"
+										caption_key="xuiDmManageSaves" font_size="28"
+									/>
+					</rect>
+					</rect>
+
+					<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+					<rect pos="0,916">
+					<smx_button_panel	name="btnStart" depth="3" pos="-150,-790" width="300" height="85"
+										caption_key="xuiStart" font_size="40"
+										sound_on_click="[start]"
+										enabled="{% startable }"
+										disabled_tooltip="{% !gamenamevalid ? gamenametooltip : (differentworldversion ? localization('xuiWorldDifferentVersionTooltip') : ( !countynamevalid ? localization('mmLblRwgSeedErrorWorldExists') : '' ) ) }"
+									/>
+					</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Continue Game - Left Panel, Save Games list. Delete confirmation is now a messagebox in 3.3 (styled by SMXcore), so the 2.6 deleteSavePanel is gone. -->
+
+			<remove xpath="/windows/window[@name='continueGame']" />
+
+			<append xpath="/windows">
+
+				<window name="continueGame" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+
+					<smx_panel_bottomlines right="false" />
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+					<rect pos="918,-117">
+
+					<rect name="leftPanel" pos="-600,-50" width="590" height="650">
+						<rect name="continueContent">
+
+							<sprite	name="smx_panel_background" depth="1" pos="-40,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+								/>
+
+							<rect name="saves" pos="-370,-40" width="590" height="650" controller="SavegamesList" clear_selection_on_open="false" clear_searchtext_on_open="true">
+
+								<label	name="saveGameSelect" depth="4" pos="345,70" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="smxSaveGames" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="350,25" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="searchControls" depth="4" pos="75,2" width="400" height="42">
+									<smx_textfield_outline	name="searchInput" depth="5" pos="55,-5" width="275" height="40"
+															font_size="18" search_field="true" clear_button="true" on_hover="true" use_selection_box="false"
+														/>
+									<sprite	name="searchIcon" depth="7" pos="75,-27" size="25,25" pivot="center"
+											sprite="ui_game_symbol_search"
+										/>
+								</rect>
+
+								<!--	// SMX Comment // Scrolling list instead of paging: one page of 30 rows inside a scrollview, empty rows are hidden by the entry template.
+													Left panel, so the scrollbar is on the left (window x -911). The pager is kept (hidden) because the list controller expects one.
+													Exactly five entries in view, none cut, nothing of the sixth: the entries are 95 apart (90 high, the border 91); the scroll
+													bounds count the entry sprites only (maxboundsdepth 3: the outline lines, a level deeper, reach 17 over and 105 under each entry),
+													of which the turned version diamond reaches 4.5 over and under the entry. So the first entry starts 5 down and the view is 480
+													high (5 + 4 x 95 + 95): the fifth entry ends 4 above its bottom edge, the sixth starts on it; the same at the end of the list.
+													No soft clip edge (it faded the bottom of the fifth entry). -->
+								<rect name="listArea" depth="2" pos="125,-75" width="470" height="505" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="-60,13" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="-60,-493" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="-66,0" barheight="480"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="-20,0" width="490" height="480" clippingsoftness="0,0" maxboundsdepth="3">
+										<grid name="list" depth="2" pos="20,-5" rows="30" cols="1" cell_width="450" cell_height="95" repeat_content="true" arrangement="vertical">
+											<smx_savegames_list_entry width="450" height="90" />
+										</grid>
+									</scrollview>
+								</rect>
+
+								<rect name="pagerControls" depth="4" pos="310,-600" width="550" height="44" visible="false">
+									<smx_pager name="pager" pos="1,-6" contents_parent="saves" />
+								</rect>
+
+								<smx_button_panel	name="btnDeleteSave" pos="447,-3" width="130" height="45"
+													caption_key="btnDelete" font_size="20"
+													enabled="{% saveselected }"
+												/>
+
+							</rect>
+
+						</rect>
+					</rect>
+
+					</rect>
+					</rect>
+
+					<smx_menutop_back />
+
+					<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+					<rect pos="918,916">
+					<smx_button_panel	name="btnDataManagement" depth="3" pos="-725,-800" width="230" height="65"
+										caption_key="xuiDmManageSaves" font_size="28"
+									/>
+					</rect>
+					</rect>
+
+					<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+					<rect pos="0,916">
+					<smx_button_panel	name="btnStart" depth="3" pos="-150,-790" width="300" height="85"
+										caption_key="xuiStart" font_size="40"
+										sound_on_click="[start]"
+										enabled="{% startable }"
+									/>
+					</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // New/Continue Game Settings - Right Panel. In 3.3 the gameplay options moved into Sandbox presets (Basic tab), the remaining options are split over Server, Advanced and Multiplayer. -->
+
+			<remove xpath="/windows/window[@name='newContinueGameSettings']" />
+
+			<append xpath="/windows">
+
+				<window name="newContinueGameSettings" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="NewContinueGameSettings" cursor_area="true">
+
+					<smx_panel_bottomlines left="false" />
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+					<rect pos="-918,-117">
+
+					<rect name="rightPanel" pos="0,-90" width="590" height="650">
+
+						<sprite	name="smx_panel_background" depth="1" pos="640,0" width="650" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+								sprite="smx_background_menu" type="sliced"
+								color="7,7,7,219"
+							/>
+
+						<label	name="newGameOptions" depth="4" pos="620,70" width="590" height="50" pivot="center"
+								style="smx_label_outline"
+								text_key="smxNewGameOptions" font_size="50" justify="center" spacing_x="2" upper_case="true"
+								color="[smx_label_white_full]"
+								visible="{% !defined('saveselected') }"
+							/>
+						<label	name="saveGameOptions" depth="4" pos="620,70" width="590" height="50" pivot="center"
+								style="smx_label_outline"
+								text_key="smxSaveGameOptions" font_size="50" justify="center" spacing_x="2" upper_case="true"
+								color="[smx_label_white_full]"
+								visible="{% defined('saveselected') }"
+							/>
+						<sprite	name="smx_panel_separation" depth="4" pos="625,25" width="500" height="5" pivot="center"
+								sprite="smx_sepline_window"
+								color="[smx_separator_main]"
+							/>
+
+						<rect name="tabs" controller="TabSelector" select_tab_contents_on_open="false" use_page_buttons="true" visible="{% (!defined('saveselected') or (saveselected and saveplayable)) }">
+
+							<rect name="tabsHeader" depth="30" height="45"> <!--	// SMX Comment // Same positions as the 2.6 tab buttons (grid 395,-3, cells 145, buttons 130x45). -->
+
+								<gamepad_icon name="controllericon" depth="2" pos="310,-25" width="40" height="40" pivot="center" action="GUI Page Down" />
+
+								<rect name="tabButtons" depth="2">
+								<rect name="1" depth="2" pos="339,-3" width="130" height="45" controller="TabSelectorButton">
+									<smx_button_panel	name="tabButton" width="130" height="45"
+														caption="{tab_name_localized}" font_size="20"
+														selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+														sound_on_click="[paging_click]"
+													/>
+								</rect>
+								<rect name="2" depth="2" pos="484,-3" width="130" height="45" controller="TabSelectorButton">
+									<smx_button_panel	name="tabButton" width="130" height="45"
+														caption="{tab_name_localized}" font_size="20"
+														selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+														sound_on_click="[paging_click]"
+													/>
+								</rect>
+								<rect name="3" depth="2" pos="629,-3" width="130" height="45" controller="TabSelectorButton">
+									<smx_button_panel	name="tabButton" width="130" height="45"
+														caption="{tab_name_localized}" font_size="20"
+														selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+														sound_on_click="[paging_click]"
+													/>
+								</rect>
+								<rect name="4" depth="2" pos="774,-3" width="130" height="45" controller="TabSelectorButton">
+									<smx_button_panel	name="tabButton" width="130" height="45"
+														caption="{tab_name_localized}" font_size="20"
+														selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false"
+														sound_on_click="[paging_click]"
+													/>
+								</rect>
+
+								</rect>
+
+								<gamepad_icon name="controllericon" depth="2" pos="935,-25" width="40" height="40" pivot="center" action="GUI Page Up" />
+
+							</rect>
+
+							<rect name="tabsContents" depth="2" pos="300,0">
+
+								<!--	// SMX // Tab - Basic (Sandbox Presets). New in 3.3. -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsBasic">
+
+									<rect name="presetSelector" pos="25,-60" width="565" height="250" controller="SandboxPresetSelector">
+										<texture name="icon" depth="3" width="180" height="180" texture="{% icon }" />
+
+										<rect name="difficulty" pos="0,-190" width="180" height="36" visible="{% !userpreset and !custompreset and difficulty &gt; 0 }">
+											<sprite	depth="3" pos="${Round(parentinnerwidth/2,0)-2},${-Round(parentinnerheight/2,0)}" width="${parentinnerheight}" height="${parentinnerheight}" pivot="right"
+													sprite="ui_game_symbol_skull"
+													color="[smx_indicator_red]"
+												/>
+											<label	depth="3" pos="${Round(parentinnerwidth/2,0)+2},${-Round(parentinnerheight/2,0)-1}" width="${parentinnerwidth - (Round(parentinnerwidth/2,0)+2)}" height="${parentinnerheight-2}" pivot="left"
+													style="smx_label_outline"
+													text="{% 'x' + difficulty }" font_size="${parentinnerheight-2}"
+													color="[smx_indicator_red]"
+												/>
+										</rect>
+
+										<rect name="combos" pos="190,0" width="375" height="180">
+											<label					depth="4" pos="0,-15" width="375" height="30" pivot="left"
+																	style="smx_label_outline, hover"
+																	text_key="xuiSandboxPresetGroup" font_size="24" justify="center"
+																	color="[smx_label_white_full]"
+																/>
+											<smx_combobox_outline	name="cbxPresetGroup" pos="0,-35" width="375" height="32" type="ComboBoxList`1[SandboxPresetGroupData]"
+																	localization_prefix="sandboxPresetGroup" value_wrap="false"
+																/>
+
+											<label					depth="4" pos="0,-100" width="375" height="30" pivot="left"
+																	style="smx_label_outline, hover"
+																	text_key="goSandboxPreset" font_size="24" justify="center"
+																	color="[smx_label_white_full]"
+																/>
+											<smx_combobox_outline	name="cbxPreset" pos="0,-120" width="375" height="32" type="ComboBoxList`1[SandboxPresetInfo]"
+																	value_wrap="false"
+																/>
+										</rect>
+
+										<!--	// SMX Comment // The description in an SMX box (dark background with the outline, as the slot cells), its sides in line with the value
+												boxes of the combos above (190 + 34 .. 190 + 341), the text 10 in. -->
+										<sprite depth="1" pos="224,-184" width="307" height="72" sprite="menu_empty" type="sliced" color="0,0,0,190" />
+										<smx_outline depth="2" pos="224,-184" width="307" height="72" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+										<label	name="presetDescription" depth="4" pos="234,-190" width="287" height="60" pivot="topleft"
+												style="smx_label_outline"
+												text="{% description }" font_size="20" justify="left"
+												color="[smx_label_white_dim]"
+											/> <!--	// SMX Comment // Same row as the skull indicator, 10 inside the box. -->
+
+									</rect>
+
+									<!--	// SMX Comment // Two 250 wide columns (520 in total) and the scrollbar with its arrows inside an SMX box (as the description) centred on
+													the panel axis (625 in the window, 325 in this tab, 45 .. 605), 10 to spare; the scrollbar 12 in from the box's right side, between
+													its arrows (as the cosmetics list). The scroll list cuts the text hard at its edges (no fading). -->
+									<sprite depth="1" pos="45,-335" width="560" height="320" sprite="menu_empty" type="sliced" color="0,0,0,190" />
+									<smx_outline depth="2" pos="45,-335" width="560" height="320" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<rect	name="sandboxPresetValues" pos="55,-345" width="540" height="300" controller="SandboxSettingsDisplay"
+											on_scroll="true" gamepad_selectable="true" snap="false" use_selection_box="true"
+											sandbox_values_columns="2" sandbox_values_template="[A0A0A0]%0:[-] [AF1E19]%1[-]\n" sandbox_values_template_defaults="[A0A0A0]%0:[-] [FFFFFF]%1[-]\n"
+										>
+										<sprite name="arrowUp" depth="6" pos="538,-6" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+										<sprite name="arrowDown" depth="6" pos="538,-294" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+										<smx_scrollbar	pos="532,-20" barheight="260"
+														thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+														background_color="[smxmenu_scrollbar_background]"
+													/>
+										<scrollview pos="0,0" width="520" height="300" clippingsoftness="0,0">
+											<label	name="changedOptionsText1" depth="4" pos="0,0" width="250" height="400" pivot="topleft"
+													style="smx_label_normal"
+													text="{% dictvalue(sandboxvalues, '1') }" font_size="20"
+													overflow="resizeheight"
+												/>
+											<label	name="changedOptionsText2" depth="4" pos="270,0" width="250" height="400" pivot="topleft"
+													style="smx_label_normal"
+													text="{% dictvalue(sandboxvalues, '2') }" font_size="20"
+													overflow="resizeheight"
+												/>
+										</scrollview>
+									</rect>
+
+									<!--	// SMX Comment // Same size and font as Manage Saves, in the mirrored position on the right panel (window 497,-800).
+														Anchored to the bottom right screen corner so it stays on the bottom separator at any aspect ratio. Kept inside the Basic tab so it only shows there. -->
+									<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+										<rect pos="-918,916">
+											<smx_button_panel	name="btnSandboxOptions" pos="497,-800" width="230" height="65"
+																caption_key="xuiSandboxOptions" font_size="28"
+															/>
+										</rect>
+									</rect>
+								</rect>
+
+								<!--	// SMX // Tab - Server -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsServer" on_scroll="true" gamepad_selectable="false" snap="false">
+
+									<sprite name="arrowUp" depth="6" pos="605,-75" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="605,-625" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="599,-100" barheight="500"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+
+									<scrollview pos="25,-60" width="565" height="553" clippingsoftness="0,10">
+										<grid pos="-10,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_game_option name="ServerEnabled" title="goServerEnabled" value_wrap="false" value_type="bool" values="" display_names="goServerEnabledOff,goServerEnabledOn" value_localization_prefix="" />
+
+											<rect />
+
+											<smx_game_option name="Region" title="goRegion" value_wrap="true" value_type="string" values="NorthAmericaEast,NorthAmericaWest,CentralAmerica,SouthAmerica,Europe,Russia,Asia,MiddleEast,Africa,Oceania" display_names="" value_localization_prefix="goRegionName" has_default="false" always_show="true" />
+											<smx_game_option name="ServerVisibility" title="goServerVisibility" value_wrap="false" value_type="int" values="" display_names="goServerVisibility0,goServerVisibility1,goServerVisibility2" value_localization_prefix="" />
+											<smx_game_option name="ServerEACPeerToPeer" title="goEacEnabled" value_wrap="false" value_type="bool" values="" display_names="" value_localization_prefix="" has_default="true" enabled="{servereacpeertopeer}" />
+											<smx_game_option name="ServerAllowCrossplay" title="goServerAllowCrossplay" value_wrap="false" value_type="bool" values="" display_names="" value_localization_prefix="" tooltip_key="{crossplayTooltip}" />
+											<smx_game_option name="ServerPassword" title="goPassword" value_wrap="false" value_type="string" values="" display_names="" value_localization_prefix="" is_textinput="true" password_field="true" character_limit="30" />
+
+											<!--ServerMaxPlayerCount gameoptions, some are for console platforms.-->
+											<smx_game_option name="ServerMaxPlayerCount" title="goMaxPlayers" value_wrap="false" value_type="int" values="2, 4, 6, 8, 16" display_names="" value_localization_prefix="goPlayer" platform="!PS5,!XBOX_S,!XBOX_X" />
+											<smx_game_option name="ServerMaxPlayerCount" title="goMaxPlayers" value_wrap="false" value_type="int" values="2, 3, 4" values_enforced="true" display_names="" value_localization_prefix="goPlayer" platform="PS5,XBOX_X" />
+											<smx_game_option name="ServerMaxPlayerCount" title="goMaxPlayers" value_wrap="false" value_type="int" values="2" values_enforced="true" display_names="" value_localization_prefix="goPlayer" platform="XBOX_S" />
+
+											<rect />
+
+											<smx_game_option name="ServerPort" title="goPort" value_wrap="false" value_type="int" values="" display_names="" value_localization_prefix="" is_textinput="true" character_limit="5" />
+										</grid>
+									</scrollview>
+
+								</rect>
+
+								<!--	// SMX // Tab - Advanced -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsAdvanced" on_scroll="true" gamepad_selectable="false" snap="false">
+
+									<sprite name="arrowUp" depth="6" pos="605,-75" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="605,-625" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="599,-100" barheight="500"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+
+									<scrollview pos="25,-60" width="565" height="553" clippingsoftness="0,10">
+										<grid pos="-10,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_game_option name="MaxChunkAge" title="goMaxChunkAge" value_wrap="false" value_type="int" values="-1, 10, 20, 30, 40, 50, 75, 100" display_names="goDisabled" value_localization_prefix="goDay" />
+											<smx_game_option name="ResetUnprotectedChunks" title="goResetUnprotectedChunks" value_wrap="false" value_type="int" values="0,1,2,3" display_names="goDisabled,goResetChunksNoGrouping,goResetChunksSeparatePOIs,goResetChunksGroupedPOIs" visible="{%iscontinuegame}" />
+
+											<rect />
+
+											<smx_game_option name="PersistentPlayerProfiles" title="goPersistentCharacters" value_wrap="false" value_type="bool" values="" display_names="" value_localization_prefix="" />
+											<smx_game_option name="CameraRestrictionMode" title="goCameraRestrictionMode" value_wrap="false" value_type="int" values="" display_names="goDisabled,goFP,goTP" value_localization_prefix="" tooltip_key="goCameraRestrictionModeDesc" always_show="true" />
+
+											<rect />
+
+											<!--BuildCreate gameoptions, some are for console platforms.-->
+											<smx_game_option name="BuildCreate" title="goBuildCreate" value_wrap="false" value_type="bool" values="" display_names="" value_localization_prefix="" platform="!PS5,!XBOX" />
+											<smx_game_option name="BuildCreate" title="goBuildCreate" value_wrap="false" value_type="bool" values="" display_names="" value_localization_prefix="" tooltip_key="goBuildCreateDescPS5" platform="PS5" />
+											<smx_game_option name="BuildCreate" title="goBuildCreate" value_wrap="false" value_type="bool" values="" display_names="" value_localization_prefix="" tooltip_key="goBuildCreateDescXBOX" platform="XBOX" />
+										</grid>
+									</scrollview>
+
+								</rect>
+
+								<!--	// SMX // Tab - Multiplayer -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsMultiplayer" on_scroll="true" gamepad_selectable="false" snap="false">
+
+									<sprite name="arrowUp" depth="6" pos="605,-75" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="605,-625" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="599,-100" barheight="500"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+
+									<scrollview pos="25,-60" width="565" height="553" clippingsoftness="0,10">
+										<grid pos="-10,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_game_option name="PlayerKillingMode" title="goPlayerKillingMode" value_wrap="false" value_type="int" values="" display_names="goPlayerKillingModeNoKilling,goPlayerKillingModeKillAlliesOnly,goPlayerKillingModeKillStrangersOnly,goPlayerKillingModeKillEveryone" value_localization_prefix="" />
+
+											<rect />
+
+											<smx_game_option name="LandClaimSize" title="goLandClaimSize" value_wrap="false" value_type="int" values="21, 31, 41, 51, 71" display_names="" value_localization_prefix="goLandClaimSizeValue" />
+											<smx_game_option name="LandClaimDeadZone" title="goLandClaimDeadZone" value_wrap="false" value_type="int" values="0, 5, 10, 15, 20, 30, 40, 50" display_names="goLandClaimNoDeadzone" value_localization_prefix="goLandClaimDeadZoneValue" />
+											<smx_game_option name="LandClaimExpiryTime" title="goLandClaimExpiryTime" value_wrap="false" value_type="int" values="1, 2, 3, 4, 5, 7, 10, 30" display_names="" value_localization_prefix="goLandClaimExpiryTimeValue" />
+											<smx_game_option name="LandClaimDecayMode" title="goLandClaimDecayMode" value_wrap="false" value_type="int" values="" display_names="goLandClaimDecayModeSlow,goLandClaimDecayModeFast,goLandClaimDecayModeNone" value_localization_prefix="" />
+											<smx_game_option name="LandClaimOnlineDurabilityModifier" title="goLandClaimOnlineDurabilityModifier" value_wrap="false" value_type="int" values="0, 1, 2, 4, 8, 16, 32, 64, 128, 256" display_names="goInfinite" value_localization_prefix="goLandClaimOnlineDurabilityModifierValue" />
+											<smx_game_option name="LandClaimOfflineDurabilityModifier" title="goLandClaimOfflineDurabilityModifier" value_wrap="false" value_type="int" values="0, 1, 2, 4, 8, 16, 32, 64, 128, 256" display_names="goInfinite" value_localization_prefix="goLandClaimOfflineDurabilityModifierValue" />
+											<smx_game_option name="LandClaimOfflineDelay" title="goLandClaimOfflineDelay" value_wrap="false" value_type="int" values="0, 1, 5, 10, 20, 30, 60" display_names="" value_localization_prefix="goMinute" />
+
+											<rect />
+
+											<smx_game_option name="BedrollDeadZoneSize" title="goBedrollDeadZoneSize" value_wrap="false" value_type="int" values="0, 5, 15, 30" display_names="goLandClaimNoDeadzone" value_localization_prefix="goLandClaimDeadZoneValue" />
+											<smx_game_option name="BedrollExpiryTime" title="goBedrollExpiryTime" value_wrap="false" value_type="int" values="3, 7, 15, 30, 45, 60" display_names="" value_localization_prefix="goLandClaimExpiryTimeValue" />
+
+											<rect />
+
+											<smx_game_option name="PartySharedKillRange" title="goPartySharedKillRange" value_wrap="false" value_type="int" values="0, 100, 500, 1000, 5000, 10000" display_names="goDisabled" value_localization_prefix="goPartySharedKillRangeValue" />
+										</grid>
+									</scrollview>
+
+								</rect>
+
+							</rect>
+						</rect>
+
+					</rect>
+
+					</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // New/Continue Game - Data Management Bar. Separate window in 3.3, placed where the bar was in 2.6. -->
+
+			<remove xpath="/windows/window[@name='newContinueGameDMBar']" />
+
+			<append xpath="/windows">
+
+				<window name="newContinueGameDMBar" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+
+					<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+					<rect pos="0,916">
+					<rect name="dm_bar_enabled" visible="{showbar}">
+						<dm_data_bar pos="-600,-820" width="1185" />
+					</rect>
+					</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Gears support - Gears (loaded before SMX) gives newContinueGameSettings its own controller and a Mods tab with the "Mods World Settings"
+						button; the SMX window above replaces both. Its New / Continue Game controllers bind that controller (GearsSettings) and the
+						button (btnModSettings), so they are put back here when Gears is loaded. Instead of an extra tab the button is a diamond in the top band,
+						left of the Back diamond (double gear icon), disabled when no mod has world settings. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears')">
+
+					<setattribute xpath="/windows/window[@name='newContinueGameSettings']" name="controller">Gears.UI.NewContinueGameSettings, Gears</setattribute>
+
+					<append xpath="/windows/window[@name='newContinueGameSettings']">
+						<rect name="smx_menutop_gears" depth="30" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<smx_button_back	name="btnModSettings" depth="3" pos="-161,-27" width="44" height="44" pivot="center"
+												tooltip_key="gearsUIModsWorldSettingsButton" disabled_tooltip_key="gearsUIModsWorldSettingsNoSettings"
+												sprite="smx_button_mods" size="20,20" rotation="0"
+												enabled="{% HasWorldSettingMods }"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+						</rect>
+					</append>
+
+				</if>
+			</conditional>
+</SMXcore>

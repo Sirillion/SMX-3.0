@@ -1,0 +1,164 @@
+<SMXui name="progression.xml">
+
+<!--	// SMX // Perk Order - SMX 3: the 2.6 re-order (perkMachineGunner, perkGunslinger and perkTurrets removed and added again first in their
+						skill) is done by the SMX skills window instead (smx_order on the perk groups, XUi_InGame/smx/windows/windows_ui_skills.xml in SMXcore),
+						so the 3.x perk definitions stay as they are (the 2.x copy of perkGunslinger lacked the 3.x .44 Magnum loot bonus). -->
+
+
+<!--	// SMX // Attribute Tweaks -->
+
+		<!-- SIRILLION: WE SET NEW CUSTOM ICONS FOR THE ATTRIBUTES. -->
+
+		<set xpath="/progression/attributes/attribute[@name='attPerception']/@icon">smx_ui_skill_symbol_perception</set>
+		<set xpath="/progression/attributes/attribute[@name='attStrength']/@icon">smx_ui_skill_symbol_strength</set>
+		<set xpath="/progression/attributes/attribute[@name='attFortitude']/@icon">smx_ui_skill_symbol_fortitude</set>
+		<set xpath="/progression/attributes/attribute[@name='attAgility']/@icon">smx_ui_skill_symbol_agility</set>
+		<set xpath="/progression/attributes/attribute[@name='attIntellect']/@icon">smx_ui_skill_symbol_intellect</set>
+
+
+<!--	// SMX // Perception Tweaks -->
+
+		<!-- SIRILLION: WE SET NEW CUSTOM ICONS FOR THE PERCEPTION PERKS. -->
+
+		<set xpath="/progression/perks/perk[@name='perkDeadEye']/@icon">smx_ui_skill_symbol_deadeye</set>
+		<set xpath="/progression/perks/perk[@name='perkDemolitionsExpert']/@icon">smx_ui_skill_symbol_demolitionsexpert</set>
+		<set xpath="/progression/perks/perk[@name='perkJavelinMaster']/@icon">smx_ui_skill_symbol_javelinmaster</set>
+		<set xpath="/progression/perks/perk[@name='perkFlurryOfPerception']/@icon">smx_ui_skill_symbol_fop</set>
+		<set xpath="/progression/perks/perk[@name='perkInfiltrator']/@icon">smx_ui_skill_symbol_infiltrator</set>
+		<set xpath="/progression/perks/perk[@name='perkAnimalTracker']/@icon">smx_ui_skill_symbol_animaltracker</set>
+		<set xpath="/progression/perks/perk[@name='perkPenetrator']/@icon">smx_ui_skill_symbol_penetrator</set>
+		<set xpath="/progression/perks/perk[@name='perkPerceptionMastery']/@icon">smx_ui_skill_symbol_perception</set>
+		<set xpath="/progression/perks/perk[@name='perkTreasureHunter']/@icon">smx_ui_skill_symbol_treasurehunter</set>
+		<set xpath="/progression/perks/perk[@name='perkSalvageOperations']/@icon">smx_ui_skill_symbol_salvageoperations</set>
+
+
+<!--	// SMX // Strength Tweaks -->
+
+		<!-- SIRILLION: WE SET NEW CUSTOM ICONS FOR THE STRENGTH PERKS. -->
+
+		<set xpath="/progression/perks/perk[@name='perkBoomstick']/@icon">smx_ui_skill_symbol_boomstick</set>
+		<set xpath="/progression/perks/perk[@name='perkPummelPete']/@icon">smx_ui_skill_symbol_pummelpete</set>
+		<set xpath="/progression/perks/perk[@name='perkSkullCrusher']/@icon">smx_ui_skill_symbol_skullcrusher</set>
+		<set xpath="/progression/perks/perk[@name='perkFlurryOfStrength']/@icon">smx_ui_skill_symbol_fos</set>
+		<set xpath="/progression/perks/perk[@name='perkPackMule']/@icon">smx_ui_skill_symbol_packmule</set>
+		<set xpath="/progression/perks/perk[@name='perkStrengthMastery']/@icon">smx_ui_skill_symbol_strength</set>
+		<set xpath="/progression/perks/perk[@name='perkMiner69r']/@icon">smx_ui_skill_symbol_miner69er</set>
+		<set xpath="/progression/perks/perk[@name='perkMotherLode']/@icon">smx_ui_skill_symbol_motherlode</set>
+
+
+<!--	// SMX // Fortitude Tweaks -->
+
+		<!-- SIRILLION: WE SET NEW CUSTOM ICONS FOR THE FORTITUDE PERKS. -->
+
+		<set xpath="/progression/perks/perk[@name='perkMachineGunner']/@icon">smx_ui_skill_symbol_machinegunner</set>
+		<set xpath="/progression/perks/perk[@name='perkBrawler']/@icon">smx_ui_skill_symbol_brawler</set>
+		<set xpath="/progression/perks/perk[@name='perkFlurryOfFortitude']/@icon">smx_ui_skill_symbol_fof</set>
+		<set xpath="/progression/perks/perk[@name='perkTheHuntsman']/@icon">smx_ui_skill_symbol_huntsman</set>
+		<!--set xpath="/progression/perks/perk[@name='perkWellInsulated']/@icon">smx_ui_skill_symbol_wellinsulated</set-->
+		<set xpath="/progression/perks/perk[@name='perkPainTolerance']/@icon">smx_ui_skill_symbol_paintolerance</set>
+		<set xpath="/progression/perks/perk[@name='perkFortitudeMastery']/@icon">smx_ui_skill_symbol_fortitude</set>
+		<set xpath="/progression/perks/perk[@name='perkHealingFactor']/@icon">smx_ui_skill_symbol_healingfactor</set>
+		<set xpath="/progression/perks/perk[@name='perkSlowMetabolism']/@icon">smx_ui_skill_symbol_slowmetabolism</set>
+		<set xpath="/progression/perks/perk[@name='perkRuleOneCardio']/@icon">ui_game_symbol_cardio</set>
+
+
+<!--	// SMX // Agility Tweaks -->
+
+		<!-- SIRILLION: WE SET NEW CUSTOM ICONS FOR THE AGILITY PERKS. -->
+
+		<set xpath="/progression/perks/perk[@name='perkGunslinger']/@icon">smx_ui_skill_symbol_gunslinger</set>
+		<set xpath="/progression/perks/perk[@name='perkArchery']/@icon">smx_ui_skill_symbol_archery</set>
+		<set xpath="/progression/perks/perk[@name='perkDeepCuts']/@icon">smx_ui_skill_symbol_deepcuts</set>
+		<set xpath="/progression/perks/perk[@name='perkFlurryOfAgility']/@icon">smx_ui_skill_symbol_foa</set>
+		<set xpath="/progression/perks/perk[@name='perkRunAndGun']/@icon">smx_ui_skill_symbol_rungun</set>
+		<set xpath="/progression/perks/perk[@name='perkHardTarget']/@icon">ui_game_symbol_marksmanship</set>
+		<set xpath="/progression/perks/perk[@name='perkParkour']/@icon">smx_ui_skill_symbol_parkour</set>
+		<set xpath="/progression/perks/perk[@name='perkAgilityMastery']/@icon">smx_ui_skill_symbol_agility</set>
+		<set xpath="/progression/perks/perk[@name='perkHiddenStrike']/@icon">smx_ui_skill_symbol_hiddenstrike</set>
+		<set xpath="/progression/perks/perk[@name='perkFromTheShadows']/@icon">smx_ui_skill_symbol_fromtheshadows</set>
+
+
+<!--	// SMX // Intellect Tweaks -->
+
+		<!-- SIRILLION: WE SET NEW CUSTOM ICONS FOR THE INTELLECT PERKS. -->
+
+		<set xpath="/progression/perks/perk[@name='perkTurrets']/@icon">smx_ui_skill_symbol_turrets</set>
+		<set xpath="/progression/perks/perk[@name='perkElectrocutioner']/@icon">smx_ui_skill_symbol_electrocutioner</set>
+		<set xpath="/progression/perks/perk[@name='perkFlurryOfIntellect']/@icon">ui_game_symbol_knunchuck</set>
+		<set xpath="/progression/perks/perk[@name='perkBetterBarter']/@icon">smx_ui_skill_symbol_betterbarter</set>
+		<set xpath="/progression/perks/perk[@name='perkDaringAdventurer']/@icon">smx_ui_skill_symbol_daringadventurer</set>
+		<set xpath="/progression/perks/perk[@name='perkCharismaticNature']/@icon">smx_ui_skill_symbol_charismaticnature</set>
+		<set xpath="/progression/perks/perk[@name='perkPhysician']/@icon">smx_ui_skill_symbol_physician</set>
+		<set xpath="/progression/perks/perk[@name='perkAdvancedEngineering']/@icon">smx_ui_skill_symbol_advancedengineering</set>
+		<set xpath="/progression/perks/perk[@name='perkGreaseMonkey']/@icon">smx_ui_skill_symbol_greasemonkey</set>
+		<set xpath="/progression/perks/perk[@name='perkIntellectMastery']/@icon">smx_ui_skill_symbol_intellect</set>
+
+
+<!--	// SMX // General Tweaks -->
+
+		<!-- SIRILLION: WE SET NEW CUSTOM ICONS FOR THE GENERAL PERKS. -->
+
+		<set xpath="/progression/perks/perk[@name='perkLightArmor']/@icon">ui_game_symbol_light_armor</set>
+		<set xpath="/progression/perks/perk[@name='perkMediumArmor']/@icon">smx_ui_skill_symbol_mediumarmor</set>
+		<set xpath="/progression/perks/perk[@name='perkHeavyArmor']/@icon">smx_ui_skill_symbol_heavyarmor</set>
+		<set xpath="/progression/perks/perk[@name='perkMasterChef']/@icon">smx_ui_skill_symbol_masterchef</set>
+		<set xpath="/progression/perks/perk[@name='perkLivingOffTheLand']/@icon">smx_ui_skill_symbol_livingofftheland</set>
+		<set xpath="/progression/perks/perk[@name='perkLockPicking']/@icon">smx_ui_skill_symbol_lockpicking</set>
+		<set xpath="/progression/perks/perk[@name='perkLuckyLooter']/@icon">smx_ui_skill_symbol_luckylooter</set>
+
+
+<!--	// SMX // Skill Book Icon Swap -->
+
+		<!-- SIRILLION: WE SET EACH BOOK UP WITH THEIR ITEMICON EQUIVALENT INSTEAD OF USING THE VANILLA WHITE ICONS. -->
+
+		<set xpath="/progression/skills/book_group[@name='skillArtOfMining']/@icon">bookArtOfMiningLuckyStrike</set>
+		<set xpath="/progression/skills/book_group[@name='skillAutoWeapons']/@icon">bookAutoWeaponsDamage</set>
+		<set xpath="/progression/skills/book_group[@name='skillBatterUp']/@icon">bookBatterUpBigHits</set>
+		<set xpath="/progression/skills/book_group[@name='skillBarBrawling']/@icon">bookBarBrawling1BasicMoves</set>
+		<set xpath="/progression/skills/book_group[@name='skillFiremansAlmanac']/@icon">bookFiremansAlmanacHeat</set>
+		<set xpath="/progression/skills/book_group[@name='skillGreatHeist']/@icon">bookTheGreatHeistSafes</set>
+		<set xpath="/progression/skills/book_group[@name='skillHuntingJournal']/@icon">bookHuntingJournalBears</set>
+		<set xpath="/progression/skills/book_group[@name='skillLuckyLooter']/@icon">bookLuckyLooterDukes</set>
+		<set xpath="/progression/skills/book_group[@name='skillEnforcer']/@icon">bookEnforcerDamage</set>
+		<!--set xpath="/progression/skills/book_group[@name='skillNeedleAndThread']/@icon">bookNeedleAndThreadWinterWear</set-->
+		<set xpath="/progression/skills/book_group[@name='skillNightStalker']/@icon">bookNightStalkerStealthDamage</set>
+		<set xpath="/progression/skills/book_group[@name='skillPistolPete']/@icon">bookPistolPeteTakeAim</set>
+		<set xpath="/progression/skills/book_group[@name='skillArchery']/@icon">bookRangersArrowRecovery</set>
+		<set xpath="/progression/skills/book_group[@name='skillShotguns']/@icon">bookShotgunMessiahDamage</set>
+		<set xpath="/progression/skills/book_group[@name='skillSledgeSaga']/@icon">bookSledgeSagaKnockdown</set>
+		<set xpath="/progression/skills/book_group[@name='skillSniper']/@icon">bookSniperDamage</set>
+		<set xpath="/progression/skills/book_group[@name='skillSpearHunter']/@icon">bookSpearHunter1Damage</set>
+		<set xpath="/progression/skills/book_group[@name='skillUrbanCombat']/@icon">bookUrbanCombatLanding</set>
+		<set xpath="/progression/skills/book_group[@name='skillTechJunkie']/@icon">bookTechJunkie1Damage</set>
+		<set xpath="/progression/skills/book_group[@name='skillWasteTreasures']/@icon">bookWasteTreasuresHoney</set>
+
+
+<!--	// SMX // Crafting Magazine Icon Swap -->
+
+		<!-- SIRILLION: WE SET EACH MAGAZINE UP WITH THEIR ITEMICON EQUIVALENT INSTEAD OF USING THE VANILLA WHITE ICONS. -->
+
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingHarvestingTools']/@icon">bookToolsDigest</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRepairTools']/@icon">bookHandyLand</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingSalvageTools']/@icon">bookScrapping4Fun</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingKnuckles']/@icon">bookFuriousFists</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingBlades']/@icon">bookKnifeGuy</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingClubs']/@icon">bookBigHitters</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingSledgehammers']/@icon">bookGetHammered</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingBows']/@icon">bookBowHunters</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingSpears']/@icon">bookSharpSticks</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingHandguns']/@icon">bookHandgunMagazine</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingShotguns']/@icon">bookShotgunWeekly</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRifles']/@icon">bookRifleWorld</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingMachineGuns']/@icon">bookTacticalWarfare</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingExplosives']/@icon">bookExplosiveMagazine</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']/@icon">bookTechPlanet</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingArmor']/@icon">bookArmoredUp</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingMedical']/@icon">bookMedicalJournal</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingFood']/@icon">bookHomeCookingWeekly</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/@icon">bookSouthernFarming</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/@icon">bookWiring101</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingTraps']/@icon">bookElectricalTraps</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/@icon">bookForgeAhead</set>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingVehicles']/@icon">bookVehicleAdventures</set>
+
+</SMXui>

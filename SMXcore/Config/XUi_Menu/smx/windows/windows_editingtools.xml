@@ -1,0 +1,642 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_editingtools.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Editing Tools Windows design (Adv. Random Gen, Prefab Editor, World Editor, Create World), the files are loaded into the mod
+						using include from the main windows.xml file in XUi_Menu. The Editing Tools top menu is in XUi_Menu/smx/windows/windows_mainmenu.xml. -->
+
+<!--	// SMX Comment // Same window size and coordinates as the other SMX menu windows (CenterCenter, 0,400, 1185x780). Back is always the top right diamond,
+						the other buttons use the three bottom button slots. Every group is anchored to its screen edge,
+						see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+
+
+	<!--	// SMX // Adv. Random Gen (worldGeneration) - Same idea as SMX 2.6: the map preview fills the whole screen behind everything, RWG Settings in the left panel,
+						Biome Distribution in the right panel (both without scrolling), the generated world name and the map control hints in the open middle.
+						Manage Saves, Generate and New Game on the bottom button slots, Back as the diamond. -->
+
+			<remove xpath="/windows/window[@name='worldGeneration']" />
+
+			<append xpath="/windows">
+
+				<window name="worldGeneration" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="WorldGenerationWindow" cursor_area="true">
+
+					<!--	// SMX // Adv. Random Gen - Full screen map preview, behind the panels. Everything the preview controller uses stays inside it (vanilla names). -->
+
+					<!--	// SMX Comment // The map stops under the top band (same top as the panels), otherwise it takes the clicks meant for the Editing Tools top menu. -->
+					<rect name="previewArea" depth="1">
+						<rect name="content" depth="1" controller="WorldGenerationPreview">
+
+							<texture	name="worldPreviewTex" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,-52"
+										material="Materials/Transparent Colored"
+										on_press="true" on_hover="true" snap="false"
+									/>
+
+							<!--	// SMX Comment // Frame round the map: white while the map is hovered, red while the map camera is controlled. -->
+							<sprite	name="activeBorder" depth="5" anchor_left="#cam,0,4" anchor_right="#cam,1,-4" anchor_bottom="#cam,0,4" anchor_top="#cam,1,-54"
+									sprite="menu_empty3px" type="sliced" fillcenter="false"
+									color="{% iscontrolling ? color(175,30,25,255) : (ishovered ? color(255,255,255,96) : color(0,0,0,0) ) }"
+								/>
+
+							<!--	// SMX Comment // Generated world name, large and centred at the top of the open middle (2.6 placement). -->
+							<rect name="smx_anchor_topcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+								<rect pos="0,-117">
+									<label	name="countyName" depth="6" pos="0,-25" width="520" height="44" pivot="center"
+											style="smx_label_outline"
+											text="{% countyname }" font_size="36" justify="center" upper_case="true"
+											overflow="ShrinkContent" max_line_count="1"
+											color="{% countynamevalid ? color(255,255,255,255) : color(175,30,25,255) }"
+											tooltip_key="{% countynamevalid ? 'xuiRwgCountyName' : 'mmLblRwgSeedErrorWorldExists' }" on_hover="true"
+										/>
+								</rect>
+							</rect>
+
+							<!--	// SMX Comment // Map control hints at the bottom of the open middle, just above the Generate button. -->
+							<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="0,916">
+									<rect name="callouts" depth="6" pos="-200,-530" width="400" height="190">
+										<rect name="unselected" pos="0,-160" visible="{% !iscontrolling }">
+											<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="[action:gui:GUI Left Click][action:gui:GUI Submit]" />
+											<label pos="110,0" width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewEnter" />
+										</rect>
+										<rect name="selectedNames" visible="{% iscontrolling }">
+											<grid pos="110,0" width="290" cell_height="26" cols="1" arrangement="horizontal">
+												<label width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewExit" />
+												<label width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewMove" />
+												<label width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewMoveUp" />
+												<label width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewMoveDown" />
+												<label width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewLook" />
+												<label width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewSprint" />
+												<label width="290" height="26" style="smx_label_outline" font_size="20" color="240,240,240,255" text_key="xuiRwgEditorPreviewResetCamera" />
+											</grid>
+										</rect>
+										<rect name="selectedKbdMouse" visible="{% iscontrolling and !is_controller_input }">
+											<grid width="100" cell_height="26" cols="1" arrangement="horizontal">
+												<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="[action:local:Primary] " />
+												<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="[[action:local:Forward][action:local:Back][action:local:Left][action:local:Right]] " />
+												<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="[action:local:Jump:EmptyString:KeyboardWithBrackets] " />
+												<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="[action:local:ToggleCrouch:EmptyString:KeyboardWithBrackets] " />
+												<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="{% '[' + localization ('xuiRwgEditorPreviewMouse') + ']' }" />
+												<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="[action:local:Run:EmptyString:KeyboardWithBrackets] " />
+												<label width="100" height="26" style="smx_label_outline" font_size="20" color="175,30,25,255" parse_actions="true" justify="right" text="[action:permanent:Reload:EmptyString:KeyboardWithBrackets] " />
+											</grid>
+										</rect>
+										<rect name="selectedController" visible="{% iscontrolling and is_controller_input }">
+											<grid pos="70,0" width="30" cell_height="26" cols="1" arrangement="horizontal">
+												<gamepad_icon actionset="local" actionname="Primary" />
+												<gamepad_icon button="LeftStick" />
+												<gamepad_icon actionset="local" actionname="Jump" />
+												<gamepad_icon actionset="local" actionname="ToggleCrouch" />
+												<gamepad_icon button="RightStick" />
+												<gamepad_icon actionset="local" actionname="Run" />
+												<gamepad_icon actionset="local" actionname="Reload" />
+											</grid>
+										</rect>
+									</rect>
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<smx_panel_bottomlines left_x="-595" right_x="599" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="tabs" depth="5" controller="TabSelector" select_tab_contents_on_open="true" use_page_buttons="true">
+
+						<!--	// SMX Comment // The TabSelector needs a tabsHeader with its tab buttons. There is only one tab here, so the header is kept but hidden. -->
+						<rect name="tabsHeader" depth="30" visible="false">
+							<smx_options_tabbutton name="1" /> <!-- XUi_Menu/smx/templates/menu_options.xml -->
+						</rect>
+
+						<rect name="tabsContents" depth="2">
+							<rect controller="TabSelectorTab" tab_key="xuiBtnOptionsGeneral">
+								<rect name="settings">
+
+									<!--	// SMX // Adv. Random Gen - Left Panel, RWG Settings. The panel backgrounds take the clicks, so a click on a panel does not start the map control. -->
+
+									<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+										<rect pos="918,-117">
+
+											<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+													sprite="smx_background_menu" type="sliced"
+													color="7,7,7,219"
+													on_press="true" gamepad_selectable="false" snap="false"
+												/>
+											<label	depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+													style="smx_label_outline"
+													text_key="smxRwgSettings" font_size="50" justify="center" spacing_x="2" upper_case="true"
+													overflow="ShrinkContent" max_line_count="1"
+													color="[smx_label_white_full]"
+												/>
+											<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+													sprite="smx_sepline_window"
+													color="[smx_separator_main]"
+												/>
+
+											<grid depth="4" pos="-880,-88" cols="1" cell_width="570" cell_height="45" repeat_content="false" arrangement="horizontal">
+												<rect name="general" width="570" height="32">
+													<label		depth="4" pos="-8,-4" width="262" height="30" pivot="topleft"
+																style="smx_label_outline"
+																text_key="xuiWorldSeed" font_size="24" justify="right"
+																color="[white]"
+															/>
+													<textfield	name="seedInput" depth="5" pos="303,0" width="232" height="32"
+																font_size="24" character_limit="20"
+																backgroundcolor="[black]" bordercolor="[transparent]"
+															/>
+													<smx_outline depth="6" pos="303,0" width="232" height="32" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+												</rect>
+												<smx_rwg_option name="WorldSize" type="ComboBoxList`1[System.Int32]" text_key="xuiWorldSize" values="2048,3072,4096,5120,6144,7168,8192,9216,10240" /> <!-- XUi_Menu/smx/templates/menu_editingtools.xml -->
+												<smx_rwg_option name="PreviewQuality" type="ComboBoxEnum`1[XUiC_WorldGenerationWindow+PreviewQuality]" text_key="xuiPreviewQuality" localization_prefix="xuiAdvancedGenerationQuality" />
+												<smx_rwg_option name="WorldSaveStorage" type="ComboBoxEnum`1[Platform.UserDataStorageType]" text_key="xuiGeneratedWorldSaveStorage" tooltip_key="xuiGeneratedWorldSaveStorageDesc" localization_prefix="xuiStorageTypeOptions" visible="{% isroamingoptional }" />
+
+											</grid>
+
+											<!--	// SMX Comment // Map Features heading made like the panel title (same spacing to the separator and the rows), at a fixed position so the
+																rows do not move when World Save Storage is shown or hidden. -->
+											<label	depth="4" pos="-595,-330" width="590" height="50" pivot="center"
+													style="smx_label_outline"
+													text_key="xuiRwgEditorMapFeatures" font_size="50" justify="center" spacing_x="2" upper_case="true"
+													overflow="ShrinkContent" max_line_count="1"
+													color="[smx_label_white_full]"
+												/>
+											<sprite	name="smx_panel_separation" depth="4" pos="-595,-375" width="500" height="5" pivot="center"
+													sprite="smx_sepline_window"
+													color="[smx_separator_main]"
+												/>
+
+											<grid depth="4" pos="-880,-398" cols="1" cell_width="570" cell_height="45" repeat_content="false" arrangement="horizontal">
+												<rect name="mapFeatures" width="570" height="32">
+													<smx_rwg_option name="Towns" type="ComboBoxEnum`1[WorldGenerationEngineFinal.WorldBuilder+GenerationSelections]" text_key="xuiGenTowns" tooltip_key="xuiGenTownsDesc" localization_prefix="xuiWorldGeneration" />
+												</rect>
+												<smx_rwg_option name="Wilderness" type="ComboBoxEnum`1[WorldGenerationEngineFinal.WorldBuilder+GenerationSelections]" text_key="xuiGenWilderness" tooltip_key="xuiGenWildernessDesc" localization_prefix="xuiWorldGeneration" />
+												<smx_rwg_option name="Rivers" type="ComboBoxEnum`1[WorldGenerationEngineFinal.WorldBuilder+GenerationSelections]" text_key="xuiRivers" tooltip_key="xuiRiversDesc" localization_prefix="xuiWorldGeneration" />
+												<smx_rwg_option name="Craters" type="ComboBoxEnum`1[WorldGenerationEngineFinal.WorldBuilder+GenerationSelections]" text_key="xuiCraters" tooltip_key="xuiCratersDesc" localization_prefix="xuiWorldGeneration" />
+												<smx_rwg_option name="Cracks" type="ComboBoxEnum`1[WorldGenerationEngineFinal.WorldBuilder+GenerationSelections]" text_key="xuiCracks" tooltip_key="xuiCracksDesc" localization_prefix="xuiWorldGeneration" />
+												<smx_rwg_option name="Lakes" type="ComboBoxEnum`1[WorldGenerationEngineFinal.WorldBuilder+GenerationSelections]" text_key="xuiLakes" tooltip_key="xuiLakesDesc" localization_prefix="xuiWorldGeneration" />
+											</grid>
+
+										</rect>
+									</rect>
+
+									<!--	// SMX Comment // Warning just above the bottom separator line of the left panel (anchored to the same bottom corner). -->
+									<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+										<rect pos="918,916">
+											<label	depth="4" pos="-595,-708" width="560" height="40" pivot="center"
+													style="smx_label_outline"
+													text_key="xuiRWGWarning" font_size="20" justify="center"
+													overflow="ShrinkContent"
+													color="[smx_indicator_red]"
+												/>
+										</rect>
+									</rect>
+
+									<!--	// SMX // Adv. Random Gen - Right Panel, Biome Distribution -->
+
+									<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+										<rect pos="-918,-117">
+
+											<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+													sprite="smx_background_menu" type="sliced" flip="horizontally"
+													color="7,7,7,219"
+													on_press="true" gamepad_selectable="false" snap="false"
+												/>
+											<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+													style="smx_label_outline"
+													text_key="smxRwgBiomeDistribution" font_size="50" justify="center" spacing_x="2" upper_case="true"
+													overflow="ShrinkContent" max_line_count="1"
+													color="[smx_label_white_full]"
+												/>
+											<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+													sprite="smx_sepline_window"
+													color="[smx_separator_main]"
+												/>
+
+											<grid depth="4" pos="314,-88" cols="1" cell_width="570" cell_height="45" repeat_content="false" arrangement="horizontal">
+												<smx_rwg_option name="PlainsWeight" type="ComboBoxInt" text_key="xuiPlainsWeight" tooltip_key="xuiPlainsWeightDesc" value_min="0" value_max="10" value="5" />
+												<smx_rwg_option name="HillsWeight" type="ComboBoxInt" text_key="xuiHillsWeight" tooltip_key="xuiHillsWeightDesc" value_min="0" value_max="10" value="5" />
+												<smx_rwg_option name="MountainsWeight" type="ComboBoxInt" text_key="xuiMountainsWeight" tooltip_key="xuiMountainsWeightDesc" value_min="0" value_max="10" value="5" />
+
+												<rect />
+
+												<smx_rwg_option name="BiomeLayout" type="ComboBoxEnum`1[WorldGenerationEngineFinal.WorldBuilder+BiomeLayout]" text_key="xuiBiomeLayout" tooltip_key="xuiBiomeLayoutDesc" localization_prefix="xuiRWG" />
+
+												<!--	// SMX Comment // The five biome rows (vanilla grid name "biomes"). -->
+												<rect width="570" height="45">
+													<grid name="biomes" rows="5" cols="1" cell_width="570" cell_height="45" repeat_content="true" arrangement="vertical">
+														<smx_rwg_biome /> <!-- XUi_Menu/smx/templates/menu_editingtools.xml -->
+													</grid>
+												</rect>
+											</grid>
+
+											<!--	// SMX Comment // Biome layout preview: the biome map these settings make (Biome Layout, the biome percentages, the seed and the world
+															size), redrawn while browsing them (SMXcore.XUi.BiomeLayoutPreview runs the game's biome tile step). A 170 square under the
+															biome rows (they end at -538), centred under their selection boxes (314 + 269 + 300 / 2 = 733), above the bottom line, in
+															the game's biome colours. -->
+											<rect name="smxBiomePreview" depth="4" pos="648,-560" width="170" height="170" controller="SMXcore.XUi.BiomeLayoutPreview, SMXcore">
+												<sprite depth="1" width="170" height="170" sprite="menu_empty" type="sliced" color="[black]" globalopacitymod="0" />
+												<texture name="preview" depth="2" pos="2,-2" width="166" height="166" color="[white]" />
+												<smx_outline depth="3" width="170" height="170" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+											</rect>
+
+										</rect>
+									</rect>
+
+								</rect>
+							</rect>
+						</rect>
+
+					</rect>
+
+					<!--	// SMX // Adv. Random Gen - Generating overlay -->
+
+					<rect name="progress" depth="30" visible="{% isgenerating }">
+						<smx_fullscreencollider_8K color="0,0,0,220" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+						<panel depth="5" disableautobackground="true">
+							<label	name="statusmsg" depth="5" pos="0,-380" width="900" height="100" pivot="center"
+									style="smx_label_outline"
+									text="{% statustext }" font_size="36" justify="center"
+								/>
+							<label	name="abortmessage" depth="5" pos="0,-470" width="900" height="40" pivot="center"
+									style="smx_label_outline"
+									text="{% format(localization('msgConnectingToServerCancelTemplate'), '[AF1E19][action:gui:GUI Cancel][-]') }" font_size="28" justify="center" parse_actions="true"
+									color="[smx_label_white_dim]"
+									visible="{% !iscancelling }"
+								/>
+						</panel>
+					</rect>
+
+					<!--	// SMX // Adv. Random Gen - Storage bar (platforms with a save data limit only), centred below the panels. -->
+
+					<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="0,916">
+							<rect name="dm_bar" pos="-592,-765" visible="{showbar}">
+								<dm_data_bar width="1185" />
+							</rect>
+						</rect>
+					</rect>
+
+					<!--	// SMX // Adv. Random Gen - Buttons. Back as the top right diamond, Manage Saves / Generate / New Game on the three bottom slots. -->
+
+					<rect name="buttons" depth="10">
+						<smx_menutop_back_button enabled="{% !isgenerating }" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+						<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="918,916">
+								<smx_button_panel name="btnDataManagement" depth="3" pos="-710,-800" width="230" height="65" caption_key="xuiDmManageSaves" font_size="26" enabled="{% !isgenerating }" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							</rect>
+						</rect>
+						<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="0,916">
+								<smx_button_panel name="generate" depth="3" pos="-150,-790" width="300" height="85" caption_key="xuiGenerateWorld" font_size="36" enabled="{% countynamevalid }" />
+							</rect>
+						</rect>
+						<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="-918,916">
+								<smx_button_panel name="btnNewGame" depth="3" pos="484,-800" width="230" height="65" caption_key="xuiNewGame" font_size="28" enabled="{% canstartnewgame }" />
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Prefab Editor (poiEditor) - Only a Start button: a small SMX panel centred between the side panels with the title and Start, Back as the diamond. -->
+
+			<remove xpath="/windows/window[@name='poiEditor']" />
+
+			<append xpath="/windows">
+
+				<window name="poiEditor" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="EditingToolsPoiEditor" cursor_area="true">
+
+					<rect name="smx_anchor_topcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="0,-117">
+							<sprite	name="smx_panel_background" depth="1" pos="0,-120" width="520" height="240" pivot="center"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,235"
+								/>
+							<smx_outline depth="2" pos="-260,0" width="520" height="240" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<label	depth="4" pos="0,-35" width="480" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiPrefabEditor" font_size="44" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="0,-72" width="400" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+							<smx_button_glyph	name="btnStart" depth="4" pos="-150,-115" width="300" height="85"
+												caption_key="xuiStartPoiEditor" font_size="30" upper_case="true" glyph_size="30"
+												gamepad_selectable="true" snap="true" action="GUI Apply" sound_on_click="[start]"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+						</rect>
+					</rect>
+
+					<rect name="buttons" depth="10">
+						<smx_menutop_back_button /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // World Editor - World list in the left panel, made like Join A Game - Search Results: search centred at the top, header,
+						two line entries and the pager at the bottom of the panel. Back as the diamond, Manage Saves / Start / New World on the three bottom slots. -->
+
+			<remove xpath="/windows/window[@name='worldEditor']" />
+
+			<append xpath="/windows">
+
+				<window name="worldEditor" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="WorldEditor" cursor_area="true">
+
+					<smx_panel_bottomlines left_x="-595" right_x="599" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+								/>
+							<label	depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiWorldEditor" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="4" controller="WorldList" clear_searchtext_on_open="true">
+								<rect name="searchControls" depth="4">
+									<smx_textfield_outline	name="searchInput" depth="5" pos="-732,-82" width="275" height="40"
+															font_size="18" search_field="true" clear_button="true" on_hover="true" use_selection_box="false"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite name="searchIcon" depth="7" pos="-712,-102" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+								</rect>
+
+								<!--	// SMX Comment // Header in the server list style: first line captions on the left and right edge (the second line of each entry is
+													the storage location and the version under them). -->
+								<rect name="listheader" depth="2" pos="-865,-135">
+									<sprite depth="1" width="540" height="30" sprite="menu_empty" type="sliced" color="[black]" />
+									<smx_dm_list_header_caption name="WorldName" x="8" width="300" text_key="xuiWorldName" /> <!-- XUi_Menu/smx/templates/menu_datamanagement.xml -->
+									<smx_dm_list_header_caption name="WorldSize" x="340" width="194" text_key="xuiWorldSize" justify="right" />
+								</rect>
+
+								<grid name="list" depth="2" pos="-865,-175" rows="8" cols="1" cell_width="540" cell_height="66" repeat_content="true" arrangement="vertical">
+									<smx_world_list_entry width="540" height="60" /> <!-- XUi_Menu/smx/templates/menu_editingtools.xml -->
+								</grid>
+
+								<smx_pager name="pager" depth="4" pos="-645,-712" contents_parent="content" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX // World Editor - Right Panel, World Info about the selected world (not in vanilla, filled by the SMXcore WorldInfoPanel controller):
+										name and description, the biome map of the world as preview, then the facts in label / value rows. -->
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+								/>
+							<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="smxWorldInfo" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="worldInfo" depth="4" controller="SMXcore.XUi.WorldInfoPanel, SMXcore">
+								<rect depth="1" visible="{hasworld}">
+									<label	depth="4" pos="599,-98" width="560" height="40" pivot="center"
+											style="smx_label_outline"
+											text="{worldname}" font_size="34" justify="center" upper_case="true" support_bb_code="false"
+											overflow="ShrinkContent" max_line_count="1"
+											color="[smx_indicator_red]"
+										/>
+									<label	depth="4" pos="599,-136" width="560" height="44" pivot="center"
+											style="smx_label_outline"
+											text="{worlddescription}" font_size="18" justify="center"
+											overflow="ShrinkContent" max_line_count="2"
+											color="[mediumGrey]"
+										/>
+
+									<!--	// SMX Comment // Biome map (biomes.png in the world folder), 280x280 on the panel axis. -->
+									<sprite		depth="1" pos="459,-165" width="280" height="280" sprite="menu_empty" type="sliced" color="[black]" />
+									<texture	name="preview" depth="2" pos="459,-165" width="280" height="280" material="Materials/Transparent Colored" visible="{haspreview}" />
+									<smx_outline depth="3" pos="459,-165" width="280" height="280" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<label	depth="4" pos="599,-305" width="260" height="30" pivot="center"
+											style="smx_label_outline"
+											text_key="smxWorldNoPreview" font_size="20" justify="center"
+											overflow="ShrinkContent" max_line_count="1"
+											color="[mediumGrey]"
+											visible="{% !haspreview }"
+										/>
+
+									<grid depth="4" pos="314,-462" cols="1" cell_width="570" cell_height="34" repeat_content="false" arrangement="horizontal">
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="smxWorldMapSize" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worldmapsize}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="smxWorldType" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worldtype}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="xuiWorldLocation" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worldlocation}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="xuiWorldVersion" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worldversion}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="smxWorldDiskSize" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worlddisksize}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="smxWorldPOIs" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worldpois}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="smxWorldSaves" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worldsaves}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									<rect width="570" height="34">
+										<label	depth="4" pos="-8,-2" width="262" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text_key="smxWorldModified" font_size="22" justify="right"
+												overflow="ShrinkContent" max_line_count="1"
+												color="[smx_label_white_dim]"
+											/>
+										<label	depth="4" pos="283,-2" width="287" height="30" pivot="topleft"
+												style="smx_label_outline"
+												text="{worldmodified}" font_size="22" justify="left"
+												overflow="ShrinkContent" max_line_count="1"
+											/>
+									</rect>
+									</grid>
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<rect name="buttons" depth="10">
+						<smx_menutop_back_button /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+						<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="918,916">
+								<smx_button_panel name="btnDataManagement" depth="3" pos="-710,-800" width="230" height="65" caption_key="xuiDmManageSaves" font_size="26" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							</rect>
+						</rect>
+						<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="0,916">
+								<smx_button_glyph	name="btnStart" depth="3" pos="-150,-790" width="300" height="85"
+													caption_key="xuiStart" font_size="40" upper_case="true" glyph_size="30"
+													action="GUI Apply" enabled="{% startable}"
+												/>
+							</rect>
+						</rect>
+						<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="-918,916">
+								<smx_button_panel name="btnCreate" depth="3" pos="484,-800" width="230" height="65" caption_key="xuiCreateWorldNewWorld" font_size="26" />
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Create World (World Editor) - Same style as Create Profile: messagebox look, the two rows centred, Create and Cancel on the messagebox button row. -->
+
+			<remove xpath="/windows/window[@name='worldEditorCreateWorld']" />
+
+			<append xpath="/windows">
+
+				<window name="worldEditorCreateWorld" depth="50" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="WorldEditorCreateWorld" cursor_area="true" lock_navigation="true">
+
+					<smx_messagebox_frame text_key="xuiCreateWorldNewWorld" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="content" depth="10">
+						<label		name="lblName" depth="5" pos="-215,-575" width="200" height="30" pivot="right"
+									style="smx_label_outline"
+									text_key="xuiCreateWorldName" font_size="26" justify="right"
+								/>
+						<textfield	name="txtName" depth="5" pos="-158,-555" width="316" height="40"
+									font_size="28" character_limit="30"
+									active_text_color="{% customnamevalid ? color(255,255,255,255) : color(175,30,25,255) }"
+									tooltip_key="{% customnamevalid ? '' : 'xuiCreateWorldNameInvalidTooltip' }"
+									backgroundcolor="[black]" bordercolor="[transparent]"
+								/>
+						<smx_outline depth="6" pos="-158,-555" width="316" height="40" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+						<label		name="lblSize" depth="5" pos="-215,-635" width="200" height="30" pivot="right"
+									style="smx_label_outline"
+									text_key="xuiCreateWorldSize" font_size="26" justify="right"
+								/>
+						<rect pos="-200,-615" width="400" height="40">
+							<smx_combobox_outline	name="cmbSize" type="ComboBoxList`1[System.Int32]" width="400" height="40"
+													font_size="28" value_wrap="false" values="-1,1024,2048,3072,4096,5120,6144,7168,8192,9216,10240"
+												/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<rect depth="10" visible="{iscustomsize}">
+								<textfield	name="txtSize" depth="5" pos="42,0" width="316" height="40"
+											font_size="28" validation="integer" on_scroll="true" on_hover="true"
+											active_text_color="{% customsizevalid ? color(255,255,255,255) : color(175,30,25,255) }"
+											tooltip_key="{% iscustomsize and !customsizevalid ? format(localization('xuiCreateWorldSizeInvalidTooltip'), minworldsize, minworldsize, maxworldsize) : '' }"
+											backgroundcolor="[black]" bordercolor="[transparent]"
+										/>
+							</rect>
+						</rect>
+
+						<rect name="buttons" depth="6"> <!--	// SMX Comment // Same row and size as the messagebox buttons (top at -720, 230x65, 20 apart). -->
+							<smx_button_glyph	name="btnConfirm" depth="4" pos="-115,-720" width="230" height="65"
+												caption_key="xuiCreate" font_size="32" upper_case="true" glyph_size="25"
+												gamepad_selectable="false" snap="false" action="GUI Apply"
+												enabled="{% startable }"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_menutop_back_button name="btnCancel" tooltip_key="xuiCancel" /> <!--	// SMX Comment // Cancel = the top right Back diamond like every other window. XUi_Menu/smx/templates/menu_elements.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

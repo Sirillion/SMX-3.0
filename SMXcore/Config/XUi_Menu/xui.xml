@@ -1,0 +1,86 @@
+<SMXcore file="XUi_Menu/xui.xml">
+
+<!--	// TERMS OF USE:	1. You are allowed to use this mod or modlet as is for your own personal use and/or on a server you run and/or administrate. This does
+							not include distributing this mod or modlet to your server users/clients.
+
+							2. You are under no circumstance allowed to distribute any SMX branded mods or modlets without written consent from the main developer.
+
+							3. If you wish to distribute SMX branded mods or modlets as part of your own project and consent have been given you are required
+							to do so in such a way so that all the files of the SMX mods or modlets in question remain unaltered and you cannot
+							under any circumstance claim credit for creating the mod or modlets or any of the files provided with it/them.
+
+							4. If consent is given you are required to make the changes as a new mod or modlet that injects into the mod or modlet in question and
+							keeping load order in mind it is to be named so that it loads AFTER the original mod or modlet. The original mod or modlet shall be distributed
+							as is with no change to its files what so ever.
+
+							5. If consent is given it is only given on a case to case basis and those that receive consent cannot pass that consent on to another
+							party or project. Nor will the consent pass on to other creators that opt to include consented work into their project.
+
+							6. You are not allowed to use any of the assets bundled with SMX branded mods or modlets in other projects. This restriction
+							applies to all files that the SMX mods or modlets consist of.
+							
+							7. You are required to seek special consent from the main developer should you wish to make changes to any asset files provided with the
+							SMX branded mods or modlets.
+
+							8. You are required to inform the main developer when your project that contains any SMX mods or modlets have been made available
+							to the public.
+
+		// CREDITS:			Sirillion (main developer/designer/xml frontend)
+							Laydor (developer/c# backend)
+
+		// CONTRIBUTORS:	Mumpfy (artwork)
+							sphereii (harmony/c# backend)
+							TormentedEmu (harmony/c# backend)
+-->
+
+<!--	// SMX // SMXcore and TFP_Harmony Check - First we check if we are loaded (SMXcore), then we check if 0_TFP_Harmony is missing. If both are true then we stop loading and show a warning window. -->
+
+		<conditional>
+			<if cond="mod_loaded('SMXcore')">
+
+				<conditional>
+					<if cond="not mod_loaded('TFP_Harmony')">
+
+						<append xpath="/xui/window_group[@name='mainMenu']">
+							<window name="0tfpHarmonyMissing" />
+							<window name="mainMenuTopNoSMX" />
+						</append>
+
+					</if>
+				</conditional>
+
+			</if>
+		</conditional>
+
+
+<!--	// SMX // SMXcore and File Attribute Restore - First we check if we are loaded (SMXcore), then we restore scale values to default. This is important to ensure the mod displays as designed. -->
+
+		<conditional>
+			<if cond="mod_loaded('SMXcore')">
+
+				<set xpath="/xui/@scale">1.255</set>
+				<set xpath="/xui/@stackpanel_scale">1.05</set>
+
+			</if>
+		</conditional>
+
+
+<!--	// SMX // TFP_Harmony and SMXmenu Check - First we check if 0_TFP_Harmony is loaded, then we check if we are loaded (SMXmenu). If both are true then we start loading SMXmenu window groups. -->
+
+	<conditional>
+		<if cond="mod_loaded('TFP_Harmony')">
+
+			<conditional>
+				<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+					<include filename="smx/xui/xui_mainmenu.xml" />
+					<include filename="smx/xui/xui_newsscreen.xml" />
+					<include filename="smx/xui/xui_options.xml" />
+
+				</if>
+			</conditional>
+
+		</if>
+	</conditional>
+
+</SMXcore>

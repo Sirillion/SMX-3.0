@@ -1,0 +1,72 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_hud.xml">
+
+<!--	// SMX // SMXhud - This file adds the SMX HUD windows that vanilla does not have to a HUD window group, the files are loaded into the mod using include
+						from the main xui.xml file in XUi_InGame (SMXhud part). Same conditions as the includes of the windows in XUi_InGame/windows.xml.
+						The compass group (as in 2.6) is shown while playing and closed by the full screen menus. -->
+
+			<conditional> <!--	// SMX Comment // Gears: zSMXhud LevelTime.LevelTime.Style -->
+				<if cond="not mod_loaded('Gears') or modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.Style') != 'Off'">
+					<append xpath="/xui/window_group[@name='compass']">
+						<window name="smxhudLevelXP" />
+					</append>
+				</if>
+			</conditional>
+
+			<conditional> <!--	// SMX Comment // Gears: zSMXhud Trackers.Trackers.BuffStyle -->
+				<if cond="not mod_loaded('Gears') or modsetting('zSMXhud', 'global', 'Trackers.Trackers.BuffStyle') == 'SMX2x'">
+					<append xpath="/xui/window_group[@name='compass']">
+						<window name="smxhudBuffFrame" />
+					</append>
+				</if>
+			</conditional>
+
+			<conditional> <!--	// SMX Comment // Minimap: needs Quartz -->
+				<if cond="mod_loaded('Quartz')">
+					<append xpath="/xui/window_group[@name='compass']">
+						<window name="smxMiniMapWindow" />
+					</append>
+				</if>
+			</conditional>
+
+			<append xpath="/xui/window_group[@name='compass']"> <!--	// SMX Comment // Hit marker (on / off is inside it) -->
+				<window name="smxHitMarker" />
+			</append>
+
+			<conditional> <!--	// SMX Comment // Gears: zSMXhud TargetHealth.TargetHealth.Style = SMX3x (overhead health bars) -->
+				<if cond="not mod_loaded('Gears') or modsetting('zSMXhud', 'global', 'TargetHealth.TargetHealth.Style') == 'SMX3x'">
+					<append xpath="/xui/window_group[@name='compass']">
+						<window name="smxOverheadHealth" />
+					</append>
+				</if>
+			</conditional>
+
+			<append xpath="/xui/window_group[@name='compass']"> <!--	// SMX Comment // HUD on / off switches and screenshot mode (settings only, nothing drawn) -->
+				<window name="smxHudVisibility" />
+			</append>
+
+			<!--	// SMX Comment // The location under the compass (windows_hud_elements_2x.xml) moves from the toolbelt group to the compass group, as 2.6, so it
+									hides with the compass when a UI window opens. Moved, not copied (see the trackers below). -->
+			<remove xpath="/xui/window_group[@name='toolbelt']/window[@name='windowLocation']" />
+			<append xpath="/xui/window_group[@name='compass']">
+				<window name="windowLocation" />
+			</append>
+
+			<conditional> <!--	// SMX Comment // Gears: zSMXhud Trackers.Trackers.Style = SMX2x: the quest and recipe trackers move from the toolbelt group to the compass
+										group (hidden with the HUD when a UI window opens), with the tracker hub. Moved, not copied: a window in two groups was what
+										made the 2.6 trackers overlap. -->
+				<if cond="not mod_loaded('Gears') or modsetting('zSMXhud', 'global', 'Trackers.Trackers.Style') == 'SMX2x'">
+					<remove xpath="/xui/window_group[@name='toolbelt']/window[@name='windowQuestTracker']" />
+					<remove xpath="/xui/window_group[@name='toolbelt']/window[@name='windowRecipeTracker']" />
+					<append xpath="/xui/window_group[@name='compass']">
+						<window name="smxTrackerHub" />
+						<window name="windowQuestTracker" />
+						<window name="windowRecipeTracker" />
+					</append>
+				</if>
+			</conditional>
+
+			<!--	// SMX Comment // The in-game menu closes the compass group (as 2.6 did for the vanilla menu), so the SMX HUD windows in it hide also when
+									SMXmenu is off and the vanilla in-game menu is used. SMXmenu sets the same in smx/xui/xui_ingamemenu.xml. -->
+			<setattribute xpath="/xui/window_group[@name='ingameMenu']" name="close_compass_on_open">true</setattribute>
+
+</SMXcore>

@@ -1,0 +1,346 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_map.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x Map windows (the SMX 2.6 design), the files are loaded into the mod using include from the main windows.xml
+						file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on). Gears setting zSMXui Windows.Character.Map: SMX2x (default) or Vanilla;
+						Vanilla does not load this file. Needs Quartz: its XUiC_MapArea patch draws the map at any size (here the whole screen), without Quartz the
+						vanilla map windows stay. Templates: XUi_InGame/smx/templates/templates_ui_map.xml. C#: Source/XUi/Map/MapEntries.cs.
+						Layout: the map over the whole screen on the 2.6 solid background, Map Tools at the top centre (cursor, player, bedroll and quick waypoint
+						positions, the static map switch with its overlay choice under the box), the tracking hint at the bottom centre. Left panel: Waypoints
+						(track, show, remove, share, search, the waypoints as tall cells, pager at the bottom). Right panel: Shared waypoints (save, show, remove,
+						report) with the trader time and elevation at the bottom. Every part is anchored to its screen edge. The popups (Set Waypoint, the icon
+						choice, the name field) open where the vanilla code puts them; Share Waypoint opens beside the left panel buttons.
+						3.x changes covered: trader opening time (MapStats), the static map overlay combobox, Report Waypoint, the waypoint search. -->
+
+
+	<!--	// SMX // Map - Map Area (mapArea) - The solid 2.6 background, the map over the whole screen, Map Tools and the tracking hint. Vanilla MapArea. -->
+
+			<remove xpath="/windows/window[@name='mapArea']" />
+
+			<append xpath="/windows">
+
+				<window name="mapArea" depth="13" pos="0,0" width="1920" height="1080" anchor="CenterCenter" controller="MapArea" cursor_area="true">
+
+					<!--	// SMX Comment // The 2.6 solid background: its own full screen panel behind the map (catching the clicks outside it) with the news screen
+										background at 250 (globalopacitymod 0: not faded by the game's background opacity option). -->
+					<panel name="noclick" depth="-2" pos="-2000,2000" width="8000" height="8000" on_press="true" createuipanel="true" disableautobackground="true" gamepad_selectable="false">
+						<texture	name="bgTexture" depth="0" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+									texture="@:Textures/UI/news_background.jpg"
+									color="255,255,255,250" globalopacitymod="0"
+								/>
+					</panel>
+
+					<!--	// SMX Comment // The map over the whole screen. The sizes here are the 16:9 ones, SMXcore.dll (Source/XUi/Map/MapFullScreen.cs) sets them to the
+										screen size (any format and UI margin) and draws 4096 x 4096 metres of the world, so it can be zoomed out further. -->
+					<rect name="mapView" depth="1" pos="-960,540" width="1920" height="1080" on_drag="true" style="press, scroll, hover" snap="false">
+						<texture name="mapViewTexture" depth="2" width="1920" height="1080" material="Materials/MaskableMainmap" />
+						<sprite name="crosshair" depth="3" pos="960,-540" size="64,64" pivot="center" sprite="ui_game_symbol_map_cursor" color="255,255,255,160" globalopacitymod="0" foregroundlayer="true" />
+						<panel name="clippingPanel" depth="4" width="1920" height="1080" clipping="SoftClip" clippingsoftness="4,4" clippingsize="1920,1080" clippingcenter="960,-540" />
+					</rect>
+
+					<!--	// SMX Comment // Map Tools, top centre: cursor position (no button, as vanilla), centre on player, centre on bedroll, remove quick waypoint,
+										the positions / distance under them, and the static map switch beside the title (its overlay choice shows under the box). -->
+					<rect name="smx_anchor_topcenter" depth="20" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="toolbar">
+
+							<sprite	depth="1" pos="-250,-53" width="500" height="120"
+									sprite="smx_chat_background" type="sliced"
+									color="[smxui_element_backdrop_1]" globalopacitymod="0"
+								/>
+
+							<sprite	name="cursorIconBackground" depth="2" pos="-187,-81" width="110" height="42" pivot="center"
+									sprite="smx_background_button" type="sliced"
+									color="[smx_button_default]"
+									tooltip_key="lblCursorPosition"
+								/>
+							<sprite name="cursorIcon" depth="3" pos="-187,-81" size="30,30" pivot="center" sprite="ui_game_symbol_map_cursor" color="[white]" />
+							<label name="cursorPos" depth="3" pos="-187,-115" width="120" height="22" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" />
+
+							<button	name="playerIcon" depth="2" pos="-62,-81" width="110" height="42" pivot="center"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="[smx_button_default]" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="lblCenterOnPlayer"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<sprite name="playerIconIcon" depth="3" pos="-62,-81" size="30,30" pivot="center" sprite="ui_game_symbol_map_player_arrow" color="[white]" />
+							<label name="playerPos" depth="3" pos="-62,-115" width="120" height="22" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" />
+
+							<button	name="bedrollIcon" depth="2" pos="62,-81" width="110" height="42" pivot="center"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="[smx_button_default]" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="lblCenterOnSleepingBag"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<sprite name="bedrollIconIcon" depth="3" pos="62,-81" size="30,30" pivot="center" sprite="ui_game_symbol_map_bed" color="[white]" />
+							<label name="bedrollPos" depth="3" pos="62,-115" width="120" height="22" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" />
+
+							<button	name="waypointIcon" depth="2" pos="187,-81" width="110" height="42" pivot="center"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="[smx_button_default]" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="lblRemoveQuickWaypoint"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<sprite name="waypointIconIcon" depth="3" pos="187,-81" size="30,30" pivot="center" sprite="ui_game_symbol_map_waypoint_remove" color="[white]" />
+							<label name="waypointDistance" depth="3" pos="187,-115" width="120" height="22" pivot="center" style="smx_label_outline" text="" font_size="14" justify="center" />
+
+							<label	depth="3" pos="0,-150" width="300" height="28" pivot="center"
+									style="smx_label_outline"
+									text_key="smxuiMapTools" font_size="22" justify="center" upper_case="true"
+									color="[smxui_element_labelcolor_3]"
+								/>
+							<button	name="switchStaticMap" depth="3" pos="222,-150" size="30,30" pivot="center"
+									style="press, hover, smx_icon_colors"
+									sprite="smx_icon_switch_off" selectedsprite="smx_icon_switch_on"
+									tooltip_key="lblSwitchStaticMap"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+
+							<!--	// SMX Comment // Shown by MapArea while the static map is switched on. -->
+							<smx_combobox_outline	name="cbxStaticMapType" depth="3" pos="-150,-183" width="300" height="32"
+													type="ComboBoxEnum`1[XUiC_MapArea+EStaticMapOverlay]" value_wrap="true" localization_prefix="xuiStaticMapType" font_size="20"
+													visible="false"
+												/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The tracking hint, bottom centre. -->
+					<rect name="smx_anchor_bottomcenter" depth="20" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect>
+							<sprite	depth="1" pos="-250,45" width="500" height="50"
+									sprite="smx_chat_background" type="sliced"
+									color="[smxui_element_backdrop_1]" globalopacitymod="0"
+								/>
+							<label	depth="3" pos="0,22" width="490" height="28" pivot="center"
+									style="smx_label_outline"
+									text_key="smxuiMapTrackingHint" font_size="22" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+									color="[smxui_element_labelcolor_3]"
+								/>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Map - Set Waypoint (mapAreaSetWaypoint) - The popup at the clicked spot: title, the turning cursor on the spot, Quick Waypoint and
+					Save Waypoint (vanilla MapPopupList, opens the icon choice beside it). -->
+
+			<remove xpath="/windows/window[@name='mapAreaSetWaypoint']" />
+
+			<append xpath="/windows">
+
+				<window name="mapAreaSetWaypoint" depth="1000" pos="200,-200" width="200" height="145" cursor_area="true">
+					<sprite	depth="1" width="200" height="145"
+							sprite="smx_chat_background" type="sliced"
+							color="[smxui_element_backdrop_1]" globalopacitymod="0"
+						/>
+					<label	depth="3" pos="14,-18" width="180" height="28" pivot="left"
+							style="smx_label_outline"
+							text_key="smxuiMapSetWaypoint" font_size="22" justify="left" upper_case="true"
+							color="[smxui_element_labelcolor_3]"
+						/>
+					<sprite	name="xMarks" depth="0" size="80,80" pivot="center"
+							sprite="ui_game_symbol_map_cursor"
+							color="[smxui_element_accentcolor_2]"
+							controller="SMXcore.XUi.Spinner, SMXcore" spin="true" angle_per_second="-15"
+						/>
+					<grid name="list" depth="3" pos="56,-40" rows="2" cols="1" cell_width="130" cell_height="50" repeat_content="false" arrangement="vertical" controller="MapPopupList">
+						<smx_map_popup_option name="opt1" icon="ui_game_symbol_map_waypoint_set" caption_key="xuiQuickWaypoint" /> <!-- XUi_InGame/smx/templates/templates_ui_map.xml -->
+						<smx_map_popup_option name="opt2" icon="ui_game_symbol_pen" caption_key="xuiSaveWaypoint" />
+					</grid>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Map - Choose Waypoint Icon (mapAreaChooseWaypoint) - The 48 SMX waypoint icons (2.6) beside Set Waypoint. -->
+
+			<remove xpath="/windows/window[@name='mapAreaChooseWaypoint']" />
+
+			<append xpath="/windows">
+
+				<window name="mapAreaChooseWaypoint" depth="1000" pos="200,-200" width="288" height="380" cursor_area="true">
+					<sprite	depth="1" width="288" height="380"
+							sprite="smx_chat_background" type="sliced"
+							color="[smxui_element_backdrop_1]" globalopacitymod="0"
+						/>
+					<grid name="list" depth="2" pos="6,-6" rows="8" cols="6" cell_width="46" cell_height="46" repeat_content="true" arrangement="horizontal" controller="SMXcore.XUi.MapSubPopupList, SMXcore" sprite_prefix="ui_game_symbol_map_waypoint">
+						<smx_map_popup_sub_line /> <!-- XUi_InGame/smx/templates/templates_ui_map.xml -->
+					</grid>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Map - Enter Waypoint Name (mapAreaEnterWaypointName) - The name field, opened under Set Waypoint (SMXcore.XUi.MapSubPopupEntry, as 2.6). -->
+
+			<remove xpath="/windows/window[@name='mapAreaEnterWaypointName']" />
+
+			<append xpath="/windows">
+
+				<window name="mapAreaEnterWaypointName" depth="1000" pos="200,-200" width="200" height="50" cursor_area="true">
+					<rect name="content" controller="MapEnterWaypoint">
+						<sprite	depth="1" width="200" height="50"
+								sprite="smx_chat_background" type="sliced"
+								color="[smxui_element_backdrop_1]" globalopacitymod="0"
+							/>
+						<smx_textfield_outline	name="waypointInput" depth="3" pos="8,-7" width="184" height="36" font_size="18"
+												character_limit="30" virtual_keyboard_prompt="vkPromptWaypointName" text_inset="8" justify="left"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Map - Waypoints (mapTracking) - The left panel: title, Track / Show on Map / Remove / Share, the search field, the waypoints as tall cells
+					(two columns, the mouse wheel pages) and the pager on the bottom line. Vanilla MapWaypoint / MapWaypointList (they look up the buttons,
+					the search field and the pager under the list's parent, so all of them are in the same rect). -->
+
+			<remove xpath="/windows/window[@name='mapTracking']" />
+
+			<append xpath="/windows">
+
+				<window name="mapTracking" depth="99" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="MapWaypoint" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="mapTrackingContent">
+
+							<sprite	name="smx_panel_background" depth="1" anchor_left="#cam,0,-10" anchor_right="#cam,0,318" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="160,-115" width="300" height="52" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiWaypoints" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="160,-154" width="280" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<smx_button_panel name="trackBtn" depth="4" pos="16,-172" width="130" height="45" font_size="16" caption_key="lblTrackWaypoint" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_button_panel name="showOnMapBtn" depth="4" pos="167,-172" width="130" height="45" font_size="16" caption_key="lblShowOnMap" gamepad_selectable="false" />
+							<smx_button_panel name="waypointRemoveBtn" depth="4" pos="16,-224" width="130" height="45" font_size="16" caption_key="lblRemoveWaypoint" gamepad_selectable="false" />
+							<smx_button_panel name="inviteBtn" depth="4" pos="167,-224" width="130" height="45" font_size="16" caption_key="lblShareWaypoint" gamepad_selectable="false" />
+
+							<rect name="searchControls" depth="4">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="23,-285" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="43,-305" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+
+							<grid name="waypointList" depth="4" pos="110,-414" rows="4" cols="2" cell_width="101" cell_height="141" repeat_content="true" arrangement="horizontal" controller="MapWaypointList">
+								<smx_map_waypoint_entry name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_map.xml -->
+							</grid>
+
+							<!--	// SMX Comment // The bottom line and the pager, anchored to the bottom left corner. -->
+							<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect>
+									<sprite	depth="1" pos="160,105" width="280" height="5" pivot="center"
+											sprite="smx_sepline_window"
+											color="[smx_separator_main]" globalopacitymod="0"
+										/>
+									<smx_pager name="pager" depth="4" pos="110,85" contents_parent="mapTrackingContent" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Map - Share Waypoint (mapTrackingPopup) - Allies / Everyone, beside the left panel buttons. Vanilla MapWaypointList looks the rows up. -->
+
+			<remove xpath="/windows/window[@name='mapTrackingPopup']" />
+
+			<append xpath="/windows">
+
+				<window name="mapTrackingPopup" depth="1000" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="345,-170">
+							<sprite	depth="1" width="186" height="110"
+									sprite="smx_chat_background" type="sliced"
+									color="[smxui_element_backdrop_1]" globalopacitymod="0"
+								/>
+							<grid name="list" depth="3" pos="46,-6" rows="2" cols="1" cell_width="130" cell_height="50" repeat_content="false" arrangement="vertical">
+								<smx_map_popup_option name="inviteFriends" icon="ui_game_symbol_allies" caption_key="xuiAllies" /> <!-- XUi_InGame/smx/templates/templates_ui_map.xml -->
+								<smx_map_popup_option name="inviteEveryone" icon="ui_game_symbol_players" caption_key="xuiEveryone" />
+							</grid>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Map - Shared Waypoints (mapInvites) - The right panel: title, Save / Show on Map / Remove / Report, the shared waypoints as tall cells, and
+					on the bottom line the trader time and the elevation (MapStats). Vanilla MapInvitesList (it looks the buttons up two levels above the list). -->
+
+			<remove xpath="/windows/window[@name='mapInvites']" />
+
+			<append xpath="/windows">
+
+				<window name="mapInvites" depth="99" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="invitesContent">
+
+							<sprite	name="smx_panel_background" depth="1" anchor_left="#cam,1,-318" anchor_right="#cam,1,10" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-5"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-160,-115" width="300" height="52" pivot="center"
+									style="smx_label_outline"
+									text_key="smxuiMapShared" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-160,-154" width="280" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<smx_button_panel name="waypointSetBtn" depth="4" pos="-297,-172" width="130" height="45" font_size="16" caption_key="lblSaveWaypoint" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_button_panel name="showOnMapBtn" depth="4" pos="-146,-172" width="130" height="45" font_size="16" caption_key="lblShowOnMap" gamepad_selectable="false" />
+							<smx_button_panel name="waypointRemoveBtn" depth="4" pos="-297,-224" width="130" height="45" font_size="16" caption_key="lblRemoveWaypoint" gamepad_selectable="false" />
+							<smx_button_panel name="waypointReportBtn" depth="4" pos="-146,-224" width="130" height="45" font_size="16" caption_key="lblReportWaypoint" gamepad_selectable="false" />
+
+							<grid name="invitesList" depth="4" pos="-210,-414" rows="4" cols="2" cell_width="101" cell_height="141" repeat_content="true" arrangement="horizontal" controller="MapInvitesList">
+								<smx_map_invites_entry name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_map.xml -->
+							</grid>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The bottom line, the trader time and the elevation, anchored to the bottom right corner. -->
+					<rect name="smx_anchor_bottomright" depth="5" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect controller="MapStats">
+							<sprite	depth="1" pos="-160,105" width="280" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<sprite depth="1" pos="-225,69" width="120" height="32" pivot="center" sprite="menu_empty" type="sliced" color="[black]" />
+							<label depth="2" pos="-225,69" width="114" height="30" pivot="center" style="smx_label_outline" text="{maptradertime}" font_size="18" justify="center" overflow="ShrinkContent" color="[white]" />
+							<label depth="2" pos="-225,37" width="120" height="28" pivot="center" style="smx_label_outline" text="{maptradertimetitle}" font_size="16" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+
+							<sprite depth="1" pos="-95,69" width="120" height="32" pivot="center" sprite="menu_empty" type="sliced" color="[black]" />
+							<label depth="2" pos="-95,69" width="114" height="30" pivot="center" style="smx_label_outline" text="{mapelevation} M" font_size="18" justify="center" color="[white]" />
+							<label depth="2" pos="-95,37" width="120" height="28" pivot="center" style="smx_label_outline" text="{mapelevationtitle}" font_size="16" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

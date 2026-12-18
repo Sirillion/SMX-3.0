@@ -1,0 +1,22 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_hud_buffs_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the template for the SMX 2.x Buff Frame, the files are loaded into the mod using include from the main templates.xml
+						file in XUi_InGame (SMXhud part, zSMXhud Trackers.Trackers.BuffStyle SMX2x). -->
+
+
+	<!--	// SMX // Buff Entry - The 2.6 smxhud_active_buff_entry: SMX buff background, the icon in the upper half and the buff info under it. Empty cells
+						draw nothing (hasbuff, SMXcore.XUi.ActiveBuffEntry). The icon binding is live (2.6 read it once, so a cell that got its buff later kept an empty sprite). -->
+
+			<append xpath="/templates">
+
+				<smxhud_active_buff_entry pos="0" width="55" height="77" font_size="12">
+					<rect width="${width}" height="${height}" controller="SMXcore.XUi.ActiveBuffEntry, SMXcore" visible="{hasbuff}">
+						<sprite name="background" depth="1" pos="0,0" width="${width}" height="${height}" style="hover" sprite="smx_unitframe_buff_background" pivot="center" color="[smxhud_unitframe_buff_background]" globalopacitymod="1.8" tooltip="{buffname}" />
+						<sprite name="Icon" depth="2" pos="0,10" width="${Round(width/2,0)}" height="${Round(width/2,0)}" sprite="{bufficon}" pivot="center" color="{buffcolor}" />
+						<label name="smxhud_buff_label" depth="3" pos="0,${0-Round(height/2,0)+pos}" width="40" height="20" style="smx_label_normal" text="{buffdisplayinfo}" font_size="${font_size}" pivot="center" justify="center" color="[smxhud_element_labelcolor_1]" overflow="ShrinkContent" />
+					</rect>
+				</smxhud_active_buff_entry>
+
+			</append>
+
+</SMXcore>

@@ -1,0 +1,9 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_ui_collector.xml">
+
+<!--	// SMX // SMXui - The collector window group (dew collector, apiary, chicken coop), loaded from xui.xml in XUi_InGame (SMXui part, zSMXui
+						General.Inventory.Style): its windows are the sections of the SMX collector panel (smx/windows/windows_ui_collector.xml), stacked by
+						SMXcore.XUi.CollectorWindowGroup (vanilla XUiC_DewCollectorWindowGroup plus the stacking). -->
+
+			<setattribute xpath="/xui//window_group[@name='dewcollector']" name="controller">SMXcore.XUi.CollectorWindowGroup, SMXcore</setattribute>
+
+</SMXcore>

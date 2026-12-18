@@ -1,0 +1,204 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_quests.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Quest windows (the unfinished SMX 2.6 quest design, finished in the Challenges style), the
+						files are loaded into the mod using include from the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Character.Quests SMX2x).
+						Windows: XUi_InGame/smx/windows/windows_ui_quests.xml. C#: Source/XUi/Quests/QuestControllers.cs. -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Quest Entry - A quest as a row, five slots wide: the slot as a challenge's (smx_challenge_entry) with the trader who gave it and the quest icon in the small diamond (the quest icon in the big one without a trader),
+						and beside it the name, tier, where it goes, distance, the objective to do now and a bar of the objectives done. As the skills slots, the frames show normal / hover / selected (vanilla rowstatecolor) on a fixed diamond; the frame turns green while
+						the quest is tracked. SMXcore.XUi.QuestEntry is the vanilla QuestEntry plus the smx_ bindings (the list decides the root's visibility itself). -->
+
+				<smx_quest_entry>
+					<rect	width="505" height="100" pivot="center"
+							style="press, hover, scroll"
+							controller="SMXcore.XUi.QuestEntry, SMXcore"
+							enabled_color="[iconColor]" disabled_color="[disabledLabelColor]" row_color="[lightGrey]" hover_color="[mediumGrey]"
+							failed_color="255,0,0,255" complete_color="[disabledLabelColor]" finished_color="0,255,0,255" shared_color="[iconColor]"
+							failed_icon="ui_game_symbol_x" complete_icon="ui_game_symbol_check" finished_icon="ui_game_symbol_check" shared_icon="ui_game_symbol_players"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+						>
+						<rect depth="1" visible="{smx_hasquest}">
+							<sprite name="mainBackground" depth="0" pos="0,-7" width="505" height="100" pivot="center" sprite="smx_background_menu" color="{smx_questbackground}" />
+							<rect name="slot" depth="1" pos="-202,0">
+								<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+								<sprite name="backgroundArt" depth="4" pos="0,-5" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+								<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+								<sprite name="Tracking" depth="7" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[smx_element_accentcolor_green]" rotation="-45" visible="{istracking}" />
+								<sprite name="Icon" depth="8" pos="0,0" size="60,60" pivot="center" sprite="{questicon}" color="{iconcolor}" foregroundlayer="true" visible="{#!smx_hastrader}" />
+								<!--	// SMX Comment // The trader who gave the quest, at the size of this diamond (the picture is cut for the info panel's, 100 to this one's 65), with the quest's icon in the small diamond in front of him. -->
+								<sprite name="Trader" depth="8" pos="0,-1" width="78" height="86" pivot="center" sprite="{smx_questtrader}" foregroundlayer="true" visible="{smx_hastrader}" />
+								<rect depth="9" visible="{smx_hastrader}">
+									<sprite depth="1" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" globalopacitymod="0" />
+									<sprite depth="2" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="{rowstatecolor}" rotation="-45" />
+									<sprite depth="3" pos="0,-34" size="22,22" pivot="center" sprite="{questicon}" color="{iconcolor}" foregroundlayer="true" />
+								</rect>
+							</rect>
+
+							<rect name="info" depth="1">
+								<label name="Name" depth="2" pos="-141,28" width="270" height="24" pivot="left" style="smx_label_outline" text="{smx_questshortname}" font_size="20" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="{textstatecolor}" />
+								<label depth="2" pos="242,28" width="110" height="24" pivot="right" style="smx_label_outline" text="{smx_questtier}" font_size="20" justify="right" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" />
+								<label depth="2" pos="-141,6" width="270" height="20" pivot="left" style="smx_label_outline" text="{smx_questpoi}" font_size="16" justify="left" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+								<label name="Distance" depth="2" pos="242,6" width="110" height="20" pivot="right" style="smx_label_outline" text="{distance}" font_size="16" justify="right" max_line_count="1" color="[lightGrey]" />
+								<label depth="2" pos="-141,-16" width="383" height="20" pivot="left" style="smx_label_outline" text="{smx_questobjective}" font_size="16" justify="left" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+								<rect depth="2" visible="{smx_questhasbar}">
+									<sprite depth="1" pos="27,-39" width="336" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" />
+									<sprite depth="2" pos="27,-39" width="336" height="7" pivot="center" sprite="smx_item_durability_bar" color="0,128,128,255" fill="{smx_questfill}" type="filled" foregroundlayer="true" visible="{#!smx_questdone}" />
+									<sprite depth="2" pos="27,-39" width="336" height="7" pivot="center" sprite="smx_item_durability_bar" color="[smx_element_accentcolor_green]" fill="{smx_questfill}" type="filled" foregroundlayer="true" visible="{smx_questdone}" />
+									<label depth="3" pos="242,-39" width="44" height="18" pivot="right" style="smx_label_outline" text="{smx_questprogress}" font_size="14" justify="right" max_line_count="1" color="[mediumGrey]" />
+								</rect>
+							</rect>
+						</rect>
+					</rect>
+				</smx_quest_entry>
+
+
+	<!--	// SMX // Quest Objective - One objective row in the style of the Debug Menu's toggles: a dark row with the outline, a tick box filled when done, the objective and on the right its
+						progress (vanilla QuestObjectiveEntry). -->
+
+				<smx_quest_objective_entry>
+					<rect	width="480" height="27"
+							controller="QuestObjectiveEntry"
+							complete_icon="ui_game_symbol_check" incomplete_icon="" notstarted_icon=""
+							complete_color="[smx_element_accentcolor_green]" incomplete_color="[smx_indicator_red]" notstarted_color="[white]"
+							visible="{hasobjective}"
+						>
+						<sprite depth="1" width="480" height="27" sprite="menu_empty" type="sliced" color="32,32,32,230" />
+						<smx_outline depth="2" width="480" height="27" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<sprite depth="3" pos="6,-5" width="17" height="17" sprite="menu_empty" type="sliced" color="[black]" />
+						<sprite depth="4" pos="6,-5" width="17" height="17" sprite="menu_empty2px" type="sliced" fillcenter="false" color="[mediumGrey]" />
+						<sprite name="iconTrack" depth="5" pos="8,-7" width="13" height="13" sprite="{objectivecompletesprite}" color="{objectivecompletecolor}" />
+						<label name="Description" depth="5" pos="31,-13" width="320" height="25" pivot="left" style="smx_label_outline" text="{objectiveoptional}{objectivedescription}" font_size="18" justify="left" overflow="ShrinkContent" max_line_count="1" color="{objectivephasecolor}" />
+						<label depth="5" pos="472,-13" width="110" height="25" pivot="right" style="smx_label_outline" text="{objectivestate}" font_size="18" justify="right" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+					</rect>
+				</smx_quest_objective_entry>
+
+
+	<!--	// SMX // Quest Icon Button - A quest button as an icon in the style of the Challenges categories (vanilla looks them up as buttons, the button itself carries the name), its name in the tooltip. pos: the centre. -->
+
+				<smx_quest_icon_button button="" pos="0,0" size="30,30" sprite="" tooltip_key="">
+					<button	name="${button}" depth="1" pos="${pos}" size="${size}" pivot="center"
+							style="smx_icon_colors, press, hover"
+							sprite="${sprite}"
+							tooltip_key="${tooltip_key}"
+							collider_scale="1.3"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							use_selection_box="false"
+						/>
+				</smx_quest_icon_button>
+
+	<!--	// SMX // Quest Reward Slot - One reward option in the quest window (SMXcore.XUi.QuestRewardsWindow, the same smx_option...N bindings as the offer): the diamond alone with the reward, its name in the
+						tooltip and the count (the quality for what has one) in the small diamond in front. Nothing for an option the quest does not have. index: 1-5. -->
+
+				<smx_quest_reward_slot index="1">
+					<rect width="100" height="100" pivot="center" style="hover" tooltip="{smx_optiontitle${index}}" sound_play_on_hover="[default_hover]" visible="{smx_optionhas${index}}">
+						<sprite depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{# smx_optionhasquality${index} ? smx_optionqualitycolor${index} : '64,64,64,255' }" rotation="-45" />
+						<sprite depth="7" pos="0,0" size="70,70" pivot="center" atlas="ItemIconAtlas" sprite="{smx_optionicon${index}}" color="{smx_optiontint${index}}" foregroundlayer="true" visible="{smx_optionitem${index}}" />
+						<sprite depth="7" pos="0,-4" size="36,36" pivot="center" sprite="{smx_optionicon${index}}" color="[white]" foregroundlayer="true" visible="{#!smx_optionitem${index}}" />
+						<rect depth="8" visible="{smx_optionhasmark${index}}">
+							<sprite depth="1" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,255" rotation="45" globalopacitymod="0" />
+							<sprite depth="2" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" />
+							<label depth="3" pos="0,-35" width="30" height="22" pivot="center" style="smx_label_outline" text="{smx_optionmark${index}}" font_size="16" justify="center" overflow="ShrinkContent" max_line_count="1" />
+						</rect>
+					</rect>
+				</smx_quest_reward_slot>
+
+
+	<!--	// SMX // Dialog Response - One response of the trader dialog (the 2.6 smx_response_entry): a dark row with the bullet and the response.
+					One font size for every response (18, was 24 in 2.6) with room for two lines: the quest responses put the POI name on the second line
+					(SMXcore.XUi.QuestResponseText), so even the longest (92 letters in vanilla) keeps the size.
+					Vanilla DialogResponseEntry. -->
+
+				<smx_response_entry>
+					<rect	width="450" height="44" pivot="center"
+							style="press, hover"
+							enabled_color="[iconColor]" disabled_color="[disabledLabelColor]" row_color="[white]" hover_color="[hoverColor]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							controller="DialogResponseEntry" visible="{showresponse}" use_selection_box="false"
+						>
+						<sprite name="Icon" depth="6" pos="-135,0" size="10,10" pivot="center" sprite="ui_game_symbol_bullet_point" color="{rowstatecolor}" foregroundlayer="true" />
+						<label name="Text" depth="6" pos="-120,-1" width="405" height="42" pivot="left" style="smx_label_outline" text="{response}" font_size="18" justify="left" spacing_x="2" spacing_y="0" overflow="ShrinkContent" max_line_count="2" color="{rowstatecolor}" />
+						<sprite depth="5" pos="65,0" width="450" height="43" pivot="center" sprite="smx_chat_background" color="7,7,7,235" />
+					</rect>
+				</smx_response_entry>
+
+
+	<!--	// SMX // Quest Turn-In Reward - One reward option on quest turn-in (the 2.6 smx_quest_turnin_entry): an SMX slot with the reward, its name
+					on top (larger, name only, up to two lines), its amount in a small diamond, quality and durability. The diamond and icon sit
+					in the middle between the name bar and the bottom. Hover lightens the diamond and the chosen reward gets the green frame (under the icon) (as the map
+					slots; 2.6 only tinted the diamond in the accent colour). SMXcore.XUi.QuestTurnInEntry (vanilla QuestTurnInEntry plus the name /
+					amount, {smx_chosen} / {smx_hovered}; "background" recoloured by it, so hidden as 2.6 force_hide). -->
+
+				<smx_quest_turnin_entry>
+					<rect	width="100" height="120" pivot="center"
+							style="itemStack, press, hover"
+							controller="SMXcore.XUi.QuestTurnInEntry, SMXcore" selected_color="[smx_element_accentcolor_2]" default_color="[darkGrey]"
+							tooltip="{rewardname}" sound_play_on_hover="[default_hover]"
+						>
+						<sprite name="backgroundMain" depth="2" pos="0,5" size="100,160" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="slotDiamond" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" visible="{#!smx_hovered}" />
+						<sprite name="slotDiamondHover" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[lightGrey]" rotation="45" visible="{smx_hovered}" />
+						<sprite name="background" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" visible="false" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-13" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{#!hasdurability}" />
+						<sprite name="slotFrameQuality" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{durabilitycolor}" rotation="-45" visible="{hasdurability}" />
+						<sprite name="slotFrameChosen" depth="8" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[smx_element_accentcolor_green]" rotation="-45" visible="{smx_chosen}" />
+						<sprite name="ItemIcon" depth="9" pos="0,-10" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{rewardicon}" color="{rewardicontint}" foregroundlayer="true" visible="{hasitemreward}" />
+						<sprite depth="9" pos="0,-10" size="36,36" pivot="center" sprite="{rewardicon}" color="[white]" foregroundlayer="true" visible="{hasotherreward}" />
+						<sprite depth="3" pos="0,66" size="100,38" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label depth="4" pos="0,66" width="96" height="38" pivot="center" style="smx_label_outline" text="{smx_rewardtitle}" font_size="16" spacing_x="1" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="2" color="[white]" />
+						<!--	// SMX Comment // The count in a small diamond, where what has a quality shows that. -->
+						<sprite depth="14" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{smx_hasrewardcount}" />
+						<sprite depth="13" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{smx_hasrewardcount}" />
+						<label depth="17" pos="0,-45" width="30" height="22" pivot="center" style="smx_label_outline" text="{smx_rewardcount}" font_size="16" justify="center" overflow="ShrinkContent" max_line_count="1" visible="{smx_hasrewardcount}" />
+						<sprite name="itemtypeicon" depth="10" pos="-36,-44" size="16,16" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+						<sprite name="itemtypeiconStar" depth="10" pos="-36,-44" size="16,16" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+						<sprite name="smxQualityFrame" depth="14" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{hasdurability}" />
+						<sprite name="smxQualityBackground" depth="13" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{hasdurability}" />
+						<label name="smxQualityValue" depth="17" pos="0,-44" width="27" height="28" pivot="center" style="smx_label_outline" text="{durabilityvalue}" font_size="20" justify="center" visible="{hasdurability}" />
+						<sprite depth="23" pos="0,-60" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{hasdurability}" />
+						<sprite depth="24" pos="0,-60" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="{durabilitycolor}" fill="{durabilityfill}" type="filled" foregroundlayer="true" visible="{hasdurability}" />
+					</rect>
+				</smx_quest_turnin_entry>
+
+
+	<!--	// SMX // Quest Offer Reward - One reward option shown in the quest offer before accepting (new in SMX 3), the same slot as the turn-in reward
+					(smx_quest_turnin_entry, nothing to choose yet so no hover / chosen): the slot always shows, the reward in it only when there is one.
+					SMXcore.XUi.QuestOfferWindow smx_option...N bindings. index: 1-5. -->
+
+				<smx_quest_offer_reward index="1">
+					<rect width="100" height="120" pivot="center" style="hover" tooltip="{smx_optiontitle${index}}" sound_play_on_hover="[default_hover]">
+						<sprite depth="2" pos="0,5" size="100,160" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite depth="4" pos="-1,-13" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{# smx_optionhasquality${index} ? smx_optionqualitycolor${index} : '64,64,64,255' }" rotation="-45" />
+						<sprite depth="3" pos="0,66" size="100,38" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<rect depth="5" visible="{smx_optionhas${index}}">
+							<sprite depth="2" pos="0,-10" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{smx_optionicon${index}}" color="{smx_optiontint${index}}" foregroundlayer="true" visible="{smx_optionitem${index}}" />
+							<sprite depth="2" pos="0,-10" size="36,36" pivot="center" sprite="{smx_optionicon${index}}" color="[white]" foregroundlayer="true" visible="{#!smx_optionitem${index}}" />
+							<label depth="1" pos="0,66" width="96" height="38" pivot="center" style="smx_label_outline" text="{smx_optiontitle${index}}" font_size="16" spacing_x="1" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="2" color="[white]" />
+							<!--	// SMX Comment // The count in a small diamond, where what has a quality shows that. -->
+							<sprite depth="9" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{smx_optionhascount${index}}" />
+							<sprite depth="8" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{smx_optionhascount${index}}" />
+							<label depth="12" pos="0,-45" width="30" height="22" pivot="center" style="smx_label_outline" text="{smx_optioncount${index}}" font_size="16" justify="center" overflow="ShrinkContent" max_line_count="1" visible="{smx_optionhascount${index}}" />
+							<sprite name="smxQualityFrame" depth="9" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{smx_optionhasquality${index}}" />
+							<sprite name="smxQualityBackground" depth="8" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{smx_optionhasquality${index}}" />
+							<label name="smxQualityValue" depth="12" pos="0,-44" width="27" height="28" pivot="center" style="smx_label_outline" text="{smx_optionquality${index}}" font_size="20" justify="center" visible="{smx_optionhasquality${index}}" />
+						</rect>
+					</rect>
+				</smx_quest_offer_reward>
+			</append>
+
+
+	<!--	// SMX // Quality Numbers off (Gears zSMXui General.General.QualityNumbers = false): no quality number in its small diamond on the quest rewards. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXui', 'global', 'General.General.QualityNumbers') == 'False' or modsetting('zSMXui', 'global', 'General.General.QualityNumbers') == 'false')">
+					<setattribute xpath="/templates//*[starts-with(@name, 'smxQuality')]" name="visible">false</setattribute>
+				</if>
+			</conditional>
+</SMXcore>

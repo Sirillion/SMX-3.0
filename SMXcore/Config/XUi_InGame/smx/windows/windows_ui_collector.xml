@@ -1,0 +1,182 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_collector.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX collector panel (dew collector, apiary, chicken coop: the vanilla dewcollector window group; the SMX 2.6
+						dew collector windows in the SMX 3 left panel), loaded with the SMX inventory windows from the main windows.xml file in XUi_InGame (zSMXui
+						General.Inventory.Style). The group controller is set in smx/xui/xui_ui_collector.xml. Template: smx_collector_stack in
+						XUi_InGame/smx/templates/templates_ui_inventory.xml.
+						The four vanilla windows become sections of one left panel, each with its SMX title row and line. As a workstation (the campfire):
+						the fuel (empty jars, flowers, feed: the block's title and icon) and TOOLS (the three required mods) side by side in the top row
+						(80 slots), then the catalyst (chickens) and OUTPUT. The catalyst and output grids change their height per collector (and with the
+						coop's Expand mod), and the catalyst only shows when used, so SMXcore.XUi.CollectorWindowGroup stacks them, each one's rect
+						"smxSection" under the one before. Section rows: the title at 0, the line at -12, the first slot centre at -65 (cells 101, three
+						centred on the panel). The chickens in one row of 80 slots (three under the fuel, the Expand three under the tools), OUTPUT a 3 x 3 grid spread over the panel.
+						The fuel / catalyst titles without the block's icon; the empty slots show the items they take (the vanilla greyscale sprites). -->
+
+
+	<!--	// SMX // Collector - Output (windowDewCollector) - The panel: background, the collector's name as the title (vanilla lootName) and the
+					OUTPUT section (vanilla DewCollectorContainer, its rows and columns set by the collector). Vanilla DewCollectorWindow. -->
+
+			<remove xpath="/windows/window[@name='windowDewCollector']" />
+
+			<append xpath="/windows">
+
+				<window name="windowDewCollector" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="DewCollectorWindow" visible="false" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	name="lootName" depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiDewCollector" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<!--	// SMX Comment // The bottom line (as the looting window), Take All under it. -->
+							<sprite	depth="4" pos="-612,-762" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+
+						</rect>
+
+						<rect name="smxSection" pos="918,-182">
+							<label depth="4" pos="-862,0" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiOutput" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-615,-12" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<!--	// SMX Comment // The 3 x 3 output (rows set by the collector), centred: the slots 1.24 times the 101 slot (124, SMXcore.XUi.ChildScale
+											with target), 139 apart both ways (a gap of 15), a thin line in the gaps. The lines per row (smxGridRow2 / 3 with the
+											line above them), SMXcore.XUi.CollectorWindowGroup shows the collector's rows. -->
+							<rect depth="6">
+								<sprite depth="1" pos="-684,-84" width="124" height="2" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<sprite depth="1" pos="-545,-84" width="124" height="2" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							</rect>
+							<rect name="smxGridRow2" depth="6">
+								<sprite depth="1" pos="-615,-153" width="402" height="2" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<sprite depth="1" pos="-684,-215" width="139" height="2" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<sprite depth="1" pos="-545,-215" width="139" height="2" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							</rect>
+							<rect name="smxGridRow3" depth="6">
+								<sprite depth="1" pos="-615,-292" width="402" height="2" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<sprite depth="1" pos="-684,-354" width="139" height="2" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<sprite depth="1" pos="-545,-354" width="139" height="2" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							</rect>
+							<rect name="content" depth="5">
+								<rect>
+									<grid name="queue" depth="12" pos="-754,-75" rows="3" cols="3" cell_width="139" cell_height="139" repeat_content="true" controller="DewCollectorContainer" required_item="drinkJarEmpty">
+										<smx_collector_stack name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+									<rect name="queueScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="1.24" target="queue" />
+								</rect>
+							</rect>
+						</rect>
+					</rect>
+					<!--	// SMX Comment // Take All (vanilla ContainerStandardControls btnMoveAll, the tooltip with the key from DewCollectorWindow), centred under the
+									bottom line as the looting window's take buttons, its key (Reload, R) under it (a leading space, or XUi takes the [...] text for a style key); anchored to the bottom left corner. Always shown: vanilla's buttons_visible is the output grid at least 450 wide (3 x 139 is not). -->
+					<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<rect controller="ContainerStandardControls">
+								<smx_inventory_move_button name="btnMoveAll" pos="-635,-776" sprite="smx_icon_move_all" flip="horizontally" tooltip="{take_all_tooltip}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								<label	depth="4" pos="-612,-835" width="120" height="22" pivot="center"
+										style="smx_label_outline"
+										text=" [action:permanent:Reload:emptystring:KeyboardWithAngleBrackets]" parse_actions="true" font_size="16" justify="center"
+										color="[lightGrey]"
+									/>
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX Comment // The tools, fuel and catalyst windows at depth 5, over the panel background in the output window (depth 4; at the same depth the
+					order was random and the fuel / chickens could end up under it, dimmed). -->
+
+	<!--	// SMX // Collector - Tools (windowDewCollectorMods) - The three required mods (TOOLS) right of the fuel in the top row, 80 (SMXcore.XUi.ChildScale
+					with target), the short vertical line between them; as the campfire tools (smxWorkstationToolsCampfire). Vanilla DewCollectorModGrid,
+					RequiredItemStack. -->
+
+			<remove xpath="/windows/window[@name='windowDewCollectorMods']" />
+
+			<append xpath="/windows">
+
+				<window name="windowDewCollectorMods" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-182">
+							<label depth="4" pos="-603,0" width="230" height="20" pivot="left" style="smx_label_outline" text_key="xuiTools" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+							<sprite depth="4" pos="-483,-12" width="240" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<!--	// SMX Comment // The short line between the fuel and the tools, in the middle of the slots; down to the second fuel row's slots as
+											well with two fuel rows (the dew collector, SMXcore.XUi.CollectorWindowGroup shows the long one). -->
+							<sprite name="smxFuelToolsLine" depth="4" pos="-616,-57" width="40" height="3" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<sprite name="smxFuelToolsLineLong" depth="4" pos="-616,-97" width="120" height="3" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" visible="false" />
+							<rect name="content" depth="5" pos="-603,-11" width="240" height="80" disablefallthrough="true">
+								<grid name="inventory" depth="1" pos="40,-40" rows="1" cols="3" cell_width="80" cell_height="80" repeat_content="true" controller="DewCollectorModGrid">
+									<smx_item_stack controller="RequiredItemStack" name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<rect name="toolsScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.792" target="inventory" />
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Collector - Fuel (windowCollectorFuel) and Catalyst (windowCollectorCatalyst) - What the collector uses (empty jars, flowers, feed;
+					chickens): the block's title and icon (vanilla windowCollectorFuelTitle / windowCollectorFuelSprite), the slots with the accepted items
+					shown faded in the empty ones (vanilla SlotPreview, beside the grid's parent as vanilla CollectorFuelGrid looks for it).
+					The fuel (one row; two for the dew collector) left in the top row with the tools, 80 (SMXcore.XUi.ChildScale with target), as the campfire
+					fuel (smxWorkstationFuel); the catalyst a section under it. -->
+
+			<remove xpath="/windows/window[@name='windowCollectorFuel']" />
+			<remove xpath="/windows/window[@name='windowCollectorCatalyst']" />
+
+			<append xpath="/windows">
+
+				<window name="windowCollectorFuel" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-182">
+							<sprite name="windowCollectorFuelSprite" depth="4" size="1,1" sprite="" color="0,0,0,0" visible="false" />
+							<label name="windowCollectorFuelTitle" depth="4" pos="-862,0" width="230" height="20" pivot="left" style="smx_label_outline" text="" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+							<sprite depth="4" pos="-748,-12" width="240" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<rect name="content" depth="5">
+								<rect pos="-868,-11" width="240" height="240" disablefallthrough="true">
+									<grid name="fuel" depth="1" pos="40,-40" rows="3" cols="3" cell_width="80" cell_height="80" repeat_content="true" controller="CollectorFuelGrid">
+										<smx_item_stack name="0" repeat_i="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+									<rect name="fuelScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.792" target="fuel" />
+								</rect>
+								<smx_collector_slot_preview pos="-828,-51" cell="80" size="59" />
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+				<window name="windowCollectorCatalyst" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="CollectorFuelWindow" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="smxSection" pos="918,-182">
+							<sprite name="windowCollectorFuelSprite" depth="4" size="1,1" sprite="" color="0,0,0,0" visible="false" />
+							<label name="windowCollectorFuelTitle" depth="4" pos="-862,0" width="300" height="20" pivot="left" style="smx_label_outline" text="" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-615,-12" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<sprite depth="4" pos="-616,-57" width="40" height="3" pivot="center" rotation="90" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<!--	// SMX Comment // The chickens in one row of 80 slots (SMXcore.XUi.ChildScale with target): three under the fuel, the three of the
+											Expand mod (the nesting box) under the tools, past the same gap as between them (each slot and preview in a cell rect,
+											SMXcore.XUi.SlotOffset moves the last three in). The previews in the same places. -->
+							<rect name="content" depth="5">
+								<rect pos="-868,-11" width="505" height="80" disablefallthrough="true">
+									<grid name="catalyst" depth="1" pos="40,-40" rows="1" cols="6" cell_width="80" cell_height="80" repeat_content="true" controller="CollectorFuelGrid" fuelbehavior="Catalyst">
+										<rect controller="SMXcore.XUi.SlotOffset, SMXcore" index="${repeat_i}" group="3" offset="32,0"><smx_item_stack name="0" cellborders="true" cellborders_group="3" /></rect> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+									<rect name="catalystScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.792" target="catalyst" />
+								</rect>
+								<grid name="slot_preview" depth="2" pos="-828,-51" rows="1" cols="6" cell_width="80" cell_height="80" repeat_content="true" controller="SlotPreview">
+									<rect controller="SMXcore.XUi.SlotOffset, SMXcore" index="${repeat_i}" group="3" offset="25,-4"><sprite name="slot" depth="4" pos="0,-4" size="59,59" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" /></rect>
+								</grid>
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

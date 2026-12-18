@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--	// SMX // Gears settings for SMX (Gears ModSettings.xml version 2). One tab per SMX part with one switch that turns the whole part on or off;
+						all other options live in the part's own mod. The XML of each part checks its switch in the part's conditionals, e.g.
+						mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' ...),
+						so without Gears every installed part is on. The XML is read when the game loads it: a change needs a game restart. -->
+
+<ModSettings version="2">
+	<Global>
+		<Tab name="SMXmenu" displayKey="smxSettingTabMenu">
+			<Category name="SMXmenu" displayKey="smxSettingTabMenu">
+				<Description key="smxSettingMenuDesc" />
+
+				<Switch name="Enabled" displayKey="smxSettingTabMenu" type="bool" defaultValue="true">
+					<Description key="smxSettingMenuDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="SMXhud" displayKey="smxSettingTabHud">
+			<Category name="SMXhud" displayKey="smxSettingTabHud">
+				<Description key="smxSettingHudDesc" />
+
+				<Switch name="Enabled" displayKey="smxSettingTabHud" type="bool" defaultValue="true">
+					<Description key="smxSettingHudDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+
+		<Tab name="SMXui" displayKey="smxSettingTabUi">
+			<Category name="SMXui" displayKey="smxSettingTabUi">
+				<Description key="smxSettingUiDesc" />
+
+				<Switch name="Enabled" displayKey="smxSettingTabUi" type="bool" defaultValue="true">
+					<Description key="smxSettingUiDesc" />
+				</Switch>
+			</Category>
+		</Tab>
+	</Global>
+</ModSettings>

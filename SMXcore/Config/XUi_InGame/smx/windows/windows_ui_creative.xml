@@ -1,0 +1,162 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_creative.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x Creative window (SMX 3 design in the style of the SMX crafting list; 2.6 kept the vanilla layout), the
+						files are loaded into the mod using include from the main windows.xml file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore
+						is on). Gears setting zSMXui Windows.Crafting.Creative: SMX2x (default) or Vanilla; Vanilla does not load this file. Templates:
+						XUi_InGame/smx/templates/templates_ui_creative.xml.
+						The left panel (the creative group opens with the backpack, depth 4 like the other windows shown with it): CREATIVE, the filter path and
+						the number of results, the main categories in a row, the sub categories of the selected one in a column right of the results (sliding in), the search with the pick up /
+						dev blocks / favourites / hide shapes toggles, the results in SMX cells, the bottom line and the pager. Vanilla Creative2Window (it
+						finds the toggles, the category lists and the pager in the window, the search in the group and the grid through its parent). -->
+
+			<remove xpath="/windows/window[@name='windowCreative2']" />
+
+			<append xpath="/windows">
+
+				<window name="windowCreative2" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="Creative2Window">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiCreative" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // The filter path (left) and the number of results (right). -->
+							<label depth="4" pos="-862,-48" width="330" height="22" pivot="left" style="smx_label_outline" text="{filter_crumb}" font_size="16" justify="left" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" />
+							<label depth="4" pos="-362,-48" width="160" height="22" pivot="right" style="smx_label_outline" text="{#format(localization('lblTotalItems'), int(result_count))}" font_size="16" justify="right" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" />
+
+							<!--	// SMX Comment // The main categories: the shapes by material, then props (building, outdoor, level design), player blocks, items. -->
+							<grid name="categories" depth="4" pos="-878,-80" rows="1" cols="15" cell_width="38" cell_height="36" repeat_content="false" arrangement="horizontal" controller="CategoryList" allow_unselect="true">
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="woodShapes" spritename="ui_game_symbol_wood" /> <!-- XUi_InGame/smx/templates/templates_ui_creative.xml -->
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="brickShapes" spritename="ui_game_symbol_brick" />
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="corrugatedMetalShapes" spritename="ui_game_symbol_forge" />
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="concreteShapes" spritename="ui_game_symbol_cement" />
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="steelShapes" spritename="ui_game_symbol_ibeam" />
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="awningShapes" spritename="ui_game_symbol_map_campsite" />
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="bulletproofShapes" spritename="ui_game_symbol_windows" />
+								<smx_creative_category_icon filtertype="autoshapes" filtertext="$other" spritename="ui_game_symbol_all_blocks" displayname_key="xuiShapesOther" />
+								<smx_creative_separator />
+								<smx_creative_category_icon filtertype="blockfiltertags" filtertext="MC_building" categoryname="Building" spritename="ui_game_symbol_chair" displayname_key="xuiPropsBuilding" />
+								<smx_creative_category_icon filtertype="blockfiltertags" filtertext="MC_outdoor" categoryname="Outdoor" spritename="ui_game_symbol_tree" displayname_key="xuiPropsOutdoor" />
+								<smx_creative_category_icon filtertype="blockfiltertags" filtertext="MC_helpers" categoryname="LevelDesign" spritename="ui_game_symbol_tool_smithing" displayname_key="xuiHelpers" />
+								<smx_creative_separator />
+								<smx_creative_category_icon filtertype="blockfiltertags" filtertext="MC_playerBlocks" categoryname="PlayerBlocks" spritename="ui_game_symbol_player" displayname_key="xuiPlayerBlocks" />
+								<smx_creative_category_icon filtertype="itemgroups" filtertext="" categoryname="Items" spritename="ui_game_symbol_backpack" displayname_key="xuiItems" />
+							</grid>
+
+							<!--	// SMX Comment // The sub categories of the selected main category (the vanilla lists; the game finds them by their sub... names) as a column
+											right of the results, centred on them (as the line beside them, the results' height); SMXcore.XUi.CreativeSubMenu slides the panel background 70 wider for it,
+											then shows the column and the line between the results and it. -->
+							<sprite	name="smxSubMenuLine" depth="4" pos="-336,-424" width="504" height="2" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0" visible="false"
+								/>
+							<rect name="subCategories" depth="4" pos="-290,-424" controller="SMXcore.XUi.CreativeSubMenu, SMXcore" background="smx_panel_background" line="smxSubMenuLine" extend="70" time="0.3">
+								<grid name="subCategoriesShapes" visible="{main_category_is_shapes}" rows="16" cols="1" cell_width="36" cell_height="34" repeat_content="true" arrangement="vertical" controller="CategoryList" allow_unselect="true" allow_key_paging="false">
+									<smx_creative_shape_icon /> <!-- XUi_InGame/smx/templates/templates_ui_creative.xml -->
+								</grid>
+								<grid name="subCategoriesProps" visible="{#main_category_name == 'Building'}" rows="16" cols="1" cell_width="36" cell_height="34" arrangement="vertical" controller="CategoryList" allow_unselect="true" allow_key_paging="false">
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_construction" spritename="ui_game_symbol_resource" displayname_key="xuifConstruction" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_destruction" spritename="ui_game_symbol_destruction" displayname_key="xuifDestruction" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_electrical" spritename="ui_game_symbol_electric_plugin" displayname_key="xuifElectrical" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_lighting" spritename="ui_game_symbol_lightbulb" displayname_key="xuifLighting" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_decor" spritename="ui_game_symbol_chair" displayname_key="xuifDecor" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_industrial" spritename="ui_game_symbol_shape_factory" displayname_key="xuifIndustrial" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_commercial" spritename="ui_game_symbol_map_trader" displayname_key="xuifCommercial" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_residential" spritename="ui_game_symbol_map_house" displayname_key="xuifResidential" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_loot" spritename="ui_game_symbol_loot_sack" displayname_key="xuifLoot" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_automotive" spritename="ui_game_symbol_service" displayname_key="xuifAutomotive" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_plumbing" spritename="ui_game_symbol_wrench" displayname_key="xuifPlumbing" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_doors" spritename="ui_game_symbol_door" displayname_key="xuifDoors" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_windows" spritename="ui_game_symbol_windows" displayname_key="xuifWindows" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_traps" spritename="ui_game_symbol_traps" displayname_key="xuifTraps" />
+								</grid>
+								<grid name="subCategoriesProps" visible="{#main_category_name == 'Outdoor'}" rows="16" cols="1" cell_width="36" cell_height="34" arrangement="vertical" controller="CategoryList" allow_unselect="true" allow_key_paging="false">
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_decor" spritename="ui_game_symbol_chair" displayname_key="xuifDecor" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_fences" spritename="ui_game_symbol_shape_outdoor_props" displayname_key="xuifFences" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_trees" spritename="ui_game_symbol_tree" displayname_key="xuifTrees" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_shrubbery" spritename="ui_game_symbol_foliage" displayname_key="xuifFoliage" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_crops" spritename="ui_game_symbol_crops" displayname_key="xuifCrops" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_terrain" spritename="ui_game_symbol_map_cave" displayname_key="xuifTerrain" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_signs" spritename="ui_game_symbol_signs" displayname_key="xuifSigns" />
+								</grid>
+								<grid name="subCategoriesLevelDesign" visible="{#main_category_name == 'LevelDesign'}" rows="16" cols="1" cell_width="36" cell_height="34" arrangement="vertical" controller="CategoryList" allow_unselect="true" allow_key_paging="false">
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_helperIndustrial" spritename="ui_game_symbol_shape_factory" displayname_key="xuifIndustrialHelpers" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_helperCommercial" spritename="ui_game_symbol_map_trader" displayname_key="xuifCommercialHelpers" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_helperResidential" spritename="ui_game_symbol_map_house" displayname_key="xuifResidentialHelpers" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_helperOutdoor" spritename="ui_game_symbol_tree" displayname_key="xuifOutdoorHelpers" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_helperElectrical" spritename="ui_game_symbol_electric_plugin" displayname_key="xuifElectricalHelpers" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_helperSleeper" spritename="ui_game_symbol_zombie" displayname_key="xuifSleeperHelpers" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_loot" spritename="ui_game_symbol_loot_sack" displayname_key="xuifLoot" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_treasureRoom" spritename="ui_game_symbol_treasure" displayname_key="xuifLootRoom" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_questblocks" spritename="ui_game_symbol_quest" displayname_key="xuifQuestBlocks" />
+								</grid>
+								<grid name="subCategoriesProps" visible="{#main_category_name == 'PlayerBlocks'}" rows="16" cols="1" cell_width="36" cell_height="34" arrangement="vertical" controller="CategoryList" allow_unselect="true" allow_key_paging="false">
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_electrical" spritename="ui_game_symbol_electric_plugin" displayname_key="xuifElectrical" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_traps" spritename="ui_game_symbol_traps" displayname_key="xuifTraps" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_decor" spritename="ui_game_symbol_chair" displayname_key="xuifDecor" />
+									<smx_creative_category_icon size="24" filtertype="blockfiltertags" filtertext="SC_playerHelpers" spritename="ui_game_symbol_pack_mule" displayname_key="xuifPlayerHelpers" />
+								</grid>
+								<grid name="subCategoriesItems" visible="{#main_category_name == 'Items'}" rows="16" cols="1" cell_width="36" cell_height="34" arrangement="vertical" controller="CategoryList" allow_unselect="true" allow_key_paging="false">
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Resources" spritename="ui_game_symbol_resource" displayname_key="lblCategoryResources" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Tools/Traps" spritename="ui_game_symbol_tool" displayname_key="lblCategoryTools" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Melee Weapons" spritename="ui_game_symbol_knife" displayname_key="lblCategoryMeleeWeapons" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Ranged Weapons" spritename="ui_game_symbol_rifle" displayname_key="lblCategoryRangeWeapons" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Tool/Weapon Mods" spritename="ui_game_symbol_assemble" displayname_key="lblCategoryToolWeaponMods" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Robotics" spritename="ui_game_symbol_junk_turret" displayname_key="lblCategoryRobotics" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Ammo" spritename="ui_game_symbol_shape_ammo" displayname_key="lblCategoryAmmo" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Armor" spritename="ui_game_symbol_armor_iron" displayname_key="lblCategoryArmor" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Food/Cooking" spritename="ui_game_symbol_fork" displayname_key="lblCategoryFoodCooking" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Science" spritename="ui_game_symbol_science" displayname_key="lblCategoryScience" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="BooksOnly" spritename="ui_game_symbol_book" displayname_key="lblCategoryBooksOnly" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="SchematicsOnly" spritename="ui_game_symbol_shape_schematics" displayname_key="lblCategorySchematicsOnly" />
+									<smx_creative_category_icon size="24" filtertype="itemgroups" filtertext="Special Items" spritename="ui_game_symbol_quest" displayname_key="lblCategorySpecialItems" />
+								</grid>
+							</rect>
+
+							<!--	// SMX Comment // The search and the toggles (simple pick up, dev blocks, favourites only, hide shapes; vanilla selects them while on). -->
+							<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-120" width="275" height="40"
+													font_size="18" search_field="true" focus_on_open="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+												/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<sprite name="searchIcon" depth="7" pos="-823,-140" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+
+							<button name="simplepickup" depth="5" pos="-530,-140" size="30,30" pivot="center" style="smx_icon_colors, press" sprite="ui_game_symbol_hand" tooltip_key="lblSimpleClick" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+							<button name="devblocks" depth="5" pos="-488,-140" size="30,30" pivot="center" style="smx_icon_colors, press" sprite="ui_game_symbol_computer" tooltip_key="lblDevBlocks" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{allow_dev}" />
+							<button name="favorites" depth="5" pos="-446,-140" size="30,30" pivot="center" style="smx_icon_colors, press" sprite="smx_icon_favorite" tooltip_key="lblFavorites" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+							<button name="hideshapes" depth="5" pos="-404,-140" size="30,30" pivot="center" style="smx_icon_colors, press" sprite="ui_game_symbol_sight" tooltip_key="lblHideShapes" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+
+							<!--	// SMX Comment // The results: SMX cells, five a row (vanilla Creative2StackGrid / Creative2Stack; a cell gives a full stack). -->
+							<grid name="queue" depth="4" pos="-817,-215" rows="5" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="Creative2StackGrid">
+								<smx_item_stack name="0" controller="Creative2Stack" on_scroll="true" allow_dropping="false" prefix_id="true" show_favorites="true" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</grid>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The bottom line and the pager (page only), anchored to the bottom left corner like the other SMX pagers. -->
+					<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<sprite	depth="1" pos="-597,-774" width="301" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<smx_pager name="pager" depth="4" pos="-654,-794" contents_parent="content" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

@@ -1,0 +1,612 @@
+<SMXcore file="XUi_Common/smx/templates/common_elements.xml">
+
+<!--	// SMX // SMXcore - This file contains the Common UI Elements, the files are loaded into the mod using include from the main templates.xml file in XUi_Common. -->
+
+		<!--	// SMX // SMXcore Check and Element Inject - First we check if we are loaded (SMXcore), then we load the different element designs. -->
+
+				<conditional>
+					<if cond="mod_loaded('SMXcore')">
+
+						<append xpath="/templates">
+
+				<!--	// SMX // News Combobox Design -->
+
+							<smx_combobox	name="${name}" depth="3" pos="0,0" width="200" height="30" arrows_height="${arrows_height}" bar_height="${bar_height}"
+											tooltip_key="" localization_prefix="" localization_key_caseinsensitive="false" format_string=""
+											enabled_color="[white]" disabled_color="[lightGrey]" border_color="[transparent]" bg_color="[black]" enabled_fill_color="[white]" disabled_fill_color="[lightGrey]" 
+											gamepad_selectable="true" gamepad_decrease="GUI Camera Left" gamepad_increase="GUI Camera Right" gamepad_callout_size_increase="0" gamepad_default_hover_control="false" gamepad_shortcuts_hoveronly="true"
+											foregroundlayer="false"
+											visible="true" enabled="true"
+											
+											index_markers="false" index_min="-1" index_max="-1" index_marker_spacing="5"
+											segmented_fill="false" segment_height="5" segment_count="1" segment_spacing="10" segments_max="20"
+											value_min="@DEF" value_max="@DEF" value_wrap="@DEF" value_increment="@DEF" values="@DEF" reverse_list="@DEF" scroll_by_increment="false" value="@DEF"
+										>
+
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" pivot="topleft" controller="${type}" 
+										localization_prefix="${localization_prefix}" localization_key_caseinsensitive="${localization_key_caseinsensitive}" format_string="${format_string}"
+										enabled_color="${enabled_color}" disabled_color="${disabled_color}" bg_color="${bg_color}" enabled_fill_color="${enabled_fill_color}" disabled_fill_color="${disabled_fill_color}"
+										gamepad_decrease="${gamepad_decrease}" gamepad_increase="${gamepad_increase}" gamepad_default_hover_control="${gamepad_default_hover_control}" gamepad_shortcuts_hoveronly="${gamepad_shortcuts_hoveronly}"
+										visible="${visible}" combo_enabled="${enabled}"
+
+										index_markers="${index_markers}" index_min="${index_min}" index_max="${index_max}" index_marker_spacing="${index_marker_spacing}"
+										segment_count="${segment_count}"
+										value_min="${value_min}" value_max="${value_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" values="${values}" reverse_list="${reverse_list}" scroll_by_increment="${scroll_by_increment}" value="${value}" 
+									>
+
+									<button	name="back" depth="${1+depth}" pos="${height/2-7},${-height/2}" width="${length(arrows_height)=0 ? height-16 : arrows_height}" height="${length(arrows_height)=0 ? height-16 : arrows_height}" pivot="center"
+											style="icon30px, press, hover"
+											tooltip_key="${tooltip_key}"
+											sprite="ui_game_symbol_arrow_menu"
+											disabledcolor="[disabledColor]"
+											gamepad_selectable="false" snap="false"
+											sound="[paging_click]" sound_play_on_hover="[default_hover]"
+											visible="{# show_buttons and !(hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }" enabled="{can_backward}"
+										/>
+
+									<gamepad_icon	name="gamepadIconBack" depth="${1+depth}" pos="${height/2-gamepad_callout_size_increase/2-4},${-height/2}" width="${0+height+gamepad_callout_size_increase}" height="${0+height+gamepad_callout_size_increase}" pivot="center"
+													color="{# can_backward ? '255,255,255' : '160,160,160'}"
+													visible="{# show_buttons and (hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }"
+													action="${gamepad_decrease}"
+												/>
+
+									<rect name="fills" pos="${2+height},0" width="${width-height*2-4}" height="${height}">
+
+										<sprite	name="border" depth="${1+depth}" pivot="topleft"
+												sprite="menu_empty" type="sliced" fillcenter="false"
+												color="${border_color}"
+											/>
+
+										<rect name="regularFill" visible="${ !segmented_fill }">
+											<sprite	name="background" depth="${depth}" pivot="topleft"
+													type="sliced"
+													color="{bgcolor}"
+													foregroundlayer="${foregroundlayer}"
+												/>
+											<sprite	name="fillBg" depth="${2+depth}" pos="0,${-height+5}" height="5" pivot="topleft"
+													type="sliced"
+													color="50,50,50,255"
+													foregroundlayer="true"
+													visible="{isnumber}"
+												/>
+											<sprite	name="fill" depth="${3+depth}" pos="0,${-height+5}" height="5" pivot="topleft"
+													type="filled" fill="{fillvalue}" fillspritepad="true" filldirection="horizontal"
+													color="{fillcolor}"
+													foregroundlayer="true"
+													visible="{isnumber}"
+												/>
+										</rect>
+
+										<rect name="segmentedFill" pos="0,${-height/2+Round(segment_height/2,0)}" height="${segment_height}" repeat_content="true" repeat_count="${segmented_fill ? segments_max : 1}" visible="${ segmented_fill }">
+
+											<rect pos="{% v2i ( ${repeat_i} * ( ${parentouterwidth} + ${segment_spacing} ) / segmentcount , 0 ) }" width="{% roundtoint( ( ${parentouterwidth} + ${segment_spacing} ) / segmentcount - ${segment_spacing} ) }" visible="{% ${repeat_i} &lt; segmentcount }">
+												<sprite	name="bg" depth="${0+depth}" width="{% roundtoint( ( ${parentouterwidth} + ${segment_spacing} ) / segmentcount - ${segment_spacing} ) }" pivot="topleft"
+														type="sliced"
+														color="{bgcolor}"
+														foregroundlayer="${foregroundlayer}"
+													/>
+												<sprite	name="fillSegment" depth="${2+depth}" width="{% roundtoint( ( ${parentouterwidth} + ${segment_spacing} ) / segmentcount - ${segment_spacing} ) }" pivot="topleft"
+														type="filled" fill="{%  fillvalue / (1/segmentcount) - ${repeat_i}  }" fillspritepad="true" filldirection="horizontal"
+														color="{fillcolor}"
+														foregroundlayer="true"
+													/>
+											</rect>
+
+										</rect>
+
+									</rect>
+
+									<label	name="currentValue" depth="${3+depth}" pos="${2+height},${-height/2-1}" width="${width-height*2-4}" height="${height-2}" pivot="left"
+											style="smx_label_outline"
+											text="{valuetext}" font_size="${Defined(font_size) ? font_size : height-4}" justify="center"
+											color="{valuecolor}"
+										/>
+
+									<button	name="forward" depth="${1+depth}" pos="${width-height/2+7},${-height/2}" width="${length(arrows_height)=0 ? height-16 : arrows_height}" height="${length(arrows_height)=0 ? height-16 : arrows_height}" pivot="center"
+											style="icon30px, press, hover"
+											tooltip_key="${tooltip_key}"
+											sprite="ui_game_symbol_arrow_menu" flip="horizontally"
+											disabledcolor="[disabledColor]"
+											gamepad_selectable="false" snap="false"
+											sound="[paging_click]" sound_play_on_hover="[default_hover]"
+											visible="{# show_buttons and !(hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }" enabled="{can_forward}"
+										/>
+
+									<gamepad_icon	name="gamepadIconForward" depth="${1+depth}" pos="${width-height/2+gamepad_callout_size_increase/2+4},${-height/2}" width="${0+height+gamepad_callout_size_increase}" height="${0+height+gamepad_callout_size_increase}" pivot="center"
+													color="{# can_forward ? '255,255,255' : '160,160,160'}"
+													visible="{# show_buttons and (hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }"
+													action="${gamepad_increase}"
+												/>
+
+									<rect 	name="directvalue" pos="${2+height},0" width="${width-height*2-4}" height="${height}"
+											style="press, scroll, hover, drag"
+											tooltip_key="${tooltip_key}"
+											gamepad_selectable="${gamepad_selectable}" snap="${gamepad_selectable}"
+										/>
+
+									<rect	name="indexMarkers" pos="${2+height},${-height+5}" width="${width-height*2-4}" height="5"
+											active_color="[white]" disabled_active_color="[lightGrey]" inactive_color="[darkGrey]" repeat_content="true" repeat_count="${index_markers ? 30 : 1}"
+											visible="{usesmarkers}"
+										>
+										<sprite	depth="${3+depth}" width="20" pivot="topleft"
+												type="sliced"
+												color="[white]"
+												foregroundlayer="true"
+											/>
+									</rect>
+
+								</rect>
+							</smx_combobox>
+
+
+				<!--	// SMX // Outline Design - The 2.6 smxOutline frame (four smx_sepline_1 lines, now smx_sepline_title). pos/width/height describe the box that gets the frame. -->
+
+							<smx_outline name="smxOutline" depth="99" pos="0,0" width="100" height="32" color="[smx_separator_full]" visible="true">
+								<rect name="${name}" depth="${depth}" pos="${pos}" visible="${visible}">
+									<sprite name="smxOutlineTop" pos="-5,2" width="${14+width}" height="3" sprite="smx_sepline_title" color="${color}" />
+									<sprite name="smxOutlineLeft" pos="-2,${-4-height}" width="${8+height}" height="3" sprite="smx_sepline_title" rotation="90" color="${color}" />
+									<sprite name="smxOutlineRight" pos="${width-1},${-6-height}" width="${8+height}" height="3" sprite="smx_sepline_title" rotation="90" color="${color}" />
+									<sprite name="smxOutlineBottom" pos="-8,${2-height}" width="${14+width}" height="3" sprite="smx_sepline_title" flip="Horizontally" color="${color}" />
+								</rect>
+							</smx_outline>
+
+
+				<!--	// SMX // Outlined Combobox Design - The 2.6 smx_combobox_default look (small arrows, outline frame around the value) on top of the 3.3 combobox structure. -->
+
+							<smx_combobox_outline	depth="3" pos="0,0" width="300" height="32" font_size="24"
+													tooltip_key="" localization_prefix="" localization_key_caseinsensitive="false" format_string=""
+													enabled_color="[white]" disabled_color="[lightGrey]" bg_color="[black]" enabled_fill_color="[white]" disabled_fill_color="[lightGrey]"
+													gamepad_selectable="true" gamepad_decrease="GUI Camera Left" gamepad_increase="GUI Camera Right" gamepad_callout_size_increase="0" gamepad_default_hover_control="false" gamepad_shortcuts_hoveronly="true"
+													foregroundlayer="false"
+													visible="true" enabled="true"
+
+													index_markers="false" index_min="-1" index_max="-1" index_marker_spacing="5" segment_count="1"
+													value_min="@DEF" value_max="@DEF" value_wrap="@DEF" value_increment="@DEF" values="@DEF" reverse_list="@DEF" scroll_by_increment="false" value="@DEF"
+												>
+
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" pivot="topleft" controller="${type}"
+										localization_prefix="${localization_prefix}" localization_key_caseinsensitive="${localization_key_caseinsensitive}" format_string="${format_string}"
+										enabled_color="${enabled_color}" disabled_color="${disabled_color}" bg_color="${bg_color}" enabled_fill_color="${enabled_fill_color}" disabled_fill_color="${disabled_fill_color}"
+										gamepad_decrease="${gamepad_decrease}" gamepad_increase="${gamepad_increase}" gamepad_default_hover_control="${gamepad_default_hover_control}" gamepad_shortcuts_hoveronly="${gamepad_shortcuts_hoveronly}"
+										visible="${visible}" combo_enabled="${enabled}"
+
+										index_markers="${index_markers}" index_min="${index_min}" index_max="${index_max}" index_marker_spacing="${index_marker_spacing}"
+										segment_count="${segment_count}"
+										value_min="${value_min}" value_max="${value_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" values="${values}" reverse_list="${reverse_list}" scroll_by_increment="${scroll_by_increment}" value="${value}"
+									>
+
+									<button	name="back" depth="${1+depth}" pos="${height/2-5},${-height/2}" width="18" height="18" pivot="center"
+											style="press, hover"
+											tooltip_key="${tooltip_key}"
+											sprite="ui_game_symbol_arrow_menu"
+											disabledcolor="[disabledColor]"
+											gamepad_selectable="false" snap="false"
+											sound="[paging_click]" sound_play_on_hover="[default_hover]"
+											visible="{# show_buttons and !(hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }" enabled="{can_backward}"
+										/>
+									<gamepad_icon	name="gamepadIconBack" depth="${1+depth}" pos="${height/2-gamepad_callout_size_increase/2},${-height/2}" width="${0+height+gamepad_callout_size_increase}" height="${0+height+gamepad_callout_size_increase}" pivot="center"
+													color="{# can_backward ? '255,255,255' : '160,160,160'}"
+													visible="{# show_buttons and (hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }"
+													action="${gamepad_decrease}"
+												/>
+
+									<rect name="fills" pos="${2+height},0" width="${width-height*2-4}" height="${height}">
+										<sprite	name="background" depth="${depth}" pivot="topleft"
+												type="sliced"
+												color="{bgcolor}"
+												foregroundlayer="${foregroundlayer}"
+											/>
+										<sprite	name="fillBg" depth="${2+depth}" pos="0,${-height+5}" height="5" pivot="topleft"
+												type="sliced"
+												color="50,50,50,255"
+												foregroundlayer="true"
+												visible="{isnumber}"
+											/>
+										<sprite	name="fill" depth="${3+depth}" pos="0,${-height+5}" height="5" pivot="topleft"
+												type="filled" fill="{fillvalue}" fillspritepad="true" filldirection="horizontal"
+												color="{fillcolor}"
+												foregroundlayer="true"
+												visible="{isnumber}"
+											/>
+									</rect>
+
+									<label	name="currentValue" depth="${3+depth}" pos="${2+height},${-height/2-1}" width="${width-height*2-4}" height="${height-2}" pivot="left"
+											style="smx_label_outline"
+											text="{valuetext}" font_size="${font_size}" justify="center"
+											color="{valuecolor}"
+										/>
+
+									<button	name="forward" depth="${1+depth}" pos="${width-height/2+5},${-height/2}" width="18" height="18" pivot="center"
+											style="press, hover"
+											tooltip_key="${tooltip_key}"
+											sprite="ui_game_symbol_arrow_menu" flip="Horizontally"
+											disabledcolor="[disabledColor]"
+											gamepad_selectable="false" snap="false"
+											sound="[paging_click]" sound_play_on_hover="[default_hover]"
+											visible="{# show_buttons and !(hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }" enabled="{can_forward}"
+										/>
+									<gamepad_icon	name="gamepadIconForward" depth="${1+depth}" pos="${width-height/2+gamepad_callout_size_increase/2},${-height/2}" width="${0+height+gamepad_callout_size_increase}" height="${0+height+gamepad_callout_size_increase}" pivot="center"
+													color="{# can_forward ? '255,255,255' : '160,160,160'}"
+													visible="{# show_buttons and (hascontrollershortcuts and is_controller_input and (!${gamepad_shortcuts_hoveronly} or cbx_is_hovered) ) }"
+													action="${gamepad_increase}"
+												/>
+
+									<rect 	name="directvalue" pos="${2+height},0" width="${width-height*2-4}" height="${height}"
+											style="press, scroll, hover, drag"
+											tooltip_key="${tooltip_key}"
+											gamepad_selectable="${gamepad_selectable}" snap="${gamepad_selectable}"
+										/>
+
+									<rect	name="indexMarkers" pos="${2+height},${-height+3}" width="${width-height*2-4}" height="3"
+											active_color="[white]" disabled_active_color="[lightGrey]" inactive_color="[darkGrey]" repeat_content="true" repeat_count="${index_markers ? 20 : 1}"
+											visible="{usesmarkers}"
+										>
+										<sprite	depth="${2+depth}" width="20" pivot="topleft"
+												type="sliced"
+												color="[white]"
+												foregroundlayer="true"
+											/>
+									</rect>
+
+									<smx_outline pos="${2+height},0" width="${width-height*2-4}" height="${height}" />
+
+								</rect>
+							</smx_combobox_outline>
+
+
+				<!--	// SMX // Outlined Textfield Design - The 2.6 smx_textfield_outline look (outline frame, text inset) on top of the 3.3 textfield structure (controller and child names are the same as vanilla). -->
+
+							<smx_textfield_outline	depth="3" pos="0,0" width="275" height="40" font_size="18"
+													value="" active_text_color="[labelColor]" caret_color="[lightestGrey]" selection_color="[white_half_alpha]"
+													character_limit="0" validation="none" backgroundcolor="[black]"
+													on_hover="false" on_scroll="false" use_selection_box="true" ignore_up_down_keys="false" virtual_keyboard_prompt=""
+													enabled="true" visible="true" on_return="submit" select_on_tab="" tooltip="" tooltip_key=""
+													search_field="false" password_field="false" clear_button="false" focus_on_open="false" clear_on_open="false" close_group_on_tab="false" open_vk_on_open="false"
+													text_inset="40" justify="center"
+												>
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="TextInput"
+										value="${value}" active_text_color="${active_text_color}" caret_color="${caret_color}" selection_color="${selection_color}"
+										character_limit="${character_limit}" validation="${validation}" backgroundcolor="${backgroundcolor}" ignore_up_down_keys="${ignore_up_down_keys}" virtual_keyboard_prompt="${virtual_keyboard_prompt}"
+										input_enabled="${enabled}" visible="${visible}" on_return="${on_return}" select_on_tab="${select_on_tab}"
+										search_field="${search_field}" password_field="${password_field}" clear_button="${clear_button}" focus_on_open="${focus_on_open}" clear_on_open="${clear_on_open}" close_group_on_tab="${close_group_on_tab}" open_vk_on_open="${open_vk_on_open}"
+									>
+									<sprite	name="background" depth="0" pivot="topleft"
+											type="sliced"
+											color="${backgroundcolor}"
+										/>
+									<sprite	name="border" depth="1" pivot="topleft"
+											type="sliced" fillcenter="false"
+											color="[transparent]"
+										/>
+									<label	name="text" depth="2" pos="${text_inset},${-Round(height/2,0)-1}" width="${width - 2*text_inset}" height="${height-2}" pivot="left"
+											style="smx_label_outline, press, select"
+											justify="${justify}" font_size="${font_size}" overflow="ShrinkContent"
+											tooltip="${tooltip}" tooltip_key="${tooltip_key}" on_hover="${on_hover}" on_scroll="${on_scroll}" enabled="${enabled}" use_selection_box="${use_selection_box}"
+										/>
+									<button	name="btnShowPassword" depth="2" pos="${Round(width-height/2-5,0)},-${Round(height/2,0)}" width="${height-10}" height="${height-10}" pivot="center"
+											sprite="ui_game_symbol_stealth" type="simple" hoverscale="1.1"
+											defaultcolor="180,180,180" hovercolor="[white]" selectedcolor="[selectedColor]"
+											foregroundlayer="true"
+											tooltip_key="xuiShowPassword"
+											selected="{showpassword}" visible="{passwordfield}"
+										/>
+									<button	name="btnClearInput" depth="2" pos="${width-Round(min(height,36)/2,0)-8},-${Round(height/2,0)}" width="${min(height,36)-6}" height="${min(height,36)-10}" pivot="center"
+											sprite="ui_game_symbol_clear_textfield" hoverscale="1.1"
+											tooltip_key="xuiClearTextInput"
+											visible="{% clearbutton and !txt_empty }"
+										/>
+
+									<smx_outline width="${width}" height="${height}" />
+								</rect>
+							</smx_textfield_outline>
+
+
+				<!--	// SMX // Dropdown Design - SMX look on the vanilla dropdownbox structure (children input, btnDropdown, dropdown, list with DropDown+Entry
+										entries, pageDown / pageUp, thumb): the outlined text field, the menu arrow (ui_game_symbol_arrow_menu, as on the combobox) in its
+										own outlined square pointing down (up while the list is open), the list as an opaque SMX box with the menu arrows on its scrollbar.
+										Controller SMXcore.XUi.DropDown (Source/XUi/DropDown.cs): the list is only as long as its entries ({smx_rows}, at most
+										dropdown_size) and the scrollbar only shows with more than one page ({smx_paged}). Set dropdown_size so a full list stays above
+										whatever is under it. Depths: the list sits 150 over the dropdown (over the outlines, depth 99, of the elements under it); every
+										element in it has a depth, as one without starts over from 0. Give each dropdown a lower depth than the one above it, so of two
+										open lists the upper one covers the lower one. -->
+
+							<smx_dropdownbox	depth="3" pos="0,0" width="255" height="32" font_size="18" visible="true"
+												dropdown_size="10" dropdown_lineheight="26" sortentries="true" clearonopen="false" allowcustomvalue="true"
+												valid_input_color="255,255,255,255" invalid_input_color="255,0,0,255"
+											>
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="SMXcore.XUi.DropDown, SMXcore" visible="${visible}"
+										thumbareasize="${dropdown_size*dropdown_lineheight-48}" dropdown_textcolor="[white]" dropdown_hovercolor="[smx_indicator_red]"
+										sortentries="${sortentries}" clearonopen="${clearonopen}" allowcustomvalue="${allowcustomvalue}"
+									>
+									<smx_textfield_outline	name="input" depth="2" width="${width-height-6}" height="${height}" font_size="${font_size}" text_inset="8" justify="left"
+															active_text_color="{# valid_input ? '${valid_input_color}' : '${invalid_input_color}' }"
+														/>
+									<sprite	depth="2" pos="${width-height},0" width="${height}" height="${height}"
+											sprite="menu_empty" type="sliced"
+											color="[black]"
+										/>
+									<button	name="btnDropdown" depth="4" pos="${width-Round(height/2,0)},${-Round(height/2,0)}" width="${height-14}" height="${height-14}" pivot="center"
+											sprite="ui_game_symbol_arrow_menu" rotation="90" flip="{% dropdown_open ? 'Horizontally' : 'Nothing' }"
+											defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+											use_selection_box="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<smx_outline depth="5" pos="${width-height},0" width="${height}" height="${height}" />
+
+									<!--	// SMX Comment // The box and its outline follow the number of rows: {# int(smx_rows)*${dropdown_lineheight}+8 } is the box height. -->
+									<rect	name="dropdown" depth="150" pos="0,${-height-6}" width="${width}" height="${dropdown_size*dropdown_lineheight+8}" on_scroll="true"
+											visible="{# dropdown_open and int(smx_rows) &gt; 0 }"
+										>
+										<sprite	name="backgroundMain" depth="1" width="${width}" height="{# int(smx_rows)*${dropdown_lineheight}+8 }"
+												sprite="menu_empty" type="sliced"
+												color="7,7,7,255"
+											/>
+										<rect name="smxOutline" depth="2">
+											<sprite depth="1" pos="-5,2" width="${14+width}" height="3" sprite="smx_sepline_title" color="[smx_separator_full]" />
+											<sprite depth="1" pos="-2,{# -12-int(smx_rows)*${dropdown_lineheight} }" width="{# 16+int(smx_rows)*${dropdown_lineheight} }" height="3" sprite="smx_sepline_title" rotation="90" color="[smx_separator_full]" />
+											<sprite depth="1" pos="${width-1},{# -14-int(smx_rows)*${dropdown_lineheight} }" width="{# 16+int(smx_rows)*${dropdown_lineheight} }" height="3" sprite="smx_sepline_title" rotation="90" color="[smx_separator_full]" />
+											<sprite depth="1" pos="-8,{# -6-int(smx_rows)*${dropdown_lineheight} }" width="${14+width}" height="3" sprite="smx_sepline_title" flip="Horizontally" color="[smx_separator_full]" />
+										</rect>
+
+										<grid name="list" depth="3" pos="4,-4" rows="${dropdown_size}" cols="1" cell_width="${width-34}" cell_height="${dropdown_lineheight}" repeat_content="true" arrangement="vertical">
+											<smx_dropdown_entry width="${width-34}" height="${dropdown_lineheight}" font_size="${font_size}" />
+										</grid>
+
+										<rect name="scrollbar" depth="3" pos="${width-26},-4" width="22" height="${dropdown_size*dropdown_lineheight}" visible="{smx_paged}">
+											<button	name="pageDown" depth="4" pos="11,-11" width="16" height="16" pivot="center" style="press"
+													sprite="ui_game_symbol_arrow_menu" rotation="-90"
+													defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+													use_selection_box="false" sound="[paging_click]"
+												/>
+											<rect name="thumbArea" depth="1" pos="4,-24" width="14" height="${dropdown_size*dropdown_lineheight-48}">
+												<sprite	depth="1" width="14" height="${dropdown_size*dropdown_lineheight-48}"
+														sprite="menu_empty" type="sliced"
+														color="[smxcore_scrollbar_background]"
+													/>
+												<sprite	name="thumb" depth="2" pos="0,-{thumb_position}" width="14" height="{thumb_size}" pivot="topleft"
+														sprite="menu_empty" type="sliced" fillcenter="true"
+														color="[smxcore_scrollbar_handler]"
+														globalopacitymod="0" update_position="true"
+													/>
+											</rect>
+											<button	name="pageUp" depth="4" pos="11,${-dropdown_size*dropdown_lineheight+11}" width="16" height="16" pivot="center" style="press"
+													sprite="ui_game_symbol_arrow_menu" rotation="90"
+													defaultcolor="[white]" hovercolor="[smx_indicator_red]"
+													use_selection_box="false" sound="[paging_click]"
+												/>
+										</rect>
+									</rect>
+								</rect>
+							</smx_dropdownbox>
+
+							<smx_dropdown_entry width="200" height="26" font_size="18">
+								<rect depth="1" width="${width}" height="${height}" style="press, hover, scroll" sound="[recipe_click]" controller="DropDown+Entry">
+									<sprite	name="background" depth="1" width="${width}" height="${height}"
+											sprite="menu_empty" type="sliced"
+											color="[transparent]"
+										/>
+									<label	name="Name" depth="2" pos="6,${-Round(height/2,0)}" width="${width-12}" height="${height-2}" pivot="left"
+											style="smx_label_outline"
+											text="{name}" font_size="${font_size}" justify="left"
+											overflow="ShrinkContent" max_line_count="1"
+											color="{textcolor}"
+										/>
+								</rect>
+							</smx_dropdown_entry>
+
+
+				<!--	// SMX // Text List Entry - One line SMX list entry (the world list entry look: dark row with the outline, red when selected) for XUiC_List lists
+										whose entries only show {name}; controller is the list's entry controller (e.g. XUiC_PrefabFileList+EntryController). -->
+
+							<smx_list_entry_text controller="" width="250" height="32" font_size="20" justify="left" tooltip="" upper_case="false">
+								<rect	width="${width}" height="${height}" style="press, hover, scroll" on_doubleclick="true" use_selection_box="false" tooltip="${tooltip}"
+										sound="[recipe_click]" controller="${controller}"
+									>
+									<sprite	name="background" depth="2" pos="2,0" width="${width-4}" height="${height}"
+											sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+											color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+										/>
+									<smx_outline depth="3" pos="2,0" width="${width-4}" height="${height}" visible="{% hasentry }" />
+									<label	name="Name" depth="4" pos="10,${-Round(height/2,0)-1}" width="${width-20}" height="${height-4}" pivot="left"
+											style="smx_label_outline"
+											text="{name}" font_size="${font_size}" justify="${justify}" upper_case="${upper_case}" support_bb_code="false"
+											overflow="ShrinkContent" max_line_count="1"
+											visible="{% hasentry }"
+										/>
+								</rect>
+							</smx_list_entry_text>
+
+
+				<!--	// SMX // Pager Design - The 2.6 smx_pager_controls look on top of the 3.3 pager structure (controller Paging, pageDown/pageUp). pos is the top left corner, width is the page number area.
+						visible: {paging_visible} (the skill list has it); elsewhere e.g. visible="{# int(maxpagenumber) &gt; 1 }" (only with more than one page). -->
+
+							<smx_pager	depth="3" pos="0,0" width="100" height="32" font_size="18"
+										show_max_page="false" separator=" / " primary_pager="true" contents_parent="" visible="{paging_visible}"
+									>
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="Paging"
+										show_max_page="${show_max_page}" separator="${separator}" primary_pager="${primary_pager}" contents_parent="${contents_parent}"
+										visible="${visible}"
+									>
+									<button	name="pageDown" depth="8" pos="${Round(height/2,0)-10},${Round(-height/2,0)}" width="${height-15}" height="${height-15}" pivot="center"
+											style="press"
+											sprite="ui_game_symbol_arrow_menu"
+											defaultcolor="[smx_label_white_full]" hovercolor="[smx_indicator_red]" disabledcolor="[smx_button_disabled]"
+											gamepad_selectable="false" snap="false" use_selection_box="false"
+											sound="[paging_click]"
+											enabled="{# int(pagenumber) &gt; 1}" visible="{% !over_content_area }"
+										/>
+									<gamepad_icon	name="gamepadIconBack" depth="4" pos="${Round(height/2,0)-10},${Round(-height/2,0)}" width="${height-2}" height="${height-2}" pivot="center"
+													color="{# int(pagenumber) &gt; 1 ? '255,255,255' : '160,160,160'}"
+													visible="{% over_content_area }"
+													action="GUI Camera Left"
+												/>
+
+									<rect depth="2" pos="${height},${Round(-height/2,0)}"> <!--	// SMX Comment // Below the arrows (depth 8) so the black background never hides them. -->
+										<sprite	name="background" pos="${width/2-32},0" width="${20+width}" height="${height}" pivot="center"
+												type="sliced"
+												color="[black]"
+											/>
+										<label	depth="5" pos="18,0" width="${width-2*height}" height="${height-2}" pivot="center"
+												style="smx_label_outline"
+												text="{#showmaxpage ? '' + pagenumber + separator + maxpagenumber : pagenumber}" font_size="${font_size}" justify="center"
+											/>
+									</rect>
+
+									<button	name="pageUp" depth="8" pos="${Round(width-height/2,0)+10},${Round(-height/2,0)}" width="${height-15}" height="${height-15}" pivot="center"
+											style="press"
+											sprite="ui_game_symbol_arrow_menu" flip="Horizontally"
+											defaultcolor="[smx_label_white_full]" hovercolor="[smx_indicator_red]" disabledcolor="[smx_button_disabled]"
+											gamepad_selectable="false" snap="false" use_selection_box="false"
+											sound="[paging_click]"
+											enabled="{# int(pagenumber) &lt; int(maxpagenumber)}" visible="{% !over_content_area }"
+										/>
+									<gamepad_icon	name="gamepadIconForward" depth="4" pos="${Round(width-height/2,0)+10},${Round(-height/2,0)}" width="${height-2}" height="${height-2}" pivot="center"
+													color="{# int(pagenumber) &lt; int(maxpagenumber) ? '255,255,255' : '160,160,160'}"
+													visible="{% over_content_area }"
+													action="GUI Camera Right"
+												/>
+								</rect>
+							</smx_pager>
+
+
+				<!--	// SMX // Scrollbar Design - Same structure as the vanilla 3.3 defaultscrollbar (sprite names are used by the scrollbar). No border, the background shows the whole track. -->
+
+							<smx_scrollbar	name="scrollbar" depth="5" pos="0,0" width="12" barheight="500"
+											thumb_color_hover="[smxcore_scrollbar_handler_hover]" thumb_color_active="[smxcore_scrollbar_handler]" thumb_color_inactive="[smxcore_scrollbar_background_hover]"
+											background_color="[smxcore_scrollbar_background]"
+										>
+								<scrollbar	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${barheight}"
+											thumb_color_hover="${thumb_color_hover}" thumb_color_active="${thumb_color_active}" thumb_color_inactive="${thumb_color_inactive}"
+											border_color_active="[transparent]" border_color_inactive="[transparent]"
+											background_color_active="${background_color}" background_color_inactive="${background_color}"
+										>
+									<sprite	name="scrollbarthumb" depth="2" pos="2,-2" width="${width-4}" height="${barheight-4}"
+											sprite="menu_empty" type="sliced" fillcenter="true"
+											auto_resize_collider="true" on_press="true" on_hover="true" on_scroll="true" gamepad_selectable="false" snap="false"
+										/>
+									<sprite	name="scrollbarborder" depth="1" height="${barheight}"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											on_press="true" on_hover="true" on_scroll="true" gamepad_selectable="false" snap="false"
+										/>
+									<sprite	name="scrollbarbackground" depth="0" height="${barheight}"
+											sprite="menu_empty" type="sliced" fillcenter="true"
+										/>
+								</scrollbar>
+							</smx_scrollbar>
+
+
+				<!--	// SMX // Default Combobox Design -->
+
+					<!--smx_combobox_default	depth="3" pos="0,0" width="200" height="30"
+											tooltip_key=""
+											value_min="@DEF" value_max="@DEF" value_wrap="@DEF" value_increment="@DEF" scroll_by_increment="false" values="@DEF"
+											reverse_list="@DEF"
+											localization_prefix="" localization_key_caseinsensitive="false" format_string=""
+											enabled_color="[white]" disabled_color="[lightGrey]" bg_color="[black]" enabled_fill_color="[white]" disabled_fill_color="[lightGrey]"
+											segmented_fill="false" segment_height="15" segment_count="10" segment_spacing="10"
+											foregroundlayer="false"
+											index_markers="false"
+											gamepad_selectable="true" gamepad_decrease="" gamepad_increase="" gamepad_callout_size_increase="0"
+											visible="true"
+										>
+
+						<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" pivot="left" controller="${type}"
+								value_min="${value_min}" value_max="${value_max}" value_wrap="${value_wrap}" value_increment="${value_increment}" scroll_by_increment="${scroll_by_increment}" values="${values}"
+								reverse_list="${reverse_list}"
+								localization_prefix="${localization_prefix}" localization_key_caseinsensitive="${localization_key_caseinsensitive}" format_string="${format_string}"
+								enabled_color="${enabled_color}" disabled_color="${disabled_color}" bg_color="${bg_color}" enabled_fill_color="${enabled_fill_color}" disabled_fill_color="${disabled_fill_color}"
+								segmented_fill="${segmented_fill}" segment_spacing="${segment_spacing}" index_markers="${index_markers}"
+								gamepad_decrease="${gamepad_decrease}" gamepad_increase="${gamepad_increase}"
+								visible="${visible}"
+							>
+
+							<button	name="back" depth="${1+depth}" pos="${height/2-5},${-height/2}" width="18" height="18" pivot="center"
+									tooltip_key="${tooltip_key}"
+									style="press, hover" sprite="ui_game_symbol_arrow_menu"
+									disabledcolor="[disabledColor]"
+									sound="[paging_click]"
+									gamepad_selectable="false"
+									enabled="{can_backward}"
+									visible="{# show_buttons and !hascontrollershortcuts or !is_controller_input}" />
+
+							<gamepad_icon	name="gamepadIconBack" depth="${1+depth}" pos="${height/2-gamepad_callout_size_increase/2},${-height/2}" width="${0+height+gamepad_callout_size_increase}" height="${0+height+gamepad_callout_size_increase}" pivot="center"
+											color="{# can_backward ? '255,255,255' : '160,160,160'}"
+											visible="{# show_buttons and hascontrollershortcuts and is_controller_input}"
+											action="${gamepad_decrease}"
+										/>
+
+							<rect	name="regularFill" pos="${2+height},0" width="${width-height*2-4}" height="${height}" visible="${ !segmented_fill }">
+
+								<sprite	name="background" depth="${1+depth}" pivot="topleft"
+										color="{bgcolor}" type="sliced"	foregroundlayer="${foregroundlayer}"
+									/>
+
+								<filledsprite	name="fill" depth="${2+depth}" pivot="topleft"
+												color="{fillcolor}" fill="{fillvalue}" filldirection="horizontal"
+												visible="{isnumber}" foregroundlayer="true"
+											/>
+							</rect>
+
+							<rect	name="segmentedFill" pos="${2+height},${-height/2+Round(segment_height/2,0)}" width="${width-height*2-4}" height="${segment_height}"
+									visible="${ segmented_fill }" repeat_content="true" repeat_count="${segmented_fill ? segment_count : 1}">
+
+								<rect	pos="${repeat_i * 25},0">
+									<sprite	name="bg" depth="${1+depth}" width="20" pivot="topleft"
+											color="{bgcolor}" type="sliced" foregroundlayer="${foregroundlayer}"
+										/>
+
+									<filledsprite	name="fillSegment" depth="${2+depth}" width="20" pivot="topleft"
+													color="{fillcolor}" fill="{# segment_fill_${repeat_i}}" filldirection="horizontal"
+													visible="{isnumber}" foregroundlayer="true"
+												/>
+								</rect>
+							</rect>
+
+							<label	name="currentValue" depth="${3+depth}" pos="${2+height},${-height/2}" width="${width-height*2-4}" height="${height-2}" pivot="left"
+									text="{valuetext}" font_size="${Defined(font_size) ? font_size : height-4}" justify="center"
+									color="{valuecolor}" effect="outline" effect_color="[black]" effect_distance="1,1"
+								/>
+
+							<button	name="forward" depth="${1+depth}" pos="${width-height/2+5},${-height/2}" width="18" height="18" pivot="center"
+									style="press, hover" sprite="ui_game_symbol_arrow_menu"
+									disabledcolor="[disabledColor]"
+									sound="[paging_click]"
+									tooltip_key="${tooltip_key}" flip="Horizontally"
+									gamepad_selectable="false" enabled="{can_forward}"
+									visible="{# show_buttons and !hascontrollershortcuts or !is_controller_input}"
+								/>
+
+							<gamepad_icon	name="gamepadIconForward" depth="${1+depth}" pos="${width-height/2+gamepad_callout_size_increase/2},${-height/2}" width="${0+height+gamepad_callout_size_increase}" height="${0+height+gamepad_callout_size_increase}" pivot="center"
+											visible="{# show_buttons and hascontrollershortcuts and is_controller_input}"
+											color="{# can_forward ? '255,255,255' : '160,160,160'}" action="${gamepad_increase}"
+										/>
+
+							<panel	name="directvalue" pos="${2+height},0" width="${width-height*2-4}" height="${height}" pivot="topleft"
+									style="press, scroll, hover, drag" disableautobackground="true"
+									tooltip_key="${tooltip_key}" gamepad_selectable="${gamepad_selectable}"
+								/>
+							
+							<rect	name="indexMarkers" pos="${2+height},${-height+3}" width="${width-height*2-4}" height="3"
+									visible="{usesmarkers}"
+									active_color="[white]" inactive_color="[darkGrey]" repeat_content="true" repeat_count="${index_markers ? 20 : 1}">
+
+								<sprite depth="${2+depth}" width="20" pivot="topleft"
+										color="[white]" type="sliced" foregroundlayer="true"
+									/>
+
+							</rect>
+
+							<rect name="smxOutline" depth="99">
+								<sprite name="smxOutlineTop" pos="${2+height-5},2" width="${width-height*2+10}" height="3" sprite="smx_sepline_title" />
+								<sprite name="smxOutlineLeft" pos="${2+height-2},-36" width="${8+height}" height="3" sprite="smx_sepline_title" rotation="90" />
+								<sprite name="smxOutlineRight" pos="${2+width-height-7},-38" width="${8+height}" height="3" sprite="smx_sepline_title" rotation="90" />
+								<sprite name="smxOutlineBottom" pos="${2+height-8},-30" width="${width-height*2+10}" height="3" sprite="smx_sepline_title" flip="Horizontally" />
+							</rect>
+
+						</rect>
+					</smx_combobox_default-->
+				</append>
+
+			</if>
+		</conditional>
+
+</SMXcore>

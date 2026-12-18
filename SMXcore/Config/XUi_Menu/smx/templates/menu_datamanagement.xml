@@ -1,0 +1,149 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_datamanagement.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Manage Saves (Data Management) Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Template Inject - First we check if we are loaded (SMXmenu), then we load the Data Management templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // Data Management List Header Caption - Column caption of the list headers. Keeps the vanilla list_header_caption rect name (rectLabel<name>). -->
+
+							<smx_dm_list_header_caption x="0" width="100" justify="left">
+								<rect name="rectLabel${name}" depth="5" pos="${x},0" width="${width}" height="30">
+									<label	depth="1" pos="6,-16" width="${width-12}" height="28" pivot="left"
+											style="smx_label_outline"
+											text_key="${text_key}" font_size="20" justify="${justify}"
+											overflow="ShrinkContent" max_line_count="1"
+										/>
+								</rect>
+							</smx_dm_list_header_caption>
+
+
+						<!--	// SMX // Data Management List Entry Background - Same look as the server and profile lists (dark rows, red selected row with the entry texture, outline). -->
+
+							<smx_dm_list_entry_background>
+								<rect name="smxEntryBackground" depth="0">
+									<sprite	name="background" depth="2" pos="2,0" width="${width-4}" height="${height}"
+											sprite="{% isselected ? 'smx_background_entry' : 'menu_empty' }" type="sliced"
+											color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(32,32,32,230) ) ) }"
+										/>
+									<sprite	name="border" depth="3" pos="2,0" width="${width-4}" height="${1+height}"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											color="[black]"
+											visible="{hasentry}"
+										/>
+									<smx_outline pos="2,0" width="${width-4}" height="${height}" visible="{hasentry}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</smx_dm_list_entry_background>
+
+
+						<!--	// SMX // Data Management World Entry - SMX version of the vanilla 3.3 dm_world_list_entry. Controller, element names and bindings are the same as vanilla. -->
+
+							<smx_dm_world_list_entry width="570" height="55" name_width="220" world_width="125" saves_width="125" size_width="100">
+								<rect	width="${width}" height="${height}" controller="XUiC_DMWorldList+EntryController"
+										style="press, hover, scroll" on_doubleclick="true"
+										disabled_font_color="[smx_label_disabled]" enabled_font_color="[smx_label_white_full]"
+										sound="[recipe_click]"
+									>
+									<smx_dm_list_entry_background width="${width}" height="${height}" />
+
+									<rect pos="0,0" width="${name_width}" visible="{hasentry}">
+										<label name="Name" depth="4" pos="10,-5" width="${name_width-14}" height="22" pivot="topleft" style="smx_label_outline" text="{name}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" color="{nameColor}" />
+										<label name="Version" depth="4" pos="10,-29" width="${name_width-14}" height="20" pivot="topleft" style="smx_label_outline" text="{version}" tooltip="{versiontooltip}" font_size="18" justify="left" overflow="ShrinkContent" max_line_count="1" color="{versioncolor}" />
+									</rect>
+
+									<rect pos="${name_width},0" width="${world_width}" visible="{hasentry}">
+										<label name="WorldDataSize" depth="4" pos="0,-5" width="${world_width-8}" height="22" pivot="topleft" style="smx_label_outline" text="{worldDataSize}" font_size="20" justify="right" color="255,255,255,192" />
+										<label name="Type" depth="4" pos="0,-29" width="${world_width-8}" height="20" pivot="topleft" style="smx_label_outline" text="{type}" font_size="18" justify="right" color="255,255,255,128" />
+									</rect>
+
+									<rect pos="${0+name_width+world_width},0" width="${saves_width}" visible="{hasentry}">
+										<label name="SaveDataSize" depth="4" pos="0,-5" width="${saves_width-8}" height="22" pivot="topleft" style="smx_label_outline" text="{saveDataSize}" font_size="20" justify="right" color="255,255,255,192" />
+										<label name="SaveDataCount" depth="4" pos="0,-29" width="${saves_width-8}" height="20" pivot="topleft" style="smx_label_outline" text="{saveDataCount}" font_size="18" justify="right" color="255,255,255,128" />
+									</rect>
+
+									<rect pos="${0+name_width+world_width+saves_width},0" width="${size_width}" visible="{# isRoamingOptional and hasentry}">
+										<label name="SaveDataSizeDataLimit" depth="4" pos="0,-5" width="${size_width-10}" height="22" pivot="topleft" style="smx_label_outline" text="{totalDataSizeForLimit}" font_size="20" justify="right" />
+										<label name="SaveDataSizeOnDevice" depth="4" pos="0,-29" width="${size_width-10}" height="20" pivot="topleft" style="smx_label_outline" text="{totalDataSizeNotLimited}" font_size="18" justify="right" color="255,255,255,255" />
+									</rect>
+
+									<label	name="TotalMB" depth="4" pos="${0+name_width+world_width+saves_width},${-Round(height/2,0)-1}" width="${size_width-10}" height="26" pivot="left"
+											style="smx_label_outline"
+											text="{totalDataSize}" font_size="24" justify="right"
+											color="255,255,255,192"
+											visible="{# !isRoamingOptional}"
+										/>
+								</rect>
+							</smx_dm_world_list_entry>
+
+
+						<!--	// SMX // Data Management Save Entry - SMX version of the vanilla 3.3 dm_savegames_list_entry. -->
+
+							<smx_dm_savegames_list_entry width="500" height="55" name_width="200" date_width="170" size_width="130">
+								<rect	width="${width}" height="${height}" controller="XUiC_DMSavegamesList+EntryController"
+										style="press, doubleclick, hover, scroll"
+										disabled_font_color="[smx_label_disabled]" enabled_font_color="[smx_label_white_full]"
+										sound="[recipe_click]"
+									>
+									<smx_dm_list_entry_background width="${width}" height="${height}" />
+
+									<rect pos="0,0" width="${name_width}" visible="{hasentry}">
+										<label name="Name" depth="4" pos="10,-5" width="${name_width-14}" height="22" pivot="topleft" style="smx_label_outline" text="{savename}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" color="{nameColor}" />
+										<label name="Version" depth="4" pos="10,-29" width="${name_width-14}" height="20" pivot="topleft" style="smx_label_outline" text="{version}" tooltip="{versiontooltip}" font_size="18" justify="left" overflow="ShrinkContent" max_line_count="1" color="{versioncolor}" />
+									</rect>
+
+									<rect pos="${name_width},0" width="${date_width}" visible="{hasentry}">
+										<label name="LastPlayed" depth="4" pos="0,-5" width="${date_width-6}" height="22" pivot="topleft" style="smx_label_outline" text="{lastplayed}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" color="255,255,255,192" />
+										<label name="LastPlayedInfo" depth="4" pos="0,-29" width="${date_width-6}" height="20" pivot="topleft" style="smx_label_outline" text="{lastplayedinfo}" font_size="18" justify="left" overflow="ShrinkContent" max_line_count="1" color="255,255,255,255" />
+									</rect>
+
+									<label	name="SaveSize" depth="4" pos="${0+name_width+date_width},${-Round(height/2,0)-1}" width="${size_width-12}" height="26" pivot="left"
+											style="smx_label_outline"
+											text="{savesize}" font_size="24" justify="right"
+											color="{saveSizeColor}"
+										/>
+								</rect>
+							</smx_dm_savegames_list_entry>
+
+
+						<!--	// SMX // Data Management Player Entry - SMX version of the vanilla 3.3 dm_players_list_entry. The profile button sits in the last column instead of outside the list. -->
+
+							<smx_dm_players_list_entry width="570" height="55" name_width="200" lp_width="180" cell_width="140">
+								<rect	width="${width}" height="${height}" controller="XUiC_DMPlayersList+EntryController"
+										style="press, doubleclick, hover, scroll"
+										disabled_font_color="[smx_label_disabled]" enabled_font_color="[smx_label_white_full]"
+										sound="[recipe_click]"
+									>
+									<smx_dm_list_entry_background width="${width}" height="${height}" />
+
+									<rect pos="0,0" width="${name_width}" visible="{hasentry}">
+										<label name="Name" depth="4" pos="10,-5" width="${name_width-14}" height="22" pivot="topleft" style="smx_label_outline" text="{savename}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" />
+										<label name="PlatformInfo" depth="4" pos="10,-29" width="${name_width-14}" height="20" pivot="topleft" style="smx_label_outline" text="{platform}" font_size="18" justify="left" overflow="ShrinkContent" max_line_count="1" color="255,255,255,128" />
+									</rect>
+
+									<rect pos="${name_width},0" width="${lp_width}" visible="{hasentry}">
+										<label name="LastPlayed" depth="4" pos="0,-5" width="${lp_width-6}" height="22" pivot="topleft" style="smx_label_outline" text="{lastplayed}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" color="255,255,255,192" />
+										<label name="LastPlayedInfo" depth="4" pos="0,-29" width="${lp_width-6}" height="20" pivot="topleft" style="smx_label_outline" text="{lastplayedinfo}" font_size="18" justify="left" overflow="ShrinkContent" max_line_count="1" color="255,255,255,128" />
+									</rect>
+
+									<rect pos="${0+name_width+lp_width},0" width="${cell_width}" visible="{hasentry}">
+										<label name="LevelInfo" depth="4" pos="0,-5" width="${cell_width-6}" height="22" pivot="topleft" style="smx_label_outline" text="{level}" font_size="20" justify="left" overflow="ShrinkContent" max_line_count="1" color="255,255,255,192" />
+										<label name="DistanceInfo" depth="4" pos="0,-29" width="${cell_width-6}" height="20" pivot="topleft" style="smx_label_outline" text="{distance}" font_size="18" justify="left" overflow="ShrinkContent" max_line_count="1" color="255,255,255,128" />
+									</rect>
+
+									<button	name="btnProfile" depth="5" pos="${width-40},-12" width="30" height="30" hoverscale="1.1"
+											sprite="ui_game_symbol_player"
+											visible="{canShowProfile}"
+										/>
+								</rect>
+							</smx_dm_players_list_entry>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

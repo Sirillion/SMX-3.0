@@ -1,0 +1,831 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_inventory.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x Inventory windows (backpack, looting and the looting top bar; the SMX 2.6 designs), the files are loaded
+						into the mod using include from the main windows.xml file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on). Gears
+						setting zSMXui Windows.Inventory.Inventory: SMX2x (default) or Vanilla; Vanilla does not load this file. Templates:
+						XUi_InGame/smx/templates/templates_ui_inventory.xml. C#: Source/XUi/Inventory/InventoryControllers.cs.
+						Same window size and coordinates as the Challenges windows (CenterCenter, 0,400, 1185 x 780), every group anchored to its screen edge
+						(left panel 918,-117 / right panel -918,-117 / bottom 918,916 / -918,916).
+						3.x changes covered: the vanilla Backpack / LootContainer / ContainerStandardControls controllers (2.6 used the Quartz ones): the 3.x filter
+						(category and text filter, the slots that do not match are hidden; in the backpack, looting and loot bag / vehicle storage always there as in basic crafting, SMXcore.XUi.BackpackControls),
+						lock mode as a selectable icon button, Sort / move buttons that wait while filtering, the slots past the backpack / container size hidden.
+						The 2.6 resource counters are taken out for now (DEPRECATED/Code).
+						The backpack background does not catch clicks (dropping a dragged item outside the windows drops it in the world). -->
+
+
+	<!--	// SMX // Inventory - Backpack (windowBackpack) - The right panel of the player windows: title, the filter categories, the search with lock mode
+					and Sort, the backpack as SMX diamond slots in a scroll list (scrollbar on the outer, right side), under the bottom line the coins and the
+					stash buttons (when a container is open). Vanilla BackpackWindow / Backpack, SMXcore.XUi.BackpackControls (ContainerStandardControls). -->
+
+			<remove xpath="/windows/window[@name='windowBackpack']" />
+
+			<append xpath="/windows">
+
+				<!--	// SMX Comment // Player screen layering (as in 2.6): every window shown with the backpack has depth 4 (backpack, looting, character,
+									status effects, crafting, info panels), the toolbelt 5, so the toolbelt is in front of them; the other screens are 12+ and their
+									background covers the toolbelt. Depths add up: this background panel ends at 4, under the windows here (panel 5), over the HUD. -->
+				<window name="windowBackpack" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="BackpackWindow" cursor_area="true">
+
+					<!--	// SMX Comment // The 2.6 solid background behind the player windows, without a collider (clicking outside the windows drops a dragged item). -->
+					<panel name="smxBackground" depth="0" pos="-2000,2000" width="8000" height="8000" createuipanel="true" disableautobackground="true" gamepad_selectable="false">
+						<texture	name="bgTexture" depth="0" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+									texture="@:Textures/UI/news_background.jpg"
+									color="255,255,255,250" globalopacitymod="0"
+								/>
+					</panel>
+
+					<rect name="controls" controller="SMXcore.XUi.BackpackControls, SMXcore">
+
+						<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="-918,-117">
+
+								<sprite	name="smx_panel_background" depth="2" pos="627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,219" globalopacitymod="0"
+									/>
+								<label	depth="4" pos="611,4" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="xuiInventory" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<!--	// SMX Comment // The end of the backpack: the title line again, as far under the slots (content ends at -756) as the title line is under
+												the title. The stash / take buttons (bottom anchors, -776) sit under it. -->
+								<sprite	depth="4" pos="611,-776" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<!--	// SMX Comment // Clear inventory (creative): the 2.6 trash button, a subtle dark square with the red icon, level with the title. -->
+								<rect name="smxDeleteAll" depth="4" pos="380,4" visible="{creativewindowopen}">
+									<sprite depth="1" size="45,45" pivot="center" sprite="ui_game_header_fill" color="7,7,7,235" />
+									<button name="btnClearInventory" depth="2" size="28,28" pivot="center" style="smx_icon_colors, press, hover" sprite="ui_game_symbol_trash" defaultcolor="175,30,25,255" tooltip_key="lblClearInventory" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+								</rect>
+
+								<!--	// SMX Comment // The filter, always there as in basic crafting: the trader categories as a centred row of icons under the title line
+												(SMXcore.XUi.CenteredCategoryList; click the selected one again for all), the search under it on the left (crafting size), lock
+												mode and Sort beside it. Both filters work together (SMXcore.XUi.BackpackControls). -->
+								<grid name="categoryFiltersArea" depth="4" pos="380,-57" rows="1" cols="12" cell_width="45" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="607" allow_unselect="true" allow_key_paging="false">
+									<smx_inventory_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<smx_textfield_outline	name="txtFilterText" depth="5" pos="383,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="403,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+								<iconbutton name="btnToggleLockMode" depth="4" pos="688,-113" width="28" height="28" sprite="ui_game_symbol_lock" selectable="true" selected_blink="true" color_default="[lightGrey]" color_hovered="[white]" color_selected="175,30,25,255" tooltip_key="xuiStashLockModeToggle" enabled="{% !filtering_active }" disabled_tooltip_key="xuiCanNotBeUsedWhileFiltering" />
+								<smx_button_panel name="btnSort" depth="4" pos="711,-91" width="130" height="45" font_size="18" caption_key="lblSortContainer" tooltip_key="lblSortContainer" enabled="{% !filtering_active }" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // The stash buttons under the backpack (only while a container / vehicle storage is open; no bottom line, as 2.6), anchored to
+										the bottom right corner. -->
+						<rect name="smx_anchor_bottomright" depth="5" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="-918,916">
+								<!--	// SMX Comment // Under the bottom line at its right end, building down: the coins, under them the backpack with its free / total slots,
+												under that the pack mule with the encumbered slots (past the carry capacity); each value with its icon on its right, 42 apart,
+												with tooltips (SMXcore.XUi.PlayerStatWindow). -->
+								<label depth="4" pos="809,-812" width="85" height="26" pivot="right" style="smx_label_outline" text="{currencyamount}" font_size="22" justify="right" overflow="ShrinkContent" max_line_count="1" tooltip_key="smxuiTooltipCoins" />
+								<sprite depth="4" pos="829,-812" size="32,32" pivot="center" atlas="ItemIconAtlasGreyscale" sprite="{currencyicon}" color="[white]" foregroundlayer="true" tooltip_key="smxuiTooltipCoins" on_hover="true" />
+								<rect depth="4" controller="SMXcore.XUi.PlayerStatWindow, SMXcore">
+									<label depth="1" pos="809,-854" width="85" height="26" pivot="right" style="smx_label_outline" text="{playerbagfreeslots} / {playerbagsize}" font_size="22" justify="right" overflow="ShrinkContent" max_line_count="1" tooltip_key="smxuiTooltipBackpackSlots" />
+									<sprite depth="1" pos="829,-854" size="30,30" pivot="center" sprite="ui_game_symbol_backpack" color="[white]" tooltip_key="smxuiTooltipBackpackSlots" on_hover="true" />
+									<label depth="1" pos="809,-896" width="85" height="26" pivot="right" style="smx_label_outline" text="{playerbagencumberedslots}" font_size="22" justify="right" overflow="ShrinkContent" max_line_count="1" tooltip_key="smxuiTooltipEncumberedSlots" />
+									<sprite depth="1" pos="829,-896" size="30,30" pivot="center" sprite="ui_game_symbol_pack_mule" color="[white]" tooltip_key="smxuiTooltipEncumberedSlots" on_hover="true" />
+								</rect>
+								<!--	// SMX Comment // The stash buttons (a container open), centred under the backpack as before. -->
+								<smx_inventory_move_button name="btnMoveFillStacks" pos="535,-790" sprite="smx_icon_move_fill" tooltip_key="lblStashFillStacks" enabled="{% lootingorvehiclestorage and !filtering_active }" visible="{lootingorvehiclestorage}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								<smx_inventory_move_button name="btnMoveFillAndSmart" pos="586,-790" sprite="smx_icon_move_smart" tooltip_key="lblStashFillAndSmart" enabled="{% lootingorvehiclestorage and !filtering_active }" visible="{lootingorvehiclestorage}" />
+								<smx_inventory_move_button name="btnMoveAll" pos="637,-790" sprite="smx_icon_move_all" tooltip_key="lblStashAll" enabled="{% lootingorvehiclestorage and !filtering_active }" visible="{lootingorvehiclestorage}" />
+							</rect>
+						</rect>
+
+					</rect>
+
+					<!--	// SMX Comment // The backpack: five SMX slots a row, scrolling (40 rows: the bag can grow with perks and mods; the slots past its size hide). -->
+					<rect name="smx_anchor_topright_content" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<rect name="content" depth="3" pos="355,-150" width="545" height="606" on_scroll="true" on_press="true" on_hover="true" snap="false" gamepad_selectable="false" controller="Backpack">
+								<sprite name="arrowUp" depth="6" pos="522,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="522,-596" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="516,-30" barheight="546"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<!--	// SMX Comment // The view larger than the slots (1 on the top and left, more on the right and bottom; the slots in the same place):
+												the slot lines on the outer edges (3 thick, on the cell edges) show whole. The slots 14 under the search row, so rows scrolled
+												up are cut off under it. -->
+
+								<scrollview name="scrollview" depth="5" pos="-1,1" width="512" height="617" clippingsoftness="0,0" resetpositiononopen="false" maxboundsdepth="3">
+									<grid name="inventory" depth="1" pos="51,-44" rows="40" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal">
+										<smx_item_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Looting (windowLooting) - The left panel while a container is open: the container name, the filter as the backpack's (the
+					categories, the search with lock mode and Sort), the container as SMX diamond slots with their lines in a scroll list (five a row whatever
+					the container width, scrollbar on the outer, left side), the take buttons under the bottom line with the Take All key under it. Vanilla
+					LootWindow, SMXcore.XUi.BackpackControls (ContainerStandardControls), SMXcore.XUi.LootContainer (the vanilla one with the SMX columns). -->
+
+			<remove xpath="/windows/window[@name='windowLooting']" />
+
+			<append xpath="/windows">
+
+				<window name="windowLooting" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="LootWindow" cursor_area="true">
+
+					<rect name="controls" controller="SMXcore.XUi.BackpackControls, SMXcore">
+
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="918,-117">
+
+								<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced"
+										color="7,7,7,219" globalopacitymod="0"
+									/>
+								<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text="{lootcontainer_name}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										overflow="ShrinkContent" max_line_count="1"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<!--	// SMX Comment // The end of the container: as the backpack (windowBackpack), the title line under the slots (content ends at -766). -->
+								<sprite	depth="4" pos="-612,-776" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+
+								<!--	// SMX Comment // The filter as the backpack's (windowBackpack; the same places in this panel): the trader categories as a centred row
+												of icons under the title line (click the selected one again for all), the search under it on the left, lock mode and Sort beside
+												it. Both filters work together (SMXcore.XUi.BackpackControls). -->
+								<grid name="categoryFiltersArea" depth="4" pos="-843,-57" rows="1" cols="12" cell_width="45" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-616" allow_unselect="true" allow_key_paging="false">
+									<smx_inventory_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<smx_textfield_outline	name="txtFilterText" depth="5" pos="-840,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" focus_on_open="false" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-820,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+								<iconbutton name="btnToggleLockMode" depth="4" pos="-537,-113" width="28" height="28" sprite="ui_game_symbol_lock" selectable="true" selected_blink="true" color_default="[lightGrey]" color_hovered="[white]" color_selected="175,30,25,255" tooltip_key="xuiStashLockModeToggle" enabled="{% !filtering_active }" visible="{hasslotlocks}" disabled_tooltip_key="xuiCanNotBeUsedWhileFiltering" />
+								<smx_button_panel name="btnSort" depth="4" pos="-513,-91" width="130" height="45" font_size="18" caption_key="lblSortContainer" tooltip_key="lblSortContainer" enabled="{% !filtering_active }" visible="{buttons_visible}" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // The take buttons under the bottom line (level with the backpack's stash buttons), anchored to the bottom left corner
+										(icons mirrored: they take from the container); the Take All key (Reload, R) under its button (a leading space, or XUi takes the
+										[...] text for a style key). -->
+						<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="918,916">
+								<smx_inventory_move_button name="btnMoveAll" pos="-684,-790" sprite="smx_icon_move_all" flip="horizontally" tooltip="{take_all_tooltip}" enabled="{% !filtering_active }" visible="{buttons_visible}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								<smx_inventory_move_button name="btnMoveFillAndSmart" pos="-633,-790" sprite="smx_icon_move_smart" flip="horizontally" tooltip_key="xuiLootTakeFillAndSmart" enabled="{% !filtering_active }" visible="{buttons_visible}" />
+								<smx_inventory_move_button name="btnMoveFillStacks" pos="-582,-790" sprite="smx_icon_move_fill" flip="horizontally" tooltip_key="xuiLootTakeFillStacks" enabled="{% !filtering_active }" visible="{buttons_visible}" />
+								<label	depth="4" pos="-661,-849" width="120" height="22" pivot="center"
+										style="smx_label_outline"
+										text=" [action:permanent:Reload:emptystring:KeyboardWithAngleBrackets]" parse_actions="true" font_size="16" justify="center"
+										color="[lightGrey]" visible="{buttons_visible}"
+									/>
+							</rect>
+						</rect>
+
+					</rect>
+
+					<!--	// SMX Comment // The container: five SMX slots a row, scrolling (100 slots, more than the largest vanilla container; the slots past its size
+									hide), with their lines and the view as the backpack's (windowBackpack), 14 under the search row. -->
+					<rect name="smx_anchor_topleft_content" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+							<rect name="content" depth="3" pos="-868,-150" width="530" height="606" on_scroll="true" on_press="true" on_hover="true" snap="false" gamepad_selectable="false" controller="SMXcore.XUi.LootContainer, SMXcore" columns="5">
+								<sprite name="arrowUp" depth="6" pos="-16,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-16,-596" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-22,-30" barheight="546"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-1,1" width="512" height="617" clippingsoftness="0,0" maxboundsdepth="3">
+									<grid name="queue" depth="12" pos="51,-44" rows="20" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal">
+										<smx_item_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Dropped Loot / Vehicle Storage (windowBagStorage) - The 3.x loot bags (dropped loot) and vehicle storage (EntityVehicle opens
+					the bagStorage window group) in the same left panel as the looting window and as it: the bag name, the filter (categories, the search with
+					lock mode and Sort; vanilla has no filter bar here, BagContainer applies it), the bag as SMX slots with their lines in a scroll list (five a
+					row), the take buttons under the bottom line with the Take All key under it. SMXcore.XUi.BagContainer is the vanilla BagContainer (on the
+					window: it is the grid controller, the container controls inside) with the SMX columns; SMXcore.XUi.BackpackControls. -->
+
+			<remove xpath="/windows/window[@name='windowBagStorage']" />
+
+			<append xpath="/windows">
+
+				<window name="windowBagStorage" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.BagContainer, SMXcore" columns="5" cursor_area="true">
+
+					<rect name="controls" controller="SMXcore.XUi.BackpackControls, SMXcore">
+
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="918,-117">
+
+								<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced"
+										color="7,7,7,219" globalopacitymod="0"
+									/>
+								<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text="{lootcontainer_name}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										overflow="ShrinkContent" max_line_count="1"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<!--	// SMX Comment // The end of the container: as the backpack (windowBackpack), the title line under the slots (content ends at -766). -->
+								<sprite	depth="4" pos="-612,-776" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+
+								<!--	// SMX Comment // The filter as the looting window's (windowLooting). -->
+								<grid name="categoryFiltersArea" depth="4" pos="-843,-57" rows="1" cols="12" cell_width="45" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-616" allow_unselect="true" allow_key_paging="false">
+									<smx_inventory_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<smx_textfield_outline	name="txtFilterText" depth="5" pos="-840,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" focus_on_open="false" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-820,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+								<iconbutton name="btnToggleLockMode" depth="4" pos="-537,-113" width="28" height="28" sprite="ui_game_symbol_lock" selectable="true" selected_blink="true" color_default="[lightGrey]" color_hovered="[white]" color_selected="175,30,25,255" tooltip_key="xuiStashLockModeToggle" enabled="{% !filtering_active }" visible="{hasslotlocks}" disabled_tooltip_key="xuiCanNotBeUsedWhileFiltering" />
+								<smx_button_panel name="btnSort" depth="4" pos="-513,-91" width="130" height="45" font_size="18" caption_key="lblSortContainer" tooltip_key="lblSortContainer" enabled="{% !filtering_active }" visible="{buttons_visible}" gamepad_selectable="false" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+							</rect>
+						</rect>
+
+						<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="918,916">
+								<smx_inventory_move_button name="btnMoveAll" pos="-659,-790" sprite="smx_icon_move_all" flip="horizontally" tooltip="{take_all_tooltip}" enabled="{% !filtering_active }" visible="{buttons_visible}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								<smx_inventory_move_button name="btnMoveFillAndSmart" pos="-608,-790" sprite="smx_icon_move_smart" flip="horizontally" tooltip_key="xuiLootTakeFillAndSmart" enabled="{% !filtering_active }" visible="{buttons_visible}" />
+								<!--	// SMX Comment // The Take All key (Reload, R; vanilla BagContainer) under its button, as the looting window. -->
+								<label	depth="4" pos="-636,-849" width="120" height="22" pivot="center"
+										style="smx_label_outline"
+										text=" [action:permanent:Reload:emptystring:KeyboardWithAngleBrackets]" parse_actions="true" font_size="16" justify="center"
+										color="[lightGrey]" visible="{buttons_visible}"
+									/>
+							</rect>
+						</rect>
+
+					</rect>
+
+					<rect name="smx_anchor_topleft_content" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+							<rect name="content" depth="3" pos="-868,-150" width="530" height="606" on_scroll="true" snap="false" gamepad_selectable="false">
+								<sprite name="arrowUp" depth="6" pos="-16,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-16,-596" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-22,-30" barheight="546"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-1,1" width="512" height="617" clippingsoftness="0,0" maxboundsdepth="3">
+									<grid name="queue" depth="12" pos="51,-44" rows="30" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal">
+										<smx_item_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Dragged Item (dragAndDropItemStack) - The item under the cursor while dragging, in the SMX slot style (smx_drag_item_stack).
+					Vanilla DragAndDropWindow; depth 300 as vanilla (over every window). -->
+
+			<remove xpath="/windows/window[@name='dragAndDropItemStack']" />
+
+			<append xpath="/windows">
+
+				<window name="dragAndDropItemStack" depth="300" width="100" height="100" controller="DragAndDropWindow" snap="false" gamepad_selectable="false">
+					<smx_drag_item_stack visible="{hasItemStack}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Looting Top Bar (windowNonPagingHeader) - The 2.6 non paging header (looting, workstations, vehicles, traders, power and
+					the other screens without the tab bar): the SMX top band across the screen with one red tab in the middle naming the open window, the
+					ambient temperature and the clock where the paging header has them. Vanilla WindowNonPagingHeader (it fills lblWindowName). -->
+
+			<remove xpath="/windows/window[@name='windowNonPagingHeader']" />
+
+			<append xpath="/windows">
+
+				<window name="windowNonPagingHeader" depth="99" width="1840" height="100" anchor="top" controller="WindowNonPagingHeader">
+					<rect name="smxScreenEdgeTop" controller="SMXcore.XUi.ScreenEdgeTop, SMXcore" /> <!--	// SMX Comment // Stays on the screen top edge with a UI margin. -->
+					<sprite	depth="0" pos="0,1" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+							sprite="smx_background_title"
+							color="[smx_background_full]" globalopacitymod="0"
+						/>
+					<sprite	depth="1" pos="0,-42" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+							sprite="smx_sepline_title" flip="vertically"
+							color="[smx_separator_full]" globalopacitymod="0"
+						/>
+					<!--	// SMX Comment // The open window as the 2.6 header tab: the separators at both edges of the 200 cell (44 x 2 turned
+										-90, from the top down), the red tab filling the space between them (208 x 46: the 2.6 198 x 42 plus the transparent edge of the art) and its name (150 wide) in the 2.6 label style; the band line at -42, as 2.6 (the band itself not flipped: its solid edge stays at the screen top). -->
+					<sprite depth="4" pos="-99,1" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+					<sprite depth="4" pos="101,1" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+					<sprite depth="3" pos="0,-21" width="208" height="46" pivot="center" sprite="smx_background_button" color="175,30,25,255" globalopacitymod="0" />
+					<label name="lblWindowName" depth="5" pos="0,-22" width="150" height="40" pivot="center" style="smx_label_normal" font_size="32" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+
+					<!--	// SMX Comment // The 2.6 ambient temperature (left) and clock (right), pinned to the screen sides (55 / 57 in, their 2.6 place on a 16:9 screen), so
+									they do not move toward the middle on an ultrawide; the same in windowPagingHeader and windowNonPagingHeader (MapStats, SMXcore.XUi.PlayerStatWindow). -->
+					<rect name="smx_anchor_topleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="55,-22" controller="MapStats">
+							<label	depth="1" width="115" height="40" pivot="center"
+									style="smx_label_normal"
+									text="{maptemperature}" font_size="20" justify="center" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smxui_element_labelcolor_2]" globalopacitymod="0"
+									tooltip_key="smxuiTooltipAmbientTemp"
+							/>
+						</rect>
+					</rect>
+					<rect name="smx_anchor_topright" depth="5" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-57,-22" controller="SMXcore.XUi.PlayerStatWindow, SMXcore">
+							<label	depth="1" width="115" height="40" pivot="center"
+									style="smx_label_normal"
+									text="{time}" font_size="20" justify="center" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smxui_element_labelcolor_2]" globalopacitymod="0"
+									tooltip_key="smxuiTooltipTime"
+							/>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Modding (windowAssemble) - The item modding window as in 2.6 (without Quartz): the item name as the title over the header in the
+					quality colour, the stats as SMX stat cells (two rows of five: name, icon, value; only the stats the item has), the dye slot (crossed out
+					when the item cannot have a cosmetic, not removed) and the mod slots (two rows of four) as SMX part cells, a divider between them. The
+					STATS, COSMETICS and MODIFIERS titles with their thin lines. SMXcore.XUi.AssembleWindow (vanilla plus the stat icons),
+					ItemCosmeticStackGrid / ItemCosmeticStack, ItemPartStackGrid / ItemPartStack. -->
+
+			<remove xpath="/windows/window[@name='windowAssemble']" />
+
+			<append xpath="/windows">
+
+				<window name="windowAssemble" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.AssembleWindow, SMXcore" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // The 2.6 header in the item's quality colour behind the title. -->
+							<sprite depth="3" pos="-917,67" width="600" height="100" pivot="topleft" sprite="smx_info_header" color="{itemqualitycolor}" flip="horizontally" globalopacitymod="0" />
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{itemname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // The stats (the line 5 over the cells, the title 12 over the line, as the crafting titles). -->
+							<label	depth="30" pos="-868,-56" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="lblStats" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-616,-68" width="505" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<grid name="stats" depth="4" pos="-818,-160" rows="2" cols="5" cell_width="101" cell_height="181" repeat_content="false" arrangement="horizontal">
+								<smx_assembly_stat_cell title="{itemstattitle1}" value="{itemstat1}" icon="{smx_staticon1}" visible="{smx_hasstat1}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								<smx_assembly_stat_cell title="{itemstattitle2}" value="{itemstat2}" icon="{smx_staticon2}" visible="{smx_hasstat2}" />
+								<smx_assembly_stat_cell title="{itemstattitle3}" value="{itemstat3}" icon="{smx_staticon3}" visible="{smx_hasstat3}" />
+								<smx_assembly_stat_cell title="{itemstattitle4}" value="{itemstat4}" icon="{smx_staticon4}" visible="{smx_hasstat4}" />
+								<smx_assembly_stat_cell title="{itemstattitle5}" value="{itemstat5}" icon="{smx_staticon5}" visible="{smx_hasstat5}" />
+								<smx_assembly_stat_cell title="{itemstattitle6}" value="{itemstat6}" icon="{smx_staticon6}" visible="{smx_hasstat6}" />
+								<smx_assembly_stat_cell title="{itemstattitle7}" value="{itemstat7}" icon="{smx_staticon7}" visible="{smx_hasstat7}" />
+							</grid>
+
+							<!--	// SMX Comment // The dye slot and the mod slots, titled as the crafting fuel / tools. -->
+							<label	depth="30" pos="-868,-447" width="100" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiCosmetics" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-818,-459" width="100" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<label	depth="30" pos="-767,-447" width="300" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiModifiers" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-565,-459" width="404" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	depth="4" pos="-767,-527" width="140" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<grid name="cosmeticpartsDummy" depth="3" pos="-818,-527" rows="1" cols="1" cell_width="101" cell_height="151" repeat_content="true">
+								<smx_item_part_cell_dummy /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</grid>
+							<grid name="cosmeticparts" depth="4" pos="-818,-527" rows="1" cols="1" cell_width="101" cell_height="151" repeat_content="true" controller="ItemCosmeticStackGrid" sound_play_on_hover="[default_hover]">
+								<smx_item_part_cell controller="ItemCosmeticStack" text="DYESLOT" slotindicator="ui_game_symbol_paint_brush" />
+							</grid>
+							<grid name="parts" depth="4" pos="-717,-527" rows="2" cols="4" cell_width="101" cell_height="151" repeat_content="true" arrangement="horizontal" controller="ItemPartStackGrid">
+								<smx_item_part_cell controller="ItemPartStack" text="MODSLOT ${1 + repeat_i}" slotindicator="ui_game_symbol_modded" />
+							</grid>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Vehicle (windowVehicle) - The vehicle window as in 2.6 (without Quartz), matching the modding window: the vehicle name as the
+					title, Refuel (grey NO FUEL when the vehicle holds none) and Repair as SMX panel buttons (vanilla VehicleFrameWindow finds btnRefuel /
+					btnRepair and their "clickable"), the stats as SMX stat cells (durability, speed, noise, defense, seats), the fuel box (fuel icon and level,
+					the 2.6 fuel bar with what the backpack can add, or "holds no fuel"), the dye slot (crossed out when the vehicle cannot have a cosmetic)
+					and the mod slots (two rows of four, numbered down the columns, 2.6) as SMX part cells. The STATS, COSMETICS and MODIFIERS titles with
+					their thin lines (as the modding window). Vanilla ItemCosmeticStackGrid, VehiclePartStackGrid / VehiclePartStack. -->
+
+			<remove xpath="/windows/window[@name='windowVehicle']" />
+
+			<append xpath="/windows">
+
+				<window name="windowVehicle" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="VehicleFrameWindow" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{vehiclename}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // Refuel and Repair (2.6): SMX panel buttons, centred; Refuel grey with NO FUEL when the vehicle holds no fuel. -->
+							<rect name="btnRefuel" depth="4" pos="-752,-46" width="130" height="45">
+								<button	name="clickable" depth="1" width="130" height="45"
+										style="press, hover"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+										gamepad_selectable="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<sprite depth="2" width="130" height="45" pivot="topleft" sprite="smx_background_button" type="sliced" color="[lightGrey]" visible="{#!showfuel}" />
+								<label	depth="3" pos="65,-23" width="120" height="43" pivot="center"
+										style="smx_label_outline"
+										text="{refueltext}" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" visible="{showfuel}"
+									/>
+								<label	depth="3" pos="65,-23" width="120" height="43" pivot="center"
+										style="smx_label_outline"
+										text_key="smxuiVehicleNoFuelButton" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" visible="{#!showfuel}"
+									/>
+							</rect>
+							<!--	// SMX Comment // Repair: the tooltip says what it uses and how many the player has (SMXcore.XUi.VehicleRepairButton); without one
+											the HUD toast says so (SMXcore.XUi.VehicleRepairToast). -->
+							<rect name="btnRepair" depth="4" pos="-602,-46" width="130" height="45" controller="SMXcore.XUi.VehicleRepairButton, SMXcore">
+								<button	name="clickable" depth="1" width="130" height="45"
+										style="press, hover"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+										defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+										gamepad_selectable="false" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+										tooltip="{repairtooltip}"
+									/>
+								<label	depth="3" pos="65,-23" width="120" height="43" pivot="center"
+										style="smx_label_outline"
+										text_key="xuiRepair" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+									/>
+							</rect>
+
+							<!--	// SMX Comment // The stats (the line 5 over the cells, the title 12 over the line, as the crafting titles), 2.6 icons. -->
+							<label	depth="30" pos="-868,-100" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="lblStats" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-616,-112" width="505" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<grid name="stats" depth="4" pos="-818,-205" rows="1" cols="5" cell_width="101" cell_height="181" repeat_content="false" arrangement="horizontal">
+								<smx_assembly_stat_cell title="{vehicledurabilitytitle}" value="{vehicledurability}" icon="ui_game_symbol_add" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								<smx_assembly_stat_cell title="{speedtitle}" value="{speed}m/s ({speedtext})" icon="ui_game_symbol_speed" />
+								<smx_assembly_stat_cell title="{noisetitle}" value="{noise}" icon="ui_game_symbol_twitch_sound_effects" />
+								<smx_assembly_stat_cell title="{protectiontitle}" value="{protection}" icon="ui_game_symbol_twitch_shield" />
+								<smx_assembly_stat_cell title="{passengerstitle}" value="{passengers}" icon="ui_game_symbol_seats" />
+							</grid>
+
+							<!--	// SMX Comment // The fuel (2.6): the fuel icon and level, the fuel bar (the backpack's fuel it can take beige under it), CURRENT FUEL LEVEL;
+												"holds no fuel" for vehicles without fuel. -->
+							<rect name="fuel" depth="4" pos="-868,-318" width="505" height="98">
+								<sprite depth="1" width="505" height="98" pivot="topleft" sprite="smx_chat_background" color="0,0,0,190" />
+								<rect visible="{showfuel}">
+									<sprite depth="3" pos="38,-32" size="32,32" pivot="center" sprite="ui_game_symbol_gas" color="[white]" />
+									<sprite depth="2" pos="38,-32" size="34,34" pivot="center" sprite="ui_game_symbol_gas" color="[black]" />
+									<label depth="3" pos="38,-64" width="70" height="24" pivot="center" style="smx_label_outline" text="{fuel}" font_size="18" justify="center" spacing_x="4" />
+									<sprite depth="2" pos="285,-39" size="400,25" pivot="center" sprite="smx_fuelbar_background2" color="0,0,0,275" />
+									<sprite depth="3" pos="285,-39" size="400,25" pivot="center" sprite="smx_fuelbar_background2" color="160,160,160,255" />
+									<sprite depth="4" pos="285,-39" size="400,25" pivot="center" sprite="smx_fuelbar_filled1" type="filled" fill="{potentialfuelfill}" color="[beige]" />
+									<sprite depth="5" pos="285,-39" size="400,25" pivot="center" sprite="smx_fuelbar_filled1" type="filled" fill="{fuelfill}" color="192,192,192,325" />
+									<label depth="3" pos="252,-80" width="480" height="24" pivot="center" style="smx_label_outline" text_key="smxuiVehicleFuelLevel" font_size="18" justify="center" spacing_x="4" upper_case="true" color="[lightGrey]" />
+								</rect>
+								<label depth="3" pos="252,-49" width="480" height="24" pivot="center" style="smx_label_outline" text_key="smxuiVehicleNoFuel" font_size="18" justify="center" spacing_x="4" upper_case="true" color="[lightGrey]" visible="{#!showfuel}" />
+							</rect>
+
+							<!--	// SMX Comment // The dye slot and the mod slots, titled as the modding window. -->
+							<label	depth="30" pos="-868,-437" width="100" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiCosmetics" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-818,-449" width="100" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<label	depth="30" pos="-767,-437" width="300" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiModifiers" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-565,-449" width="404" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	depth="4" pos="-767,-517" width="140" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<grid name="cosmeticpartsDummy" depth="3" pos="-818,-517" rows="1" cols="1" cell_width="101" cell_height="151" repeat_content="true">
+								<smx_item_part_cell_dummy /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</grid>
+							<grid name="cosmeticparts" depth="4" pos="-818,-517" rows="1" cols="1" cell_width="101" cell_height="151" repeat_content="true" controller="ItemCosmeticStackGrid" sound_play_on_hover="[default_hover]">
+								<smx_item_part_cell controller="ItemCosmeticStack" text="DYESLOT" slotindicator="ui_game_symbol_paint_brush" />
+							</grid>
+							<grid name="parts" depth="4" pos="-717,-517" rows="2" cols="4" cell_width="101" cell_height="151" repeat_content="true" arrangement="vertical" controller="VehiclePartStackGrid">
+								<smx_item_part_cell controller="VehiclePartStack" text="MODSLOT ${1 + repeat_i}" slotindicator="ui_game_symbol_modded" />
+							</grid>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Vehicle Stats (windowVehicleStats) - Not shown: the SMX vehicle window has the stats, the fuel and Refuel. The vehicle window group
+					still opens it, so it keeps the parts vanilla VehicleStats needs (sprFuelFill, sprFillPotential, btnRefuel with "clickable"), hidden. -->
+
+			<remove xpath="/windows/window[@name='windowVehicleStats']" />
+
+			<append xpath="/windows">
+
+				<window name="windowVehicleStats" depth="4" width="1" height="1" controller="VehicleStats">
+					<rect visible="false">
+						<sprite name="sprFuelFill" width="1" height="1" type="filled" />
+						<sprite name="sprFillPotential" width="1" height="1" type="filled" />
+						<rect name="btnRefuel" width="1" height="1">
+							<button name="clickable" width="1" height="1" sprite="menu_empty" />
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Drone (windowAssembleDrone) - The junk drone, as the modding window (windowAssemble) with the drone's durability in the second stat
+					cell, drone part cells and Repair (vanilla AssembleDroneWindow finds btnRepair and its "clickable") under the bottom line: the item name as the title over the header in the
+					quality colour, the stats as SMX stat cells (two rows of five: name, icon, value; only the stats the item has), the dye slot (crossed out
+					when the item cannot have a cosmetic, not removed) and the mod slots (two rows of four) as SMX part cells, a divider between them. The
+					STATS, COSMETICS and MODIFIERS titles with their thin lines. SMXcore.XUi.AssembleWindow (vanilla plus the stat icons),
+					ItemCosmeticStackGrid / ItemCosmeticStack, ItemPartStackGrid / ItemPartStack. -->
+
+			<remove xpath="/windows/window[@name='windowAssembleDrone']" />
+
+			<append xpath="/windows">
+
+				<window name="windowAssembleDrone" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.AssembleDroneWindow, SMXcore" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // The 2.6 header in the item's quality colour behind the title. -->
+							<sprite depth="3" pos="-917,67" width="600" height="100" pivot="topleft" sprite="smx_info_header" color="{itemqualitycolor}" flip="horizontally" globalopacitymod="0" />
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{itemname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // The stats (the line 5 over the cells, the title 12 over the line, as the crafting titles). -->
+							<label	depth="30" pos="-868,-56" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="lblStats" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-616,-68" width="505" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<grid name="stats" depth="4" pos="-818,-160" rows="2" cols="5" cell_width="101" cell_height="181" repeat_content="false" arrangement="horizontal">
+								<smx_assembly_stat_cell title="{itemstattitle1}" value="{itemstat1}" icon="{smx_staticon1}" visible="{smx_hasstat1}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								<smx_assembly_stat_cell title="{vehicledurabilitytitle}" value="{vehicledurability}" icon="smx_ui_iteminfo_degradationmax" visible="true" />
+								<smx_assembly_stat_cell title="{itemstattitle3}" value="{itemstat3}" icon="{smx_staticon3}" visible="{smx_hasstat3}" />
+								<smx_assembly_stat_cell title="{itemstattitle4}" value="{itemstat4}" icon="{smx_staticon4}" visible="{smx_hasstat4}" />
+								<smx_assembly_stat_cell title="{itemstattitle5}" value="{itemstat5}" icon="{smx_staticon5}" visible="{smx_hasstat5}" />
+								<smx_assembly_stat_cell title="{itemstattitle6}" value="{itemstat6}" icon="{smx_staticon6}" visible="{smx_hasstat6}" />
+								<smx_assembly_stat_cell title="{itemstattitle7}" value="{itemstat7}" icon="{smx_staticon7}" visible="{smx_hasstat7}" />
+							</grid>
+
+							<!--	// SMX Comment // The dye slot and the mod slots, titled as the crafting fuel / tools. -->
+							<label	depth="30" pos="-868,-447" width="100" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiCosmetics" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-818,-459" width="100" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<label	depth="30" pos="-767,-447" width="300" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiModifiers" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-565,-459" width="404" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	depth="4" pos="-767,-527" width="140" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<grid name="cosmeticpartsDummy" depth="3" pos="-818,-527" rows="1" cols="1" cell_width="101" cell_height="151" repeat_content="true">
+								<smx_item_part_cell_dummy /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</grid>
+							<grid name="cosmeticparts" depth="4" pos="-818,-527" rows="1" cols="1" cell_width="101" cell_height="151" repeat_content="true" controller="ItemCosmeticStackGrid" sound_play_on_hover="[default_hover]">
+								<smx_item_part_cell controller="ItemCosmeticStack" text="DYESLOT" slotindicator="ui_game_symbol_paint_brush" />
+							</grid>
+							<grid name="parts" depth="4" pos="-717,-527" rows="2" cols="4" cell_width="101" cell_height="151" repeat_content="true" arrangement="horizontal" controller="ItemDronePartStackGrid">
+								<smx_item_part_cell controller="ItemDronePartStack" text="MODSLOT ${1 + repeat_i}" slotindicator="ui_game_symbol_modded" />
+							</grid>
+
+							<!--	// SMX Comment // The bottom line and Repair under it (the 2.6 menu button size, 230 x 65). -->
+							<sprite	depth="4" pos="-612,-772" width="295" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<rect name="btnRepair" depth="4" pos="-727,-788" width="230" height="65">
+								<button name="clickable" depth="1" width="230" height="65" style="press, hover" sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0" defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]" gamepad_selectable="false" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+								<label depth="2" pos="115,-33" width="220" height="60" pivot="center" style="smx_label_outline" text_key="xuiRepair" font_size="28" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Inventory - Trader (windowTrader) - The trader / vending machine window as in 2.6 (without Quartz), in the SMX 3 left panel coordinates: the
+					trader name as the title (vanilla PlayerName: "playerName" with name / nameCrossplay / iconCrossplay), the money top right, the category icons centred and in the SMX icon colours (2.6 smx_crafting_category_icon, 43 apart; SMXcore.XUi.CenteredCategoryList),
+					the search field with Collect / Take All / Rent beside it (plain icon buttons, vanilla TraderWindow casts rent and showAll to
+					buttons) and Show All (debug) where Favorites is, the items as SMX slots (smx_trader_item, five a row) in a six row scroll list (one page:
+					vanilla TraderWindow only pages when it has a pager), the bottom line and the restock / rent time under it.
+					Vanilla TraderWindow, CategoryList, TraderItemList, SMXcore.XUi.TraderItemEntry. -->
+
+			<remove xpath="/windows/window[@name='windowTrader']" />
+
+			<append xpath="/windows">
+
+				<window name="windowTrader" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="TraderWindow" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // The title: the trader / vending machine name (vanilla PlayerName sets it; the 2.6 player_name_trader). -->
+							<sprite name="windowicon" depth="4" pos="-913,69" size="1,1" sprite="ui_game_symbol_map_trader" color="0,0,0,0" />
+							<rect name="playerName" depth="4" pos="-907,29" width="590" height="50" controller="PlayerName">
+								<label	name="name" depth="1" pos="295,-25" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										font_size="50" justify="center" spacing_x="2" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+										color="[smx_label_white_full]"
+									/>
+								<sprite name="iconCrossplay" depth="50" pos="5,-10" size="25,25" globalopacitymod="0" />
+								<label name="nameCrossplay" depth="1" pos="40,-23" width="550" height="50" pivot="left" font_size="26" justify="left" />
+							</rect>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // The money of a vending machine owner, top right (2.6). -->
+							<label name="availableMoney" depth="4" pos="-542,59" width="120" height="44" style="smx_label_outline" text="{availablemoney}" justify="right" visible="{isowner}" />
+							<sprite name="coinIcon" depth="4" pos="-409,64" size="32,32" atlas="ItemIconAtlasGreyscale" sprite="casinoCoin" color="[white]" foregroundlayer="true" visible="{isowner}" />
+
+							<grid name="categories" depth="4" pos="-827,-57" rows="1" cols="15" cell_width="43" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-612">
+								<smx_crafting_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+							</grid>
+
+							<rect name="searchControls" depth="4">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+
+							<!--	// SMX Comment // Collect / Take All / Rent (2.6: plain icon buttons beside the search field), Show All (debug) where Favorites is. -->
+							<button name="collect" depth="4" pos="-495,-113" size="32,32" pivot="center" style="press" atlas="ItemIconAtlasGreyscale" sprite="casinoCoin" tooltip_key="btnCollect" sound="[paging_click]" visible="{isownerorrentable}" />
+							<button name="takeAll" depth="4" pos="-452,-113" size="32,32" pivot="center" style="press" sprite="ui_game_symbol_hand" tooltip_key="btnTakeAll" sound="[paging_click]" visible="{isownerorrentable}" />
+							<button name="rent" depth="4" pos="-409,-113" size="32,32" pivot="center" style="press" sprite="ui_game_symbol_vending" tooltip_key="lblContextActionRent" sound="[paging_click]" visible="{isrentable}" />
+							<button	name="showAll" depth="4" pos="-442,-113" width="130" height="45" pivot="center"
+									style="press, hover"
+									sprite="smx_background_button" selectedsprite="smx_foreground_button" type="sliced" collider_scale="1.1" hoverscale="1.04"
+									defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="Show All" sound="[paging_click]" sound_play_on_hover="[default_hover]" visible="{is_debug}"
+								/>
+							<label depth="5" pos="-442,-114" width="130" height="45" pivot="center" style="smx_label_outline" text_key="Show All" font_size="18" justify="center" upper_case="true" spacing_x="1" visible="{is_debug}" />
+
+							<!--	// SMX Comment // The items: five a row in a six row scroll list (2.6: 520 x 612), the scrollbar on the outer, left side. -->
+							<rect name="itemScroll" depth="4" pos="-868,-146" width="530" height="612" on_scroll="true" snap="false" gamepad_selectable="false">
+								<sprite name="arrowUp" depth="6" pos="-14,-30" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-14,-580" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-20,-55" barheight="500"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" width="505" height="612" clippingsoftness="0,0" maxboundsdepth="3">
+									<grid name="items" depth="1" pos="50,-43" rows="50" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="TraderItemList">
+										<smx_trader_item name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+							<!--	// SMX Comment // The bottom line (2.6, 301 wide) and the restock / rent time under it. -->
+							<sprite	depth="4" pos="-612,-776" width="301" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<label depth="4" pos="-617,-798" width="300" height="44" pivot="center" style="smx_label_outline" text="{restocklabel}:  {timeleft}" font_size="18" justify="center" spacing_x="2" upper_case="true" color="[smx_element_accentcolor_2]" visible="{showrestock}" />
+							<label depth="4" pos="-617,-798" width="300" height="44" pivot="center" style="smx_label_outline" text="{renttimeleft}" font_size="18" justify="center" spacing_x="2" upper_case="true" color="[smx_element_accentcolor_2]" visible="{isrenter}" />
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

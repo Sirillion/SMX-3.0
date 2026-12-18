@@ -1,0 +1,125 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_visibility.xml">
+
+<!--	// SMX // SMXhud - This file contains the HUD on / off switches of zSMXhud (the 2.6 UIElements and Indicators options), the files are loaded into the mod
+						using include from the main windows.xml file in XUi_InGame, after all other SMXhud windows (SMXhud part, only while its Gears switch
+						in SMXcore is on). The 3.x XUi has no force_hide, so whole windows are hidden by SMXcore.XUi.HudVisibility (Source/XUi/HudVisibility.cs)
+						and parts of the SMX windows get visible="false". -->
+
+
+	<!--	// SMX // HUD Visibility (smxHudVisibility) - An empty window in the compass group (smx/xui/xui_hud.xml) that only carries the settings:
+						hide_windows (the windows switched off, filled in below), screenshot_mode (the whole HUD hidden) and crosshair_icon_scale
+						(the crosshair icons the game draws itself, 1 = vanilla). -->
+
+			<append xpath="/windows">
+				<window name="smxHudVisibility" width="1" height="1" controller="SMXcore.XUi.HudVisibility, SMXcore" hide_windows="" screenshot_mode="false" crosshair_icon_scale="0.6" minimap_shape="Round" />
+			</append>
+
+			<conditional>
+				<if cond="mod_loaded('Gears')">
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud Elements.ScreenshotMode.ScreenshotMode (the whole HUD hidden) -->
+						<if cond="modsetting('zSMXhud', 'global', 'Elements.ScreenshotMode.ScreenshotMode') == 'True' or modsetting('zSMXhud', 'global', 'Elements.ScreenshotMode.ScreenshotMode') == 'true'">
+							<setattribute xpath="/windows/window[@name='smxHudVisibility']" name="screenshot_mode">true</setattribute>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud Compass.Compass.Style = Off -->
+						<if cond="modsetting('zSMXhud', 'global', 'Compass.Compass.Style') == 'Off'">
+							<append xpath="/windows/window[@name='smxHudVisibility']/@hide_windows">,windowCompass</append>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud Elements.Popups.OnScreenIcons -->
+						<if cond="modsetting('zSMXhud', 'global', 'Elements.Popups.OnScreenIcons') == 'False' or modsetting('zSMXhud', 'global', 'Elements.Popups.OnScreenIcons') == 'false'">
+							<append xpath="/windows/window[@name='smxHudVisibility']/@hide_windows">,onScreenIcons</append>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud Elements.Popups.Entering (entering a location popup) -->
+						<if cond="modsetting('zSMXhud', 'global', 'Elements.Popups.Entering') == 'False' or modsetting('zSMXhud', 'global', 'Elements.Popups.Entering') == 'false'">
+							<append xpath="/windows/window[@name='smxHudVisibility']/@hide_windows">,windowEntering</append>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud Elements.Popups.Location (location and its difficulty) -->
+						<if cond="modsetting('zSMXhud', 'global', 'Elements.Popups.Location') == 'False' or modsetting('zSMXhud', 'global', 'Elements.Popups.Location') == 'false'">
+							<append xpath="/windows/window[@name='smxHudVisibility']/@hide_windows">,windowLocation</append>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud Elements.Messages.TipPopups (the HUD message popups) -->
+						<if cond="modsetting('zSMXhud', 'global', 'Elements.Messages.TipPopups') == 'False' or modsetting('zSMXhud', 'global', 'Elements.Messages.TipPopups') == 'false'">
+							<append xpath="/windows/window[@name='smxHudVisibility']/@hide_windows">,toolTipPopups</append>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud Elements.ThrowBar.ThrowBar (throw / draw power bar) -->
+						<if cond="modsetting('zSMXhud', 'global', 'Elements.ThrowBar.ThrowBar') == 'False' or modsetting('zSMXhud', 'global', 'Elements.ThrowBar.ThrowBar') == 'false'">
+							<append xpath="/windows/window[@name='smxHudVisibility']/@hide_windows">,windowThrow</append>
+						</if>
+					</conditional>
+
+
+	<!--	// SMX // Indicators - Parts of the SMX 2.x level display and right unit frame (only while those styles are used). -->
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud LevelTime.LevelTime.Time (the clock under the day) -->
+						<if cond="modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.Style') != 'Off' and (modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.Time') == 'False' or modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.Time') == 'false')">
+							<setattribute xpath="/windows/window[@name='smxhudLevelXP']//label[@name='smxhud_time_label']" name="visible">false</setattribute>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud LevelTime.LevelTime.SkillPoints (the ring for unspent skill points) -->
+						<if cond="modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.Style') != 'Off' and (modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.SkillPoints') == 'False' or modsetting('zSMXhud', 'global', 'LevelTime.LevelTime.SkillPoints') == 'false')">
+							<setattribute xpath="/windows/window[@name='smxhudLevelXP']//rect[@name='smx_skillpoints_current']" name="visible">false</setattribute>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud UnitFrames.Stats.LootStage (loot stage under the backpack) -->
+						<if cond="modsetting('zSMXhud', 'global', 'UnitFrames.UnitFrames.Style') != 'Vanilla' and (modsetting('zSMXhud', 'global', 'UnitFrames.Stats.LootStage') == 'False' or modsetting('zSMXhud', 'global', 'UnitFrames.Stats.LootStage') == 'false')">
+							<setattribute xpath="/windows/window[@name='HUDRightStatBars']//label[@name='smxhud_backpack_lootstage']" name="visible">false</setattribute>
+						</if>
+					</conditional>
+
+					<conditional> <!--	// SMX Comment // Gears: zSMXhud UnitFrames.Stats.CarryCapacity (the carry capacity diamond on the backpack, 2.6 Locked Slots) -->
+						<if cond="modsetting('zSMXhud', 'global', 'UnitFrames.UnitFrames.Style') != 'Vanilla' and (modsetting('zSMXhud', 'global', 'UnitFrames.Stats.CarryCapacity') == 'False' or modsetting('zSMXhud', 'global', 'UnitFrames.Stats.CarryCapacity') == 'false')">
+							<setattribute xpath="/windows/window[@name='HUDRightStatBars']//rect[@name='smxhud_collection_information']/rect/sprite[@name='smxhud_artbox_background_45']" name="visible">false</setattribute>
+							<setattribute xpath="/windows/window[@name='HUDRightStatBars']//rect[@name='smxhud_collection_information']/rect/sprite[@name='smxhud_artbox_foreground_45']" name="visible">false</setattribute>
+							<setattribute xpath="/windows/window[@name='HUDRightStatBars']//label[@name='smxhud_backpack_lockedslots']" name="visible">false</setattribute>
+						</if>
+					</conditional>
+
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Crosshair Icon Size - Gears zSMXhud General.General.CrosshairIcon (100, 80 or 60 percent, default 60): the crosshair icons and the SMX
+						block health ring around them (focusedBlockHealth in windows_hud_elements_2x.xml, made for 60) at the same size. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'General.General.CrosshairIcon') == '100'">
+					<setattribute xpath="/windows/window[@name='smxHudVisibility']" name="crosshair_icon_scale">1</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='background']" name="width">76</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='background']" name="height">76</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='bar']" name="width">88</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='bar']" name="height">88</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/label[@name='lblText']" name="pos">100,40</setattribute>
+				</if>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'General.General.CrosshairIcon') == '80'">
+					<setattribute xpath="/windows/window[@name='smxHudVisibility']" name="crosshair_icon_scale">0.8</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='background']" name="width">61</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='background']" name="height">61</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='bar']" name="width">70</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/sprite[@name='bar']" name="height">70</setattribute>
+					<setattribute xpath="/windows/window[@name='focusedBlockHealth']/label[@name='lblText']" name="pos">88,40</setattribute>
+				</if>
+			</conditional>
+
+	<!--	// SMX // Minimap shape for the icon clipping (Source/XUi/MinimapIconClip.cs): Gears zSMXhud Minimap.Minimap.Shape. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Minimap.Minimap.Shape') == 'Square'">
+					<setattribute xpath="/windows/window[@name='smxHudVisibility']" name="minimap_shape">Square</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

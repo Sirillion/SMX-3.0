@@ -1,0 +1,388 @@
+<SMXcore file="XUi_Common/smx/templates/common_buttons.xml">
+
+<!--	// SMX // SMXcore - This file contains the Common Button Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Common. -->
+
+		<!--	// SMX // SMXcore Check and Button Inject - First we check if we are loaded (SMXcore), then we load the different button designs. -->
+
+				<conditional>
+					<if cond="mod_loaded('SMXcore')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // MAIN Menu Button -->
+
+							<smx_button_menu	name="${name}" depth="3" pos="0,0" width="${width}" height="${height}" pivot="${pivot}" align_right="false"
+												caption="" caption_key="${caption_key}" tooltip_key="" disabled_tooltip_key=""
+												color_default="[smx_button_default]" color_hovered="[smx_button_hover]" color_selected="[smx_button_selected]" color_disabled="[smx_button_disabled]" color_hidden="[smx_visibility_transparent]"
+												enabled_font_color="[smx_label_white_full]" disabled_font_color="[smx_label_disabled]"
+												sound="[default_click]" sound_play_on_hover="[default_hover]"
+												nav_up="" nav_down="" nav_left="" nav_right=""
+												visible="true" enabled="true"
+
+												bg_sprite1="ui3_selection_grunge_left" bg_flip1="nothing" bg_flip3="both"
+												bg_sprite2="ui3_selection_grunge_right" bg_flip2="nothing"
+											>
+								<rect>
+									<button		name="${name}" depth="${1+depth}" pos="${pos}" width="${width}" height="${height}" pivot="${pivot}" controller="Button"
+												tooltip_key="${tooltip_key}" disabled_tooltip_key="${disabled_tooltip_key}"
+												sprite="smx_background_button" hoversprite="smx_foreground_button" hoverscale="1.1"
+												defaultcolor="${color_default}" hovercolor="${color_hovered}" selectedcolor="${color_selected}" disabledcolor="${color_disabled}"
+												on_press="true" on_hover="true" use_selection_box="false"
+												nav_up="${nav_up}" nav_down="${nav_down}" nav_left="${nav_left}" nav_right="${nav_right}"
+												sound="${sound}" sound_play_on_hover="${sound_play_on_hover}"
+												visible="${visible}" enabled="${enabled}"
+											>
+
+										<sprite name="bgLeft" pivot="right" anchor_left="${name},0,-110" anchor_right="${name},0,-10" anchor_bottom="${name},0.5,-11" anchor_top="${name},0.5,12"
+												sprite="${bg_sprite2}" type="sliced" flip="${bg_flip3}"
+												color="{% !btn_enabled ? color(${color_disabled}) : ( btn_hovered ? color(${color_hovered}) : color(${color_hidden}) ) }"
+											/>
+										<sprite name="bgRight" pivot="left" anchor_left="${name},1,10" anchor_right="${name},1,110" anchor_bottom="${name},0.5,-11" anchor_top="${name},0.5,12"
+												sprite="${bg_sprite2}" type="sliced" flip="${bg_flip2}"
+												color="{% !btn_enabled ? color(${color_disabled}) : ( btn_hovered ? color(${color_hovered}) : color(${color_hidden}) ) }"
+											/>
+									</button>
+
+									<label		name="${name}" depth="${2+depth}" pos="${pos}" width="${width}" height="${height}" pivot="${pivot}"
+												style="smx_label_outline"
+												text="${caption}" text_key="${caption_key}" font_size="${font_size}" justify="center" spacing_x="1" upper_case="true"
+												visible="${visible}" enabled="${enabled}"
+											/>
+
+								</rect>
+
+							</smx_button_menu>
+
+
+						<!--	// SMX // Standard Menu Button -->
+
+							<smx_button_menu_simple	name="${name}" depth="3" pos="0,0" width="${width}" height="${height}" pivot="${pivot}"
+													caption="" caption_key="${caption_key}" tooltip_key="" disabled_tooltip_key="" font_size="${font_size}" justify="center" upper_case="true" parse_actions="false"
+													defaultsprite="smx_background_button" hoversprite="smx_foreground_button" selectedsprite="smx_foreground_button" bordersprite="menu_empty2px"
+													defaultcolor="[smx_button_default]" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]" bordercolor="[white]"
+													enabled_font_color="[smx_label_white_full]" disabled_font_color="[smx_label_disabled]" hovered_font_color="[labelColor]"
+													sound="[default_click]" sound_play_on_hover="[default_hover]"
+													foregroundlayer="true" gamepad_selectable="true"
+													visible="true" enabled="true"
+												>
+								<rect				name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="SimpleButton"
+													button_enabled="${enabled}"
+													visible="${visible}"
+												>
+									<!--sprite			name="border" depth="1" pos="0,${Round(-height/2,0)}" pivot="${pivot}"
+													sprite="${bordersprite}" type="sliced" fillcenter="false"
+													color="${bordercolor}"
+													foregroundlayer="true"
+												/-->
+									<button			name="clickable" pos="0,${Round(-height/2,0)}" pivot="${pivot}"
+													tooltip_key="${tooltip_key}" disabled_tooltip_key="${disabled_tooltip_key}"
+													sprite="${defaultsprite}" hoversprite="${hoversprite}" selectedsprite="${selectedsprite}" type="sliced" hoverscale="1.0"
+													defaultcolor="${defaultcolor}" hovercolor="${hovercolor}" selectedcolor="${selectedcolor}" disabledcolor="${disabledcolor}"
+													sound="${sound}" sound_play_on_hover="[default_hover]"
+													gamepad_selectable="${gamepad_selectable}"
+													foregroundlayer="${foregroundlayer}"
+												/> 
+									<label			name="btnLabel" depth="2" pos="0,${Round(-height/2,0)}" width="${width}" height="${height-2}" pivot="${pivot}"
+													style="smx_label_outline"
+													text="${caption}" text_key="${caption_key}" justify="${justify}" font_size="${font_size}" upper_case="${upper_case}" parse_actions="${parse_actions}"
+													color="{# enabled ? ( hovered ? '${hovered_font_color}' : '${enabled_font_color}' ) : '${disabled_font_color}' }"
+												/>
+								</rect>
+							</smx_button_menu_simple>
+
+
+						<!--	// SMX // Standard GLYPH Button -->
+
+							<smx_button_glyph	name="${name}" depth="1" pos="0,0" width="${width}" height="${height}"
+												caption="" caption_key="" tooltip="" tooltip_key="" disabled_tooltip="" disabled_tooltip_key="" font_size="32" upper_case="false" parse_actions="false"
+												bg_sprite_default="smx_background_button" bg_sprite_hovered="smx_foreground_button" bg_sprite_selected="smx_foreground_button" bg_sprite_disabled="smx_background_button" border_sprite="menu_empty2px" snap="true"
+												bg_color_default="[smx_button_default]" bg_color_hovered="[smx_button_hover]" bg_color_selected="[smx_button_selected]" bg_color_disabled="[smx_button_disabled]" border_color="[white]"
+												font_color_default="[smx_label_white_full]" font_color_hovered="[white]" font_color_selected="[white]" font_color_disabled="[smx_label_disabled]"
+												gamepad_selectable="true" selectable="false" deselect_on_disable="false" hold_to_activate_time="0" glyph_size="40"
+												nav_up="" nav_down="" nav_left="" nav_right=""
+												sound_on_click="[default_click]" sound_on_hover="[default_hover]"
+												visible="true" enabled="true" selected="false"
+												action=""
+											>
+								<rect			name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="${ selectable ? 'ButtonSelectable' : 'Button'}"
+												on_press="true" on_hover="true" tooltip="${tooltip}" tooltip_key="${tooltip_key}" disabled_tooltip="${disabled_tooltip}" disabled_tooltip_key="${disabled_tooltip_key}"
+												gamepad_selectable="${gamepad_selectable}" deselect_on_disable="${deselect_on_disable}" hold_to_activate_time="${hold_to_activate_time}"
+												use_selection_box="false"  snap="${snap}"
+												nav_up="${nav_up}" nav_down="${nav_down}" nav_left="${nav_left}" nav_right="${nav_right}"
+												sound="${sound_on_click}" sound_play_on_hover="${sound_on_hover}"
+												visible="${visible}" enabled="${enabled}" selected="${selected}"
+											>
+									<sprite		name="background" depth="0" pos="0,2"
+												sprite="{% !btn_enabled ? '${bg_sprite_disabled}' : (defined('btn_selected') and btn_selected ? '${bg_sprite_selected}' : (btn_hovered ? '${bg_sprite_hovered}' : '${bg_sprite_default}' ) ) }"
+												foregroundlayer="true"
+												color="{% !btn_enabled ? color(${bg_color_disabled}) : (defined('btn_selected') and btn_selected ? color(${bg_color_selected}) : (btn_hovered ? color(${bg_color_hovered}) : color(${bg_color_default}) ) ) }"
+											/> 
+									<sprite		name="fill" depth="1"
+												sprite="menu_empty" type="filled" foregroundlayer="true"
+												color="[lightGrey]" fillspritepad="true"
+												fill="{% hold_to_activate_state }"
+											/>
+									<table		pos="${Round(width/2,0)-2},${Round(-height/2,0)}" depth="2" width="${width-8}" height="${height-4}" pivot="center"
+												cols="5" padding="2,0" always_reposition="true" cell_alignment="center"
+											>
+										<gamepad_icon	name="controllericon" depth="3"	width="${glyph_size}" height="${glyph_size}" pivot="center"
+														color="{% !btn_enabled ? '120,120,120,255' : '255,255,255,255' }"
+														visible="{is_controller_input}"
+														action="${action}"
+													/>
+										<label	name="label" depth="3" pos="0,-3" pivot="center"
+												style="smx_label_outline"
+												text="${caption}" text_key="${caption_key}" font_size="${font_size}" justify="center" upper_case="${upper_case}" parse_actions="${parse_actions}"
+												overflow_width="${width-5-glyph_size-6}" overflow_height="${height-4}" overflow="ResizeFreely" max_line_count="1"
+												color="{% !btn_enabled ? color(${font_color_disabled}) : (defined('btn_selected') and btn_selected ? color(${font_color_selected}) : ( btn_hovered ? color(${font_color_hovered}) : color(${font_color_default}) ) ) }"
+											/>
+									</table>
+								</rect>
+
+							</smx_button_glyph>
+
+
+						<!--	// SMX // Panel Button - The 2.6 smx_menu_button look (red, white on hover/selected, light grey when disabled, grows on hover).
+										Uses the 3.3 Button/ButtonSelectable controller so it can replace labeledbutton/labeledglyphbutton. pos is the top left corner. -->
+
+							<smx_button_panel	depth="3" pos="0,0" width="230" height="65" font_size="28"
+												caption="" caption_key="" tooltip="" tooltip_key="" disabled_tooltip="" disabled_tooltip_key="" upper_case="true" parse_actions="false"
+												color_default="175,30,25,255" color_hovered="255,255,255,255" color_selected="255,255,255,255" color_disabled="[lightGrey]"
+												font_color_default="255,255,255,255" font_color_disabled="160,160,160,255"
+												gamepad_selectable="true" snap="true" selectable="false" selected="false" auto_toggle_selected="true" deselect_on_disable="false" hold_to_activate_time="0"
+												nav_up="" nav_down="" nav_left="" nav_right=""
+												sound_on_click="[default_click]" sound_on_hover="[default_hover]"
+												visible="true" enabled="true"
+											>
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="${ selectable ? 'ButtonSelectable' : 'Button'}"
+										on_press="true" on_hover="true" use_selection_box="false" auto_toggle_selected="${auto_toggle_selected}"
+										tooltip="${tooltip}" tooltip_key="${tooltip_key}" disabled_tooltip="${disabled_tooltip}" disabled_tooltip_key="${disabled_tooltip_key}"
+										gamepad_selectable="${gamepad_selectable}" snap="${snap}" deselect_on_disable="${deselect_on_disable}" hold_to_activate_time="${hold_to_activate_time}"
+										nav_up="${nav_up}" nav_down="${nav_down}" nav_left="${nav_left}" nav_right="${nav_right}"
+										sound="${sound_on_click}" sound_play_on_hover="${sound_on_hover}"
+										visible="${visible}" enabled="${enabled}" selected="${selected}"
+									>
+									<sprite		name="background" depth="0" pos="${Round(width/2,0)},${Round(-height/2,0)}" width="${width}" height="${height}" pivot="center"
+												sprite="{% btn_enabled and btn_hovered ? 'smx_foreground_button' : 'smx_background_button' }"
+												color="{% !btn_enabled ? color(${color_disabled}) : (defined('btn_selected') and btn_selected ? color(${color_selected}) : (btn_hovered ? color(${color_hovered}) : color(${color_default}) ) ) }"
+												foregroundlayer="true"
+											>
+										<tween type="scale" end="1.1,1.1,1" duration="0.25" play_forward="{% btn_enabled and btn_hovered }" play_reverse="{% !btn_enabled or !btn_hovered }" />
+									</sprite>
+									<label		name="label" depth="2" pos="${Round(width/2,0)},${Round(-2-height/2,0)}" width="${width-10}" height="${height}" pivot="center"
+												style="smx_label_outline"
+												text="${caption}" text_key="${caption_key}" font_size="${font_size}" justify="center" spacing_x="1" upper_case="${upper_case}" parse_actions="${parse_actions}"
+												overflow="ShrinkContent" max_line_count="1"
+												color="{% !btn_enabled ? color(${font_color_disabled}) : color(${font_color_default}) }"
+											/>
+								</rect>
+							</smx_button_panel>
+
+
+						<!--	// SMX // Icon Button - Square SMX button with an icon in the middle (dark box with outline, icon white on hover). icon_size is the icon, size the box.
+										Uses the 3.3 Button controller on the named rect, so it can replace iconbuttonbordered (e.g. btnCopyCode). pos is the top left corner. -->
+
+							<smx_icon_button depth="3" pos="0,0" size="40" icon_size="20" tooltip_key="" enabled="true" visible="true">
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${size}" height="${size}" controller="Button"
+										on_press="true" on_hover="true" use_selection_box="false"
+										tooltip_key="${tooltip_key}"
+										sound="[default_click]" sound_play_on_hover="[default_hover]"
+										enabled="${enabled}" visible="${visible}"
+									>
+									<sprite	name="background" depth="0" width="${size}" height="${size}"
+											sprite="menu_empty" type="sliced"
+											color="{% btn_enabled and btn_hovered ? color(64,64,64,255) : color(0,0,0,255) }"
+										/>
+									<smx_outline depth="2" width="${size}" height="${size}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite	name="icon" depth="3" pos="${Round(size/2,0)},${-Round(size/2,0)}" width="${icon_size}" height="${icon_size}" pivot="center"
+											sprite="${sprite}"
+											color="{% !btn_enabled ? color(100,100,100,255) : (btn_hovered ? color(255,255,255,255) : color(200,200,200,255) ) }"
+										/>
+								</rect>
+							</smx_icon_button>
+
+						<!--	// SMX // Back Button -->
+
+							<smx_button_back	name="${name}" depth="3" pos="0,0" width="${width}" height="${height}" size="${size}" pivot="${pivot}"
+												caption="" caption_key="" tooltip_key="" disabled_tooltip_key="xuiBack" font_size="28" justify="center" upper_case="false" parse_actions="false"
+												defaultsprite="smx_foreground_diamond" hoversprite="smx_foreground_diamond" selectedsprite="smx_foreground_diamond" bordersprite="smx_background_diamond" iconsprite="${sprite}"
+												defaultcolor="[smx_indicator_orange]" hovercolor="[smx_button_hover]" selectedcolor="[smx_indicator_orange]" disabledcolor="[darkGrey]" bordercolor="[smx_background_full]" 
+												enabled_font_color="[smx_label_white_full]" disabled_font_color="[smx_label_disabled]"
+												sound="[default_click]" sound_play_on_hover="[default_hover]"
+												foregroundlayer="true" rotation="${rotation}"
+												visible="true" enabled="true"
+											>
+
+								<rect			name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}"
+												enabled_font_color="${enabled_font_color}" disabled_font_color="${disabled_font_color}"
+												button_enabled="${enabled}"
+												visible="${visible}"
+									>
+
+									<sprite		name="border" depth="5" pos="0,${Round(-height/2,0)}" pivot="${pivot}"
+												sprite="${bordersprite}" type="sliced" fillcenter="false"
+												color="${bordercolor}"
+												foregroundlayer="true" rotation="45"
+										/>	
+
+									<button		name="${name}" depth="6" pos="0,${Round(-height/2,0)}" pivot="${pivot}" controller="Button"
+												tooltip_key="${tooltip_key}" disabled_tooltip_key="${disabled_tooltip_key}"
+												sprite="${defaultsprite}" hoversprite="${hoversprite}" selectedsprite="${selectedsprite}" hoverscale="1.1"
+												defaultcolor="${defaultcolor}" hovercolor="${hovercolor}" selectedcolor="${selectedcolor}" disabledcolor="${disabledcolor}"
+												sound="${sound}" sound_play_on_hover="${sound_play_on_hover}" enabled="${enabled}"
+												foregroundlayer="${foregroundlayer}" rotation="45"
+										/> 
+
+									<sprite 	name="icon" depth="10" pos="0,${Round(-height/2,0)}" size="${size}" pivot="center"
+												sprite="${iconsprite}"
+												color="[smx_icon_white]"
+												foregroundlayer="true" rotation="${rotation}"
+										/>	
+
+								</rect>
+							</smx_button_back>
+
+						<!--	// SMX // Back Button (SimpleButton) - Same diamond look as smx_button_back, but with the SimpleButton controller (button named "clickable")
+											for controllers that look their buttons up as XUiC_SimpleButton (the in-game menu). -->
+
+							<smx_button_back_simple	name="${name}" depth="3" pos="0,0" width="${width}" height="${height}" size="${size}" pivot="${pivot}"
+													tooltip_key="" disabled_tooltip_key=""
+													defaultsprite="smx_foreground_diamond" hoversprite="smx_foreground_diamond" selectedsprite="smx_foreground_diamond" bordersprite="smx_background_diamond" iconsprite="${sprite}"
+													defaultcolor="[smx_indicator_orange]" hovercolor="[smx_button_hover]" selectedcolor="[smx_indicator_orange]" disabledcolor="[darkGrey]" bordercolor="[smx_background_full]"
+													sound="[default_click]" sound_play_on_hover="[default_hover]"
+													foregroundlayer="true" rotation="${rotation}"
+													visible="true" enabled="true"
+												>
+								<rect			name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="SimpleButton"
+												button_enabled="${enabled}"
+												visible="${visible}"
+									>
+									<sprite		name="border" depth="5" pos="0,${Round(-height/2,0)}" pivot="${pivot}"
+												sprite="${bordersprite}" type="sliced" fillcenter="false"
+												color="${bordercolor}"
+												foregroundlayer="true" rotation="45"
+										/>
+									<button		name="clickable" depth="6" pos="0,${Round(-height/2,0)}" pivot="${pivot}"
+												tooltip_key="${tooltip_key}" disabled_tooltip_key="${disabled_tooltip_key}"
+												sprite="${defaultsprite}" hoversprite="${hoversprite}" selectedsprite="${selectedsprite}" hoverscale="1.1"
+												defaultcolor="${defaultcolor}" hovercolor="${hovercolor}" selectedcolor="${selectedcolor}" disabledcolor="${disabledcolor}"
+												sound="${sound}" sound_play_on_hover="${sound_play_on_hover}"
+												foregroundlayer="${foregroundlayer}" rotation="45"
+										/>
+									<sprite		name="icon" depth="10" pos="0,${Round(-height/2,0)}" size="${size}" pivot="center"
+												sprite="${iconsprite}"
+												color="[smx_icon_white]"
+												foregroundlayer="true" rotation="${rotation}"
+										/>
+								</rect>
+							</smx_button_back_simple>
+
+						<!--	// SMX // Toggle Button - SMX look (dark row, outline, tick box with a red tick) on the vanilla togglebutton structure: controller ToggleButton,
+											button "clickable", label "btnLabel", the tick follows {value}. -->
+
+							<smx_togglebutton	depth="3" pos="0,0" width="570" height="32" font_size="22"
+												caption="" caption_key="" tooltip_key="" parse_actions="false"
+												visible="true" toggle_value="false"
+											>
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="ToggleButton"
+										enabled_font_color="[smx_label_white_full]" disabled_font_color="[smx_label_disabled]"
+										visible="${visible}" toggle_value="${toggle_value}"
+									>
+									<button	name="clickable" depth="1"
+											sprite="menu_empty" type="sliced" hoverscale="1.0"
+											defaultcolor="32,32,32,230" hovercolor="64,64,64,255" disabledcolor="[darkGrey]"
+											tooltip_key="${tooltip_key}" use_selection_box="false"
+											sound="[default_click]" sound_play_on_hover="[default_hover]"
+										/>
+									<smx_outline depth="2" width="${width}" height="${height}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite	name="tickbox" depth="3" pos="7,-5" width="${height-10}" height="${height-10}"
+											sprite="menu_empty" type="sliced"
+											color="[black]"
+										/>
+									<sprite	name="tickborder" depth="4" pos="7,-5" width="${height-10}" height="${height-10}"
+											sprite="menu_empty2px" type="sliced" fillcenter="false"
+											color="[mediumGrey]"
+										/>
+									<sprite	name="tickmark" depth="5" pos="9,-7" width="${height-14}" height="${height-14}"
+											sprite="ui_game_symbol_check"
+											color="[smx_indicator_red]"
+											visible="{value}"
+										/>
+									<label	name="btnLabel" depth="5" pos="${4+height},${-Round(height/2,0)}" width="${width-height-14}" height="${height-2}" pivot="left"
+											style="smx_label_outline"
+											text="${caption}" text_key="${caption_key}" font_size="${font_size}" justify="left" parse_actions="${parse_actions}"
+											overflow="ShrinkContent" max_line_count="1"
+										/>
+								</rect>
+							</smx_togglebutton>
+
+						<!--	// SMX // Toggle Tab Button - The menu tab button look (smx_button_panel: red, white when selected, the foreground texture on hover) on the vanilla
+											togglebutton structure (controller ToggleButton, button "clickable", label "btnLabel"). On = white like a selected tab, off = red. -->
+
+							<smx_toggle_tabbutton	depth="3" pos="0,0" width="135" height="45" font_size="20"
+													caption="" caption_key="" tooltip_key="" upper_case="true"
+													color_off="175,30,25,255" color_on="255,255,255,255"
+													visible="true" toggle_value="false"
+												>
+								<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="ToggleButton"
+										enabled_font_color="[smx_label_white_full]" disabled_font_color="[smx_label_disabled]"
+										visible="${visible}" toggle_value="${toggle_value}"
+									>
+									<sprite	name="background" depth="1" pos="${Round(width/2,0)},${Round(-height/2,0)}" width="${width}" height="${height}" pivot="center"
+											sprite="smx_background_button"
+											color="{% value ? color(${color_on}) : color(${color_off}) }"
+											foregroundlayer="true"
+										/>
+									<button	name="clickable" depth="2" pos="${Round(width/2,0)},${Round(-height/2,0)}" width="${width}" height="${height}" pivot="center"
+											sprite="smx_foreground_button" hoverscale="1.0"
+											defaultcolor="255,255,255,1" hovercolor="[white]" disabledcolor="255,255,255,1"
+											tooltip_key="${tooltip_key}" use_selection_box="false"
+											sound="[default_click]" sound_play_on_hover="[default_hover]"
+											foregroundlayer="true"
+										/>
+									<label	name="btnLabel" depth="3" pos="${Round(width/2,0)},${Round(-2-height/2,0)}" width="${width-10}" height="${height}" pivot="center"
+											style="smx_label_outline"
+											text="${caption}" text_key="${caption_key}" font_size="${font_size}" justify="center" spacing_x="1" upper_case="${upper_case}"
+											overflow="ShrinkContent" max_line_count="1"
+										/>
+								</rect>
+							</smx_toggle_tabbutton>
+
+
+				<!--	// SMX // Menu Paging Header Button Design - Same look as the in-game SMX Window Paging Header (XUi_InGame/windows.xml, smx_window_paging_icons style):
+								dark when not selected, red when selected, white when hovered or not available. Uses the same button sprite as the other SMX buttons.
+								Keeps the 3.3 ButtonSelectable controller so the WindowSelector can select it. x/y is the centre of the button.
+								width/height is the click area, sprite_width/sprite_height the drawn sprite (smx_background_button has transparent edges, so it is drawn larger to fill the 200 grid). -->
+
+							<smx_pagingheader_button	name="headerbutton" x="0" y="0" width="198" height="42" sprite_width="208" sprite_height="50" text_key="" font_size="24"
+														color_default="32,32,32,255" color_selected="175,30,25,255" color_hovered="255,255,255,255" color_disabled="255,255,255,255"
+														font_color_default="255,255,255,255" font_color_disabled="128,128,128,255"
+														visible="true" enabled="true" selected="false"
+													>
+
+								<rect	name="${name}" depth="3" pos="${x-Round(width/2,0)},${Round(height/2,0)+y}" width="${width}" height="${height}" controller="ButtonSelectable" auto_toggle_selected="false"
+										on_press="true" on_hover="true" gamepad_selectable="false" snap="false" use_selection_box="false"
+										sound="[paging_click]" sound_play_on_hover="[default_hover]"
+										visible="${visible}" enabled="${enabled}" selected="${selected}"
+									>
+									<sprite	name="${name}Border" depth="1" pos="${Round(width/2,0)},${-Round(height/2,0)}" width="${sprite_width}" height="${sprite_height}" pivot="center"
+											sprite="smx_background_button"
+											color="{% !btn_enabled ? color(${color_disabled}) : (defined('btn_selected') and btn_selected ? color(${color_selected}) : (btn_hovered ? color(${color_hovered}) : color(${color_default}) ) ) }"
+											globalopacitymod="0"
+										/>
+									<label	name="${name}Label" depth="2" pos="${Round(width/2,0)},${-Round(height/2,0)-1}" width="${width}" height="${height-2}" pivot="center"
+											style="smx_label_normal"
+											text_key="${text_key}" font_size="${font_size}" justify="center" upper_case="true"
+											overflow="ShrinkContent" max_line_count="1"
+											color="{% !btn_enabled ? color(${font_color_disabled}) : color(${font_color_default}) }"
+										/>
+								</rect>
+
+							</smx_pagingheader_button>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

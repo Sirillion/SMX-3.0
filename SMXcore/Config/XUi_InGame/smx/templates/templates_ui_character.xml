@@ -1,0 +1,163 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_character.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Character windows (character, status effects; SMX 2.6 designs), the files are loaded into
+						the mod using include from the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Character.Character SMX2x). Windows:
+						XUi_InGame/smx/windows/windows_ui_character.xml. Changes from 2.6: SMX 3 sprite names, no force_hide, the slot names localized, the 3.x
+						EquipmentStack durability parts (durabilityRemoveBackground) and the buff cell on SMXcore.XUi.ActiveBuffEntry (hasbuff). -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Equipment Slot - The 2.6 smx_equipment_stack_sdcs: a worn item as a tall cell, the slot name on top, the item in an SMX diamond (vanilla
+						EquipmentStack colours the diamond: normal / hover / selected), its quality in the small diamond and the durability bar at the bottom.
+						quality: false for the survival gear (no quality). -->
+
+				<smx_equipment_stack slot="" empty_sprite="" empty_tooltip="" text_key="" quality="true">
+					<rect	depth="1" width="100" height="140" pivot="center"
+							style="smx_item_stack, hover" collider_scale="1.0"
+							controller="EquipmentStack" slot="${slot}" empty_sprite="${empty_sprite}" empty_tooltip="${empty_tooltip}"
+							normal_border_color="[mediumGrey]" hover_border_color="[lightGrey]" selected_border_color="255,255,255,255" hover_icon_grow="0.3"
+							empty_icon_color="255,255,255,255"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="test"
+						>
+						<sprite name="backgroundMain" depth="2" pos="0,-7" size="100,140" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-13" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+
+						<sprite name="textBackground" depth="3" pos="0,50" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label name="slotName" depth="4" pos="0,50" width="96" height="25" pivot="center" style="smx_label_outline" text_key="${text_key}" font_size="16" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+
+						<sprite name="itemIcon" depth="7" pos="0,-10" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="campfire" foregroundlayer="true" />
+						<sprite name="lockTypeIcon" depth="10" pos="-36,-44" size="16,16" pivot="center" sprite="" foregroundlayer="true" />
+
+						<sprite name="durabilityBackground" depth="23" pos="0,-65" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" />
+						<sprite name="durabilityRemoveBackground" depth="24" pos="0,-65" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="filled" foregroundlayer="true" />
+						<sprite name="durability" depth="25" pos="0,-65" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[transparent]" type="filled" foregroundlayer="true" />
+
+						<sprite name="qualityFrame" depth="9" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="${quality}" />
+						<sprite name="qualityBackground" depth="8" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="${quality}" />
+						<label name="stackValue" depth="17" pos="0,-44" width="27" height="28" pivot="center" style="smx_label_outline" text="" font_size="20" justify="center" />
+					</rect>
+				</smx_equipment_stack>
+
+
+	<!--	// SMX // Character Stat Cell - The 2.6 smx_equipment_stack_info2: one of the armor stats beside the preview, its value on top and its icon in an
+						SMX diamond (no item). -->
+
+				<smx_character_stat_cell icon="" text="" tooltip="">
+					<rect depth="1" width="100" height="140" pivot="center" style="hover" tooltip="${tooltip}">
+						<sprite name="backgroundMain" depth="2" pos="0,-7" size="100,140" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+						<sprite depth="4" pos="-1,-13" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite depth="3" pos="0,50" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label depth="4" pos="0,50" width="96" height="25" pivot="center" style="smx_label_outline" text="${text}" font_size="16" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+						<sprite depth="7" pos="0,-10" size="55,55" pivot="center" sprite="${icon}" foregroundlayer="true" />
+					</rect>
+				</smx_character_stat_cell>
+
+
+	<!--	// SMX // Player Stat Row - The 2.6 smx_player_stats_entry: icon, the stat name and its value in one row. -->
+
+				<smx_player_stats_entry backgroundcolor="[darkestGrey]" iconcontent="" textcontent="" valuecontent="" tooltip="">
+					<rect width="510" height="29" pivot="center" style="hover" tooltip="${tooltip}">
+						<sprite depth="1" width="510" height="29" pivot="center" sprite="smx_chat_background" color="${backgroundcolor}" />
+						<sprite depth="3" pos="-227,0" size="18,18" pivot="center" sprite="${iconcontent}" color="[white]" />
+						<label depth="3" pos="-207,-1" width="340" height="26" pivot="left" style="smx_label_outline" text="${textcontent}" font_size="16" justify="left" upper_case="true" spacing_x="1" color="[white]" />
+						<label depth="3" pos="240,-1" width="150" height="26" pivot="right" style="smx_label_outline" text="${valuecontent}" font_size="16" justify="right" spacing_x="1" color="[selectedColor]" />
+					</rect>
+				</smx_player_stats_entry>
+
+				<smx_player_stats_generic_entry backgroundcolor="[darkestGrey]" iconcontent="" index="1">
+					<smx_player_stats_entry backgroundcolor="${backgroundcolor}" iconcontent="${iconcontent}" textcontent="{playerstattitle${index}}" valuecontent="{playerstat${index}}" tooltip="{playerstattitle${index}}" />
+				</smx_player_stats_generic_entry>
+
+
+	<!--	// SMX // Character Buff - The 2.6 smx_active_buff_entry: an active buff in the SMX buff shape, its icon and its time / value under it. The frame
+						("background", SMXcore.XUi.ActiveBuffEntry colours it) turns white while the buff is selected (shown in the buff info). -->
+
+				<smx_character_buff_entry>
+					<rect width="55" height="65" pivot="center" style="press, hover" controller="SMXcore.XUi.ActiveBuffEntry, SMXcore" sound="[recipe_click]" sound_play_on_hover="[default_hover]" visible="{hasbuff}" tooltip="{buffname}">
+						<sprite name="slotBackground" depth="1" width="55" height="77" pivot="center" sprite="smx_unitframe_buff_background" color="[smxui_slot_main_background]" />
+						<sprite name="background" depth="2" pos="0,10" size="36,36" pivot="center" sprite="smx_slot_frame_narrow" color="96,96,96,255" rotation="-45" />
+						<sprite name="Icon" depth="3" pos="0,10" size="26,26" pivot="center" sprite="{bufficon}" color="{buffcolor}" />
+						<label depth="4" pos="0,-17" width="50" height="20" pivot="center" style="smx_label_outline" text="{buffdisplayinfo}" font_size="12" justify="center" overflow="ShrinkContent" max_line_count="1" color="{fontcolor}" />
+					</rect>
+				</smx_character_buff_entry>
+
+
+	<!--	// SMX // Cosmetic Category Icon - A cosmetic slot category (head, chest, hands, feet ...: vanilla CategoryEntry, filled by the cosmetics list) as an
+					SMX icon button, as the crafting categories. -->
+
+				<smx_cosmetic_category_icon>
+					<button	name="categoryIcon" depth="1" size="28,28" pivot="center"
+							style="smx_icon_colors"
+							sprite="{categoryicon}"
+							controller="CategoryEntry"
+							tooltip="{categorydisplayname}"
+							collider_scale="1.5" use_selection_box="false"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+						/>
+				</smx_cosmetic_category_icon>
+
+
+	<!--	// SMX // Cosmetic Entry - One cosmetic (or Empty / Hide, the first two) in an SMX diamond as smx_item_stack: the diamond in the selection colour, the
+					icon (greyscale while locked) and the lock top left. Vanilla CharacterCosmeticEntry (itemIcon, backgroundTexture, the vanilla
+					cosmetic_item_stack bindings). The child origin is the slot centre. on_press (without it the cells take no clicks) and the SMX slot
+					colours (as smx_item_stack: grey, lighter on hover, white selected); no foregroundlayer, so the scroll list clips the icons. No
+					backgroundTexture: vanilla gives it a material but never a texture, and it drew a pale square over the cell. -->
+
+				<smx_cosmetic_item_stack>
+					<rect	controller="CharacterCosmeticEntry" width="100" height="100" pivot="center"
+							style="hover" on_press="true" collider_scale="1.0" on_scroll="true" use_selection_box="false"
+							select_color="255,255,255,255" press_color="255,255,255,255" background_color="[mediumGrey]" highlight_color="[lightGrey]" holding_color="255,255,255,255"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{tooltip}"
+						>
+						<sprite name="backgroundMain" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="{selectionbordercolor}" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="highlightOverlay" depth="0" size="75,75" pivot="center" type="sliced" color="{backgroundcolor}" visible="false" />
+
+						<!--	// SMX Comment // The backpack's cell lines (as smx_item_stack: SMXcore.XUi.CellBorders, under the icon, the invisible bounds square for
+										the scroll list). Gears zSMXui General.General.SlotBorderLines. -->
+						<sprite name="smxCellBordersBounds" depth="0" pos="0,-7" size="106,106" pivot="center" sprite="menu_empty" color="0,0,0,0" />
+						<rect name="smxCellBorders" depth="5" visible="true" controller="SMXcore.XUi.CellBorders, SMXcore">
+							<sprite name="top" depth="1" pos="0,43" width="101" height="3" pivot="center" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="left" depth="1" pos="-50,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="right" depth="1" pos="51,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="bottom" depth="1" pos="0,-58" width="101" height="3" pivot="center" flip="Horizontally" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+						</rect>
+
+						<!--	// SMX Comment // Never the greyscale atlas vanilla gives the cosmetics not available: its material is not clipped by the scroll view
+										(the icons drew over the list's edges), so the normal icon atlas, dimmed. -->
+						<sprite	name="itemIcon" depth="7" size="75,75" pivot="center"
+								atlas="{# iconatlas == 'ItemIconAtlasGreyscale' ? 'ItemIconAtlas' : iconatlas }" sprite="{itemicon}"
+								color="{# iconatlas == 'ItemIconAtlasGreyscale' ? '180,180,180,255' : '255,255,255,255' }"
+							/>
+						<sprite name="lockTypeIcon" depth="10" pos="-34,30" size="18,18" pivot="center" sprite="ui_game_symbol_lock" visible="{islocked}" />
+					</rect>
+				</smx_cosmetic_item_stack>
+
+			</append>
+
+	<!--	// SMX // Slot Border Lines off (Gears zSMXui General.General.SlotBorderLines = false): no cell lines round the cosmetics (smx_cosmetic_item_stack). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXui', 'global', 'General.General.SlotBorderLines') == 'False' or modsetting('zSMXui', 'global', 'General.General.SlotBorderLines') == 'false')">
+					<set xpath="/templates/smx_cosmetic_item_stack/rect/rect[@name='smxCellBorders']/@visible">false</set>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Quality Numbers off (Gears zSMXui General.General.QualityNumbers = false): no quality number in its small diamond on the equipment slots. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXui', 'global', 'General.General.QualityNumbers') == 'False' or modsetting('zSMXui', 'global', 'General.General.QualityNumbers') == 'false')">
+					<setattribute xpath="/templates/smx_equipment_stack//*[@name='qualityFrame' or @name='qualityBackground' or @name='stackValue']" name="visible">false</setattribute>
+				</if>
+			</conditional>
+</SMXcore>

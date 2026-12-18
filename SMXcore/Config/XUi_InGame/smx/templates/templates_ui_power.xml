@@ -1,0 +1,103 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_power.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX power windows (power source, trigger, ranged trap, camera, spotlight; the SMX 2.6
+						designs), loaded with the SMX inventory templates from the main templates.xml file in XUi_InGame (zSMXui Windows.Inventory.Inventory).
+						Windows: XUi_InGame/smx/windows/windows_ui_power.xml. -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Power Gauge Card - One of the two 2.6 gauges of the power source (generation / consumption): the value in the strip on top, the
+					icon, the gauge with its needle (turned by SMXcore.XUi.PowerSourceStats) in red lines, the 0 and maximum marks; its title and line
+					above it (as the section rows), the card as close under the gauge as right of it.
+					x / y: the gauge's centre (the card is 220 x 203, 9 up), value: the value text, icon: the icon sprite, title_key, needle: the needle's name. -->
+
+				<smx_power_gauge_card x="0" y="0" value="" icon="" title_key="" needle="">
+					<rect depth="3" pos="${x},${y}">
+						<label depth="3" pos="-105,126" width="210" height="20" pivot="left" style="smx_label_outline" text_key="${title_key}" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+						<sprite depth="3" pos="0,114" width="220" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+						<sprite depth="1" pos="0,9" size="220,203" pivot="center" sprite="smx_chat_background" color="0,0,0,275" />
+						<sprite depth="2" pos="0,88" size="220,40" pivot="center" sprite="smx_chat_background" color="0,0,0,325" />
+						<label depth="3" pos="0,88" width="220" height="40" pivot="center" style="smx_label_outline" text="${value}" font_size="28" justify="center" color="[smx_element_accentcolor_2]" />
+						<sprite depth="4" pos="-80,39" size="32,32" pivot="center" sprite="${icon}" color="[white]" />
+						<sprite depth="3" pos="-80,39" size="34,34" pivot="center" sprite="${icon}" color="[black]" />
+
+						<sprite depth="2" pos="27,-10" size="130,130" pivot="center" sprite="smx_chat_background" color="[darkestGrey]" />
+						<sprite depth="3" pos="29,53" width="130" height="4" pivot="center" sprite="smx_sepline_1" color="[red]" />
+						<sprite depth="3" pos="-37,-10" width="130" height="4" pivot="center" sprite="smx_sepline_1" color="[red]" rotation="90" />
+						<sprite depth="3" pos="91,-10" width="130" height="4" pivot="center" sprite="smx_sepline_1" color="[red]" rotation="90" />
+						<sprite depth="3" pos="29,-73" width="130" height="4" pivot="center" sprite="smx_sepline_1" color="[red]" />
+						<label depth="3" pos="-15,-57" width="80" height="25" pivot="center" style="smx_label_outline" text="0" font_size="12" justify="center" spacing_x="4" />
+						<label depth="3" pos="72,40" width="80" height="25" pivot="center" style="smx_label_outline" text="{smx_gaugemax}" font_size="12" justify="center" spacing_x="4" />
+						<sprite depth="4" pos="72,-60" size="180,209" pivot="center" sprite="smx_gauge_level" color="255,255,255,325" />
+						<sprite name="${needle}" depth="6" pos="72,-60" size="180,209" pivot="center" sprite="smx_gauge_needle" color="255,255,255,325" rotation="90" />
+					</rect>
+				</smx_power_gauge_card>
+
+
+	<!--	// SMX // Power Button - A 2.6 menu button (230 x 65) for the power windows: name: its rect (vanilla btnOn / btnRefuel with "clickable"),
+					the vanilla lblOnOff / sprOnOff inside when label is "lblOnOff" (the controllers write the text and colour the icon).
+					x / y: the centre, caption_key, icon: the small icon left on the button, label: the label's name. -->
+
+				<smx_power_button name="" x="0" y="0" caption_key="" icon="ui_game_symbol_electric_switch" label="lblOnOff" icon_name="sprOnOff" visible="true">
+					<rect name="${name}" depth="5" pos="${x},${y}" visible="${visible}">
+						<button	name="clickable" depth="1" width="230" height="65" pivot="center"
+								sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+								defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+								sound="[default_click]" sound_play_on_hover="[default_hover]"
+							/>
+						<sprite name="${icon_name}" depth="2" pos="-82,0" size="26,26" pivot="center" sprite="${icon}" color="[white]" />
+						<label name="${label}" depth="2" pos="12,-2" width="170" height="60" pivot="center" style="smx_label_outline" text_key="${caption_key}" font_size="24" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+				</smx_power_button>
+
+
+	<!--	// SMX // Power Targeting - The TARGETING section (vanilla pnlTargeting: hidden by the trigger when it does not target): its title row and
+					line, the four 2.6 target buttons (130 x 45 in 145 cells; grey, red while on), the 2.6 hint. y: the title row.
+					The target button takes its name as "button": a usage name would also name the wrapper rect, which vanilla finds first (and casts). -->
+
+				<smx_power_targeting y="0">
+					<rect name="pnlTargeting" depth="4">
+						<label depth="1" pos="-862,${y}" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiTargeting" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+						<sprite depth="1" pos="-615,${y-12}" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+						<smx_power_target_button button="btnTargetSelf" x="-832" y="${y-48}" caption_key="xuiTargetSelf" />
+						<smx_power_target_button button="btnTargetAllies" x="-687" y="${y-48}" caption_key="xuiTargetAllies" />
+						<smx_power_target_button button="btnTargetStrangers" x="-542" y="${y-48}" caption_key="xuiTargetStrangers" />
+						<smx_power_target_button button="btnTargetZombies" x="-397" y="${y-48}" caption_key="xuiTargetZombies" />
+						<label depth="1" pos="-615,${y-88}" width="505" height="22" pivot="center" style="smx_label_outline" text_key="smxuiPowerTargetHint" font_size="14" spacing_x="3" justify="center" upper_case="true" />
+					</rect>
+				</smx_power_targeting>
+
+				<smx_power_target_button button="" x="0" y="0" caption_key="">
+					<rect depth="2" pos="${x},${y}">
+						<button	name="${button}" depth="1" width="130" height="45" pivot="center"
+								style="press, hover"
+								sprite="smx_background_button" selectedsprite="smx_foreground_button" type="sliced" hoverscale="1.04"
+								defaultcolor="[lightGrey]" selectedcolor="175,30,25,255" hovercolor="[smx_button_hover]"
+								tooltip_key="${caption_key}" sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							/>
+						<label depth="2" pos="0,-1" width="124" height="40" pivot="center" style="smx_label_outline" text_key="${caption_key}" font_size="16" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+				</smx_power_target_button>
+
+
+	<!--	// SMX // Power Option Selector - The 2.6 smx_option_selector (vanilla OptionsSelector: lblTitle, leftArrow, textArea / clickable / lblText,
+					rightArrow) across the panel width: the title left, the value in its dark box between the arrows on the right. y: the row centre. The game puts rightArrow
+					at the rect width - 30 (its pos here is not used): 525 wide ends the arrow level with the 505 wide line. -->
+
+				<smx_power_option_selector name="" y="0">
+					<rect name="${name}" depth="3" pos="-867,${16+y}" width="525" height="32" controller="OptionsSelector">
+						<label name="lblTitle" depth="5" pos="5,-16" width="230" height="30" pivot="left" style="smx_label_outline" text="" font_size="20" spacing_x="2" justify="left" upper_case="true" color="[white]" />
+						<button name="leftArrow" depth="4" pos="261,-16" size="18,18" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" sound="[paging_click]" gamepad_selectable="false" />
+						<rect name="textArea" depth="4" pos="378,-16" pivot="center">
+							<rect name="clickable" width="200" height="30" pivot="center" gamepad_selectable="true" />
+							<sprite name="background" width="200" height="30" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<label name="lblText" depth="5" pos="0,-1" width="200" height="30" pivot="center" style="smx_label_outline" text="" font_size="20" spacing_x="2" justify="center" color="[lightGrey]" />
+						</rect>
+						<button name="rightArrow" depth="4" pos="495,-16" size="18,18" pivot="center" style="press" sprite="ui_game_symbol_arrow_menu" flip="horizontally" sound="[paging_click]" gamepad_selectable="false" />
+					</rect>
+				</smx_power_option_selector>
+
+			</append>
+
+</SMXcore>

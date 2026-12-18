@@ -1,0 +1,83 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_minimap.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX Minimap (the SMX 2.6 smxMiniMapWindow), the files are loaded into the mod using include from the main
+						windows.xml file in XUi_InGame (SMXhud part, only while its Gears switch in SMXcore is on, and only with Quartz: the minimap itself
+						is the Quartz MiniMap controller with its masked texture / panel views; showing, zoom keys, icons and rotation are Quartz settings).
+						The window is added to the compass window group in smx/xui/xui_hud.xml. Gears setting zSMXhud Minimap.Minimap.Shape: Round (default,
+						the 2.6 design) or Square. -->
+
+
+	<!--	// SMX // Minimap (smxMiniMapWindow) - Top right corner: the map in a round ink frame over turning smoke rings, cross lines, North on top,
+						zoom in / out diamonds on the sides and the ambient temperature at the bottom (vanilla CompassWindow bindings through SMXcore.XUi.CompassBindings, which draws no compass markers). -->
+
+			<append xpath="/windows">
+
+				<window name="smxMiniMapWindow" depth="-99" pos="-145,-147" width="700" height="700" anchor="RightTop" cursor_area="true">
+
+					<rect name="minimap" pos="0,0" depth="0" controller="Quartz.MiniMap, Quartz" iconsize="20" iconscalemin="20" iconscalemax="100" forceicontextoff="true" visible="{isminimapenabled}">
+
+						<sprite name="smx_minimap_smokeeffect_bg" depth="-2" width="250" height="250" sprite="smx_icon_background" pivot="center" color="7,7,7,235" controller="SMXcore.XUi.Spinner, SMXcore" spin="true" angle_per_second="0.3" />
+						<sprite name="smx_minimap_smokeeffect_mg" depth="-1" width="249" height="249" sprite="smx_icon_background" pivot="center" color="7,7,7,325" controller="SMXcore.XUi.Spinner, SMXcore" spin="true" angle_per_second="-0.7" />
+						<sprite name="smx_minimap_smokeeffect_fg" depth="0" width="248" height="248" sprite="smx_icon_background" pivot="center" color="7,7,7,375" controller="SMXcore.XUi.Spinner, SMXcore" spin="true" angle_per_second="1" />
+
+						<sprite name="smxMinimapBackground" depth="1" width="240" height="240" pivot="center" sprite="smx_background_minimap" color="7,7,7,325" />
+
+						<maskedtexture name="mapViewTexture" depth="2" width="196" height="196" pivot="center" mask="@modfolder(SMXcore)://Textures/misc/smx_minimap_mask_round.png" material="Materials/MaskableMainmap" />
+						<maskedpanel name="clippingPanel" depth="3" pos="-98,98" width="196" height="196" pivot="center" mask="@modfolder(SMXcore)://Textures/misc/smx_minimap_mask_round.png" disableautobackground="true" createuipanel="true" clipping="SoftClip" clippingsoftness="4,4" clippingsize="196,196" clippingcenter="98,-98" />
+
+						<!--	// SMX Comment // Cross lines behind the map (outside the front panel). -->
+						<sprite name="horizontalArt" width="280" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" />
+						<sprite name="verticalArt" pos="0,-25" width="330" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" rotation="90" />
+
+						<!--	// SMX Comment // The frame artwork in its own panel above the map icons: the icons are drawn by the Quartz clipping panel, and NGUI draws a
+											separate panel as one layer, so without this the icons would cover the ink ring and the diamonds. The cross lines stay behind. -->
+						<panel name="smxMinimapFrame" depth="10" disableautobackground="true" createuipanel="true">
+							<sprite name="smxMinimapForeground" depth="4" pos="0,4" width="242" height="242" pivot="center" sprite="smx_foreground_minimap" color="7,7,7,375" />
+
+
+							<rect name="smx_minimap_north_diamond" depth="6" pos="-29,68">
+								<sprite depth="19" pos="30,32" width="57" height="57" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+								<sprite depth="20" pos="30,32" width="53" height="53" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smxhud_element_accentcolor_2]" globalopacitymod="1.2" />
+								<label depth="21" pos="29,31" width="53" height="53" style="smx_label_outline" text_key="smxhudMinimapNorth" font_size="32" pivot="center" justify="center" upper_case="true" color="[white]" tooltip_key="smxhudTooltipNorth" />
+							</rect>
+
+							<rect name="smx_minimap_zoomin_button" depth="6" pos="-135,-32">
+								<sprite depth="19" pos="30,32" width="37" height="37" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+								<sprite depth="20" pos="30,32" width="33" height="33" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smxhud_element_accentcolor_2]" globalopacitymod="1.2" />
+								<label depth="21" pos="29,32" width="33" height="33" style="smx_label_outline" text="+" font_size="26" pivot="center" justify="center" color="[white]" tooltip_key="smxhudTooltipMinimapZoomIn" />
+							</rect>
+
+							<rect name="smx_minimap_zoomout_button" depth="6" pos="75,-32">
+								<sprite depth="19" pos="30,32" width="37" height="37" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+								<sprite depth="20" pos="30,32" width="33" height="33" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smxhud_element_accentcolor_2]" globalopacitymod="1.2" />
+								<label depth="21" pos="29,33" width="33" height="33" style="smx_label_outline" text="-" font_size="26" pivot="center" justify="center" color="[white]" tooltip_key="smxhudTooltipMinimapZoomOut" />
+							</rect>
+
+							<rect name="smx_minimap_temp_diamond" depth="6" pos="-29,-135">
+								<sprite depth="19" pos="30,32" width="53" height="53" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+								<sprite depth="20" pos="30,32" width="48" height="48" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smxhud_element_accentcolor_2]" globalopacitymod="1.2" />
+								<rect depth="21" controller="SMXcore.XUi.CompassBindings, SMXcore">
+									<label depth="1" pos="28,32" width="48" height="48" style="smx_label_outline" text=" [{outsidetempcolor}]{outsidetemp}[-]" font_size="13" pivot="center" justify="center" upper_case="true" tooltip_key="smxhudTooltipAmbientTemp" />
+								</rect>
+							</rect>
+						</panel>
+
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Minimap - Square (Gears zSMXhud Minimap.Minimap.Shape = Square): the square ink frame and background (made from the 2.6 round ones) and a
+						square mask for the map. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Minimap.Minimap.Shape') == 'Square'">
+					<setattribute xpath="/windows/window[@name='smxMiniMapWindow']/rect/sprite[@name='smxMinimapBackground']" name="sprite">smx_background_minimap_square</setattribute>
+					<setattribute xpath="/windows/window[@name='smxMiniMapWindow']//sprite[@name='smxMinimapForeground']" name="sprite">smx_foreground_minimap_square</setattribute>
+					<setattribute xpath="/windows/window[@name='smxMiniMapWindow']/rect/maskedtexture[@name='mapViewTexture']" name="mask">@modfolder(SMXcore)://Textures/misc/smx_minimap_mask_square.png</setattribute>
+					<setattribute xpath="/windows/window[@name='smxMiniMapWindow']/rect/maskedpanel[@name='clippingPanel']" name="mask">@modfolder(SMXcore)://Textures/misc/smx_minimap_mask_square.png</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

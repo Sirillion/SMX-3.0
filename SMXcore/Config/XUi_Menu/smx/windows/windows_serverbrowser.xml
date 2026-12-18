@@ -1,0 +1,822 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_serverbrowser.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Server Browser Windows design, the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // 2.6 had one serverBrowser window. In 3.3 the server list (serverBrowser) and the server details (serverBrowserServerInfo) are two windows in the same window group.
+						All windows use the same position and size as the other SMX menu windows (CenterCenter, 0,400, 1185x780).
+						The panels use the wider 2.6 options window panels (670 wide, against the screen edge): left panel centre -606 (content -595), right panel centre 606 mirrored (content 599).
+						Search Results on the left, Server Settings on the right, Server Filters on top of the right panel (moved 1195 to the left panel for a pre-filtered search).
+						Scrollbars are on the outer side of each panel. serverBrowser uses depth 12 so the filters always draw above serverBrowserServerInfo (depth 10). -->
+
+
+	<!--	// SMX // Server Browser - Left Panel, Search Results. Also holds the Server Filters panel. -->
+
+			<remove xpath="/windows/window[@name='serverBrowser']" />
+
+			<append xpath="/windows">
+
+				<window name="serverBrowser" depth="12" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+
+					<rect name="browser" visible="{# !isprefilteredsearch or !filtersvisible}">
+
+						<smx_panel_bottomlines right="false" left_x="-595" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+						<!--	// SMX Comment // Screen edge anchoring, see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+						<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+								sprite="smx_background_menu" type="sliced"
+								color="7,7,7,219"
+							/>
+
+						<label	name="smxSearchResults" depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+								style="smx_label_outline"
+								text_key="smxSearchResults" font_size="50" justify="center" spacing_x="2" upper_case="true"
+								color="[smx_label_white_full]"
+							/>
+						<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+								sprite="smx_sepline_window"
+								color="[smx_separator_main]"
+							/>
+
+						<rect name="servers" depth="4" controller="ServersList" clear_selection_on_open="false" clear_searchtext_on_open="true">
+
+							<grid depth="3" pos="-820,-75" rows="1" cols="5" cell_width="90" cell_height="36" repeat_content="false" arrangement="horizontal">
+								<rect name="typeDedicated">
+									<iconbutton	name="button" pos="22,-22" width="26" height="26" hoverscale="1.1"
+												sprite="server_stock"
+												color_default="180,180,180,255" color_hovered="[white]" color_selected="175,30,25,255"
+												tooltip_key="xuiServerBrowserTypeDedicatedTooltip" selectable="true" selected="{% selectedlisttype = 'Dedicated' }"
+											/>
+									<label		name="label" pos="60,-24" width="40" height="26" pivot="center"
+												style="smx_label_outline"
+												text="{typededicatedcount}" font_size="18" justify="left"
+											/>
+								</rect>
+								<rect name="typePeer">
+									<iconbutton	name="button" pos="22,-22" width="26" height="26" hoverscale="1.1"
+												sprite="server_peer"
+												color_default="180,180,180,255" color_hovered="[white]" color_selected="175,30,25,255"
+												tooltip_key="xuiServerBrowserTypePeerTooltip" selectable="true" selected="{% selectedlisttype = 'Peer' }"
+											/>
+									<label		name="label" pos="60,-24" width="40" height="26" pivot="center"
+												style="smx_label_outline"
+												text="{typepeercount}" font_size="18" justify="left"
+											/>
+								</rect>
+								<rect name="typeFriends">
+									<iconbutton	name="button" pos="22,-22" width="26" height="26" hoverscale="1.1"
+												sprite="server_friends"
+												color_default="180,180,180,255" color_hovered="[white]" color_selected="175,30,25,255"
+												tooltip_key="xuiServerBrowserTypeFriendsTooltip" selectable="true" selected="{% selectedlisttype = 'Friends' }"
+											/>
+									<label		name="label" pos="60,-24" width="40" height="26" pivot="center"
+												style="smx_label_outline"
+												text="{typefriendscount}" font_size="18" justify="left"
+											/>
+								</rect>
+								<rect name="typeHistory">
+									<iconbutton	name="button" pos="22,-22" width="26" height="26" hoverscale="1.1"
+												sprite="server_history"
+												color_default="180,180,180,255" color_hovered="[white]" color_selected="175,30,25,255"
+												tooltip_key="xuiServerBrowserTypeHistoryTooltip" selectable="true" selected="{% selectedlisttype = 'History' }"
+											/>
+									<label		name="label" pos="60,-24" width="40" height="26" pivot="center"
+												style="smx_label_outline"
+												text="{typehistorycount}" font_size="18" justify="left"
+											/>
+								</rect>
+								<rect name="typeLAN">
+									<iconbutton	name="button" pos="22,-22" width="26" height="26" hoverscale="1.1"
+												sprite="server_lan"
+												color_default="180,180,180,255" color_hovered="[white]" color_selected="175,30,25,255"
+												tooltip_key="xuiServerBrowserTypeLANTooltip" selectable="true" selected="{% selectedlisttype = 'LAN' }"
+											/>
+									<label		name="label" pos="60,-24" width="40" height="26" pivot="center"
+												style="smx_label_outline"
+												text="{typelancount}" font_size="18" justify="left"
+											/>
+								</rect>
+							</grid>
+
+							<rect name="searchControls" depth="4" visible="{# !isprefilteredsearch}">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-758,-118" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" on_hover="true" use_selection_box="false"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite	name="searchIcon" depth="7" pos="-738,-138" size="25,25" pivot="center"
+										sprite="ui_game_symbol_search"
+									/>
+								<iconbutton	name="btnShowFilters" depth="5" pos="-438,-138" width="30" height="30" hoverscale="1.1"
+											sprite="server_filter"
+											color_default="180,180,180,255" color_hovered="[white]" color_selected="175,30,25,255"
+											tooltip_key="xuiServerBrowserShowFiltersTooltip" selectable="true" selected="{filtersbuttonselected}"
+										/>
+							</rect>
+
+							<rect name="maxResultsRect" depth="4" visible="{# isprefilteredsearch}">
+								<label	name="maxResultsWarning" pos="-595,-138" width="560" height="40" pivot="center"
+										style="smx_label_outline, hover"
+										text="{# format(localization ('serverBrowserResultLimitWarningText'), resultlimit) }" tooltip="{# format(localization ('serverBrowserResultLimitWarningTooltip'), resultlimit) }"
+										font_size="24" justify="center" upper_case="true" on_hover="true" overflow="ShrinkContent"
+										color="[smx_indicator_red]"
+										visible="{limitwarningvisible}"
+									/>
+							</rect>
+
+							<smx_servers_list_header name="serverlistheader" depth="2" pos="-865,-168" width="540" height="30" />
+
+							<grid name="list" depth="2" pos="-865,-208" rows="7" cols="1" cell_width="560" cell_height="66" repeat_content="true" arrangement="vertical">
+								<smx_servers_list_entry width="540" height="60" />
+							</grid>
+
+							<smx_pager name="pager" depth="4" pos="-645,-686" contents_parent="servers" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+						</rect>
+
+						</rect>
+						</rect>
+
+						<rect name="buttons">
+							<smx_menutop_back tooltip_key="{# isprefilteredsearch ? 'xuiNewSearch' : 'xuiBack' }" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+							<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="918,916">
+									<smx_button_panel	name="btnDirectConnect" depth="3" pos="-710,-800" width="230" height="65"
+														caption_key="xuiServerBrowserDirectConnect" font_size="24"
+														platform="!SUBMISSION"
+													/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								</rect>
+							</rect>
+
+							<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="0,916">
+									<smx_button_panel	name="btnConnect" depth="3" pos="-150,-790" width="300" height="85"
+														caption_key="xuiServerBrowserConnect" font_size="40"
+													/>
+								</rect>
+							</rect>
+						</rect>
+
+					</rect>
+
+					<!--	// SMX // Server Browser - Server Filters. Always drawn on the left panel, anchored to the left screen edge (over the server list, like vanilla 3.3).
+									It can not switch screen edge at runtime: screen_width is not available as a binding here, so the edge distance can not be computed. Scrollbar on the left. -->
+
+					<panel	name="serverfilters" depth="50" pos="0,0" width="1185" height="780" disableautobackground="true"
+							controller="ServerFilters" on_press="true" gamepad_selectable="false"
+							visible="{filtersvisible}"
+						>
+
+						<smx_fullscreencollider_8K name="outclick" depth="0" color="0,0,0,0" visible="{# !isprefilteredsearch }" />
+
+						<!--	// SMX Comment // Bottom separator of the filter panel, anchored to the bottom left screen corner like the other panel bottom lines. -->
+						<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="918,916">
+								<sprite	name="smx_menu_separation" depth="5" pos="-596,-750" width="301" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+							</rect>
+						</rect>
+
+						<!--	// SMX Comment // Top left anchored. The content below still uses the right panel coordinates (599 etc.), the inner offset 918 - 1195 = -277 moves it onto the left panel. -->
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-277,-117">
+
+						<sprite	name="smx_panel_background" depth="1" pos="589,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+								sprite="smx_background_menu" type="sliced"
+								color="{% isprefilteredsearch ? color(7,7,7,219) : color(7,7,7,255) }"
+							/> <!--	// SMX Comment // Opaque when it covers the server list, see-through like the other panels for a pre-filtered search. -->
+						<label	name="smxServerFilters" depth="4" pos="599,-20" width="590" height="50" pivot="center"
+								style="smx_label_outline"
+								text_key="xuiServerFilters" font_size="50" justify="center" spacing_x="2" upper_case="true"
+								color="[smx_label_white_full]"
+							/>
+						<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+								sprite="smx_sepline_window"
+								color="[smx_separator_main]"
+							/>
+						<!--	// SMX Comment // Reset Filters as an icon by the title, above the Multiplayer tab (just left of the close cross at 870). Keeps the vanilla name and Button controller. -->
+						<rect	name="btnResetFilters" depth="40" pos="822,-6" width="28" height="28" controller="Button"
+								on_press="true" on_hover="true" use_selection_box="false" gamepad_selectable="false" snap="false"
+								tooltip_key="xuiServerFiltersReset"
+								sound="[default_click]" sound_play_on_hover="[default_hover]"
+							>
+							<sprite	name="icon" depth="1" pos="14,-14" width="28" height="28" pivot="center"
+									sprite="smx_icon_reset"
+									color="{% !btn_enabled ? color(64,64,64,255) : (btn_hovered ? color(255,255,255,255) : color(180,180,180,255) ) }"
+								>
+								<tween type="scale" end="1.1,1.1,1" duration="0.1" play_forward="{% btn_enabled and btn_hovered }" play_reverse="{% !btn_enabled or !btn_hovered }" />
+							</sprite>
+						</rect>
+						<iconbutton	name="btnCloseFilters" depth="5" pos="870,-20" width="28" height="28" hoverscale="1.1"
+									sprite="ui_game_symbol_x"
+									color_default="180,180,180,255" color_hovered="[white]"
+									visible="{# !isprefilteredsearch}"
+								/>
+
+						<rect name="tabs" depth="4" controller="TabSelector" select_tab_contents_on_open="false" select_contents_on_change="false" use_page_buttons="true">
+
+							<rect name="tabsHeader" depth="30">
+								<gamepad_icon name="controllericon" depth="2" pos="270,-115" width="40" height="40" pivot="center" action="GUI Page Down" />
+
+								<rect name="tabButtons" depth="2"> <!--	// SMX Comment // 5 tabs of 115 on a 125 grid, centred on the panel (599). -->
+									<rect name="1" depth="2" pos="292,-93" width="115" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="115" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+									<rect name="2" depth="2" pos="417,-93" width="115" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="115" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+									<rect name="3" depth="2" pos="542,-93" width="115" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="115" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+									<rect name="4" depth="2" pos="667,-93" width="115" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="115" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+									<rect name="5" depth="2" pos="792,-93" width="115" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="115" height="45" caption="{tab_name_localized}" font_size="18" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+								</rect>
+
+								<gamepad_icon name="controllericon" depth="2" pos="928,-115" width="40" height="40" pivot="center" action="GUI Page Up" />
+							</rect>
+
+							<rect name="tabsContents" depth="2">
+
+								<!--	// SMX // Filter Tab - Server -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsServer" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="290,-165" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="290,-745" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="284,-190" barheight="545"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="280,-150" width="610" height="597" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_string name="GameHost" title="goGameHost" visible="{isprefilteredsearch}" />
+											<smx_browser_gameoption_combined name="Region" title="goRegion" value_wrap="false" values="NorthAmericaEast,NorthAmericaWest,CentralAmerica,SouthAmerica,Europe,Russia,Asia,MiddleEast,Africa,Oceania" display_names="" value_localization_prefix="goRegionName" allow_custom="false" allow_any="{# !isprefilteredsearch}" />
+											<smx_browser_gameoption_combined name="AllowCrossplay" title="goServerAllowCrossplay" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" tooltip_key="{crossplaytooltip}" />
+											<smx_browser_gameoption_string name="Language" title="goLanguage" />
+
+											<rect />
+
+											<smx_browser_gameoption_combined name="EACEnabled" title="goEacEnabled" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" />
+											<smx_browser_gameoption_combined name="SanctionsIgnored" title="goSanctionsIgnored" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" />
+											<smx_browser_gameoption_combined name="IsPasswordProtected" title="goPasswordProtected" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" />
+
+											<rect />
+
+											<smx_browser_gameoption_combined name="FreePlayerSlots" title="goFreePlayerSlots" value_wrap="false" values="" display_names="" value_localization_prefix="goPlayer" allow_custom="true" force_custom="true" default_min="1" />
+											<smx_browser_gameoption_combined name="CurrentPlayers" title="goCurrentPlayers" value_wrap="false" values="" display_names="" value_localization_prefix="goPlayer" allow_custom="true" force_custom="true" />
+											<smx_browser_gameoption_combined name="MaxPlayers" title="goMaxPlayers" value_wrap="false" values="" display_names="" value_localization_prefix="goPlayer" allow_custom="true" force_custom="true" />
+											<smx_browser_gameoption_combined name="Ping" title="goPing" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="true" force_custom="true" visible="{# !isprefilteredsearch}" />
+										</grid>
+									</scrollview>
+								</rect>
+
+								<!--	// SMX // Filter Tab - General -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsGeneral" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="290,-165" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="290,-745" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="284,-190" barheight="545"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="280,-150" width="610" height="597" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_string name="LevelName" title="goGameWorld" />
+											<smx_browser_gameoption_combined name="WorldSize" title="goGameWorldSize" value_wrap="false" values="2048,3072,4096,5120,6144,7168,8192,9216,10240" display_names="" value_localization_prefix="" allow_custom="true" />
+											<smx_browser_gameoption_combined name="CurrentServerTime" title="goServerTimeDays" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="true" force_custom="true" />
+
+											<rect />
+
+											<smx_browser_gameoption_combined name="StockSettings" title="goStockSettings" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" />
+											<smx_browser_gameoption_combined name="ModdedConfig" title="goModdedConfig" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" />
+											<smx_browser_gameoption_combined name="RequiresMod" title="goRequiresMod" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" />
+
+											<rect />
+
+											<smx_browser_gameoption_sandbox name="XPMultiplier" title="goXPMultiplier" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="DayNightLength" title="goDayNightLength" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="DayLightLength" title="goDayLightLength" value_wrap="false" />
+										</grid>
+									</scrollview>
+								</rect>
+
+								<!--	// SMX // Filter Tab - Basic -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsBasic" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="290,-165" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="290,-745" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="284,-190" barheight="545"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="280,-150" width="610" height="597" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_sandbox name="BloodMoonFrequency" title="goBloodMoonFrequency" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="BloodMoonRange" title="goBloodMoonRange" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="BloodMoonWarning" title="goBloodMoonWarning" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="BloodMoonEnemyCount" title="goBloodMoonEnemyCount" value_wrap="false" />
+
+											<rect />
+
+											<smx_browser_gameoption_sandbox name="ZombieMove" title="goZombieMove" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="ZombieMoveNight" title="goZombieMoveNight" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="ZombieFeralMove" title="goZombieFeralMove" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="ZombieBMMove" title="goZombieBMMove" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="ZombieFeralSense" title="goZombieFeralSense" value_wrap="false" allow_custom="false" />
+
+											<rect />
+
+											<smx_browser_gameoption_sandbox name="AirDropFrequency" title="goAirDropFrequency" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="AirDropMarker" title="goMarkAirDrops" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="BiomeProgression" title="goBiomeProgression" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="StormFreq" title="goStormFreq" value_wrap="false" />
+										</grid>
+									</scrollview>
+								</rect>
+
+								<!--	// SMX // Filter Tab - Advanced -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsAdvanced" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="290,-165" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="290,-745" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="284,-190" barheight="545"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="280,-150" width="610" height="597" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_sandbox name="BlockDamagePlayer" sandboxoption="BlockDamage" title="goBlockDamagePlayer" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="BlockDamageAI" title="goBlockDamageAI" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="BlockDamageAIBM" title="goBlockDamageAIBM" value_wrap="false" />
+
+											<rect />
+
+											<smx_browser_gameoption_sandbox name="LootAbundance" sandboxoption="GlobalLootCount" title="goLootAbundance" value_wrap="false" />
+											<smx_browser_gameoption_sandbox name="LootRespawnDays" title="goLootRespawnDays" value_wrap="false" />
+											<smx_browser_gameoption_combined name="MaxChunkAge" title="goMaxChunkAge" value_wrap="false" values="-1, 10, 20, 30, 40, 50, 75, 100" display_names="goDisabled" value_localization_prefix="goDay" />
+
+											<rect />
+
+											<smx_browser_gameoption_sandbox name="DeathPenalty" title="goDeathPenalty" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="DropOnDeath" title="goDropOnDeath" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="DropOnQuit" title="goDropOnQuit" value_wrap="false" allow_custom="false" />
+											<smx_browser_gameoption_sandbox name="EnemySpawnMode" title="goEnemySpawnMode" value_wrap="false" allow_custom="false" />
+
+											<rect />
+
+											<!--BuildCreate browsergameoptioncombineds, some are for console platforms.-->
+											<smx_browser_gameoption_combined name="BuildCreate" title="goBuildCreate" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" platform="!PS5,!XBOX" />
+											<smx_browser_gameoption_combined name="BuildCreate" title="goBuildCreate" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" tooltip_key="goBuildCreateServerBrowserDescPS5" platform="PS5" />
+											<smx_browser_gameoption_combined name="BuildCreate" title="goBuildCreate" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="false" tooltip_key="goBuildCreateServerBrowserDescXBOX" platform="XBOX" />
+
+											<smx_browser_gameoption_sandbox name="QuestProgressionDailyLimit" title="goQuestProgressionDailyLimit" value_wrap="false" />
+
+											<rect />
+
+											<smx_browser_gameoption_combined name="MaxSpawnedZombies" title="goMaxSpawnedZombies" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="true" force_custom="true" />
+											<smx_browser_gameoption_combined name="MaxSpawnedAnimals" title="goMaxSpawnedAnimals" value_wrap="false" values="" display_names="" value_localization_prefix="" allow_custom="true" force_custom="true" />
+										</grid>
+									</scrollview>
+								</rect>
+
+								<!--	// SMX // Filter Tab - Multiplayer -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsMultiplayer" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="290,-165" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="290,-745" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="284,-190" barheight="545"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="280,-150" width="610" height="597" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_combined name="PlayerKillingMode" title="goPlayerKillingMode" value_wrap="false" values="" display_names="goPlayerKillingModeNoKilling,goPlayerKillingModeKillAlliesOnly,goPlayerKillingModeKillStrangersOnly,goPlayerKillingModeKillEveryone" value_localization_prefix="" allow_custom="false" />
+
+											<rect />
+
+											<smx_browser_gameoption_combined name="LandClaimSize" title="goLandClaimSize" value_wrap="false" values="21, 31, 41, 51, 71" display_names="" value_localization_prefix="goLandClaimSizeValue" />
+											<smx_browser_gameoption_combined name="LandClaimExpiryTime" title="goLandClaimExpiryTime" value_wrap="false" values="1, 2, 3, 4, 5, 7, 10, 30" display_names="" value_localization_prefix="goLandClaimExpiryTimeValue" />
+											<smx_browser_gameoption_combined name="LandClaimDecayMode" title="goLandClaimDecayMode" value_wrap="false" values="" display_names="goLandClaimDecayModeSlow,goLandClaimDecayModeFast,goLandClaimDecayModeNone" value_localization_prefix="" allow_custom="false" />
+											<smx_browser_gameoption_combined name="LandClaimOnlineDurabilityModifier" title="goLandClaimOnlineDurabilityModifier" value_wrap="false" values="0, 1, 2, 4, 8, 16, 32, 64, 128, 256" display_names="goInfinite" value_localization_prefix="goLandClaimOnlineDurabilityModifierValue" />
+											<smx_browser_gameoption_combined name="LandClaimOfflineDurabilityModifier" title="goLandClaimOfflineDurabilityModifier" value_wrap="false" values="0, 1, 2, 4, 8, 16, 32, 64, 128, 256" display_names="goInfinite" value_localization_prefix="goLandClaimOfflineDurabilityModifierValue" />
+											<smx_browser_gameoption_combined name="LandClaimOfflineDelay" title="goLandClaimOfflineDelay" value_wrap="false" values="0, 1, 5, 10, 20, 30, 60" display_names="" value_localization_prefix="goMinute" />
+
+											<rect />
+
+											<smx_browser_gameoption_combined name="BedrollExpiryTime" title="goBedrollExpiryTime" value_wrap="false" values="3, 7, 15, 30, 45, 60" display_names="" value_localization_prefix="goLandClaimExpiryTimeValue" />
+											<smx_browser_gameoption_combined name="PartySharedKillRange" title="goPartySharedKillRange" value_wrap="false" values="0, 100, 500, 1000, 5000, 10000" display_names="goDisabled" value_localization_prefix="goPartySharedKillRangeValue" />
+										</grid>
+									</scrollview>
+								</rect>
+
+							</rect>
+						</rect>
+
+						<!--	// SMX // Server Filters - Results count on the title line (left of the title, the reset icon is on the right). The lists are 597 high: 13 full rows,
+										so the Server tab never scrolls and the longer tabs show no half row (rows start at -12, see the list notes). -->
+
+						<rect name="filterFooter" depth="10">
+							<label	name="filterresultscaption" depth="3" pos="430,-20" width="140" height="32" pivot="right"
+									style="smx_label_outline"
+									text_key="xuiServerFilterResults" font_size="20" justify="right"
+									visible="{# !isprefilteredsearch}"
+								/>
+							<label	name="filterresults" depth="3" pos="438,-20" width="60" height="32" pivot="left"
+									style="smx_label_outline"
+									text="{results}" font_size="22" justify="left"
+									visible="{# !isprefilteredsearch}"
+								/>
+
+						</rect>
+
+						</rect>
+						</rect>
+
+						<!--	// SMX // Server Filters - Window buttons for a pre-filtered search, anchored to the bottom left (on the left panel separator) and bottom centre. -->
+
+						<rect name="windowbuttons" visible="{isprefilteredsearch}">
+							<smx_menutop_back />
+
+							<rect name="smx_anchor_bottomleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="918,916">
+									<smx_button_panel	name="btnDirectConnect" depth="3" pos="-710,-800" width="230" height="65"
+														caption_key="xuiServerBrowserDirectConnect" font_size="24"
+														platform="!SUBMISSION"
+													/>
+								</rect>
+							</rect>
+
+							<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="0,916">
+									<smx_button_panel	name="btnStartSearch" depth="3" pos="-150,-790" width="300" height="85"
+														caption_key="xuiServerStartSearch" font_size="36"
+													/>
+								</rect>
+							</rect>
+						</rect>
+
+					</panel>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Server Browser - Right Panel, Server Settings (details for the selected server). -->
+
+			<remove xpath="/windows/window[@name='serverBrowserServerInfo']" />
+
+			<append xpath="/windows">
+
+				<window name="serverBrowserServerInfo" depth="10" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true" controller="ServerInfo">
+
+					<rect name="serverInfo" visible="{# !isprefilteredsearch or !filtersvisible}">
+
+						<smx_panel_bottomlines left="false" right_x="599" />
+
+						<!--	// SMX Comment // Screen edge anchoring, see the Screen Edge Anchoring note in XUi_Menu/smx/templates/menu_elements.xml. -->
+						<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+						<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+								sprite="smx_background_menu" type="sliced" flip="horizontally"
+								color="7,7,7,219"
+							/>
+
+						<label	name="smxServerSettings" depth="4" pos="599,-20" width="590" height="50" pivot="center"
+								style="smx_label_outline"
+								text_key="smxServerSettings" font_size="50" justify="center" spacing_x="2" upper_case="true"
+								color="[smx_label_white_full]"
+							/>
+						<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+								sprite="smx_sepline_window"
+								color="[smx_separator_main]"
+							/>
+
+						<rect name="tabs" depth="4" controller="TabSelector" select_tab_contents_on_open="false" select_contents_on_change="false" use_page_buttons="true">
+
+							<rect name="tabsHeader" depth="30">
+								<gamepad_icon name="controllericon" depth="2" pos="290,-115" width="40" height="40" pivot="center" action="GUI Page Down" />
+
+								<rect name="tabButtons" depth="2"> <!--	// SMX Comment // 4 tabs of 130 on a 145 grid (2.6 sizes), centred on the panel (599). -->
+									<rect name="1" depth="2" pos="317,-93" width="130" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="20" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+									<rect name="2" depth="2" pos="462,-93" width="130" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="20" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+									<rect name="3" depth="2" pos="607,-93" width="130" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="20" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+									<rect name="4" depth="2" pos="752,-93" width="130" height="45" controller="TabSelectorButton">
+										<smx_button_panel name="tabButton" width="130" height="45" caption="{tab_name_localized}" font_size="20" selectable="true" selected="{tab_selected}" auto_toggle_selected="false" gamepad_selectable="false" snap="false" sound_on_click="[paging_click]" />
+									</rect>
+								</rect>
+
+								<gamepad_icon name="controllericon" depth="2" pos="908,-115" width="40" height="40" pivot="center" action="GUI Page Up" />
+							</rect>
+
+							<rect name="tabsContents" depth="2">
+
+								<!--	// SMX // Info Tab - Server. The description box with outline sits above the scrolling list, same as 2.6. -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsServer" on_scroll="true" gamepad_selectable="false" snap="false">
+
+									<rect name="smxDescription" depth="5" pos="349,-167" width="500" height="200">
+										<sprite	name="background" depth="1" width="500" height="200"
+												type="sliced"
+												color="[black]"
+											/>
+										<label	name="ServerDescription" depth="2" pos="250,-90" width="480" height="160" pivot="center"
+												style="smx_label_normal"
+												text="{% serverdescription }" font_size="20" justify="center" upper_case="false" support_bb_code="true"
+												overflow="ShrinkContent"
+											/>
+										<label	name="ServerWebsiteURL" depth="2" pos="250,-180" width="480" height="20" pivot="center"
+												style="smx_label_normal, press, hover"
+												text="{% serverurl }" font_size="18" justify="center" upper_case="false"
+												color="{% serverurlhovered ? color(175,30,25,255) : color(255,255,255,255) }"
+												gamepad_selectable="{% length(serverurl) &gt; 0 }" snap="{% length(serverurl) &gt; 0 }"
+											/>
+										<smx_outline width="500" height="200" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									</rect>
+
+									<sprite	name="smx_menu_separation" depth="5" pos="599,-402" width="301" height="5" pivot="center"
+											sprite="smx_sepline_window"
+											color="[smx_separator_main]"
+										/>
+
+									<sprite name="arrowUp" depth="6" pos="905,-412" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="905,-715" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="899,-435" barheight="254"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+
+									<scrollview pos="280,-422" width="610" height="280" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_info name="CurrentServerTime" title="goServerTime" />
+											<smx_browser_gameoption_info name="WorldSize" title="goGameWorldSize" />
+
+											<rect />
+
+											<smx_browser_gameoption_info name="Region" title="goRegion" value_localization_prefix="goRegionName" />
+											<smx_browser_gameoption_info name="Language" title="goLanguage" />
+											<smx_browser_gameoption_info name="AllowCrossplay" title="goServerAllowCrossplay" />
+
+											<rect />
+
+											<smx_browser_gameoption_info name="IP" title="goIp" visible="{showip}" />
+											<smx_browser_gameoption_info name="Port" title="goPort" visible="{showip}" />
+											<smx_browser_gameoption_info name="ServerVersion" title="goVersion" />
+										</grid>
+									</scrollview>
+								</rect>
+
+								<!--	// SMX // Info Tab - General. Same idea as the New Game Basic tab: fixed rows at the top, the sandbox code centred below them, the changed sandbox values
+												lower down in two centred columns (own scroll area), and Save Preset on the bottom separator mirroring Connect to IP. -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsGeneral">
+									<grid pos="314,-169" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+										<smx_browser_gameoption_info name="ModdedConfig" title="goModdedConfig" />
+
+										<rect name="SandboxPreset" width="570" height="32">
+											<label	depth="4" pos="123,-16" width="262" height="30" pivot="center"
+													style="smx_label_normal, hover"
+													text_key="goServerSandboxPreset" tooltip_key="goServerSandboxPresetDesc" font_size="24" justify="right"
+													color="[white]"
+												/>
+											<sprite	depth="5" pos="419,-16" width="230" height="32" pivot="center"
+													type="sliced"
+													color="[black]"
+												/>
+											<label	name="value" depth="6" pos="419,-16" width="230" height="32" pivot="center"
+													style="smx_label_normal"
+													text="{% sandboxpreset }" font_size="20" justify="center"
+												/>
+											<smx_outline pos="304,0" width="230" height="32" />
+										</rect>
+									</grid>
+
+									<rect	name="sandboxValues" depth="4" controller="SandboxSettingsDisplay"
+											sandboxcode="{% serversandboxcode }" descriptiontemplate="{% format(localization('xuiSandboxPresetDescriptionFromServerTemplate'), gamestat('SandboxPreset') ) }"
+											sandbox_values_columns="2" sandbox_values_template="[A0A0A0]%0:[-] [AF1E19]%1[-]\n" sandbox_values_template_defaults="[A0A0A0]%0:[-] [FFFFFF]%1[-]\n"
+										>
+										<!--	// SMX Comment // Seed heading and code row near the bottom separator, same layout as Sandbox Options (copy button left, code box right, 400 wide, centred on 599). -->
+										<label	name="smxSeedTitle" depth="4" pos="599,-590" width="400" height="40" pivot="center"
+												style="smx_label_outline"
+												text_key="smxSandboxSeed" font_size="34" justify="center" spacing_x="2" upper_case="true"
+												color="[smx_label_white_full]"
+											/>
+										<sprite	name="smx_panel_separation" depth="4" pos="599,-622" width="500" height="5" pivot="center"
+												sprite="smx_sepline_window"
+												color="[smx_separator_main]"
+											/>
+										<smx_icon_button name="btnCopyCode" depth="3" pos="399,-666" size="40" icon_size="20" sprite="smx_icon_copy" tooltip_key="xuiCopyCode" enabled="{% sandboxcodevalid }" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+										<sprite	depth="1" pos="449,-668" width="350" height="36"
+												type="sliced"
+												color="[black]"
+											/>
+										<label	name="currentCode" depth="2" pos="456,-686" width="336" height="32" pivot="left"
+												style="smx_label_normal"
+												text="{% sandboxcodevalid ? sandboxcode : ''}" font_size="20" justify="left"
+												overflow="clampcontent" overflow_ellipsis="true"
+											/>
+										<smx_outline pos="449,-668" width="350" height="36" />
+										<!--	// SMX Comment // Two 270 wide columns (570 in total) centred on the panel axis, scrollbar on the right like the other lists. -->
+										<rect name="sandboxScroll" on_scroll="true" gamepad_selectable="false" snap="false">
+											<sprite name="arrowUp" depth="6" pos="905,-262" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<sprite name="arrowDown" depth="6" pos="905,-570" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+											<smx_scrollbar	pos="899,-280" barheight="265"
+															thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+															background_color="[smxmenu_scrollbar_background]"
+														/>
+											<scrollview pos="314,-265" width="570" height="300" clippingsoftness="0,10">
+												<label	name="changedOptionsText1" depth="1" pos="0,0" width="270" height="400" pivot="topleft"
+														style="smx_label_normal"
+														text="{% dictvalue(sandboxvalues, '1') }" font_size="18"
+														overflow="resizeheight"
+													/>
+												<label	name="changedOptionsText2" depth="1" pos="300,0" width="270" height="400" pivot="topleft"
+														style="smx_label_normal"
+														text="{% dictvalue(sandboxvalues, '2') }" font_size="18"
+														overflow="resizeheight"
+													/>
+											</scrollview>
+										</rect>
+
+										<!--	// SMX Comment // Same size and font as Connect to IP, mirrored on the right panel separator. Kept inside sandboxValues (its controller owns the button)
+															and anchored to the bottom right screen corner, the anchor keeps the General tab visibility. -->
+										<rect name="smx_anchor_bottomright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+											<rect pos="-918,916">
+												<smx_button_panel	name="btnSaveAsPreset" depth="3" pos="484,-800" width="230" height="65"
+																	caption_key="xuiSandboxSaveAsPreset" font_size="24"
+																	enabled="{% sandboxcodevalid }"
+																/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+											</rect>
+										</rect>
+									</rect>
+								</rect>
+								<!--	// SMX // Info Tab - Advanced -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsAdvanced" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="905,-165" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="905,-715" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="899,-190" barheight="500"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="280,-150" width="610" height="553" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_info name="MaxChunkAge" title="goMaxChunkAge" display_names="-1=goDisabled" value_localization_prefix="goDay" />
+											<smx_browser_gameoption_info name="BuildCreate" title="goBuildCreate" />
+
+											<rect />
+
+											<smx_browser_gameoption_info name="MaxSpawnedZombies" title="goMaxSpawnedZombies" />
+											<smx_browser_gameoption_info name="MaxSpawnedAnimals" title="goMaxSpawnedAnimals" />
+										</grid>
+									</scrollview>
+								</rect>
+
+								<!--	// SMX // Info Tab - Multiplayer -->
+
+								<rect controller="TabSelectorTab" tab_key="xuiGameSettingsMultiplayer" on_scroll="true" gamepad_selectable="false" snap="false">
+									<sprite name="arrowUp" depth="6" pos="905,-165" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="905,-715" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	pos="899,-190" barheight="500"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview pos="280,-150" width="610" height="553" clippingsoftness="0,10">
+										<grid pos="35,-12" cols="1" cell_width="525" cell_height="45" arrangement="horizontal">
+											<smx_browser_gameoption_info name="PlayerKillingMode" title="goPlayerKillingMode" display_names="goPlayerKillingModeNoKilling,goPlayerKillingModeKillAlliesOnly,goPlayerKillingModeKillStrangersOnly,goPlayerKillingModeKillEveryone" />
+
+											<rect />
+
+											<smx_browser_gameoption_info name="LandClaimSize" title="goLandClaimSize" value_localization_prefix="goLandClaimSizeValue" />
+											<smx_browser_gameoption_info name="LandClaimExpiryTime" title="goLandClaimExpiryTime" value_localization_prefix="goLandClaimExpiryTimeValue" />
+											<smx_browser_gameoption_info name="LandClaimDecayMode" title="goLandClaimDecayMode" display_names="goLandClaimDecayModeSlow,goLandClaimDecayModeFast,goLandClaimDecayModeNone" />
+											<smx_browser_gameoption_info name="LandClaimOnlineDurabilityModifier" title="goLandClaimOnlineDurabilityModifier" display_names="goInfinite" value_localization_prefix="goLandClaimOnlineDurabilityModifierValue" />
+											<smx_browser_gameoption_info name="LandClaimOfflineDurabilityModifier" title="goLandClaimOfflineDurabilityModifier" display_names="goInfinite" value_localization_prefix="goLandClaimOfflineDurabilityModifierValue" />
+											<smx_browser_gameoption_info name="LandClaimOfflineDelay" title="goLandClaimOfflineDelay" display_names="" value_localization_prefix="goMinute" />
+
+											<rect />
+
+											<smx_browser_gameoption_info name="BedrollExpiryTime" title="goBedrollExpiryTime" display_names="" value_localization_prefix="goLandClaimExpiryTimeValue" />
+											<smx_browser_gameoption_info name="PartySharedKillRange" title="goPartySharedKillRange" display_names="goDisabled" value_localization_prefix="goPartySharedKillRangeValue" />
+										</grid>
+									</scrollview>
+								</rect>
+
+							</rect>
+						</rect>
+
+						</rect>
+						</rect>
+
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Server Password Popup - Same style as Direct Connect (messagebox look, the field in the middle, buttons on the messagebox button row).
+						The 2.6 zombie artwork is no longer used (moved to DEPRECATED). Vanilla names: outclick, lblPassNormal / lblPassIncorrect, txtPassword, buttons.btnSubmit / btnCancel. -->
+
+			<remove xpath="/windows/window[@name='serverPassword']" />
+
+			<append xpath="/windows">
+
+				<window name="serverPassword" depth="150" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="ServerPasswordWindow" cursor_area="true" lock_navigation="true">
+
+					<smx_messagebox_frame text_key="xuiServerPassword" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+					<smx_fullscreencollider_8K name="outclick" depth="1" color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<rect name="content" depth="10">
+						<label		name="lblPassNormal" depth="5" pos="0,-585" width="700" height="40" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiServerPasswordNormal" font_size="28" justify="center" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									visible="{% !isinvalidpassword }"
+								/>
+						<label		name="lblPassIncorrect" depth="5" pos="0,-585" width="700" height="40" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiServerPasswordIncorrect" font_size="28" justify="center" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_indicator_red]"
+									visible="{% isinvalidpassword }"
+								/>
+						<!--	// SMX Comment // With password_field the vanilla textfield is width - height - 10 wide and puts the show password button after it: 450
+											makes the input exactly the outlined 400 (centred), the eye button sits just right of the frame. -->
+						<textfield	name="txtPassword" depth="5" pos="-200,-625" width="450" height="40"
+									font_size="28" password_field="true" open_vk_on_open="false" character_limit="40"
+									backgroundcolor="[black]" bordercolor="[transparent]"
+								/>
+						<smx_outline depth="6" pos="-200,-625" width="400" height="40" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+						<rect name="buttons" depth="6"> <!--	// SMX Comment // Same row and size as the messagebox buttons (top at -720, 230x65, 20 apart). -->
+							<smx_button_glyph	name="btnSubmit" depth="4" pos="-115,-720" width="230" height="65"
+												caption_key="xuiSubmit" font_size="32" upper_case="true" glyph_size="25"
+												gamepad_selectable="false" snap="false" action="GUI Apply"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_menutop_back_button name="btnCancel" tooltip_key="xuiCancel" /> <!--	// SMX Comment // Cancel = the top right Back diamond like every other window. XUi_Menu/smx/templates/menu_elements.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+	<!--	// SMX // Direct Connect Popup - Same style as Create Profile (messagebox look, fields in the middle, buttons on the messagebox button row). -->
+
+			<remove xpath="/windows/window[@name='serverBrowserDirectConnect']" />
+
+			<append xpath="/windows">
+
+				<window name="serverBrowserDirectConnect" depth="100" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="ServerBrowserDirectConnect" cursor_area="true" lock_navigation="true">
+
+					<smx_messagebox_frame text_key="xuiServerBrowserDirectConnect" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<rect name="content" depth="10">
+						<label		name="lblIp" depth="5" pos="-215,-585" width="150" height="30" pivot="right"
+									style="smx_label_outline"
+									text_key="xuiServerBrowserIp" font_size="28" justify="right" upper_case="true"
+								/>
+						<textfield	name="txtIp" depth="5" pos="-200,-565" width="400" height="40"
+									font_size="28" vk_propagates_events="false"
+									backgroundcolor="[black]" bordercolor="[transparent]"
+								/>
+						<smx_outline depth="6" pos="-200,-565" width="400" height="40" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+						<label		name="lblPort" depth="5" pos="-215,-645" width="150" height="30" pivot="right"
+									style="smx_label_outline"
+									text_key="xuiServerBrowserPort" font_size="28" justify="right" upper_case="true"
+								/>
+						<textfield	name="txtPort" depth="5" pos="-200,-625" width="400" height="40"
+									font_size="28" validation="integer" vk_propagates_events="false"
+									backgroundcolor="[black]" bordercolor="[transparent]"
+								/>
+						<smx_outline depth="6" pos="-200,-625" width="400" height="40" />
+
+						<rect name="buttons" depth="6"> <!--	// SMX Comment // Same row and size as the messagebox buttons (top at -720, 230x65, 20 apart). -->
+							<smx_button_glyph	name="btnConnect" depth="4" pos="-115,-720" width="230" height="65"
+												caption_key="xuiServerBrowserConnect" font_size="32" upper_case="true" glyph_size="25"
+												gamepad_selectable="false" snap="false" action="GUI Apply"
+												enabled="{% validdata }"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<smx_menutop_back_button name="btnCancel" tooltip_key="xuiCancel" /> <!--	// SMX Comment // Cancel = the top right Back diamond like every other window. XUi_Menu/smx/templates/menu_elements.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+</SMXcore>

@@ -1,0 +1,845 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_crafting.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x basic Crafting windows (the player crafting list and queue; the SMX 2.6 designs), the files are loaded into
+						the mod using include from the main windows.xml file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on). Gears setting
+						zSMXui Windows.Crafting.Crafting: SMX2x (default) or Vanilla; Vanilla does not load this file (nor the window group in smx/xui/xui_ui_crafting.xml).
+						Templates: XUi_InGame/smx/templates/templates_ui_crafting.xml.
+						3.x shares windowCraftingList / windowCraftingQueue between the player crafting and every workstation; the SMX windows have their own names
+						(smxCraftingList / smxCraftingQueue) and only the crafting window group uses them; the converted workstations use smxWorkstationList / Queue /
+						Output (below), the others keep the vanilla windows until they are converted. Same window size and coordinates as the Challenges windows (CenterCenter, 0,400, 1185 x 780), left panel anchored 918,-117. -->
+
+
+	<!--	// SMX // Crafting - List (smxCraftingList) - The left panel: the window name, the category icons, the search field and Favorites, the recipes as SMX
+					diamond cells (five a row) in a scroll list. Vanilla CraftingListInfo / CategoryList, SMXcore.XUi.RecipeList (vanilla finds the favorites
+					button under the list's parent; the SMX list finds it further up, outside the scrollview). -->
+
+			<append xpath="/windows">
+
+				<window name="smxCraftingList" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="CraftingListInfo" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	name="windowName" depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiBasics" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	name="queueLine" depth="4" pos="-612,-672" width="295" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<grid name="categories" depth="4" pos="-779,-57" rows="1" cols="9" cell_width="45" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-612">
+								<smx_crafting_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+							</grid>
+
+							<rect name="searchControls" depth="4">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+
+							<!--	// SMX Comment // Favorites: a real button (vanilla RecipeList casts it to a button and selects it while only favourites show), the caption on top. -->
+							<button	name="favorites" depth="4" pos="-507,-91" width="130" height="45"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="lblFavorites" gamepad_selectable="false"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<label	depth="5" pos="-442,-114" width="120" height="43" pivot="center"
+									style="smx_label_outline"
+									text_key="lblFavorites" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+								/>
+
+							<!--	// SMX Comment // The recipes: five a row in a scroll list (whole rows; the scrollbar on the outer, left side). The empty cells hide, so the list ends
+											at the last recipe. SMXcore.XUi.RecipeList: the vanilla list in a scroll list (it finds Favorites here). 60 rows: room for 300
+											recipes (3.4 has about 200 player recipes). The backpack's cell lines and view (windowBackpack: the view 1 larger on the top
+											and left, more on the right and bottom, the cells in the same place, so the outer lines show whole). -->
+							<rect name="recipeScroll" depth="4" pos="-868,-143" width="530" height="505" on_scroll="true" snap="false" gamepad_selectable="false">
+								<sprite name="arrowUp" depth="6" pos="-16,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-16,-495" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-22,-30" barheight="445"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-1,1" width="512" height="516" clippingsoftness="0,0" maxboundsdepth="3">
+									<grid name="recipes" depth="1" pos="51,-44" rows="60" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="SMXcore.XUi.RecipeList, SMXcore">
+										<smx_recipe_entry name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Crafting - Queue (smxCraftingQueue) - The crafting queue under the line of the left panel: SMX diamond cells, one row of five (or seven, or two rows of
+					seven, smaller in the same width with Gears General.Crafting.QueueSlots; vanilla CraftingQueue takes as many slots as there are cells). The queue's top is as far under the line as the recipes' bottom is over it. -->
+
+			<append xpath="/windows">
+
+				<!--	// SMX Comment // always_update on every rect down to the queue: with the window closed only always_update children are updated, so the
+								queue (and the crafting in it) carries on as vanilla. -->
+				<window name="smxCraftingQueue" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true" always_update="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0" always_update="true">
+						<rect pos="918,-117" always_update="true">
+							<!--	// SMX Comment // The queue icon (20) left of the queue, low, the title over it, vertical (bottom to top); a thin vertical line 5 left of the first
+											slot, as long as it, the title and icon 12 left of that line. The slots have the backpack's cell lines (cellborders), so the side
+											line is hidden here (it ran beside the first slot's left line; kept for the queue size settings). -->
+							<sprite	name="queueSideLine" depth="30" pos="-872,-739" width="100" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0" visible="false"
+								/>
+							<sprite name="queueIcon" depth="30" pos="-884,-770" size="20,20" pivot="center" sprite="smx_icon_queue" color="200,200,200,255" tooltip_key="smxuiTooltipCraftingQueue" on_hover="true" foregroundlayer="true" />
+							<label	name="queueTitle" depth="30" pos="-884,-754" width="72" height="20" pivot="left" rotation="90"
+									style="smx_label_outline"
+									text_key="smxuiTitleQueue" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<rect depth="4" controller="CraftingQueue" always_update="true">
+								<grid name="queue" pos="-817,-732" rows="1" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" always_update="true" controller="SMXcore.XUi.ChildScale, SMXcore" scale="1">
+									<smx_recipe_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+								</grid>
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Crafting - Queue Slots (Gears zSMXui Crafting.Crafting.QueueSlots): 5 (default, one row of full size cells), 7 (one row of smaller cells
+					in the same width) or 14 (two rows of seven between the line and the toolbelt, the line 14 higher, still under the recipe list). The cells
+					are scaled down to fit (SMXcore.XUi.ChildScale); the recipe list keeps all its room, nothing gets wider than the five full cells (505). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Crafting.Crafting.QueueSlots') == '7'">
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="cols">7</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="cell_width">72</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="cell_height">72</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="pos">-831,-733</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="scale">0.713</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingList']//sprite[@name='queueLine']" name="pos">-612,-678</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//sprite[@name='queueIcon']" name="pos">-884,-771</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//label[@name='queueTitle']" name="pos">-884,-755</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//sprite[@name='queueSideLine']" name="pos">-872,-738</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//sprite[@name='queueSideLine']" name="width">71</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//label[@name='queueTitle']" name="width">56</setattribute>
+				</if>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Crafting.Crafting.QueueSlots') == '14'">
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="cols">7</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="rows">2</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="cell_width">70</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="cell_height">70</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="pos">-822,-695</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//grid[@name='queue']" name="scale">0.693</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//sprite[@name='queueIcon']" name="pos">-874,-776</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//sprite[@name='queueSideLine']" name="pos">-862,-700</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//sprite[@name='queueSideLine']" name="width">69</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//label[@name='queueTitle']" name="pos">-874,-760</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingQueue']//label[@name='queueTitle']" name="width">98</setattribute>
+					<setattribute xpath="/windows/window[@name='smxCraftingList']//sprite[@name='queueLine']" name="pos">-612,-657</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Workstation - List (smxWorkstationList) - The left panel of the workstations in the 2.6 wide design (the 2.6 windowCraftingListChemistryStation:
+					100 wider than the basic crafting panel, the title and its line centred on it, 600 wide): the basic crafting list (same place, five rows)
+					and queue line, a vertical line right of the recipes and the queue (2.6: 10 right of the recipes), the output column right of it
+					(smxWorkstationOutput). Used by the converted workstation window groups (smx/xui/xui_ui_crafting.xml: the workbench). -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationList" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="CraftingListInfo" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-567,0" width="747" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	name="windowName" depth="4" pos="-562,4" width="690" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiBasics" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-562,-31" width="600" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	name="queueLine" depth="4" pos="-612,-672" width="295" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // The vertical line: from the top of the recipes to the bottom of the queue (-143 to -788), 11 right of the recipes. -->
+							<sprite	name="outputLine" depth="4" pos="-352,-466" width="645" height="5" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<grid name="categories" depth="4" pos="-779,-57" rows="1" cols="9" cell_width="45" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-562">
+								<smx_crafting_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+							</grid>
+
+							<rect name="searchControls" depth="4">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+
+							<button	name="favorites" depth="4" pos="-507,-91" width="130" height="45"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="lblFavorites" gamepad_selectable="false"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<label	depth="5" pos="-442,-114" width="120" height="43" pivot="center"
+									style="smx_label_outline"
+									text_key="lblFavorites" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+								/>
+
+							<!--	// SMX Comment // The recipes: as the basic crafting list (five rows, 505). -->
+							<rect name="recipeScroll" depth="4" pos="-868,-143" width="530" height="505" on_scroll="true" snap="false" gamepad_selectable="false">
+								<sprite name="arrowUp" depth="6" pos="-16,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-16,-495" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-22,-30" barheight="445"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-1,1" width="512" height="516" clippingsoftness="0,0" maxboundsdepth="3">
+									<grid name="recipes" depth="1" pos="51,-44" rows="60" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="SMXcore.XUi.RecipeList, SMXcore">
+										<smx_recipe_entry name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - Queue (smxWorkstationQueue) - The workstation crafting queue where the basic crafting queue is (under the queue line), the
+					same cells and Gears General.Crafting.QueueSlots sizes. -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationQueue" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true" always_update="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+							<!--	// SMX Comment // The queue icon (20) left of the queue, low, the title over it, vertical (bottom to top); a thin vertical line 5 left of the first
+											slot, as long as it, the title and icon 12 left of that line. -->
+							<sprite	name="queueSideLine" depth="30" pos="-872,-739" width="100" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite name="queueIcon" depth="30" pos="-884,-770" size="20,20" pivot="center" sprite="smx_icon_queue" color="200,200,200,255" tooltip_key="smxuiTooltipCraftingQueue" on_hover="true" foregroundlayer="true" />
+							<label	name="queueTitle" depth="30" pos="-884,-754" width="72" height="20" pivot="left" rotation="90"
+									style="smx_label_outline"
+									text_key="smxuiTitleQueue" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<rect depth="4" controller="CraftingQueue" always_update="true">
+								<grid name="queue" pos="-817,-732" rows="1" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" always_update="true" controller="SMXcore.XUi.ChildScale, SMXcore" scale="1">
+									<smx_recipe_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+								</grid>
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - Output (smxWorkstationOutput) - The output as a column right of the vertical line: the six output slots of 3.x (2.6 showed
+					five) from the top of the recipes, 90 high (SMXcore.XUi.ChildScale with target), Take All under them in the queue row. Vanilla
+					WorkstationOutputWindow / WorkstationOutputGrid / ContainerStandardControls (btnMoveAll). -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationOutput" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="WorkstationOutputWindow" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+							<!--	// SMX Comment // The output icon (20) and the title over it (56, vertical bottom to top) as one group centred on the first output slot (-194),
+											12 right of a thin vertical line 5 right of the slot, as long as it (as the queue). -->
+							<sprite	depth="4" pos="-245,-194" width="89" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite name="outputIcon" depth="30" pos="-233,-225" size="20,20" pivot="center" sprite="smx_icon_output" color="200,200,200,255" tooltip_key="smxuiTooltipOutputQueue" on_hover="true" foregroundlayer="true" />
+							<label	name="outputTitle" depth="30" pos="-233,-209" width="56" height="20" pivot="left" rotation="90"
+									style="smx_label_outline"
+									text_key="xuiOutput" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<rect name="content" depth="4" pos="-340,-143" width="90" height="540" disablefallthrough="true">
+								<grid name="inventory" depth="1" pos="45,-45" rows="6" cols="1" cell_width="90" cell_height="90" repeat_content="true" arrangement="vertical" controller="WorkstationOutputGrid">
+									<smx_item_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<rect name="outputScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.891" target="inventory" />
+							</rect>
+							<rect depth="5" controller="ContainerStandardControls" visible="{buttons_visible}">
+								<smx_inventory_move_button name="btnMoveAll" pos="-317,-716" sprite="smx_icon_move_all" flip="horizontally" tooltip="{take_all_tooltip}" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - List with fuel (smxWorkstationListFuel) - smxWorkstationList for the workstations with fuel and tools (campfire): the recipes three
+					rows high from -345, a line above them, the fuel and tools row above that (smxWorkstationFuel / smxWorkstationTools*), the on/off button
+					beside Favorites. -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationListFuel" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="CraftingListInfo" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-567,0" width="747" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	name="windowName" depth="4" pos="-562,4" width="690" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiBasics" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-562,-31" width="600" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // Under the fuel / tools the RECIPES title and a thin line over the recipes, as the fuel / tools titles (the line 5 over the slots,
+											the title 12 over the line). -->
+							<label	name="recipesTitle" depth="30" pos="-868,-328" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="lblContextActionRecipes" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-616,-340" width="505" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	name="queueLine" depth="4" pos="-612,-672" width="295" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // The vertical line: from the top of the recipes to the bottom of the queue (-143 to -788), 11 right of the recipes. -->
+							<sprite	name="outputLine" depth="4" pos="-352,-466" width="645" height="5" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<grid name="categories" depth="4" pos="-779,-57" rows="1" cols="9" cell_width="45" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-562">
+								<smx_crafting_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+							</grid>
+
+							<rect name="searchControls" depth="4">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+
+							<button	name="favorites" depth="4" pos="-507,-91" width="130" height="45"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="lblFavorites" gamepad_selectable="false"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<label	depth="5" pos="-442,-114" width="120" height="43" pivot="center"
+									style="smx_label_outline"
+									text_key="lblFavorites" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+								/>
+
+							<!--	// SMX Comment // The recipes: three rows (303), from where the third row of the basic crafting list starts (-345) to the bottom of it; the
+											fuel and tools (smxWorkstationFuel / smxWorkstationTools*) above them, over the line above the recipes. -->
+							<rect name="recipeScroll" depth="4" pos="-868,-345" width="530" height="303" on_scroll="true" snap="false" gamepad_selectable="false">
+								<sprite name="arrowUp" depth="6" pos="-16,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-16,-293" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-22,-30" barheight="243"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-1,1" width="512" height="314" clippingsoftness="0,0" maxboundsdepth="3">
+									<grid name="recipes" depth="1" pos="51,-44" rows="60" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="SMXcore.XUi.RecipeList, SMXcore">
+										<smx_recipe_entry name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - Fuel (smxWorkstationFuel) - The fuel of the workstations with fire (the 2.6 windowFuel): the on/off button beside Favorites,
+					identical to it (vanilla WorkstationFuelGrid finds button / onoff / burnTimeLeft by name in the window group), the three fuel slots
+					left above the recipe line (80, SMXcore.XUi.ChildScale with target) with the fire in the empty ones (SlotPreview) and the burn time under
+					them. The tools on the right of the same row (smxWorkstationTools*), a short vertical line between them. -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationFuel" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<button	name="button" depth="4" pos="-367,-91" width="130" height="45"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="xuiTurnOn" gamepad_selectable="false"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<label	name="onoff" depth="5" pos="-302,-114" width="120" height="43" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiTurnOn" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+								/>
+
+							<!--	// SMX Comment // The titles, left aligned with their slots just above them. -->
+							<label	name="fuelTitle" depth="30" pos="-868,-165" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiFuel" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+
+							<rect name="content" depth="4">
+								<rect pos="-868,-176" width="240" height="80" disablefallthrough="true">
+									<grid name="fuel" depth="1" pos="40,-40" rows="1" cols="3" cell_width="80" cell_height="80" repeat_content="true" arrangement="horizontal" controller="WorkstationFuelGrid">
+										<smx_item_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+									<rect name="fuelScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.792" target="fuel" />
+								</rect>
+								<grid name="slot_preview" depth="2" pos="-828,-216" rows="1" cols="3" cell_width="80" cell_height="80" controller="SlotPreview">
+									<rect><sprite name="slot" depth="20" size="32,32" pivot="center" sprite="ui_game_symbol_fire" color="200,200,200,160" foregroundlayer="true" globalopacitymod="0" /></rect>
+									<rect><sprite name="slot" depth="20" size="32,32" pivot="center" sprite="ui_game_symbol_fire" color="200,200,200,160" foregroundlayer="true" globalopacitymod="0" /></rect>
+									<rect><sprite name="slot" depth="20" size="32,32" pivot="center" sprite="ui_game_symbol_fire" color="200,200,200,160" foregroundlayer="true" globalopacitymod="0" /></rect>
+								</grid>
+							</rect>
+
+							<!--	// SMX Comment // The heat: a faint haze in an arc under the fuel slots, close under them at the sides, in the middle to just past the burn time
+											(SMXcore.XUi.HeatHaze: three copies fading in
+												turn, only while the fire burns), the burn time in it (vanilla finds burnTimeLeft by name). -->
+							<rect name="heatHaze" depth="3" controller="SMXcore.XUi.HeatHaze, SMXcore" drift="6" cycle="4.5" alpha="0.4" sway="3">
+								<sprite depth="1" pos="-748,-262" width="240" height="45" pivot="top" sprite="smx_heat_haze" color="235,200,170,255" globalopacitymod="0" />
+								<sprite depth="1" pos="-748,-262" width="240" height="45" pivot="top" sprite="smx_heat_haze" color="235,200,170,255" flip="Horizontally" globalopacitymod="0" />
+								<sprite depth="1" pos="-748,-262" width="220" height="40" pivot="top" sprite="smx_heat_haze" color="235,200,170,255" globalopacitymod="0" />
+							</rect>
+							<label	name="burnTimeLeft" depth="6" pos="-748,-287" width="230" height="30" pivot="center"
+										style="smx_label_outline"
+										text="00:00" font_size="26" justify="center" spacing_x="2" color="[white]"
+									/>
+
+							<!--	// SMX Comment // The thin line under the title over the three fuel slots. -->
+							<sprite	depth="4" pos="-748,-177" width="240" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - Tools Campfire (smxWorkstationToolsCampfire) - The campfire tools (cooking pot, grill, beaker; vanilla windowToolsCampfire) right
+					of the fuel in the same row, 80 (SMXcore.XUi.ChildScale with target); the empty slots show the tool they take (RequiredItemStack). -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationToolsCampfire" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+							<label	name="toolsTitle" depth="30" pos="-603,-165" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiTools" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<!--	// SMX Comment // The thin line under the title over the three tool slots, and the short vertical line between the fuel and the tools (40, in
+												the middle of the slots; here, so the workstations without tools have none). -->
+							<sprite	depth="4" pos="-483,-177" width="240" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	depth="4" pos="-616,-222" width="40" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<rect name="content" depth="4" pos="-603,-176" width="240" height="80" disablefallthrough="true">
+								<grid name="inventory" depth="1" pos="40,-40" rows="1" cols="3" cell_width="80" cell_height="80" repeat_content="true" arrangement="horizontal" controller="WorkstationToolGrid" required_tools="toolCookingPot,toolCookingGrill,toolBeaker" required_tools_only="true">
+									<smx_item_stack controller="RequiredItemStack" name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<rect name="toolsScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.792" target="inventory" />
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - List Forge (smxWorkstationListForge) - smxWorkstationListFuel for the forge: the recipes two rows high (from -446), so the
+					smelting row (smxWorkstationForgeInput) fits between the fuel / tools row and the recipes.  -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationListForge" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="CraftingListInfo" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-567,0" width="747" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	name="windowName" depth="4" pos="-562,4" width="690" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiBasics" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-562,-31" width="600" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // Under the fuel / tools the RECIPES title and a thin line over the recipes, as the fuel / tools titles (the line 5 over the slots,
+											the title 12 over the line). -->
+							<label	name="recipesTitle" depth="30" pos="-868,-429" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="lblContextActionRecipes" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-616,-441" width="505" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	name="queueLine" depth="4" pos="-612,-672" width="295" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // The vertical line: from the top of the recipes to the bottom of the queue (-143 to -788), 11 right of the recipes. -->
+							<sprite	name="outputLine" depth="4" pos="-352,-466" width="645" height="5" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<grid name="categories" depth="4" pos="-779,-57" rows="1" cols="9" cell_width="45" cell_height="43" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-562">
+								<smx_crafting_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+							</grid>
+
+							<rect name="searchControls" depth="4">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+
+							<button	name="favorites" depth="4" pos="-507,-91" width="130" height="45"
+									style="press, hover"
+									sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+									defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+									tooltip_key="lblFavorites" gamepad_selectable="false"
+									sound="[paging_click]" sound_play_on_hover="[default_hover]"
+								/>
+							<label	depth="5" pos="-442,-114" width="120" height="43" pivot="center"
+									style="smx_label_outline"
+									text_key="lblFavorites" font_size="18" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1"
+								/>
+
+							<!--	// SMX Comment // The recipes: three rows (303), from where the third row of the basic crafting list starts (-345) to the bottom of it; the
+											fuel and tools (smxWorkstationFuel / smxWorkstationTools*) above them, over the line above the recipes. -->
+							<rect name="recipeScroll" depth="4" pos="-868,-446" width="530" height="202" on_scroll="true" snap="false" gamepad_selectable="false">
+								<sprite name="arrowUp" depth="6" pos="-16,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-16,-192" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-22,-30" barheight="142"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-1,1" width="512" height="213" clippingsoftness="0,0" maxboundsdepth="3">
+									<grid name="recipes" depth="1" pos="51,-44" rows="60" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="SMXcore.XUi.RecipeList, SMXcore">
+										<smx_recipe_entry name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+<!--	// SMX // Workstation - Tools Forge (smxWorkstationToolsForge) - The forge tools (bellows, anvil, crucible; vanilla windowToolsForge), as the campfire tools, right
+					of the fuel in the same row, 80 (SMXcore.XUi.ChildScale with target); the empty slots show the tool they take (RequiredItemStack). -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationToolsForge" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+							<label	name="toolsTitle" depth="30" pos="-603,-165" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiTools" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<!--	// SMX Comment // The thin line under the title over the three tool slots, and the short vertical line between the fuel and the tools (40, in
+												the middle of the slots; here, so the workstations without tools have none). -->
+							<sprite	depth="4" pos="-483,-177" width="240" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<sprite	depth="4" pos="-616,-222" width="40" height="3" pivot="center" rotation="90"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<rect name="content" depth="4" pos="-603,-176" width="240" height="80" disablefallthrough="true">
+								<grid name="inventory" depth="1" pos="40,-40" rows="1" cols="3" cell_width="80" cell_height="80" repeat_content="true" arrangement="horizontal" controller="WorkstationToolGrid" required_tools="toolBellows,toolAnvil,toolForgeCrucible" required_tools_only="true">
+									<smx_item_stack controller="RequiredItemStack" name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<rect name="toolsScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.792" target="inventory" />
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - Forge Input (smxWorkstationForgeInput) - The forge smelting (the 2.6 windowForgeInput) between the fuel / tools row and the
+					recipes (smxWorkstationListForge): left, under the fuel and its heat, the SMELTING title and line over the input slots (80, fire in the
+					empty ones; two, or the forge's third with Gears zSMXui Crafting.Crafting.ForgeInputSlots); right, under the tools, the INPUT title and line
+					over the six materials as chips in two columns of three (item icon and weight, 2.6; the weight green / red for the selected recipe).
+					Vanilla WorkstationMaterialInputWindow / WorkstationMaterialInputGrid (it fills the material / weight labels in order). -->
+
+			<append xpath="/windows">
+
+				<window name="smxWorkstationForgeInput" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true"
+						controller="WorkstationMaterialInputWindow" materials_accepted="iron,brass,lead,glass,stone,clay" valid_materials_color="[green]" invalid_materials_color="[red]">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<label	name="smeltingTitle" depth="30" pos="-868,-310" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiSmelting" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	name="smeltingLine" depth="4" pos="-788,-322" width="160" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<rect name="content" depth="4">
+								<rect name="inputArea" pos="-868,-321" width="160" height="80" disablefallthrough="true">
+									<grid name="input" depth="1" pos="40,-40" rows="1" cols="2" cell_width="80" cell_height="80" repeat_content="true" arrangement="horizontal" controller="WorkstationMaterialInputGrid">
+										<smx_item_stack name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+									</grid>
+									<rect name="inputScale" controller="SMXcore.XUi.ChildScale, SMXcore" scale="0.792" target="input" />
+								</rect>
+								<grid name="slot_preview" depth="2" pos="-828,-361" rows="1" cols="2" cell_width="80" cell_height="80" controller="SlotPreview">
+									<rect><sprite name="slot" depth="20" size="32,32" pivot="center" sprite="ui_game_symbol_fire" color="175,30,25,196" foregroundlayer="true" globalopacitymod="0" /></rect>
+									<rect><sprite name="slot" depth="20" size="32,32" pivot="center" sprite="ui_game_symbol_fire" color="175,30,25,196" foregroundlayer="true" globalopacitymod="0" /></rect>
+									<rect name="thirdPreview" visible="false"><sprite name="slot" depth="20" size="32,32" pivot="center" sprite="ui_game_symbol_fire" color="175,30,25,196" foregroundlayer="true" globalopacitymod="0" /></rect>
+								</grid>
+								<!--	// SMX Comment // The fire in the empty smelting slots flickers while the forge burns (SMXcore.XUi.FlameFlicker). -->
+								<rect name="smeltingFlicker" controller="SMXcore.XUi.FlameFlicker, SMXcore" target="slot_preview" min="0.5" grow="0.1" speed="7" />
+							</rect>
+
+							<!--	// SMX Comment // The materials under the tools (25 under them, as the gap between the fuel and the tools), down to the bottom of the smelting
+											slots, in the order of materials_accepted (the forge's material names). -->
+							<label	name="inputTitle" depth="30" pos="-603,-296" width="230" height="20" pivot="left"
+									style="smx_label_outline"
+									text_key="smxuiTitleInput" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+								/>
+							<sprite	depth="4" pos="-483,-308" width="240" height="3" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<grid name="materials" depth="4" pos="-603,-313" rows="3" cols="2" cell_width="122" cell_height="31" repeat_content="false" arrangement="horizontal">
+								<smx_forge_material name="resourceScrapIron" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+								<smx_forge_material name="resourceScrapBrass" />
+								<smx_forge_material name="resourceScrapLead" />
+								<smx_forge_material name="resourceCrushedSand" />
+								<smx_forge_material name="resourceRockSmall" />
+								<smx_forge_material name="resourceClayLump" />
+							</grid>
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Combine (smxCombine) - The combine station (3.x, no 2.6 version) as an SMX left panel: COMBINE title, the two items to combine as SMX
+					slots (vanilla RequiredItemStack) with their names beside them, the RESULT title with the result preview (icon, item type star, durability)
+					and its seven stats, the Combine button (SMX simple button, vanilla SimpleButton). Everything under the vanilla CombineGrid (its bindings). -->
+
+			<append xpath="/windows">
+
+				<window name="smxCombine" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiCombine" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<rect depth="4" controller="CombineGrid">
+
+								<!--	// SMX Comment // The two items: SMX slots, a dark strip with the name (and its colour) beside each. -->
+								<sprite depth="1" pos="-768,-57" width="405" height="100" pivot="topleft" sprite="smx_background_menu" color="0,0,0,190" />
+								<sprite depth="1" pos="-768,-158" width="405" height="100" pivot="topleft" sprite="smx_background_menu" color="0,0,0,190" />
+								<grid name="parts" depth="2" pos="-818,-100" rows="2" cols="1" cell_width="101" cell_height="101" repeat_content="true" arrangement="vertical">
+									<smx_item_stack controller="RequiredItemStack" name="0" cellborders="true" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+								</grid>
+								<label	depth="3" pos="-748,-107" width="370" height="56" pivot="left"
+										style="smx_label_outline"
+										text="{itemstackname1}" font_size="22" justify="left" spacing_x="1" max_line_count="2" overflow="ShrinkContent" color="{itemstackcolor1}"
+									/>
+								<label	depth="3" pos="-748,-208" width="370" height="56" pivot="left"
+										style="smx_label_outline"
+										text="{itemstackname2}" font_size="22" justify="left" spacing_x="1" max_line_count="2" overflow="ShrinkContent" color="{itemstackcolor2}"
+									/>
+
+								<!--	// SMX Comment // A short line 26 under the items (as the queue line), the result under it: title and thin line (as the crafting titles), the
+													preview box and the stats beside it. -->
+								<sprite	depth="4" pos="-612,-284" width="295" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<label	depth="30" pos="-868,-310" width="230" height="20" pivot="left"
+										style="smx_label_outline"
+										text_key="xuiResult" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]"
+									/>
+								<sprite	depth="4" pos="-616,-322" width="505" height="3" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+
+								<rect name="preview" depth="2" pos="-868,-327" width="200" height="228">
+									<sprite depth="0" width="200" height="228" pivot="topleft" sprite="smx_background_menu" color="0,0,0,190" />
+									<smx_outline depth="1" width="200" height="228" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite depth="3" pos="100,-104" size="170,170" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+									<sprite depth="4" pos="20,-20" size="24,24" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+									<sprite depth="4" pos="20,-20" size="20,20" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+									<label depth="5" pos="100,-196" width="180" height="24" pivot="center" style="smx_label_outline" text="{durabilitytext}" font_size="18" justify="{durabilityjustify}" visible="{hasdurability}" />
+									<sprite depth="4" pos="100,-214" width="180" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{hasdurability}" />
+									<sprite depth="5" pos="100,-214" width="180" height="7" pivot="center" sprite="smx_item_durability_bar" color="48,48,48,255" type="filled" fill="{removeddurabilityfill}" foregroundlayer="true" visible="{hasdurability}" />
+									<sprite depth="6" pos="100,-214" width="180" height="7" pivot="center" sprite="smx_item_durability_bar" color="{durabilitycolor}" type="filled" fill="{durabilityfill}" foregroundlayer="true" visible="{hasdurability}" />
+								</rect>
+
+								<rect name="stats" depth="2" pos="-660,-327">
+									<smx_combine_stat_row y="0" index="0" color="[darkestGrey]" /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+									<smx_combine_stat_row y="-33" index="1" color="[darkGrey]" />
+									<smx_combine_stat_row y="-66" index="2" color="[darkestGrey]" />
+									<smx_combine_stat_row y="-99" index="3" color="[darkGrey]" />
+									<smx_combine_stat_row y="-132" index="4" color="[darkestGrey]" />
+									<smx_combine_stat_row y="-165" index="5" color="[darkGrey]" />
+									<smx_combine_stat_row y="-198" index="6" color="[darkestGrey]" />
+								</rect>
+
+								<!--	// SMX Comment // The bottom line (as the other panels) and Combine under it: the 2.6 menu button size (230 x 65), centred. -->
+								<sprite	depth="4" pos="-612,-672" width="295" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<smx_button_menu_simple name="btnCombine" pos="-612,-688" width="230" height="65" pivot="center" font_size="28" caption_key="xuiCombineGridCombineButton" parse_actions="true" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Workstation - Queue Slots (Gears zSMXui Crafting.Crafting.QueueSlots), as the basic crafting queue: 7 (one row of smaller cells) or 14 (two
+					rows of seven, the queue line 14 higher). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Crafting.Crafting.QueueSlots') == '7'">
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="cols">7</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="cell_width">72</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="cell_height">72</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="pos">-831,-733</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="scale">0.713</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationList']//sprite[@name='queueLine']" name="pos">-612,-678</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationListFuel']//sprite[@name='queueLine']" name="pos">-612,-678</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationListForge']//sprite[@name='queueLine']" name="pos">-612,-678</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//sprite[@name='queueIcon']" name="pos">-884,-771</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//label[@name='queueTitle']" name="pos">-884,-755</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//sprite[@name='queueSideLine']" name="pos">-872,-738</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//sprite[@name='queueSideLine']" name="width">71</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//label[@name='queueTitle']" name="width">56</setattribute>
+				</if>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Crafting.Crafting.QueueSlots') == '14'">
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="cols">7</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="rows">2</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="cell_width">70</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="cell_height">70</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="pos">-822,-695</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//grid[@name='queue']" name="scale">0.693</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//sprite[@name='queueIcon']" name="pos">-874,-776</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//sprite[@name='queueSideLine']" name="pos">-862,-700</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//sprite[@name='queueSideLine']" name="width">69</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//label[@name='queueTitle']" name="pos">-874,-760</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationQueue']//label[@name='queueTitle']" name="width">98</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationList']//sprite[@name='queueLine']" name="pos">-612,-657</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationListFuel']//sprite[@name='queueLine']" name="pos">-612,-657</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationListForge']//sprite[@name='queueLine']" name="pos">-612,-657</setattribute>
+				</if>
+			</conditional>
+
+	<!--	// SMX // Workstation - Forge Input Slots (Gears zSMXui Crafting.Crafting.ForgeInputSlots): 2 (default, as 2.6) or 3 (the forge has three input
+					slots in 3.x): the third slot, its fire and the SMELTING line over all three. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Crafting.Crafting.ForgeInputSlots') == '3'">
+					<setattribute xpath="/windows/window[@name='smxWorkstationForgeInput']//grid[@name='input']" name="cols">3</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationForgeInput']//rect[@name='inputArea']" name="width">240</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationForgeInput']//grid[@name='slot_preview']" name="cols">3</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationForgeInput']//rect[@name='thirdPreview']" name="visible">true</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationForgeInput']//sprite[@name='smeltingLine']" name="pos">-748,-322</setattribute>
+					<setattribute xpath="/windows/window[@name='smxWorkstationForgeInput']//sprite[@name='smeltingLine']" name="width">240</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

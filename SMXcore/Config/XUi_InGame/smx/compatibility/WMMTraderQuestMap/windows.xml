@@ -1,0 +1,488 @@
+<SMXcore file="XUi_InGame/smx/compatibility/WMMTraderQuestMap/windows.xml">
+
+<!--	// SMX // Compatibility - Trader Quest Map (WMMTraderQuestMap, not part of SMX), the 2.6 adaptation behind SMX26LegacyUi. The live one is in zSMXui, which loads after the mod. Loaded only while the mod is installed, from the main windows.xml in XUi_InGame. -->
+
+
+				<conditional>
+					<if cond="mod_loaded('SMX26LegacyUi')">
+
+					<!-- 	// SMX // Trader Quest Map // Replace mapAreaTrader Window -->
+
+						<remove xpath="/windows/window[@name='mapAreaTrader']" />
+
+						<append xpath="/windows">
+
+							<window name="mapAreaTrader" depth="4" pos="-920,475" width="610" height="880" anchor="CenterCenter" controller="XUiC_WMMMapArea, WMMTraderQuestMap" cursor_area="true" enableDragAndDrop="true">
+
+								<rect name="leftPanel" pos="0,0" width="610" height="880">
+
+									<rect name="newContent">
+
+										<sprite name="smx_panel_background" depth="1" width="650" pivot="center" sprite="smx_menu_background" type="sliced" color="7,7,7,219" anchor_left="#cam,0,-10" anchor_right="#cam,1,-1235" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5" />
+
+										<rect name="header" pos="0,0" width="610" height="110">
+
+											<label name="windowName" depth="4" pos="305,-70" width="590" height="52" pivot="center" style="smx_label_outline" text="Trader Quest Map" font_size="50" spacing_x="2" justify="center" upper_case="true" color="255,255,255,255" />
+											<sprite name="smx_panel_separation" depth="4" pos="305,-105" width="500" height="5" pivot="center" sprite="smx_sepline_2" color="[smx_element_separation_2]" />
+											<label name="authorName" depth="4" pos="355,-120" width="600" height="52" pivot="center" style="smx_label_outline" text="Mod by: WookieNookie" font_size="18" spacing_x="2" justify="left" upper_case="false" color="[mediumGrey]" />
+
+											<rect depth="3" pos="710,-230">
+
+												<sprite name="smx_statement_background" depth="6" pos="210,-150" width="630" height="460" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+
+											</rect>
+
+										</rect>
+									</rect>
+								</rect>
+
+								<panel name="header" depth="1" pos="3,0" height="43" backgroundspritename="ui_game_panel_header" disableautobackground="true">
+
+									<button name="switchStaticMap" depth="1" pos="540,-68" style="icon32px, press, hover" pivot="center" sprite="ui_game_symbol_electric_switch" tooltip_key="lblSwitchStaticMap" sound="[paging_click]" />
+									<smx_combobox_default name="cbxStaticMapType" pos="820,-115" width="210" height="30" type="ComboBoxEnum`1[XUiC_MapArea+EStaticMapOverlay]" value_wrap="true" localization_prefix="xuiStaticMapType" />
+
+								</panel>
+
+								<panel name="content" depth="9" pos="570,-243" height="770" disableautobackground="true">
+
+									<rect name="toolbar" pos="60,-320" depth="6" width="712" height="43">
+
+										<button name="playerIcon" depth="1" pos="20,-23" size="20,20" style="press, hover" pivot="center" sprite="ui_game_symbol_map_player_arrow" tooltip="Center on Player" tooltip_key="lblCenterOnPlayer" sound="[paging_click]" />
+										<label name="playerPos" depth="1" pos="40,-16" width="150" height="28" style="smx_label_outline" text="110 S 769 W" font_size="16" spacing_x="2" />
+
+										<button name="bedrollIcon" depth="1" pos="216,-23" size="20,20" style="press, hover" pivot="center" sprite="ui_game_symbol_map_bed" tooltip="Center on Sleeping Bag" tooltip_key="lblCenterOnSleepingBag" sound="[paging_click]" />
+										<label name="bedrollPos" depth="1" pos="236,-16" width="150" height="28" style="smx_label_outline" text="300 N 832 W" font_size="16" spacing_x="2" />
+
+										<sprite name="cursorIcon" depth="1" pos="390,-12" size="20,20" style="press, hover" sprite="ui_game_symbol_map_cursor" tooltip="Cursor Position" tooltip_key="lblCursorPosition" sound="[paging_click]"/>
+										<label name="cursorPos" depth="1" pos="428,-16" width="130" height="28" style="smx_label_outline" text="300 N 832 W" font_size="16" spacing_x="2" />
+
+										<button name="waypointIcon" depth="1" pos="578,-21" size="20,20" style="hover" pivot="center" on_press="true" sprite="ui_game_symbol_map_waypoint_remove" tooltip="Remove Quick Waypoint" tooltip_key="lblRemoveQuickWaypoint" />
+										<label name="waypointDistance" depth="1" pos="586,-12" width="122" height="28" text="0.2 KILOMETERS" font_size="26" />
+
+									</rect>
+
+									<panel name="mapView" depth="1" pos="50,75" width="600" height="400" style="press, scroll, hover" on_drag="true" sound="[craft_click]" snap="false" disableautobackground="true">
+
+										<sprite name="backgroundMain" depth="1" type="sliced" sprite="menu_empty" color="[black]" fillcenter="true" globalopacity="false" />
+										<texture name="mapViewTexture" depth="2" pos="0,0" width="600" height="400" material="Materials/MaskableMainmap" />
+										<sprite name="crosshair" depth="3" pos="300,-200" width="64" height="64" pivot="center" sprite="ui_game_symbol_map_cursor" color="255,255,255,160" globalopacity="false" foregroundlayer="true" />
+										<panel name="clippingPanel" depth="4" pos="0,0" width="600" height="400" disableautobackground="true" createuipanel="true" clipping="SoftClip" clippingsoftness="4,4" clippingsize="600,400" clippingcenter="300,-200" />
+
+										<panel name="tier1panel">
+											<rect depth="3" pos="7,-5" width="55" height="24">
+												<button name="tier1Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier1" depth="2" pos="0,-4" style="smx_label_outline" text="T1" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier2panel">
+											<rect depth="3" pos="66,-5" width="55" height="24">
+												<button name="tier2Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier2" depth="2" pos="0,-4" style="smx_label_outline" text="T2" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier3panel">
+											<rect depth="3" pos="125,-5" width="55" height="24">
+												<button name="tier3Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier3" depth="2" pos="0,-4" style="smx_label_outline" text="T3" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier4panel">
+											<rect depth="3" pos="184,-5" width="55" height="24">
+												<button name="tier4Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier4" depth="2" pos="0,-4" style="smx_label_outline" text="T4" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier5panel">
+											<rect depth="3" pos="243,-5" width="55" height="24">
+												<button name="tier5Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier5" depth="2" pos="0,-4" style="smx_label_outline" text="T5" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier6panel">
+											<rect depth="3" pos="302,-5" width="55" height="24">
+												<button name="tier6Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier6" depth="2" pos="0,-4" style="smx_label_outline" text="T6" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier7panel">
+											<rect depth="3" pos="361,-5" width="55" height="24">
+												<button name="tier7Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier7" depth="2" pos="0,-4" style="smx_label_outline" text="T7" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier8panel">
+											<rect depth="3" pos="420,-5" width="55" height="24">
+												<button name="tier8Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier8" depth="2" pos="0,-4" style="smx_label_outline" text="T8" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier9panel">
+											<rect depth="3" pos="479,-5" width="55" height="24">
+												<button name="tier9Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier9" depth="2" pos="0,-4" style="smx_label_outline" text="T9" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+										<panel name="tier10panel">
+											<rect depth="3" pos="538,-5" width="55" height="24">
+												<button name="tier10Button" type="sliced" sprite="smx_button_background" defaultcolor="[mediumGrey]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.02" selectedsprite="smx_button_foreground" selectedcolor="175,30,25,255" />
+												<label name="tier10" depth="2" pos="0,-4" style="smx_label_outline" text="T10" justify="center" font_size="18" spacing_x="2" />
+											</rect>
+										</panel>
+
+									</panel>
+								</panel>
+							</window>
+
+						</append>
+
+
+					<!-- 	// SMX // Trader Quest Map // Replace mapTraderQuests Window -->
+
+						<remove xpath="/windows/window[@name='mapTraderQuests']" />
+
+						<append xpath="/windows">
+
+							<window name="mapTraderQuests" depth="5" pos="-920,475" width="710" height="880" anchor="CenterCenter" controller="XUiC_WMMMapTraderQuests, WMMTraderQuestMap" cursor_area="true" enableDragAndDrop="true">
+
+								<rect name="content" depth="0" pos="770,-620" width="630" height="360">
+
+									<sprite name="smx_statement_background" depth="2" pos="150,-175" width="630" height="360" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+
+									<rect name="searchControls" depth="3" pos="0,-300" width="348" height="43">
+
+										<label pos="95,15" style="header.name, smx_label_outline" text="Tier" text_key="TIER SELECTION" font_size="18" upper_case="true" spacing_x="3" color="[mediumGrey]" />
+
+										<panel pos="248,0" width="104" height="43" disableautobackground="true">
+											<smx_pager_controls name="pager" pos="-140,-10" font_size="18" />
+										</panel>
+									</rect>
+
+									<sprite name="arrowUp" depth="6" pos="440,-30" size="12,12" sprite="ui_game_symbol_arrow_menu" pivot="center" hovercolor="[smxui_scrollbar_handler_hover]" color="255,255,255,255" defaultcolor="[smxui_scrollbar_handler]" hoverscale="1" rotation="-90" />
+									<sprite name="arrowDown" depth="6" pos="440,-240" size="12,12" sprite="ui_game_symbol_arrow_menu" pivot="center" hovercolor="[smxui_scrollbar_background_hover]" color="255,255,255,255" defaultcolor="[smxui_scrollbar_background]" hoverscale="1" rotation="90" />
+
+									<scrollbar	name="scrollbar"
+												depth="6"
+												pos="440,-135"
+												width="12"
+												height="180"
+												padding="4"
+												foregroundname="handler"
+												foregroundsprite="smx_scrollbar_handler"
+												foregroundcolor="[smxui_scrollbar_handler]"
+												backgroundname="background"
+												backgroundsprite="smx_scrollbar_background"
+												backgroundcolor="[smxui_scrollbar_background]"
+												pivot="center">
+
+										<button name="handler" sprite="smx_scrollbar_handler" pivot="center" hovercolor="[smxui_scrollbar_handler_hover]" color="[smxui_scrollbar_handler]" defaultcolor="[smxui_scrollbar_handler]" hoverscale="1" />
+										<button name="background" sprite="smx_scrollbar_background" pivot="center" hovercolor="[smxui_scrollbar_background_hover]" color="[smxui_scrollbar_background]" defaultcolor="[smxui_scrollbar_background]" hoverscale="1" sound_play_on_press_down="[paging_click]" />
+									</scrollbar>
+
+									<scrollview name="scrollview" depth="5" pos="-140,-20" width="550" height="230" scrollbar="scrollbar" reset_position="true" over_scroll="false" scroll_speed="2.5">
+
+				<!--sprite type="sliced" color="[green]" /-->
+
+										<grid name="traderQuestList" pos="10,-15" width="550" height="368" rows="30" cols="1" cell_width="550" cell_height="46" controller="XUiC_WMMMapTraderQuestList, WMMTraderQuestMap" repeat_content="true" arrangement="vertical" normal_color="[iconColor]" disabled_color="[iconColor]">
+											<smx_quest_waypoint_entry name="0" />
+										</grid>
+
+									</scrollview>
+								</rect>
+
+								<panel name="header" depth="2" pos="130,-160" width="350" height="43" backgroundspritename="ui_game_panel_header" disableautobackground="true">
+									<!--sprite pos="4,-5" depth="2" name="windowIcon" style="icon32px" sprite="ui_game_symbol_quest"/-->
+									<label name="questname" depth="2" pos="0,-10" width="350" height="24" style="header.name, smx_label_outline" text="{questname}" justify="left" font_size="22" upper_case="true" spacing_x="2" />
+									<label name="tieradd" depth="2" pos="0,-10" width="350" height="24" style="smx_label_outline" text="{tieradd}" justify="right" font_size="22" upper_case="true" spacing_x="2" />
+								</panel>
+
+								<panel name="content" depth="1" pos="150,-320" width="310" height="700" pivot="center" backgroundcolor="[darkGrey]" bordercolor="[black]" borderthickness="3" disableautobackground="true">
+									<sprite name="backgroundMain" depth="2" pos="-75,-235" width="452" height="180" type="sliced" sprite="smx_chat_background" color="7,7,7,325" fillcenter="true" />
+									<sprite name="smx_statement_background" depth="2" pos="150,-175" width="500" height="700" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+									<label name="descriptionText" depth="3" pos="-60,-245" width="422" height="320" style="smx_label_outline" text="{questoffer}" font_size="20" spacing_x="2" spacing_y="2" />
+								</panel>
+
+								<rect name="btnAccept" depth="3" pos="300,-780" height="36" disableautobackground="true">
+									<rect depth="3" pos="0,-3" width="355" height="31">
+										<button name="clickable" width="300" height="85" pivot="center" sprite="smx_button_background" defaultcolor="[smx_element_accentcolor_1]" hoversprite="smx_button_foreground" hovercolor="[white]" hoverscale="1.05" sound="[start]" sound_play_on_hover="[default_hover]" />
+										<label name="windowName" depth="2" pos="-148,18" width="300" height="85" style="smx_label_outline" text="ACCEPT" text_key="xuiAccept" justify="center" font_size="40" upper_case="true" spacing_x="3" />
+									</rect>
+								</rect>
+
+								<panel name="previewFrame" depth="2" pos="80,-200" width="442" height="338" disableautobackground="true" snap="false">
+
+									<rect name="smxOutline" depth="10">
+										<sprite name="smxOutlineTop" pos="-9,2" width="463" height="4" sprite="smx_sepline_1" />
+										<sprite name="smxOutlineLeft" pos="-2,-347" width="364" height="4" sprite="smx_sepline_1" rotation="90" />
+										<sprite name="smxOutlineRight" pos="440,-358" width="380" height="4" sprite="smx_sepline_1" rotation="90" />
+										<sprite name="smxOutlineBottom" pos="-17,-336" width="475" height="4" sprite="smx_sepline_1" flip="Horizontally" />
+									</rect>
+
+									<texture name="prefabPreview" depth="2" material="Materials/Transparent Colored" globalopacity="false"/>
+
+								</panel>
+							</window>
+
+						</append>
+
+
+
+
+
+
+						<!--setattribute xpath="/windows/window[@name='mapAreaTrader']" name="depth">4</setattribute-->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/@pos">-920,475</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/@width">710</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/@height">880</set-->
+
+						<!--setattribute xpath="/windows/window[@name='mapAreaTrader']" name="anchor">CenterCenter</setattribute-->
+
+					<!-- 	// SMX // Trader Quest Map // Inject SMX header and background -->
+
+						<!--insertBefore xpath="/windows/window[@name='mapAreaTrader']/panel[@name='header']"-->
+							<!--sprite name="smx_menu_separation" depth="2" pos="305,-750" width="301" height="5" pivot="center" sprite="smx_sepline_2" color="[smx_element_separation_2]" /-->
+
+							<!--rect name="leftPanel" pos="0,0" width="710" height="880">
+
+								<rect name="newContent">
+
+									<sprite name="smx_panel_background" depth="1" width="750" pivot="center" sprite="smx_menu_background" type="sliced" color="7,7,7,219" anchor_left="#cam,0,-10" anchor_right="#cam,1,-1135" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5" />
+
+									<rect name="header" pos="0,0" width="710" height="110">
+
+										<label name="windowName" depth="4" pos="355,-70" width="690" height="52" pivot="center" style="smx_label_outline" text="Trader Quest Map" font_size="50" spacing_x="2" justify="center" upper_case="true" color="255,255,255,255" />
+										<sprite name="smx_panel_separation" depth="4" pos="355,-105" width="600" height="5" pivot="center" sprite="smx_sepline_2" color="[smx_element_separation_2]" />
+										<label name="authorName" depth="4" pos="355,-120" width="600" height="52" pivot="center" style="smx_label_outline" text="Mod by: Wookie Nookie" font_size="18" spacing_x="2" justify="left" upper_case="false" color="[mediumGrey]" />
+
+										<rect depth="3" pos="140,-230">
+
+											<sprite name="smx_statement_background" depth="6" pos="210,-150" width="630" height="460" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+
+										</rect>
+
+									</rect>
+								</rect>
+							</rect>
+						</insertBefore-->
+
+					<!-- 	// SMX // Trader Quest Map // Remove original header elements we don't want -->
+
+						<!--remove xpath="/windows/window[@name='mapAreaTrader']/panel[@name='header']/sprite[@name='windowIcon']" />
+						<remove xpath="/windows/window[@name='mapAreaTrader']/panel[@name='header']/label[@style='header.name']" />
+
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='header']" name="disableautobackground">true</setattribute-->
+
+					<!-- 	// SMX // Trader Quest Map // Reposition the staticMap button -->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='header']/button/@pos">640,-68</set-->
+
+					<!-- 	// SMX // Trader Quest Map // Reposition the staticMap combobox -->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='header']/combobox/@pos">450,-115</set-->
+
+					<!-- 	// SMX // Trader Quest Map // Reposition the MapView content panel -->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/@depth">9</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/@pos">0,-243</set-->
+
+					<!-- 	// SMX // Trader Quest Map // Remove the MapView content panel black border -->
+
+						<!--remove xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/sprite[@name='backgroundMain']" /-->
+
+					<!-- 	// SMX // Trader Quest Map // Remove the MapView content panel toolbar rect black border and background -->
+
+						<!--remove xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/sprite[@name='backgroundMain']" />
+						<remove xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/sprite[@color='[lightGrey]']" /-->
+
+					<!-- 	// SMX // Trader Quest Map // Resize, adjust and reposition the MapView content panel toolbar -->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/@pos">60,-320</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/@depth">6</set-->
+
+						<!--setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/button[@name='playerIcon']" name="size">20,20</setattribute>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/button[@name='playerIcon']/@pos">20,-23</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='playerPos']/@pos">40,-16</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='playerPos']/@font_size">16</set>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='playerPos']" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='playerPos']" name="spacing_x">2</setattribute-->
+
+						<!--setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/button[@name='bedrollIcon']" name="size">20,20</setattribute>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/button[@name='bedrollIcon']/@pos">216,-23</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='bedrollPos']/@pos">236,-16</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='bedrollPos']/@font_size">16</set>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='bedrollPos']" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='bedrollPos']" name="spacing_x">2</setattribute-->
+
+						<!--setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/sprite[@name='cursorIcon']" name="size">20,20</setattribute>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/sprite[@name='cursorIcon']/@pos">390,-12</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='cursorPos']/@pos">428,-16</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='cursorPos']/@font_size">16</set>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='cursorPos']" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/label[@name='cursorPos']" name="spacing_x">2</setattribute-->
+
+						<!--setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/button[@name='waypointIcon']" name="size">20,20</setattribute>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/rect[@name='toolbar']/button[@name='waypointIcon']/@pos">578,-21</set-->
+
+					<!-- 	// SMX // Trader Quest Map // Resize and reposition the MapView -->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/@width">600</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/@height">400</set-->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/@pos">50,75</set-->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/texture[@name='mapViewTexture']/@width">600</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/texture[@name='mapViewTexture']/@height">400</set>
+
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='clippingPanel']/@width">600</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='clippingPanel']/@height">400</set>
+
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='clippingPanel']/@clippingsize">600,400</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='clippingPanel']/@clippingcenter">300,-200</set-->
+
+					<!-- 	// SMX // Trader Quest Map // Resize and reposition Tier button 1 -->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier1panel']/rect/@pos">7,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier2panel']/rect/@pos">66,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier3panel']/rect/@pos">125,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier4panel']/rect/@pos">184,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier5panel']/rect/@pos">243,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier6panel']/rect/@pos">302,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier7panel']/rect/@pos">361,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier8panel']/rect/@pos">420,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier9panel']/rect/@pos">479,-5</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel[@name='tier10panel']/rect/@pos">538,-5</set-->
+
+						<!--set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/@height">24</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/button/@sprite">smx_button_background</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/button/@hoversprite">smx_button_foreground</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/button/@selectedsprite">smx_button_foreground</set>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/button/@hoverscale">1.02</set>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/button" name="selectedcolor">175,30,25,255</setattribute>
+						<set xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/label/@pos">0,-4</set>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/label" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/label" name="spacing_x">2</setattribute>
+						<setattribute xpath="/windows/window[@name='mapAreaTrader']/panel[@name='content']/panel[@name='mapView']/panel/rect/label" name="font_size">18</setattribute-->
+
+
+					<!-- 	// SMX // Trader Quest Map // Setup mapTraderQuests Window -->
+
+						<!--setattribute xpath="/windows/window[@name='mapTraderQuests']" name="depth">5</setattribute>
+
+						<set xpath="/windows/window[@name='mapTraderQuests']/@pos">-920,475</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/@width">710</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/@height">880</set>
+
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']" name="anchor">CenterCenter</setattribute-->
+
+					<!-- 	// SMX // Trader Quest Map // Remove original header elements we don't want -->
+
+						<!--setattribute xpath="/windows/window[@name='mapTraderQuests']/panel[@name='header']" name="force_hide">true</setattribute-->
+
+					<!-- 	// SMX // Trader Quest Map // Setup mapTraderQuests description and POI image -->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/@pos">820,-320</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/@height">700</set>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']" name="width">310</setattribute-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/sprite[@name='backgroundMain']/@sprite">smx_chat_background</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/sprite[@name='backgroundMain']/@depth">2</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/sprite[@name='backgroundMain']/@pos">-75,-235</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/sprite[@name='backgroundMain']/@width">452</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/sprite[@name='backgroundMain']/@height">180</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/sprite[@name='backgroundMain']/@color">7,7,7,325</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/sprite[@name='backgroundMain']/@fillcenter">true</set-->
+
+						<!--setattribute xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']" name="disableautobackground">true</setattribute-->
+
+						<!--append xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']">
+							<sprite name="smx_statement_background" depth="2" pos="150,-175" width="500" height="700" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+						</append-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/label/@pos">-60,-245</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/label/@width">422</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/label/@font_size">20</set>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/label" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/label" name="spacing_x">2</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/panel[@name='content']/label" name="spacing_y">2</setattribute-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='previewFrame']/@pos">750,-200</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='previewFrame']/@width">442</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/panel[@name='previewFrame']/@height">338</set-->
+
+						<!--insertBefore xpath="/windows/window[@name='mapTraderQuests']/panel[@name='previewFrame']/texture">
+							<rect name="smxOutline" depth="10">
+								<sprite name="smxOutlineTop" pos="-9,2" width="463" height="4" sprite="smx_sepline_1" />
+								<sprite name="smxOutlineLeft" pos="-2,-347" width="364" height="4" sprite="smx_sepline_1" rotation="90" />
+								<sprite name="smxOutlineRight" pos="440,-358" width="380" height="4" sprite="smx_sepline_1" rotation="90" />
+								<sprite name="smxOutlineBottom" pos="-17,-336" width="475" height="4" sprite="smx_sepline_1" flip="Horizontally" />
+							</rect>
+						</insertBefore-->
+
+
+					<!-- 	// SMX // Trader Quest Map // Setup mapTraderQuests quest list -->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/@pos">40,-620</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/@height">360</set>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']" name="width">310</setattribute-->
+
+						<!--append xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']">
+							<sprite name="smx_statement_background" depth="2" pos="150,-175" width="310" height="360" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+						</append-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/grid/@pos">5,-15</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/grid/@width">290</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/grid/@cell_width">290</set-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/@pos">0,-300</set>
+						<remove xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/sprite" /-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/label/@pos">95,15</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/label/@text_key">TIER SELECTION</set>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/label" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/label" name="font_size">18</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/label" name="upper_case">true</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/label" name="spacing_x">3</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/label" name="color">[mediumGrey]</setattribute-->
+
+						<!--remove xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/panel/pager[@name='pager']" /-->
+
+						<!--append xpath="/windows/window[@name='mapTraderQuests']/rect[@name='content']/rect/panel">
+							<smx_pager_controls name="pager" pos="-140,-10" font_size="18" />
+						</append-->
+
+						<!--remove xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/sprite" />
+						<remove xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/sprite" /-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/@pos">970,-780</set-->
+
+						<!--set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button/@sprite">smx_button_background</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button/@hoversprite">smx_button_foreground</set>
+						<set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button/@defaultcolor">[smx_element_accentcolor_1]</set>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button" name="width">300</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button" name="height">85</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button" name="pivot">center</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button" name="sound">[start]</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button" name="sound_play_on_hover">[default_hover]</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/button" name="hoverscale">1.05</setattribute>
+
+						<set xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/label/@pos">-148,18</set>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/label" name="width">300</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/label" name="height">85</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/label" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/label" name="font_size">40</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/label" name="upper_case">true</setattribute>
+						<setattribute xpath="/windows/window[@name='mapTraderQuests']/rect[@name='btnAccept']/rect/label" name="spacing_x">3</setattribute-->
+
+					</if>
+				</conditional>
+
+</SMXcore>

@@ -1,0 +1,245 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_challenges.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x Challenges windows (the SMX 2.6 design), the files are loaded into the mod using include from the main windows.xml
+						file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on). Gears setting zSMXui Windows.Character.Challenges: SMX2x (default) or
+						Vanilla; Vanilla does not load this file. Templates: XUi_InGame/smx/templates/templates_ui_challenges.xml.
+						Same window size and coordinates as the SMX menu windows (CenterCenter, 0,400, 1185 x 780), every group anchored to its screen edge
+						(left panel 918,-117 / right panel -918,-117 / bottom 0,916). The list is on the left, the selected challenge on the right, Track and Complete
+						at the bottom centre with their hotkeys, Go To on the right panel bottom line.
+						3.x changes covered: the weather groups list (shown in the same SMX group panels), the "intro challenges disabled" cover, the go to button,
+						the empty text (xuiSelectChallengeInfo), Track / Complete as SimpleButtons, objectives from the Quartz objective controller. -->
+
+
+	<!--	// SMX // Challenges - List (windowChallengeList) - The solid 2.6 background over the game, and the left panel: title, the category icons and the
+						challenge groups in a scroll list (scrollbar on the outer, left side). Vanilla ChallengeEntryListWindow / CategoryList / ChallengeGroupList. -->
+
+			<remove xpath="/windows/window[@name='windowChallengeList']" />
+
+			<append xpath="/windows">
+
+				<window name="windowChallengeList" depth="13" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="ChallengeEntryListWindow" cursor_area="true">
+
+					<!--	// SMX Comment // The 2.6 solid background: its own full screen panel (a layer of its own behind the windows, catching the clicks) with the
+										news screen background at 250 (globalopacitymod 0: not faded by the game's background opacity option), so the designs stand out. -->
+					<panel name="noclick" depth="-2" pos="-2000,2000" width="8000" height="8000" on_press="true" createuipanel="true" disableautobackground="true" gamepad_selectable="false">
+						<texture	name="bgTexture" depth="0" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+									texture="@:Textures/UI/news_background.jpg"
+									color="255,255,255,250" globalopacitymod="0"
+								/>
+					</panel>
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiChallenges" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // Category icons centred on the panel axis (-612), 43 apart (three categories: -655, -612, -569). -->
+							<grid name="categories" depth="4" pos="-655,-57" rows="1" cols="9" cell_width="43" cell_height="43" repeat_content="true" controller="CategoryList">
+								<smx_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_challenges.xml -->
+							</grid>
+
+							<rect name="content" depth="3"> <!--	// SMX Comment // The mouse wheel scrolls over anything in the list with a collider (group backgrounds, challenges). -->
+								<sprite name="arrowUp" depth="6" pos="-881,-116" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-881,-728" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-887,-136" barheight="572"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-902,-75" width="595" height="688" clippingsoftness="0,10">
+									<grid name="newList" depth="2" pos="85,-10" rows="6" cols="1" cell_width="505" cell_height="280" repeat_content="true" arrangement="vertical" controller="ChallengeGroupList">
+										<smx_challenge_list_entry name="0" />
+									</grid>
+									<grid name="weatherList" depth="2" pos="85,-10" rows="4" cols="1" cell_width="505" cell_height="280" repeat_content="true" arrangement="vertical" controller="ChallengeGroupList" display_key="weather">
+										<smx_challenge_list_entry name="0" />
+									</grid>
+								</scrollview>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The 2.6 line at the bottom of the left panel (mirrors the right panel one). -->
+					<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<sprite	depth="1" pos="-597,-774" width="301" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Challenges - Description (windowChallengeEntryDescription) - The right panel: the challenge title with its icon in a diamond (the dot shows
+						tracked / not tracked), its group and time stamp, short description, reward, the long description in a scroll box and the objectives as
+						tall cells; Track and Complete at the bottom centre with their hotkeys, Go To on the right panel bottom line. Empty: the panel with the
+						vanilla "select a challenge" text. Quartz ChallengeEntryDescriptionWindow (the vanilla controller plus objective cells). -->
+
+			<remove xpath="/windows/window[@name='windowChallengeEntryDescription']" />
+
+			<append xpath="/windows">
+
+				<window name="windowChallengeEntryDescription" depth="14" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="Quartz.ChallengeEntryDescriptionWindow, Quartz" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+
+							<!--	// SMX Comment // A challenge selected. -->
+							<rect name="windowContent" depth="3" visible="{#!showempty}">
+
+								<label	depth="4" pos="611,4" width="450" height="50" pivot="center"
+										style="smx_label_outline"
+										text="{entrytitle}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										overflow="ShrinkContent" max_line_count="1"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<label	depth="4" pos="611,-46" width="540" height="22" pivot="center"
+										style="smx_label_outline"
+										text="{entrygroup}" font_size="18" justify="center" upper_case="true" spacing_x="4"
+										color="[mediumGrey]"
+									/>
+								<label	depth="4" pos="611,-46" width="540" height="22" pivot="center"
+										style="smx_label_outline"
+										text="{timestamp}" font_size="18" justify="right" upper_case="true" spacing_x="4"
+										color="[mediumGrey]"
+									/>
+
+								<!--	// SMX Comment // Challenge icon in the 2.6 diamond at the left end of the title, with the tracked dot under it. -->
+								<rect name="smx_challenge_icon" depth="5" pos="316,-26">
+									<sprite depth="1" pos="0,-4" size="120,120" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" />
+									<sprite depth="2" pos="0,-5" size="115,115" pivot="center" sprite="smx_background_diamond" color="96,96,96" rotation="45" />
+									<sprite depth="4" pos="0,-5" size="98,98" sprite="smx_slot_durability" flip="horizontally" pivot="center" color="0,0,0,275" rotation="45" />
+									<sprite depth="6" pos="0,-4" size="100,100" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+									<sprite depth="9" pos="0,-52" size="40,40" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+									<sprite depth="8" pos="0,-52" size="50,50" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+									<sprite depth="10" pos="0,-52" size="40,40" pivot="center" sprite="smx_background_diamond" color="[smx_element_accentcolor_1]" rotation="45" visible="{enabletrack}" />
+									<sprite depth="10" pos="0,-52" size="40,40" pivot="center" sprite="smx_background_diamond" color="[smx_element_accentcolor_green]" rotation="45" visible="{#!enabletrack}" />
+									<sprite depth="7" pos="0,6" size="90,90" pivot="center" sprite="{entryicon}" foregroundlayer="true" />
+								</rect>
+
+								<!--	// SMX Comment // Short description. -->
+								<rect name="descriptionBox" depth="3" pos="369,-91" width="500" height="80">
+									<sprite depth="1" sprite="menu_empty" type="sliced" color="7,7,7,275" />
+									<label depth="2" pos="10,-10" width="480" height="62" style="smx_label_outline" text="{entryshortdescription}" font_size="22" overflow="ShrinkContent" parse_actions="true" actions_default_format="( [e61a16]###[-] )" />
+									<smx_outline width="500" height="80" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+
+								<label	depth="4" pos="619,-211" width="500" height="22" pivot="center"
+										style="smx_label_outline"
+										text="{rewardtitle}: [606060]{rewardtext}[-]" font_size="18" justify="center" upper_case="true" spacing_x="4"
+										overflow="ShrinkContent" max_line_count="1"
+										visible="{hasreward}"
+									/>
+
+								<!--	// SMX Comment // Long description in a scroll box (scrollbar on the outer, right side). -->
+								<rect name="detailsBox" depth="3" pos="369,-251" width="500" height="300">
+									<sprite depth="1" sprite="menu_empty" type="sliced" color="7,7,7,275" />
+									<sprite name="arrowUp" depth="6" pos="520,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<sprite name="arrowDown" depth="6" pos="520,-290" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+									<smx_scrollbar	name="scrollbar" pos="514,-30" barheight="240"
+													thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+													background_color="[smxmenu_scrollbar_background]"
+												/>
+									<scrollview name="scrollview" depth="5" pos="2,-2" width="496" height="296" clippingsoftness="0,10">
+										<label depth="2" pos="8,-8" width="480" height="20" pivot="topleft" style="smx_label_outline" text="{entrydescription}" font_size="22" spacing_y="2" overflow="resizeheight" on_scroll="true" parse_actions="true" actions_default_format="( [e61a16]###[-] )" />
+									</scrollview>
+									<smx_outline width="500" height="300" />
+								</rect>
+
+								<!--	// SMX Comment // Objectives: up to five tall cells (Quartz objective controllers), centred on the panel axis (619). -->
+								<grid name="objectives" depth="3" pos="419,-672" rows="1" cols="5" cell_width="101" cell_height="181" repeat_content="true">
+									<smx_challenge_objective_entry /> <!-- XUi_InGame/smx/templates/templates_ui_challenges.xml -->
+								</grid>
+
+							</rect>
+
+							<!--	// SMX Comment // Nothing selected. -->
+							<rect name="windowEmpty" depth="3" visible="{showempty}">
+								<label	depth="4" pos="611,4" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="xuiChallenges" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]" globalopacitymod="0"
+									/>
+								<label	depth="4" pos="369,-91" width="500" height="500" pivot="topleft"
+										style="smx_label_outline"
+										text_key="xuiSelectChallengeInfo" font_size="22" justify="left" spacing_y="4"
+										color="[smx_label_white_dim]"
+									/>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // Track and Complete with their hotkeys, bottom centre (SimpleButtons, as the vanilla controller looks them up). -->
+					<rect name="smx_anchor_bottomcenter" depth="5" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="0,916">
+							<smx_button_menu_simple	name="btnTrack" depth="3" pos="-240,-696" width="230" height="65" pivot="left"
+													caption_key="smxuiChallengeTrack" font_size="28"
+													visible="{haschallenge}" enabled="{enabletrack}" gamepad_selectable="false"
+												/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<label	depth="4" pos="-125,-772" width="230" height="22" pivot="center"
+									style="smx_label_outline"
+									text="{% format(localization('smxuiChallengeHotkey'), '[action:gui:GUI D-Pad Left]') }" font_size="18" justify="center" spacing_x="4" upper_case="true" parse_actions="true" actions_default_format="( [e61a16]###[-] )"
+									color="[mediumGrey]"
+									visible="{haschallenge}"
+								/>
+							<smx_button_menu_simple	name="btnComplete" depth="3" pos="10,-696" width="230" height="65" pivot="left"
+													caption_key="smxuiChallengeComplete" font_size="28"
+													visible="{haschallenge}" enabled="{enableredeem}" gamepad_selectable="false"
+												/>
+							<label	depth="4" pos="125,-772" width="230" height="22" pivot="center"
+									style="smx_label_outline"
+									text="{% format(localization('smxuiChallengeHotkey'), '[action:gui:GUI D-Pad Up]') }" font_size="18" justify="center" spacing_x="4" upper_case="true" parse_actions="true" actions_default_format="( [e61a16]###[-] )"
+									color="[mediumGrey]"
+									visible="{haschallenge}"
+								/>
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // Go To (shown when the challenge has a place to go), on the right panel bottom line like the menu Defaults button. -->
+					<rect name="smx_anchor_bottomright" depth="5" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="-918,916">
+							<sprite	depth="1" pos="597,-774" width="301" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<smx_button_panel	name="gotoButton" depth="3" pos="482,-824" width="230" height="65"
+												caption_key="smxuiChallengeGoTo" font_size="28"
+												visible="{showgoto}"
+											/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

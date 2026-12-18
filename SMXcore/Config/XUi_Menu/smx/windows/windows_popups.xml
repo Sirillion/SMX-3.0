@@ -1,0 +1,647 @@
+<SMXcore file="XUi_Menu/smx/windows/windows_popups.xml">
+
+<!--	// SMX // SMXmenu - This file contains the small menu popups and notices (Exiting Game, Save Space Needed, Multiplayer Privileges, World Selection, Crossplay Warning,
+						Progress, Discord Info) and the Bug Report, Spawn Selection and Discord Friends windows (the Login window is a template, see XUi_Menu/smx/templates/menu_popups.xml), the files are loaded into the mod using include from the main windows.xml file in XUi_Menu. -->
+
+<!--	// SMX Comment // Popups with buttons use the messagebox look (smx_messagebox_frame: SMX background, top band with title), the text in a dark SMX panel with outline,
+						the buttons on the messagebox button row (top at -720, 230x65). Where the visible buttons change, they sit in a centred table so only the visible ones take room.
+						Passive notices (Crossplay Warning, Progress) are small dark SMX panels with outline in the middle of the screen (window coordinates 0,-400 is the screen centre).
+						Vanilla names, controllers and bindings are kept. -->
+
+
+	<!--	// SMX // Message Box - The menu uses the SMX menu message box (smx_messagebox_menu, XUi_Common/smx/templates/common_windows.xml) instead of the
+						shared vanilla messagebox template, so the in-game message box is not changed by SMXmenu. Same condition as the template. -->
+
+			<conditional> <!--	// SMX Comment // Gears: zSMXmenu General.Windows.MessageBox -->
+				<if cond="not mod_loaded('Gears') or not (modsetting('zSMXmenu', 'global', 'General.Windows.MessageBox') == 'False' or modsetting('zSMXmenu', 'global', 'General.Windows.MessageBox') == 'false')">
+					<remove xpath="/windows/messagebox[@name='messageBox']" />
+					<append xpath="/windows">
+						<smx_messagebox_menu name="messageBox" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+					</append>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Exiting Game - Shown while the game closes. SMX background with "Please wait" in the top band. -->
+
+			<remove xpath="/windows/window[@name='exitingGame']" />
+
+			<append xpath="/windows">
+
+				<window name="exitingGame" depth="50000" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="ExitingGame">
+
+					<smx_messagebox_frame text_key="xuiPleaseWait" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Save Space Needed (platforms with a save data limit) -->
+
+			<remove xpath="/windows/window[@name='saveSpaceNeeded']" />
+
+			<append xpath="/windows">
+
+				<window name="saveSpaceNeeded" depth="220" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SaveSpaceNeeded" prompt_sound="@:Sounds/UI/ui_spawn.wav" cursor_area="true" lock_navigation="true">
+
+					<smx_messagebox_frame text_key="{langKeyTitle}" />
+
+					<rect name="content" depth="10">
+						<sprite	name="smxTextBackground" depth="1" pos="0,-540" width="1000" height="180" pivot="center"
+								sprite="smx_background_menu" type="sliced"
+								color="7,7,7,235"
+							/>
+						<smx_outline depth="2" pos="-500,-450" width="1000" height="180" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<label	name="bodyText" depth="3" pos="0,-540" width="940" height="160" pivot="center"
+								style="smx_label_outline"
+								text_key="{langKeyBody}" font_size="24" justify="center"
+								overflow="ShrinkContent"
+							/>
+
+						<rect name="buttons" depth="5">
+							<table name="buttonTable" pos="0,-720" cols="4" padding="10,0" reposition_twice="true" pivot="top" cell_alignment="center">
+								<smx_button_glyph	name="btnCancel" depth="4" width="230" height="65"
+													caption_key="{langKeyCancel}" font_size="26" upper_case="true" glyph_size="25"
+													gamepad_selectable="true" snap="true"
+													visible="{canCancel}"
+												/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<smx_button_glyph	name="btnDiscard" depth="4" width="230" height="65"
+													caption_key="{langKeyDiscard}" font_size="26" upper_case="true" glyph_size="25"
+													gamepad_selectable="true" snap="true"
+													visible="{canDiscard}"
+												/>
+								<smx_button_glyph	name="btnManage" depth="4" width="230" height="65"
+													caption_key="{langKeyManage}" font_size="26" upper_case="true" glyph_size="25"
+													gamepad_selectable="true" snap="true"
+												/>
+								<smx_button_glyph	name="btnConfirm" depth="4" width="230" height="65"
+													caption_key="{langKeyConfirm}" font_size="26" upper_case="true" glyph_size="25"
+													gamepad_selectable="true" snap="true"
+													enabled="{hasSufficientSpace}"
+												/>
+							</table>
+						</rect>
+					</rect>
+
+					<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="0,916">
+							<rect name="dm_bar_enabled" visible="{shouldShowDataBar}">
+								<dm_data_bar pos="-592,-810" width="1185" />
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Multiplayer Privileges - Checking/denied notice with Cancel/OK (the controller shows the matching label and button). -->
+
+			<remove xpath="/windows/window[@name='windowMultiplayerPrivilegesMenu']" />
+
+			<append xpath="/windows">
+
+				<window name="windowMultiplayerPrivilegesMenu" depth="13000" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="MultiplayerPrivilegeNotification" cursor_area="true">
+
+					<rect name="header"> <!--	// SMX Comment // The controller binds a view named header (the vanilla title box), so the frame sits in it. -->
+						<smx_messagebox_frame text_key="lblPrivilegesHeader" />
+					</rect>
+
+					<rect name="content" depth="10">
+						<sprite	name="smxTextBackground" depth="1" pos="0,-560" width="900" height="160" pivot="center"
+								sprite="smx_background_menu" type="sliced"
+								color="7,7,7,235"
+							/>
+						<smx_outline depth="2" pos="-450,-480" width="900" height="160" />
+						<label	name="lblResolvingPrivileges" depth="4" pos="0,-560" width="840" height="140" pivot="center"
+								style="smx_label_outline"
+								text_key="lblResolvingPrivileges" font_size="26" justify="center"
+								overflow="ShrinkContent"
+							/>
+						<label	name="lblInvalidPrivileges" depth="4" pos="0,-560" width="840" height="140" pivot="center"
+								style="smx_label_outline"
+								text_key="lblInvalidPrivileges" font_size="26" justify="center"
+								overflow="ShrinkContent"
+							/>
+					</rect>
+
+					<rect name="buttons" depth="11">
+						<table name="buttonTable" pos="0,-720" cols="2" padding="10,0" reposition_twice="true" pivot="top" cell_alignment="center">
+							<smx_button_glyph	name="btnCancel" depth="4" width="230" height="65"
+												caption_key="xuiCancel" font_size="32" upper_case="true" glyph_size="25"
+											/>
+							<smx_button_glyph	name="btnClose" depth="4" width="230" height="65"
+												caption_key="xuiOk" font_size="32" upper_case="true" glyph_size="25"
+											/>
+						</table>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // World Selection - World picker popup: the list in a dark panel (header, four rows, pager under the list), Cancel/Confirm on the messagebox button row. -->
+
+			<remove xpath="/windows/window[@name='worldSelectionPopup']" />
+
+			<append xpath="/windows">
+
+				<window name="worldSelectionPopup" depth="1001" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true" lock_navigation="true">
+
+					<smx_messagebox_frame text_key="{msgTitle}" />
+
+					<rect name="content" depth="10">
+						<sprite	name="smxListBackground" depth="1" pos="0,-480" width="1020" height="360" pivot="center"
+								sprite="smx_background_menu" type="sliced"
+								color="7,7,7,235"
+							/>
+						<smx_outline depth="2" pos="-510,-300" width="1020" height="360" />
+
+						<rect name="list" depth="3" controller="WorldSelectionList">
+							<rect depth="4" name="searchControls">
+								<smx_textfield_outline name="searchBox" depth="5" pos="-137,-310" width="275" height="40" font_size="18" search_field="true" clear_button="true" visible="false" /> <!--	// SMX Comment // Hidden like vanilla. -->
+							</rect>
+
+							<rect name="listheader" depth="2">
+								<sprite depth="1" pos="-480,-315" width="960" height="30" sprite="menu_empty" type="sliced" color="[black]" />
+								<rect pos="-480,-315">
+									<smx_dm_list_header_caption name="WorldName" x="0" width="480" text_key="xuiWorldName" /> <!-- XUi_Menu/smx/templates/menu_datamanagement.xml -->
+									<smx_dm_list_header_caption name="Location" x="480" width="300" text_key="xuiWorldLocation" />
+									<smx_dm_list_header_caption name="Version" x="780" width="180" text_key="xuiWorldVersion" />
+								</rect>
+							</rect>
+
+							<grid depth="2" pos="-480,-352" rows="4" cols="1" cell_width="960" cell_height="56" repeat_content="true" arrangement="vertical">
+								<smx_world_selection_list_entry width="960" height="52" /> <!-- XUi_Menu/smx/templates/menu_editingtools.xml -->
+							</grid>
+
+							<smx_pager name="pager" depth="4" pos="-50,-582" contents_parent="content" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						</rect>
+
+						<rect name="buttons" depth="6">
+							<smx_menutop_back_button name="btnCancel" tooltip_key="xuiCancel" /> <!--	// SMX Comment // Cancel = the top right Back diamond like every other window. XUi_Menu/smx/templates/menu_elements.xml -->
+							<smx_button_glyph	name="btnConfirm" depth="4" pos="-115,-720" width="230" height="65"
+												caption_key="xuiConfirm" font_size="32" upper_case="true" glyph_size="25"
+												gamepad_selectable="false" snap="false" action="GUI Apply"
+												enabled="{isWorldSelected}"
+											/>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Crossplay Warning - Passive notice (no controller). Dark SMX panel with outline near the top of the screen (55 from the edge, as far as the
+						Spawn near a friend box is from the bottom), so it stays clear of the progress and spawn boxes in the middle (screen top is y 140). -->
+
+			<remove xpath="/windows/window[@name='crossplayWarning']" />
+
+			<append xpath="/windows">
+
+				<window name="crossplayWarning" depth="200" pos="0,400" width="1185" height="780" anchor="CenterCenter">
+
+					<rect depth="10">
+						<!--	// SMX Comment // Plain dark fill like the progress box (smx_background_menu's sliced borders show as bands at this height). -->
+					<sprite	name="smxBackground" depth="1" pos="0,35" width="1000" height="100" pivot="center"
+								sprite="menu_empty" type="sliced"
+								color="7,7,7,245"
+							/>
+						<smx_outline depth="2" pos="-500,85" width="1000" height="100" />
+						<label	depth="4" pos="0,35" width="940" height="84" pivot="center"
+								style="smx_label_outline"
+								text_key="xuiServerConfirmCrossplay" font_size="26" justify="center" upper_case="false"
+								overflow="ShrinkContent"
+							/>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX Comment // Gears: zSMXmenu General.Windows.ProgressWindow gives back the vanilla version. -->
+	<conditional>
+		<if cond="not mod_loaded('Gears') or not (modsetting('zSMXmenu', 'global', 'General.Windows.ProgressWindow') == 'False' or modsetting('zSMXmenu', 'global', 'General.Windows.ProgressWindow') == 'false')">
+
+		<!--	// SMX // Progress - The SMX 2.6 progress window (box with text and turning cogs, menu background when the controller asks for the shadow).
+							The content is the smx_progress_window template, shared with the in-game progress window. -->
+
+				<remove xpath="/windows/window[@name='progress']" />
+
+				<append xpath="/windows">
+
+					<window name="progress" depth="202" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="ProgressWindow">
+						<smx_progress_window /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+					</window>
+
+				</append>
+
+		</if>
+	</conditional>
+
+
+	<!--	// SMX // Discord Info - Discord integration notice with Link Account / Not Now / Settings (or OK). Text in a dark SMX panel, the buttons in a centred table. -->
+
+			<remove xpath="/windows/window[@name='discordInfo']" />
+
+			<append xpath="/windows">
+
+				<window name="discordInfo" depth="1001" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="DiscordInfo" cursor_area="true">
+
+					<smx_messagebox_frame text_key="xuiDiscordEnableIntegrationTitle" />
+
+					<rect name="content" depth="10">
+						<sprite	name="smxTextBackground" depth="1" pos="0,-490" width="1160" height="370" pivot="center"
+								sprite="smx_background_menu" type="sliced"
+								color="7,7,7,235"
+							/>
+						<smx_outline depth="2" pos="-580,-305" width="1160" height="370" />
+						<label	name="descriptionText" depth="3" pos="0,-490" width="1100" height="340" pivot="center"
+								style="smx_label_outline"
+								text_key="{% supports_full_accounts ? 'xuiDiscordEnableIntegrationTextFull' : 'xuiDiscordEnableIntegrationTextProvisionalOnly' }"
+								font_size="24" justify="center" spacing_y="6" upper_case="false"
+								overflow="ShrinkContent"
+							/>
+
+						<rect name="buttons" depth="5">
+							<table name="buttonTable" pos="0,-720" cols="4" padding="10,0" reposition_twice="true" pivot="top" cell_alignment="center">
+								<smx_button_glyph	name="btnOk" depth="4" width="230" height="65"
+													caption_key="xuiOk" font_size="28" upper_case="true" glyph_size="25"
+													visible="{# !supports_full_accounts}"
+												/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+								<discord_button name="btnFullAccount" width="300" height="65" caption_key="xuiDiscordEnableIntegrationLinkAccount" visible="{supports_full_accounts}" />
+								<smx_button_glyph	name="btnNotNow" depth="4" width="230" height="65"
+													caption_key="xuiDiscordLoginNotNow" font_size="24" upper_case="true" glyph_size="25"
+													visible="{supports_full_accounts}"
+												/>
+								<smx_button_glyph	name="btnSettings" depth="4" width="230" height="65"
+													caption_key="xuiDiscordOpenSettings" font_size="24" upper_case="true" glyph_size="25"
+												/>
+							</table>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Bug Report (opened from Options General). Sandbox Options treatment: opaque news background and the SMX top band with title.
+						Report form in the left panel, save selection in the right panel (list with the pager under it). Submit on the centre slot, Cancel as the Back diamond. -->
+
+			<remove xpath="/windows/window[@name='bugReport']" />
+
+			<append xpath="/windows">
+
+				<window name="bugReport" depth="50" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="BugReportWindow" cursor_area="true" lock_navigation="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="[smx_visibility_full]"
+							/>
+
+					<smx_menutop_title text_key="xuiBugReportHeader" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+					<smx_panel_bottomlines left_x="-595" right_x="599" />
+
+					<!--	// SMX // Bug Report - Left Panel, report form -->
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219"
+								/>
+							<label	depth="4" pos="-595,-20" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="lblDescription" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]"
+								/>
+
+							<rect name="content" depth="4">
+								<label	name="descriptionText" depth="3" pos="-880,-85" width="570" height="110" pivot="topleft"
+										style="smx_label_outline"
+										text_key="xuiBugReportDescription" font_size="20" justify="center" upper_case="false"
+										overflow="ShrinkContent"
+										color="[smx_label_white_dim]"
+										visible="{% !intimeout}"
+									/>
+								<label	name="rejectedText" depth="3" pos="-880,-85" width="570" height="110" pivot="topleft"
+										style="smx_label_outline"
+										text_key="xuiBugReportRejected" font_size="20" justify="center" upper_case="false"
+										overflow="ShrinkContent"
+										color="[smx_indicator_red]"
+										visible="{% intimeout}"
+									/>
+
+								<label	name="lblAttachScreenshot" depth="3" pos="-888,-210" width="262" height="30" pivot="topleft"
+										style="smx_label_outline, hover"
+										text_key="xuiAttachScreenshot" tooltip_key="xuiAttachScreenshotTooltip" font_size="24" justify="right" upper_case="false"
+										overflow="ShrinkContent" max_line_count="1"
+										visible="{% is_world_loaded}"
+									/>
+								<smx_combobox_outline	name="comboAttachScreenshot" type="ComboBoxBool" pos="-611,-206" width="300" height="32"
+														localization_prefix="xuiComboYesNo" tooltip_key="xuiAttachScreenshotTooltip" font_size="24"
+														visible="{% is_world_loaded}"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+								<label	name="lblAttachSaveDescMenu" depth="3" pos="-880,-250" width="570" height="56" pivot="topleft"
+										style="smx_label_outline"
+										text_key="xuiAttachSaveDescMenu" font_size="20" justify="center" upper_case="false"
+										overflow="ShrinkContent"
+										color="[smx_label_white_dim]"
+										visible="{% attach_saves_enabled and !game_running }"
+									/>
+								<label	name="lblAttachSaveDescInGame" depth="3" pos="-880,-250" width="570" height="56" pivot="topleft"
+										style="smx_label_outline"
+										text_key="xuiAttachSaveDescInGame" font_size="20" justify="center" upper_case="false"
+										overflow="ShrinkContent"
+										color="[smx_label_white_dim]"
+										visible="{% attach_saves_enabled and game_running }"
+									/>
+
+								<label	name="lblAttachSave" depth="3" pos="-888,-320" width="262" height="30" pivot="topleft"
+										style="smx_label_outline"
+										text_key="xuiAttachSave" font_size="24" justify="right" upper_case="false"
+										overflow="ShrinkContent" max_line_count="1"
+										visible="{% attach_saves_enabled}"
+									/>
+								<smx_combobox_outline	name="comboAttachSave" type="ComboBoxBool" pos="-611,-316" width="300" height="32"
+														localization_prefix="xuiComboYesNo" font_size="24"
+														visible="{% attach_saves_enabled}"
+													/>
+
+								<textfield	name="txtDescription" depth="5" pos="-880,-375" width="570" height="345"
+											font_size="22" character_limit="2048" on_return="NewLine" justify="left" vjustify="top"
+											backgroundcolor="[black]" bordercolor="[transparent]"
+										/>
+								<smx_outline depth="6" pos="-880,-375" width="570" height="345" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX // Bug Report - Right Panel, save selection -->
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219"
+								/>
+
+							<rect name="bugReportSaveSelect" depth="4" controller="BugReportSaveSelect">
+								<label	depth="4" pos="599,-20" width="590" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="xuiBugReportSelectSave" font_size="50" justify="center" spacing_x="2" upper_case="true"
+										overflow="ShrinkContent" max_line_count="1"
+										color="[smx_label_white_full]"
+									/>
+								<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+										sprite="smx_sepline_window"
+										color="[smx_separator_main]"
+									/>
+
+								<rect name="saves" depth="2" controller="BugReportSavesList">
+									<grid name="list" depth="2" pos="314,-90" rows="9" cols="1" cell_width="570" cell_height="60" repeat_content="true" arrangement="vertical">
+										<smx_bugreport_saves_list_entry width="570" height="56" /> <!-- XUi_Menu/smx/templates/menu_popups.xml -->
+									</grid>
+
+									<smx_pager name="pager" depth="4" pos="549,-645" contents_parent="saves" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX // Bug Report - Buttons -->
+
+					<rect name="buttons" depth="10">
+						<smx_menutop_back_button name="btnCancel" tooltip_key="xuiCancel" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+
+						<rect name="smx_anchor_bottomcenter" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+							<rect pos="0,916">
+								<smx_button_panel	name="btnSubmit" depth="3" pos="-150,-790" width="300" height="85"
+													caption_key="xuiSubmit" font_size="40"
+													enabled="{% !intimeout and length(description) &gt; 0 }"
+												/> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX Comment // Gears: zSMXmenu General.Windows.SpawnSelection gives back the vanilla version. -->
+	<conditional>
+		<if cond="not mod_loaded('Gears') or not (modsetting('zSMXmenu', 'global', 'General.Windows.SpawnSelection') == 'False' or modsetting('zSMXmenu', 'global', 'General.Windows.SpawnSelection') == 'false')">
+
+		<!--	// SMX // Spawn Selection (entering a game / respawn) - SMX 2.6 layout: the same 800x200 box as the progress window in the middle of the screen,
+							the title on top and the spawn buttons side by side under it (the row is centred for 1, 2 or 3 visible buttons, like 2.6).
+							Spawn near a friend gets its own box under it. Buttons use the SimpleButton controller like vanilla. -->
+
+				<remove xpath="/windows/window[@name='spawnselection']" />
+
+				<append xpath="/windows">
+
+					<window name="spawnselection" depth="250" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SpawnSelectionWindow" spawn_sound="@:Sounds/UI/ui_spawn.wav" cursor_area="true">
+
+						<rect name="buttons" depth="5" visible="{buttonsVisible}">
+
+							<rect name="header" depth="1" on_press="true">
+								<sprite	name="backgroundMain" depth="1" pos="-400,-330" width="800" height="200"
+										sprite="menu_empty" type="sliced"
+										color="7,7,7,245"
+									/>
+								<smx_outline depth="2" pos="-400,-330" width="800" height="200" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<label	depth="4" pos="0,-370" width="700" height="50" pivot="center"
+										style="smx_label_outline"
+										text_key="respawnTitleMessage" font_size="28" justify="center" upper_case="true"
+										overflow="ShrinkContent" max_line_count="1"
+									/>
+							</rect>
+
+							<rect name="content" depth="4">
+								<!--	// SMX Comment // First button centre on the grid position, 250 between the buttons: x = -125 x (visible buttons - 1) centres the row. -->
+								<grid	depth="4" pos="{# enteringGame ? (!is_server ? -125 : 0) : (hasBedroll and hasBackpack ? -250 : (hasBedroll ? -125 : 0)) },-430"
+										cols="7" rows="1" cell_width="250" cell_height="70" repeat_content="false" arrangement="horizontal"
+									>
+									<smx_button_menu_simple name="btnSpawnFirstTime" depth="4" width="230" height="65" pivot="center" caption_key="lblSpawnRandom" font_size="20" visible="{# enteringGame and firstTimeSpawn}" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+									<smx_button_menu_simple name="btnSpawn" depth="4" width="230" height="65" pivot="center" caption_key="lblSpawn" font_size="20" visible="{# enteringGame and !firstTimeSpawn}" />
+									<smx_button_menu_simple name="btnLeave" depth="4" width="230" height="65" pivot="center" caption_key="xuiSpawnLeaveGame" font_size="20" visible="{# enteringGame and !is_server}" />
+
+									<smx_button_menu_simple name="btnRespawn" depth="4" width="230" height="65" pivot="center" caption_key="lblRespawn" font_size="20" visible="{# !enteringGame and !hasBackpack and !hasBedroll }" />
+									<smx_button_menu_simple name="btnNearBackpack" depth="4" width="230" height="65" pivot="center" caption_key="lblSpawnNearBackpack" font_size="20" visible="{# !enteringGame and hasBackpack}" />
+									<smx_button_menu_simple name="btnOnBedroll" depth="4" width="230" height="65" pivot="center" caption_key="lblSpawnOnBedroll" font_size="20" visible="{# !enteringGame and hasBedroll}" />
+									<smx_button_menu_simple name="btnNearBedroll" depth="4" width="230" height="65" pivot="center" caption_key="lblSpawnNearBedroll" font_size="20" visible="{# !enteringGame and hasBedroll}" />
+								</grid>
+
+								<!--	// SMX Comment // Spawn near a friend, own box under the main box. -->
+								<rect name="boxSpawnNearFriend" depth="3" pos="-250,-545" width="500" height="340" controller="SpawnNearFriendsList" cursor_controllable="true" visible="{showNearFriends}">
+									<sprite	depth="1" pos="-20,0" width="540" height="340"
+											sprite="menu_empty" type="sliced"
+											color="7,7,7,245"
+											on_press="true" gamepad_selectable="false" snap="false"
+										/>
+									<smx_outline depth="2" pos="-20,0" width="540" height="340" />
+
+									<label	name="lblCaption" depth="4" pos="250,-24" width="500" height="30" pivot="center"
+											style="smx_label_outline"
+											text_key="lblSpawnNearFriend" font_size="24" justify="center" parse_actions="true"
+											overflow="ShrinkContent" max_line_count="1"
+											color="[smx_indicator_red]"
+										/>
+
+									<rect name="friends" width="500" height="280" visible="{# entrycounttotal &gt; 0 }">
+										<grid name="list" depth="4" pos="0,-48" rows="5" cols="1" cell_width="500" cell_height="34" repeat_content="true" arrangement="vertical">
+											<smx_spawnnearfriends_list_entry width="500" height="32" /> <!-- XUi_Menu/smx/templates/menu_popups.xml -->
+										</grid>
+										<smx_pager name="pager" depth="4" pos="200,-222" contents_parent="boxSpawnNearFriend" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+										<!--	// SMX Comment // The spawn button size (230x65, the main menu button's proportions), centred under the pager. -->
+										<smx_button_menu_simple name="btnSpawnNearFriend" depth="4" pos="135,-262" width="230" height="65" pivot="left" caption_key="lblSpawnNearFriendButton" font_size="20" enabled="{selectionValid}" />
+									</rect>
+
+									<label	depth="4" pos="250,-160" width="460" height="60" pivot="center"
+											style="smx_label_outline"
+											text_key="lblSpawnNoAvailableFriends" font_size="24" justify="center"
+											overflow="ShrinkContent"
+											color="[smx_indicator_red]"
+											visible="{# entrycounttotal == 0 }"
+										/>
+								</rect>
+							</rect>
+
+						</rect>
+
+					</window>
+
+				</append>
+
+		</if>
+	</conditional>
+
+
+	<!--	// SMX // Discord Friends and Invites (opened from the Discord button on the main menu). Friends in the right panel, invites in the left panel (only when there are any).
+						Search centred at the top, pager under the list. The transparent collider closes the window when clicking outside (vanilla behaviour). -->
+
+			<remove xpath="/windows/window[@name='discordInteractions']" />
+
+			<append xpath="/windows">
+
+				<window name="discordInteractions" depth="500" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="DiscordMainMenuFriends" cursor_area="true" lock_navigation="true">
+
+					<smx_fullscreencollider_8K color="0,0,0,0" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+					<!--	// SMX Comment // The window blocks everything else while it is open, so the screen behind is covered (same background as the menu screens). -->
+					<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+								texture="@:Textures/UI/news_background.jpg"
+								color="[smx_visibility_full]"
+							/>
+
+					<smx_menutop_title text_key="xuiMpTabDiscord" /> <!-- XUi_Menu/smx/templates/menu_elements.xml --> <!--	// SMX Comment // No Back diamond: the window is closed with the Discord button. -->
+
+					<!--	// SMX Comment // Friends first so its pager is the primary pager (same order as vanilla). -->
+					<rect	name="friends" depth="5" controller="DiscordFriendsList" selectable="false" on_scroll="true"
+							page_size_override="{% discord_is_ready and !discordaccountlinked and discord_supports_full_accounts ? 14 : 15 }"
+						>
+						<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="-918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced" flip="horizontally"
+										color="7,7,7,235"
+									/>
+
+								<rect name="header" depth="2">
+									<sprite	name="windowIcon" depth="4" pos="440,-20" width="36" height="36" pivot="center" sprite="ui_game_symbol_players" color="[smx_indicator_red]" />
+									<label	depth="4" pos="599,-20" width="300" height="50" pivot="center"
+											style="smx_label_outline"
+											text_key="xuiFriends" font_size="50" justify="center" spacing_x="2" upper_case="true"
+											color="[smx_label_white_full]"
+										/>
+									<sprite	name="smx_panel_separation" depth="4" pos="599,-65" width="500" height="5" pivot="center"
+											sprite="smx_sepline_window"
+											color="[smx_separator_main]"
+										/>
+									<smx_textfield_outline	name="searchInput" depth="5" pos="462,-82" width="275" height="40"
+															font_size="18" clear_button="true" on_hover="true" use_selection_box="false"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite name="searchIcon" depth="7" pos="482,-102" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+								</rect>
+
+								<rect name="content" depth="2">
+									<grid name="list" depth="2" pos="314,-135" rows="15" cols="1" cell_width="570" cell_height="46" repeat_content="true" arrangement="vertical">
+										<smx_discord_friends_list_entry width="570" height="42" /> <!-- XUi_Menu/smx/templates/menu_popups.xml -->
+									</grid>
+
+									<smx_pager name="pager" depth="4" pos="549,-840" contents_parent="friends" />
+
+									<discord_button	name="btnDiscordLinkAccount" depth="5" pos="314,-779" width="570" height="40" caption_key="xuiDiscordFindYourFriends"
+													visible="{# discord_is_ready and !discordaccountlinked and discord_supports_full_accounts }"
+												/>
+								</rect>
+
+							</rect>
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // Pending actions (friend requests, game invites, join requests), only shown when there are any. -->
+					<rect name="pendingActions" depth="5" controller="DiscordPendingList" selectable="false" on_scroll="true" visible="{has_pending_actions}">
+						<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+							<rect pos="918,-117">
+
+								<sprite	name="smx_panel_background" depth="1" pos="-606,0" width="670" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+										sprite="smx_background_menu" type="sliced"
+										color="7,7,7,235"
+									/>
+
+								<rect name="header" depth="2">
+									<sprite	name="windowIcon" depth="4" pos="-780,-20" width="36" height="36" pivot="center" sprite="ui_game_symbol_players" color="[smx_indicator_red]" />
+									<label	depth="4" pos="-595,-20" width="300" height="50" pivot="center"
+											style="smx_label_outline"
+											text_key="xuiDiscordInvites" font_size="50" justify="center" spacing_x="2" upper_case="true"
+											overflow="ShrinkContent" max_line_count="1"
+											color="[smx_label_white_full]"
+										/>
+									<sprite	name="smx_panel_separation" depth="4" pos="-595,-65" width="500" height="5" pivot="center"
+											sprite="smx_sepline_window"
+											color="[smx_separator_main]"
+										/>
+								</rect>
+
+								<rect name="content" depth="2">
+									<grid name="list" depth="2" pos="-880,-90" rows="16" cols="1" cell_width="570" cell_height="46" repeat_content="true" arrangement="vertical">
+										<smx_discord_pending_list_entry width="570" height="42" />
+									</grid>
+
+									<smx_pager name="pager" depth="4" pos="-645,-840" contents_parent="pendingActions" />
+								</rect>
+
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+	<!--	// SMX // Gamepad Callouts - The controller hints are built by code and stacked down from the window's top left corner. Vanilla puts the window in the
+						screen corner, on top of the SMX top band (Discord button / achievements warning); it now starts under the band. Size: SMXcore.dll (GamepadCalloutSize). -->
+
+			<setattribute xpath="/windows/window[@name='GamepadCallouts']" name="pos">20,-70</setattribute>
+</SMXcore>

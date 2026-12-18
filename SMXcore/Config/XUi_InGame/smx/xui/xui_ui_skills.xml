@@ -1,0 +1,9 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_ui_skills.xml">
+
+<!--	// SMX // SMXui - Skills window group (SMX 2.6 design), loaded from xui.xml in XUi_InGame (SMXui part, zSMXui Windows.Character.Skills SMX2x).
+						The SMX group controller (Source/XUi/Skills/SkillListWindow.cs, SkillWindowGroup) runs the SMX list window instead of the vanilla
+						category list and paged list. The vanilla windows stay in the group; their layout is in smx/windows/windows_ui_skills.xml. -->
+
+			<setattribute xpath="/xui//window_group[@name='skills']" name="controller">SMXcore.XUi.SkillWindowGroup, SMXcore</setattribute>
+
+</SMXcore>

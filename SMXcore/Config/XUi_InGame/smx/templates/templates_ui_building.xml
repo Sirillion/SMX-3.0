@@ -1,0 +1,65 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_building.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX building windows (shapes and materials; new in SMX 3, 2.6 kept the vanilla ones),
+						loaded with the SMX creative templates from the main templates.xml file in XUi_InGame (zSMXui Windows.Crafting.Creative).
+						Windows: XUi_InGame/smx/windows/windows_ui_building.xml. -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Shape Stack - One shape as an SMX slot (as the recipe slots): the shape in an SMX diamond (vanilla ShapeStack colours the diamond,
+					"background": normal / hover / selected), the favourite star in the small diamond, the lock. -->
+
+				<smx_shape_stack>
+					<rect	width="100" height="100" pivot="center"
+							style="itemStack, hover, scroll" controller="ShapeStack"
+							background_color="[mediumGrey]" highlight_color="[lightGrey]" select_color="255,255,255,255" press_color="255,255,255,255"
+							sound_play_on_hover="[default_hover]"
+						>
+						<sprite name="mainBackground" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="highlightOverlay" depth="2" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="0,0,0,0" rotation="45" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="itemIcon" depth="7" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+						<sprite name="favoriteFrame" depth="9" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{isfavorite}" />
+						<sprite name="favoriteBackground" depth="8" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{isfavorite}" />
+						<sprite name="favoriteIcon" depth="10" pos="0,-34" size="22,22" pivot="center" sprite="smx_icon_favorite" color="255,144,24,255" foregroundlayer="true" visible="{isfavorite}" />
+						<sprite name="lockIcon" depth="11" pos="34,30" size="22,22" pivot="center" sprite="ui_game_symbol_lock" color="[white]" foregroundlayer="true" visible="{islocked}" />
+					</rect>
+				</smx_shape_stack>
+
+
+	<!--	// SMX // Material Stack - One paint material as an SMX slot: the material's texture turned into the SMX diamond (vanilla MaterialStack:
+					textMaterial, "background" coloured normal / hover / selected), the lock when a perk is needed. -->
+
+				<smx_material_stack>
+					<rect	width="100" height="100" pivot="center"
+							style="itemStack, hover, scroll" controller="MaterialStack" collider_scale="1.0"
+							background_color="[mediumGrey]" highlight_color="[lightGrey]" select_color="255,255,255,255" press_color="255,255,255,255"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+						>
+						<sprite name="mainBackground" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="highlightOverlay" depth="2" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="0,0,0,0" rotation="45" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<texture name="textMaterial" depth="4" pos="0,-4" size="50,50" pivot="center" rotation="45" material="Materials/Transparent Colored" globalopacitymod="0" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="lockIcon" depth="11" pos="34,30" size="22,22" pivot="center" sprite="ui_game_symbol_lock" color="[white]" foregroundlayer="true" visible="{islocked}" />
+					</rect>
+				</smx_material_stack>
+
+
+	<!--	// SMX // Building Stat Row - One stat row of the shape / material info panels: a dark row, the stat on the left, its value right in the
+					accent colour. y: the row centre, title / value: the texts. -->
+
+				<smx_building_stat_row y="0" title="" value="" visible="true">
+					<rect depth="3" pos="611,${y}" visible="${visible}">
+						<sprite depth="1" size="505,32" pivot="center" sprite="smx_chat_background" color="7,7,7,325" />
+						<label depth="2" pos="-240,-1" width="300" height="28" pivot="left" style="smx_label_outline" text="${title}" font_size="20" spacing_x="2" justify="left" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+						<label depth="2" pos="240,-1" width="200" height="28" pivot="right" style="smx_label_outline" text="${value}" font_size="20" spacing_x="2" justify="right" overflow="ShrinkContent" max_line_count="1" color="[smx_element_accentcolor_2]" />
+					</rect>
+				</smx_building_stat_row>
+
+			</append>
+
+</SMXcore>

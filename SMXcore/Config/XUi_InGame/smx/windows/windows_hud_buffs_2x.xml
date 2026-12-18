@@ -1,0 +1,33 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_hud_buffs_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the SMX 2.x Buff Frame (the SMX 2.6 Enhanced Buff Frames, window smxhudBuffFrame), the files are loaded into the
+						mod using include from the main windows.xml file in XUi_InGame (SMXhud part, only while its Gears switch in SMXcore is on). Gears setting
+						zSMXhud Trackers.Trackers.BuffStyle: SMX2x (default) or Vanilla (the vanilla buff popouts). The window is added to the compass window group in
+						smx/xui/xui_hud.xml; the entry template is in XUi_InGame/smx/templates/templates_hud_buffs_2x.xml. C#: Source/XUi/ActiveBuffEntry.cs. -->
+
+
+	<!--	// SMX // Buff Frame (smxhudBuffFrame) - A row of up to 15 buffs above the toolbelt, newest on the right (flipped grid), each with its icon and the
+						buff info (time left / stack). Vanilla ActiveBuffList on the grid. ToolbeltWindow controller as in 2.6 (hidden with the toolbelt).
+						It follows the size of the SMX toolbelt (SMXcore.XUi.AboveToolbelt); with the vanilla toolbelt it keeps the 2.6 position. -->
+
+			<append xpath="/windows">
+
+				<!--	// SMX Comment // To change the size: pos (grid), cell_width / cell_height (grid), and on the entry the font_size and pos (a small nudge of the
+										label, not a full x,y). -->
+				<window name="smxhudBuffFrame" pos="0,150" width="900" height="100" anchor="CenterBottom" controller="ToolbeltWindow">
+					<rect name="content" depth="0" pos="0,0" controller="SMXcore.XUi.AboveToolbelt, SMXcore" gap="40" hidden_top="104"> <!-- SMX Comment: keeps the frame 40 above the SMX toolbelt (any size); with the toolbelt auto hidden the buffs 30 above the screen edge -->
+						<grid name="buffs" pos="26,-35" rows="1" cols="15" cell_width="57" cell_height="77" pivot="center" flip="horizontally" repeat_content="true" controller="ActiveBuffList">
+							<smxhud_active_buff_entry pos="24" width="55" height="77" font_size="12" /> <!-- XUi_InGame/smx/templates/templates_hud_buffs_2x.xml -->
+						</grid>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Buff Popouts - The buff frame replaces the buff popouts next to the left unit frame (vanilla or SMX 2.x), as in 2.6. -->
+
+			<!--	// SMX Comment // The popouts are made in code from the item prefab (and 3.x has no force_hide), so the list is moved off screen (as 2.6 did). -->
+			<setattribute xpath="/windows/window[@name='HUDLeftStatBars']//rect[@controller='BuffPopoutList']" name="pos">99999,99999</setattribute>
+
+</SMXcore>

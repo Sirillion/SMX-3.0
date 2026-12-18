@@ -1,0 +1,13 @@
+<SMXcore file="XUi_Menu/smx/xui/xui_newsscreen.xml">
+
+<!--	// SMX // SMXmenu - This file contains the News Screen Window Group, the files are loaded into the mod using include from the main xui.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu - News Screen Window Group -->
+
+				<set xpath="/xui/window_group[@name='newsScreen']">
+					<window name="newsScreen" />
+				</set>
+
+				<setattribute xpath="/xui/window_group[@name='newsScreen']" name="defaultSelected">btnContinue</setattribute>
+
+</SMXcore>

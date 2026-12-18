@@ -1,0 +1,159 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_pagingheader.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX Window Paging Header (the tab bar over the player windows), the files are loaded into the mod using include
+						from the main windows.xml file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on). Gears setting zSMXui
+						General.PagingHeader.Style: SMX2x (default) or Vanilla; Vanilla does not load this file. -->
+
+
+	<!--	// SMX // Window Paging Header (windowPagingHeader) - The 2.6 tab bar: the SMX top band across the screen with named tab buttons (dark, red when
+						open, white on hover), separator lines between them, the ambient temperature on the left and the clock on the right. Same buttons and
+						grid as the SMX options top bar (smx_pagingheader_button, XUi_Common/smx/templates/common_buttons.xml), in a centred table so pages the
+						game hides (map, challenges, creative) leave no gap. Window anchored like the options top bar (anchor top, 1840 x 100). Temperature from MapStats and clock from SMXcore.XUi.PlayerStatWindow (as 2.6;
+						CompassWindow hides itself while the HUD is off, which it is while these windows are open). Vanilla WindowSelector controller: it finds the ButtonSelectable buttons and opens
+						the window group of the selected one (button names as vanilla). Not faded by the HUD opacity option. -->
+
+			<remove xpath="/windows/window[@name='windowPagingHeader']" />
+
+			<append xpath="/windows">
+
+				<window name="windowPagingHeader" depth="99" width="1840" height="100" anchor="top" controller="WindowSelector" cursor_area="true"
+						sound_on_open="open_inventory" sound_on_close="close_inventory">
+					<rect name="smxScreenEdgeTop" controller="SMXcore.XUi.ScreenEdgeTop, SMXcore" /> <!--	// SMX Comment // Stays on the screen top edge with a UI margin. -->
+
+					<sprite	name="smxui_window_paging_background" depth="0" pos="0,1" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+							sprite="smx_background_title"
+							color="[smx_background_full]" globalopacitymod="0"
+						/>
+					<sprite	name="smxui_window_paging_separator" depth="1" pos="0,-47" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+							sprite="smx_sepline_title" flip="vertically"
+							color="[smx_separator_full]" globalopacitymod="0"
+						/>
+
+					<!--	// SMX Comment // Buttons on a 200 grid with separators at both edges (as the options top bar); every cell has a transparent bounds sprite
+										so the NGUI table spaces them evenly, padding -4 per side. -->
+					<table name="tabButtons" depth="3" pos="0,1" cols="25" padding="-4,0" reposition_twice="true" pivot="top" cell_alignment="center">
+
+						<rect width="40" height="50">
+							<sprite name="bounds" depth="0" pos="0,3" width="40" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<gamepad_icon name="LB_Icon" depth="2" pos="20,-22" width="35" height="35" pivot="center" action="GUI Window Paging Up" />
+						</rect>
+
+						<rect width="120" height="50"> <!--	// SMX Comment // Room for the temperature / clock (16:9). -->
+							<sprite name="bounds" depth="0" pos="0,3" width="120" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+						</rect>
+
+						<rect width="198" height="50">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Crafting" x="99" y="-22" text_key="xuiCrafting" /> <!-- XUi_Common/smx/templates/common_buttons.xml -->
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<rect width="198" height="50">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Character" x="99" y="-22" text_key="xuiCharacter" />
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<rect width="198" height="50" visible="{is_map_enabled}">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Map" x="99" y="-22" text_key="xuiMap" />
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<rect width="198" height="50">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Skills" x="99" y="-22" text_key="xuiSkills" />
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<rect width="198" height="50">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Quests" x="99" y="-22" text_key="xuiQuests" />
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<rect width="198" height="50" visible="{is_challenge_enabled}">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Challenges" x="99" y="-22" text_key="xuiChallenges" />
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<rect width="198" height="50">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Players" x="99" y="-22" text_key="xuiPlayers" />
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<!--	// SMX Comment // Creative: the tab while creative is on; otherwise the 2.6 locked tab (not a button, so the selector skips it). -->
+						<rect width="198" height="50">
+							<sprite name="bounds" depth="0" pos="-5,3" width="208" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<sprite depth="4" pos="0,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+							<smx_pagingheader_button name="Creative" x="99" y="-22" text_key="xuiCreative" visible="{is_creative}" />
+							<rect visible="{#!is_creative}">
+								<sprite	depth="4" pos="99,-22" width="208" height="50" pivot="center"
+										style="hover" sprite="smx_background_button"
+										color="[smxui_element_button_background]" globalopacitymod="0"
+										tooltip_key="xuiCreative"
+									/>
+								<label	depth="5" pos="99,-23" width="198" height="40" pivot="center"
+										style="smx_label_normal"
+										text_key="xuiCreative" font_size="24" justify="center" upper_case="true"
+										overflow="ShrinkContent" max_line_count="1"
+										color="128,128,128,255" globalopacitymod="0"
+									/>
+								<sprite	depth="6" pos="99,-41" width="18" height="18" pivot="center"
+										sprite="ui_game_symbol_lock"
+										color="[smxui_element_iconcolor_1]" globalopacitymod="0"
+									/>
+							</rect>
+							<sprite depth="4" pos="200,0" width="44" height="2" rotation="-90" sprite="smx_sepline_title" color="255,255,255,255" globalopacitymod="0" />
+						</rect>
+
+						<rect width="120" height="50"> <!--	// SMX Comment // Room for the temperature / clock (16:9). -->
+							<sprite name="bounds" depth="0" pos="0,3" width="120" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+						</rect>
+
+						<rect width="40" height="50">
+							<sprite name="bounds" depth="0" pos="0,3" width="40" height="50" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+							<gamepad_icon name="RB_Icon" depth="2" pos="20,-22" width="35" height="35" pivot="center" action="GUI Window Paging Down" />
+						</rect>
+
+					</table>
+
+					<!--	// SMX Comment // The 2.6 ambient temperature (left) and clock (right), pinned to the screen sides (55 / 57 in, their 2.6 place on a 16:9 screen), so
+									they do not move toward the middle on an ultrawide; the same in windowPagingHeader and windowNonPagingHeader (MapStats, SMXcore.XUi.PlayerStatWindow). -->
+					<rect name="smx_anchor_topleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="55,-22" controller="MapStats">
+							<label	depth="1" width="115" height="40" pivot="center"
+									style="smx_label_normal"
+									text="{maptemperature}" font_size="20" justify="center" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smxui_element_labelcolor_2]" globalopacitymod="0"
+									tooltip_key="smxuiTooltipAmbientTemp"
+							/>
+						</rect>
+					</rect>
+					<rect name="smx_anchor_topright" depth="5" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-57,-22" controller="SMXcore.XUi.PlayerStatWindow, SMXcore">
+							<label	depth="1" width="115" height="40" pivot="center"
+									style="smx_label_normal"
+									text="{time}" font_size="20" justify="center" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smxui_element_labelcolor_2]" globalopacitymod="0"
+									tooltip_key="smxuiTooltipTime"
+							/>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

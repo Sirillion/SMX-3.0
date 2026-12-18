@@ -1,0 +1,20 @@
+<SMXcore file="loadingscreen.xml">
+
+<!--	// SMX // Loading Screen backgrounds - The SMX 2.6 loading screen images (Textures/loadingscreens) instead of the vanilla ones. The tips stay vanilla.
+						Part of SMXmenu: on when zSMXmenu is loaded and its Gears switch (SMXcore, SMXmenu tab) is on (always on without Gears). -->
+
+		<conditional>
+			<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true') and (not mod_loaded('Gears') or not (modsetting('zSMXmenu', 'global', 'General.Windows.LoadingScreen') == 'False' or modsetting('zSMXmenu', 'global', 'General.Windows.LoadingScreen') == 'false'))">
+				<set xpath="/doc/backgrounds">
+				<tex file="@modfolder(SMXcore)://Textures/loadingscreens/smx_loadingscreen_1.png" />
+				<tex file="@modfolder(SMXcore)://Textures/loadingscreens/smx_loadingscreen_2.png" />
+				<tex file="@modfolder(SMXcore)://Textures/loadingscreens/smx_loadingscreen_3.png" />
+				<tex file="@modfolder(SMXcore)://Textures/loadingscreens/smx_loadingscreen_4.png" />
+				<tex file="@modfolder(SMXcore)://Textures/loadingscreens/smx_loadingscreen_5.png" />
+				<tex file="@modfolder(SMXcore)://Textures/loadingscreens/smx_loadingscreen_6.png" />
+				<tex file="@modfolder(SMXcore)://Textures/loadingscreens/smx_loadingscreen_7.png" />
+				</set>
+			</if>
+		</conditional>
+
+</SMXcore>

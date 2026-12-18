@@ -1,0 +1,137 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_dlc.xml">
+
+<!--	// SMX // SMXmenu - This file contains the DLC Window Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Template Inject - First we check if we are loaded (SMXmenu), then we load the DLC templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // DLC Pager - SMX version of the vanilla 3.3 dlc_pager (one bar per page). Selected page red, the others grey. Controller and names are the same as vanilla. -->
+
+							<smx_dlc_pager width="1600" per_page="1" spacing="10" pos="0,0" min_count="4">
+								<rect name="pager" pos="${pos}" height="20" repeat_content="true" repeat_count="20" visible="{# int(dlc_count) &gt; ${min_count}}" controller="Paging" hotkeys_enabled="false" contents_parent="dlcs">
+									<sprite	name="${1+repeat_i}" depth="4" pivot="topleft" height="8"
+											sprite="menu_empty" type="sliced" foregroundlayer="true"
+											visible="{# int(dlc_count) &gt; ${repeat_i*per_page} }"
+											pos="{# ceiling(${repeat_i} * (${spacing} + (${width} - (ceiling(dlc_count / ${per_page}) - 1) * ${spacing}) / ceiling(max(dlc_count,1) / ${per_page}) ) ) },0"
+											width="{# ceiling( (${width} - (ceiling(dlc_count / ${per_page}) - 1) * ${spacing}) / ceiling(dlc_count / ${per_page}) ) }"
+											color="{# (pagenumber-1) = ${repeat_i} ? '175,30,25,255' : '64,64,64,255' }"
+										/>
+								</rect>
+							</smx_dlc_pager>
+
+
+						<!--	// SMX // DLC List Entry - SMX version of the vanilla 3.3 dlc_list_entry (dlcWindow). Dark caption plate, outlined art, red frame on hover, SMX lock icon.
+										The caption and hover plates use the flat menu_empty: smx_background_menu has 80 slice borders and grows past boxes under 160 high. -->
+
+							<smx_dlc_list_entry width="300" height="500" caption_size="50" art_size="700">
+								<rect width="${width}" height="${height}" style="press, hover, scroll" controller="XUiC_DlcList+DlcListEntryController">
+									<rect name="visibility" visible="{hasentry}">
+										<sprite	name="dlcNameBg" depth="1" pos="0,${-Round(caption_size/2,0)}" width="${width}" height="${caption_size}" pivot="left"
+												sprite="menu_empty" type="sliced"
+												color="7,7,7,235"
+											/>
+										<label	name="dlcName" depth="2" pos="10,${-Round(caption_size/2,0)-1}" width="${width-20}" height="${caption_size}" pivot="left"
+												style="smx_label_outline"
+												text="{name}" font_size="${caption_size-20}" justify="center" upper_case="true"
+												overflow="ShrinkContent" max_line_count="1"
+												color="{# (hovered or owned) ? '255,255,255,255' : '160,160,160,255' }"
+											/>
+
+										<panel name="clip" depth="-2" pos="0,${art_size-height}" width="${width}" height="${art_size}" clipping="softclip" clippingsoftness="0,0">
+											<texture	name="dlcImage" depth="2" pos="${Round(width/2,0)},${-Round(art_size/2,0)}" width="${width}" height="${art_size}" pivot="center"
+														texture="{texture_uri}" keepsourceaspectratio="true"
+														color="{# (owned or hovered) ? '255,255,255,255' : '100,100,100,255' }"
+													/>
+											<sprite		name="lockIcon" depth="4" pos="16,-16" size="40,40"
+														sprite="ui_game_symbol_lock" foregroundlayer="true"
+														color="{# (hovered or owned) ? '255,255,255,255' : '160,160,160,255' }"
+														visible="{# owned ? 'False' : 'True'}"
+													/>
+										</panel>
+										<smx_outline depth="5" pos="0,${art_size-height}" width="${width}" height="${art_size}" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+										<sprite	name="imageBorder" depth="4" pos="${Round(width/2,0)},${Round(art_size/2,0)-height}" width="${width}" height="${art_size}" pivot="center"
+												sprite="menu_empty3px" type="sliced" fillcenter="false"
+												color="{# hovered ? '175,30,25,255' : '0,0,0,0' }"
+											/>
+
+										<sprite	name="messageBox" depth="2" pos="0,${60-height}" width="${width}" height="60"
+												sprite="menu_empty" type="sliced"
+												color="7,7,7,235" globalopacitymod="0"
+												visible="{# hovered}"
+											/>
+										<label	name="message" depth="3" pos="${Round(width/2,0)},${30-height}" width="${width-20}" height="60" pivot="center"
+												style="smx_label_outline"
+												text_key="{# owned ? 'xuiDlcOwned' : 'xuiDlcViewInStore'}" font_size="${caption_size-20}" justify="center" upper_case="true"
+												color="{# hovered ? '255,255,255,255' : '160,160,160,255' }"
+												visible="{# hovered}"
+											/>
+									</rect>
+								</rect>
+							</smx_dlc_list_entry>
+
+
+						<!--	// SMX // DLC List Entry (new) - SMX version of the vanilla 3.3 dlc_list_entry_new (dlcWindowNew carousel). Same look as smx_dlc_list_entry. -->
+
+							<smx_dlc_list_entry_new width="300" caption_size="50" caption_sep="10" font_size="28" has_callouts="false">
+								<rect width="${width}" height="${Round(1.73*width,0)+caption_sep+caption_size}" depth="2" style="press, hover, scroll" gamepad_selectable="false" snap="false" controller="XUiC_DlcList+DlcListEntryController">
+									<!--	// SMX Comment // Fixed slot size for the carousel table (tables place cells by what is drawn in them): keeps every slot, also the empty ones, the same width. -->
+									<sprite name="smxBounds" depth="0" width="${width}" height="${Round(1.73*width,0)+caption_sep+caption_size}" sprite="menu_empty" type="sliced" color="0,0,0,0" />
+									<rect name="visibility" visible="{hasentry}">
+										<rect name="caption" width="${width}" height="${caption_size}">
+											<sprite	name="dlcNameBg" depth="1" width="${width}" height="${caption_size}"
+													sprite="menu_empty" type="sliced"
+													color="7,7,7,235"
+												/>
+											<label	name="dlcName" depth="2" pos="${Round(width/2,0)},${-Round(caption_size/2,0)-1}" width="${width-20}" height="${caption_size-4}" pivot="center"
+													style="smx_label_outline"
+													text="{name}" font_size="${font_size}" justify="center" upper_case="true"
+													overflow="ShrinkContent" max_line_count="1"
+													color="{% hovered or owned ? '255,255,255,255' : '160,160,160,255' }"
+												/>
+										</rect>
+
+										<rect name="imagearea" pos="0,${0-caption_size-caption_sep}" width="${width}" height="${Round(1.73*width,0)}">
+											<texture	name="dlcImageX" depth="2" pos="${Round(width/2,0)},${-Round(0.865*width,0)}" width="${width}" height="${Round(1.73*width,0)}" pivot="center"
+														texture="{texture_uri}" keepsourceaspectratio="true"
+														color="{% owned or hovered ? '255,255,255,255' : '100,100,100,255' }"
+													/>
+											<sprite		name="lockIcon" depth="4" pos="16,-16" width="40" height="40"
+														sprite="ui_game_symbol_lock" foregroundlayer="true"
+														color="{% hovered or owned ? '255,255,255,255' : '160,160,160,255' }"
+														visible="{% owned ? 'False' : 'True'}"
+													/>
+											<smx_outline depth="7" pos="5,-4" width="${width-14}" height="${Round(1.73*width,0)-6}" /> <!--	// SMX Comment // Kept inside the picture (the outline lines reach past their box). -->
+											<sprite		name="imageBorder" depth="8"
+														sprite="menu_empty3px" type="sliced" fillcenter="false"
+														color="{% hovered ? '175,30,25,255' : '0,0,0,0' }"
+													/>
+											<rect name="textbox" pos="0,${60-Round(1.73*width,0)}" width="${width}" height="60" depth="3" visible="{% hovered}">
+												<sprite	name="messageBox" depth="0" width="${width}" height="60"
+														sprite="menu_empty" type="sliced"
+														color="7,7,7,235" globalopacitymod="0"
+													/>
+												<label	name="message" depth="1" pos="${Round(width/2,0)},-31" width="${width-20}" height="56" pivot="center"
+														style="smx_label_outline"
+														text_key="{% owned ? 'xuiDlcOwned' : 'xuiDlcViewInStore'}" font_size="${caption_size-20}" justify="center" upper_case="true"
+													/>
+											</rect>
+										</rect>
+
+										<rect name="callouts" pos="0,0" width="${width}" height="50" visible="${has_callouts}">
+											<gamepad_icon depth="1" name="LB_Icon" pos="-10,-25" width="50" height="50" pivot="Right" action="GUI Camera Left" />
+											<gamepad_icon depth="1" name="RB_Icon" pos="${10+width},-25" width="50" height="50" pivot="Left" action="GUI Camera Right" />
+										</rect>
+									</rect>
+								</rect>
+							</smx_dlc_list_entry_new>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

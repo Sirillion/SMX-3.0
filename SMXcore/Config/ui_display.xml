@@ -1,0 +1,61 @@
+<SMXcore file="ui_display.xml">
+
+<!--	// SMX // SMXui - The stat icons of the SMX item info panel (XUi_InGame/smx/windows/windows_ui_info.xml): an icon attribute on the display entries,
+						read by SMXcore (Source/XUi/Info/InfoControllers.cs, StatIcons; 2.6 needed Quartz for it). An entry without an icon shows its row without one.
+						The 2.6 list, by stat name over every display group (3.x added many entries 2.6 did not cover), then the 2.6 group specific icons on top. -->
+
+		<conditional>
+			<if cond="mod_loaded('zSMXui')">
+
+			<!--	// SMX // By Stat -->
+
+				<setattribute xpath="//display_entry[@name='EntityDamage' or @name='dEntityDamage']" name="icon">smx_ui_iteminfo_entitydamage</setattribute>
+				<setattribute xpath="//display_entry[@title_key='statPowerAttack']" name="icon">smx_ui_iteminfo_entitydamage_power</setattribute>
+				<setattribute xpath="//display_entry[@name='MagazineSize' or @name='dMagazineSize']" name="icon">smx_ui_iteminfo_magazinesize_ranged</setattribute>
+				<setattribute xpath="//display_entry[@name='RoundsPerMinute']" name="icon">smx_ui_iteminfo_rpm_ranged</setattribute>
+				<setattribute xpath="//display_entry[@name='DamageFalloffRange']" name="icon">smx_ui_iteminfo_damagefalloffrange</setattribute>
+				<setattribute xpath="//display_entry[@name='DegradationMax']" name="icon">smx_ui_iteminfo_degradationmax</setattribute>
+				<setattribute xpath="//display_entry[@name='RoundRayCount']" name="icon">smx_ui_iteminfo_roundraycount</setattribute>
+				<setattribute xpath="//display_entry[@name='dStatStunEffect']" name="icon">smx_ui_iteminfo_dstatstuneffect</setattribute>
+				<setattribute xpath="//display_entry[@name='ProjectileVelocity' or @name='dProjectileVelocity']" name="icon">smx_ui_iteminfo_projectilevelocity</setattribute>
+				<setattribute xpath="//display_entry[@name='dEntityDamageSneak']" name="icon">smx_ui_iteminfo_dentitydamagesneak</setattribute>
+				<setattribute xpath="//display_entry[@name='BlockDamage' or @name='dBlockDamage']" name="icon">smx_ui_iteminfo_blockdamage</setattribute>
+				<setattribute xpath="//display_entry[@name='MaxRange']" name="icon">smx_ui_iteminfo_maxrange</setattribute>
+				<setattribute xpath="//display_entry[@name='StaminaLoss' or @name='dStaminaLoss' or @name='dStaminaChangeOT']" name="icon">smx_ui_iteminfo_staminaloss</setattribute>
+				<setattribute xpath="//display_entry[@name='AttacksPerMinute']" name="icon">smx_ui_iteminfo_attacksperminute</setattribute>
+				<setattribute xpath="//display_entry[@name='dTargetArmor']" name="icon">smx_ui_iteminfo_dtargetarmor</setattribute>
+				<setattribute xpath="//display_entry[@name='dBlockRepairAmount']" name="icon">smx_ui_iteminfo_dblockrepairamount</setattribute>
+				<setattribute xpath="//display_entry[@name='dBurning']" name="icon">smx_ui_iteminfo_dburning</setattribute>
+				<setattribute xpath="//display_entry[@name='HypothermalResist' or @name='dHypothermalResist']" name="icon">smx_ui_iteminfo_hypothermalresist</setattribute>
+				<setattribute xpath="//display_entry[@name='HyperthermalResist' or @name='dHyperthermalResist']" name="icon">smx_ui_iteminfo_hyperthermalresist</setattribute>
+				<setattribute xpath="//display_entry[@name='dTargetPenetration']" name="icon">smx_ui_iteminfo_dtargetpenetration</setattribute>
+				<setattribute xpath="//display_entry[@name='dDamageDoor']" name="icon">smx_ui_iteminfo_ddoordamage</setattribute>
+				<setattribute xpath="//display_entry[@name='dEntityDamageFire']" name="icon">smx_ui_iteminfo_dentitydamagefire</setattribute>
+				<setattribute xpath="//display_entry[@name='dDuration']" name="icon">smx_ui_iteminfo_dduration</setattribute>
+				<setattribute xpath="//display_entry[@name='dExEntityDamage']" name="icon">smx_ui_iteminfo_dexentitydamage</setattribute>
+				<setattribute xpath="//display_entry[@name='dExBlockDamage']" name="icon">smx_ui_iteminfo_dexblockdamage</setattribute>
+				<setattribute xpath="//display_entry[@name='dExRadius']" name="icon">smx_ui_iteminfo_dexradius</setattribute>
+				<setattribute xpath="//display_entry[@name='dFuseTime']" name="icon">smx_ui_iteminfo_dfusetime</setattribute>
+				<setattribute xpath="//display_entry[@name='dExDamageFire']" name="icon">smx_ui_iteminfo_dexdamagefire</setattribute>
+				<setattribute xpath="//display_entry[@name='dCarryCapacity']" name="icon">smx_ui_iteminfo_dcarrycapacity</setattribute>
+				<setattribute xpath="//display_entry[@name='dNoiseMultiplier']" name="icon">smx_ui_iteminfo_dnoisemultiplier</setattribute>
+				<setattribute xpath="//display_entry[@name='Mobility']" name="icon">smx_ui_iteminfo_mobility</setattribute>
+				<setattribute xpath="//display_entry[@name='PhysicalDamageResist']" name="icon">smx_ui_iteminfo_physicaldamageresist</setattribute>
+				<setattribute xpath="//display_entry[@name='ElementalDamageResist']" name="icon">smx_ui_iteminfo_elementaldamageresist</setattribute>
+				<setattribute xpath="//display_entry[@name='dHarvestCount']" name="icon">smx_ui_iteminfo_dharvestcount</setattribute>
+				<setattribute xpath="//display_entry[@name='dLumberJackDamage']" name="icon">smx_ui_iteminfo_dlumberjackdamage</setattribute>
+				<setattribute xpath="//display_entry[@name='dStaminaRegen']" name="icon">smx_ui_iteminfo_dstaminaregen</setattribute>
+				<setattribute xpath="//display_entry[@name='dBartering' or @name='Bartering' or @name='BarteringBuying' or @name='dBarteringBuying' or @name='dBarteringSellBuy']" name="icon">smx_ui_iteminfo_dbartering</setattribute>
+				<setattribute xpath="//display_entry[@name='dDamageResist']" name="icon">smx_ui_iteminfo_ddamageresist</setattribute>
+				<setattribute xpath="//display_entry[@name='dTreatedCritHealing']" name="icon">smx_ui_iteminfo_dtreatedcrithealing</setattribute>
+
+			<!--	// SMX // By Group - Melee: fuel instead of a magazine, attacks instead of rounds per minute. -->
+
+				<setattribute xpath="//item_display_info[@display_group='groupMelee']/display_entry[@name='MagazineSize']" name="icon">smx_ui_iteminfo_magazinesize_gasoline</setattribute>
+				<setattribute xpath="//item_display_info[@display_type='modMeleeFuelTank']/display_entry[@name='dMagazineSize']" name="icon">smx_ui_iteminfo_magazinesize_gasoline</setattribute>
+				<setattribute xpath="//item_display_info[@display_group='groupMelee']/display_entry[@name='RoundsPerMinute']" name="icon">smx_ui_iteminfo_rpm_melee</setattribute>
+
+			</if>
+		</conditional>
+
+</SMXcore>

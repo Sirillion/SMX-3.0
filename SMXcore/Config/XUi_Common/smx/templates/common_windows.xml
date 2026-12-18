@@ -1,0 +1,387 @@
+<SMXcore file="XUi_Common/smx/templates/common_windows.xml">
+
+<!--	// SMX // SMXcore - This file contains the Common Window Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Common. -->
+
+		<!--	// SMX // SMXcore Check and Fullscreen Collider template inject - First we check if we are loaded (SMXcore), then we load the templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('SMXcore')">
+
+						<append xpath="/templates">
+
+							<smx_fullscreencollider_8K	name="noclick" depth="0" color="0,0,0,230" visible="true">
+								<panel	name="${name}" depth="${depth}" pos="-4000,4000" width="8000" height="8000" controller="FullScreenCollider"
+										on_press="true" gamepad_selectable="false" snap="false"
+										visible="${visible}"
+									>
+									<sprite	name="backgroundMain" depth="0"
+											sprite="menu_empty" type="sliced" fillcenter="true"
+											color="${color}" globalopacitymod="0"
+										/>
+								</panel>
+							</smx_fullscreencollider_8K>
+
+							<smx_fullscreencollider_12K	name="noclick" depth="${depth}" color="0,0,0,230" visible="true">
+								<rect	name="${name}" depth="${depth}" pos="-4000,4000" width="12000" height="12000" controller="FullScreenCollider"
+										on_press="true" gamepad_selectable="false" snap="false"
+										visible="${visible}"
+									>
+									<sprite	name="backgroundMain" depth="0"
+											sprite="menu_empty" type="sliced" fillcenter="true"
+											color="${color}" globalopacitymod="0"
+										/>
+								</rect>
+							</smx_fullscreencollider_12K>
+
+							<!--	// SMX Comment // Black sides for the SMX figure image ("fgTexture" in the same window): the image keeps 16:9 in the full
+												screen height, on a wider screen these cover the rest. Outside the screen at 16:9. The game's own background image
+												(bgTexture, news_background.jpg) always fills the whole screen. -->
+							<smx_background_sides depth="0">
+								<rect name="smxBackgroundSides" depth="${depth}">
+									<sprite	name="smxSideLeft" depth="0" anchor_left="#cam,0,-50" anchor_right="fgTexture,0,1" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+											sprite="menu_empty" type="sliced" color="0,0,0,255" globalopacitymod="0"
+										/>
+									<sprite	name="smxSideRight" depth="0" anchor_left="fgTexture,1,-1" anchor_right="#cam,1,50" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+											sprite="menu_empty" type="sliced" color="0,0,0,255" globalopacitymod="0"
+										/>
+								</rect>
+							</smx_background_sides>
+
+						</append>
+
+					</if>
+				</conditional>
+
+
+		<!--	// SMX // SMXcore Check and mouseover Tooltips Window inject - First we check if we are loaded (SMXcore), then we load the window. -->
+
+		<!--	// SMX Comment // The SMX tooltip replaces the vanilla one everywhere, so only while SMXmenu or SMXui is on (their Gears switches). -->
+				<conditional>
+					<if cond="(mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')) or (mod_loaded('zSMXui') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXui.SMXui.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXui.SMXui.Enabled') == 'true'))">
+
+						<remove xpath="/templates/tooltip/window[@name='toolTip']" />
+
+						<append xpath="/templates/tooltip">
+
+							<window name="toolTip" depth="${depth}" width="100" height="25" controller="ToolTip">
+								<rect visible="{show}">
+									<sprite name="sprBackgroundShadow" depth="-1" anchor_left="lblText,0,-25" anchor_right="lblText,1,25" anchor_bottom="lblText,0,-23" anchor_top="lblText,1,23"
+											sprite="menu_empty" type="sliced"
+											color="[smx_shadow_tooltip]"
+										/>
+									<sprite name="sprBackground" depth="0" pos="3,-3" anchor_left="lblText,0,-20" anchor_right="lblText,1,20" anchor_bottom="lblText,0,-18" anchor_top="lblText,1,18"
+											sprite="menu_empty" type="sliced"
+											color="[smx_background_tooltip]"
+										/>
+									<sprite name="sprBackgroundBorder" depth="1" anchor_left="lblText,0,-22" anchor_right="lblText,1,22" anchor_bottom="lblText,0,-20" anchor_top="lblText,1,20"
+											sprite="menu_empty3px" type="sliced" fillcenter="false"
+											color="[smx_border_tooltip]"
+										/>
+									<label	name="lblText" depth="3" pos="10,-7"
+											style="smx_label_normal"
+											text="{text}" font_size="25" parse_actions="true"
+											overflow_width="{# Round(screen_width * 0.25, 0)}" overflow="resizefreely"
+											color="[smx_label_white_full]"
+										/>
+								</rect>
+							</window>
+
+						</append>
+
+					</if>
+				</conditional>
+
+
+		<!--	// SMX // SMXcore Check and Top Menu Artwork Windows inject - First we check if we are loaded (SMXcore), then we load the window. This window contain checks for artwork, title and button to be set from the windows side. -->
+
+				<conditional>
+					<if cond="mod_loaded('SMXcore')">
+
+						<append xpath="/templates">
+
+							<smx_topmenu_nopaging>
+
+								<window name="mainMenuTop" depth="${depth}" pos="0,0" width="5000" height="100" anchor="CenterTop" text_key="${text_key}" artwork="${artwork}" title="${title}" button="${button}">
+									<rect name="smxScreenEdgeTop" controller="SMXcore.XUi.ScreenEdgeTop, SMXcore" /> <!--	// SMX Comment // Stays on the screen top edge with a UI margin. -->
+
+									<rect name="smx_menutop_artwork" depth="1" pos="0,-117" width="1185" height="780" anchor="CenterCenter">
+										<sprite	name="smx_window_top_background" depth="1" pos="0,118" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" 
+												sprite="smx_background_title"
+												color="[smx_background_full]"
+												visible="${artwork}"
+											/>
+										<sprite	name="smx_window_top_separator" depth="2" pos="0,70" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+												sprite="smx_sepline_title" flip="vertically"
+												color="[smx_separator_full]"
+												visible="${artwork}"
+											/>
+										<sprite name="smx_window_top_title_background" depth="4" pos="0,90" width="415" height="88" pivot="center"
+												sprite="smx_background_button"
+												color="[smx_button_foreground]"
+												visible="${title}"
+											/>
+
+										<label	name="smx_window_top_title_label" depth="5" pos="0,85" width="360" height="40" pivot="center"
+												style="smx_label_normal"
+												text_key="${text_key}" font_size="42" justify="center" spacing_x="2" upper_case="true"
+												overflow="ShrinkContent" max_line_count="1"
+												visible="${title}"
+											/>
+										<!--	// SMX Comment // Anchored to the top right corner of the screen (same place as the Main Menu quit button) so it follows the screen edge. -->
+										<rect name="smx_menutop_button" depth="${depth}" anchor_left="#cam,1,-1" anchor_right="#cam,1,0" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0" visible="${button}">
+											<smx_button_back	name="btnBack" depth="3" pos="-100,-21" width="55" height="55" pivot="center"
+																tooltip_key="xuiBack"
+																sprite="ui_game_symbol_add" size="24,24" rotation="45"
+															/>
+										</rect>
+									</rect>
+
+								</window>
+
+							</smx_topmenu_nopaging>
+
+						</append>
+
+					</if>
+				</conditional>
+
+
+		<!--	// SMX // SMXcore Check and Top Menu Artwork Windows inject - First we check if we are loaded (SMXcore), then we load the window. This window contain checks for artwork, title and button to be set from the windows side. -->
+
+		<!--	// SMX Comment // The SMX menu message box, popup menu and progress window are templates, they belong to SMXmenu (its Gears switch). -->
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<!--	// SMX Comment // Gears: zSMXmenu General.Windows.MessageBox gives back the vanilla version. -->
+						<conditional>
+							<if cond="not mod_loaded('Gears') or not (modsetting('zSMXmenu', 'global', 'General.Windows.MessageBox') == 'False' or modsetting('zSMXmenu', 'global', 'General.Windows.MessageBox') == 'false')">
+
+							<!--	// SMX Comment // Own template for the main menu only (XUi_Menu/smx/windows/windows_popups.xml swaps the menu's messagebox for it).
+												The in-game message box (notes, quest popups etc.) is not a full screen window: vanilla, or the SMXui version
+												(XUi_InGame/smx/windows/windows_ui_messagebox.xml). -->
+							<append xpath="/templates">
+
+								<smx_messagebox_menu name="messageBox">
+									<window name="${name}" depth="998" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true" lock_navigation="true">
+
+										<smx_fullscreencollider_8K color="0,0,0,245" visible="{# !is_modal }" />
+
+										<texture 	name="bgTexture" depth="-99" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+													texture="@:Textures/UI/news_background.jpg"
+													color="[smx_visibility_full]"
+												/>
+
+										<texture 	name="fgTexture" depth="-98" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5" pivot="center" keep_aspect_ratio="BasedOnHeight" aspect_ratio="1.7778"
+													texture="@modfolder(SMXcore):/Textures/loadingerrors/smx_background_wfigure_wlogo.png"
+													color="[smx_visibility_full]"
+												/>
+										<smx_background_sides depth="-98" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+
+										<!--	// SMX Comment // Watermark anchored to the top right corner of the screen (window 900,-20 at 16:9). -->
+										<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+											<rect pos="-918,-117">
+												<texture	name="smxMumpfyTag" depth="-97" pos="900,-20" width="108" height="30" pivot="center"
+															texture="@modfolder(SMXcore)://Textures/loadingscreens/smx_mumpfy_watermark.png"
+															rotation="90"
+														/>
+											</rect>
+										</rect>
+
+										<!--	// SMX Comment // Anchored to the top edge of the screen (as smx_menutop_title), so it stays there with a UI margin. -->
+										<rect name="smx_menutop_artwork" depth="1" anchor_left="#cam,0.5,0" anchor_right="#cam,0.5,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+											<rect pos="0,-117">
+												<sprite	name="smx_window_top_background" depth="1" pos="0,118" width="1844" height="57" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+														sprite="smx_background_title"
+														color="[smx_background_full]"
+													/>
+												<sprite	name="smx_window_top_separator" depth="2" pos="0,70" width="1844" height="3" anchor_left="#cam,0,-5" anchor_right="#cam,1,5"
+														sprite="smx_sepline_title" flip="vertically"
+														color="[smx_separator_full]"
+													/>
+												<sprite	name="smx_window_top_title_background" depth="4" pos="0,90" width="415" height="88" pivot="center"
+														sprite="smx_background_button"
+														color="[smx_button_foreground]"
+													/>
+												<label name="smx_window_top_title_label" depth="5" pos="0,85" width="360" height="40" pivot="center"
+														style="smx_label_normal"
+														text="{msgTitle}" font_size="42" justify="center" spacing_x="2" upper_case="true"
+														overflow="ShrinkContent" max_line_count="1"
+													/>
+											</rect>
+										</rect>
+
+										<label	name="descriptionText" depth="4" pivot="bottom" anchor_left="#cam,0,50" anchor_right="#cam,1,-50" anchor_bottom="#cam,0,20" anchor_top="#cam,0,200"
+												style="smx_label_outline"
+												text="{msgText}" font_size="14" justify="center" spacing_x="4" spacing_y="2" upper_case="true" support_urls="HTTP"
+												color="255,255,255,150"
+												gamepad_selectable="false" snap="false"
+											/>
+
+										<!--	// SMX Comment // Outside clicks do nothing: the full screen collider above would press a button (vanilla closes some boxes that way),
+															this invisible layer over it takes the clicks instead. -->
+										<sprite name="smxClickBlock" depth="1" pos="-4000,4000" width="8000" height="8000" sprite="menu_empty" color="0,0,0,1" on_press="true" gamepad_selectable="false" snap="false" />
+
+										<!--	// SMX Comment // The buttons the box shows, side by side and centred on the screen (MessageBoxButtonRow, SMXcore.dll). The Cancel button
+															(the one on the GUI Cancel action) is not shown in the row: it is the top right Back diamond like in every other window
+															(MessageBoxCancel below); its rect stays active, so its key still works. -->
+										<rect name="buttons" depth="2" repeat_content="true" repeat_count="3" controller="SMXcore.XUi.MessageBoxButtonRow, SMXcore" button_width="230" spacing="20" y="-720">
+											<rect name="btnRect${repeat_i}" width="230" height="65" controller="XUiC_MessageBoxWindowGroup+MessageButton">
+												<smx_button_glyph	name="btn${repeat_i}" depth="4" width="230" height="65"
+																	caption="{msg_btn_caption}" font_size="32" upper_case="true"
+																	gamepad_selectable="false" snap="false" glyph_size="25"
+																	visible="{% msg_btn_used and msg_btn_action != 'GUI Cancel' }" enabled="{msg_btn_enabled}"
+																	action="{msg_btn_action}" hold_to_activate_time="{% msg_btn_hold_time}"
+																/>
+											</rect>
+										</rect>
+
+										<!--	// SMX Comment // Cancel as the top right Back diamond (shown when the message box has a Cancel button; pressing it presses that button).
+															No action on the diamond: the hidden button already reacts to the Cancel key. -->
+										<rect name="smxCancel" depth="3" controller="SMXcore.XUi.MessageBoxCancel, SMXcore" visible="{smx_hascancel}">
+											<smx_menutop_back_button name="btnSmxCancel" tooltip_key="xuiCancel" action="" /> <!-- XUi_Menu/smx/templates/menu_elements.xml -->
+										</rect>
+
+									</window>
+								</smx_messagebox_menu>
+
+							</append>
+
+							</if>
+						</conditional>
+
+
+		<!--	// SMX // Popup Menu (right click / three dot menus, e.g. Discord friends) - SMX look on the vanilla structure (controller PopupMenu, the
+							grid_width / grid_height bindings, header, list and PopupMenuItem rows). Depth 2000 so it opens above every menu window
+							(the Discord window is 500, vanilla used 200 and the menu opened behind it). The game keeps it inside the screen. -->
+
+						<!--	// SMX Comment // Gears: zSMXmenu General.Windows.PopupMenu gives back the vanilla version. -->
+						<conditional>
+							<if cond="not mod_loaded('Gears') or not (modsetting('zSMXmenu', 'global', 'General.Windows.PopupMenu') == 'False' or modsetting('zSMXmenu', 'global', 'General.Windows.PopupMenu') == 'false')">
+
+							<remove xpath="/templates/popupMenu" />
+
+							<append xpath="/templates">
+
+								<popupMenu>
+									<window name="popupMenu" depth="2000" pos="200,-200" width="{# 0+grid_width }" height="{# 50+0+grid_height}" controller="PopupMenu" cursor_area="true" lock_navigation="true" menu_min_width="300" element_padding_over_label="60" slider_min_width="250">
+										<panel name="boxshadow" depth="0" pos="-10,10" width="{# 0+grid_width+2*10 }" height="{# 50+0+grid_height+2*10 }" clipping="softclip" clippingsoftness="10,10" on_press="true" gamepad_selectable="false" snap="false">
+											<sprite depth="0" width="4000" height="4000" name="backgroundMain" sprite="menu_empty" color="0,0,0,200" type="sliced" fillcenter="true" globalopacitymod="0" pivot="center" />
+										</panel>
+
+										<sprite depth="1" name="smxBackground" width="{# 0+grid_width }" height="{# 50+grid_height}" sprite="menu_empty" type="sliced" color="7,7,7,245" globalopacitymod="0" />
+										<sprite depth="10" name="sprBackgroundBorder" width="{# 0+grid_width }" height="{# 50+grid_height}" sprite="menu_empty2px" type="sliced" fillcenter="false" color="[smx_separator_full]" />
+
+										<rect name="header" height="40" depth="12">
+											<sprite depth="0" name="sprBackground" pivot="topleft" width="{grid_width}" height="40" sprite="smx_background_button" color="175,30,25,255" globalopacitymod="0" />
+											<label depth="2" pos="6,-21" width="{# 0+grid_width-12 }" height="34" pivot="left" style="smx_label_outline" text="{title}" font_size="24" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+										</rect>
+
+										<rect name="content" pos="0,-50">
+											<grid depth="4" width="{# 0+grid_width }" height="{# 0+grid_height}" pos="0,0" name="list" rows="10" cols="1" cell_width="{grid_width}" cell_height="60" repeat_content="true" arrangement="vertical">
+												<rect depth="1" width="{grid_width}" height="50" style="press, hover" controller="PopupMenuItem" sound="[craft_click]" sound_play_on_hover="[default_hover]" enabled="{enabled}" use_selection_box="false" gamepad_selectable="{% enabled and type == 'Button' }" snap="{% enabled and type == 'Button' }">
+													<sprite depth="1" pos="5,0" width="{# 0+grid_width-10 }" height="50" name="background" type="sliced" sprite="menu_empty" color="{# enabled and hovered ? '64,64,64,255' : '32,32,32,230' }" />
+													<sprite depth="2" pos="14,-10" width="30" height="30" sprite="{menuicon}" color="{# enabled ? '255,255,255' : '148,148,148' }" />
+
+													<rect name="button" visible="{# type == 'Button' }">
+														<label depth="2" height="30" pos="54,-26" pivot="left" name="lblText" style="smx_label_outline" text="{menutext}" font_size="24" color="{# enabled ? '255,255,255' : '148,148,148' }" justify="left" overflow="ResizeFreely" />
+													</rect>
+													<rect name="slider" visible="{# type == 'Slider' }">
+														<combobox name="combo" type="ComboBoxFloat" pos="50,-10" width="250" height="30" depth="3" value_min="0" value_max="2" value_wrap="false" value_increment="0.10" scroll_by_increment="false" format_string="p0" gamepad_selectable="true" snap="true" gamepad_decrease="GUI Page Down" gamepad_increase="GUI Page Up" />
+													</rect>
+												</rect>
+											</grid>
+										</rect>
+									</window>
+								</popupMenu>
+
+							</append>
+
+							</if>
+						</conditional>
+
+
+		<!--	// SMX // Progress Window content - The SMX 2.6 progress window (dark box with outline, the text and the two turning cogs), used by the progress window
+							in both XUi_Menu and XUi_InGame. Window coordinates as the SMX menu windows (CenterCenter, 0,400). With use_shadow the screen is covered
+							by the menu background like in 2.6. -->
+
+						<append xpath="/templates">
+
+							<smx_progress_window background_color="255,255,255,240">
+								<rect name="smxProgress">
+									<rect name="pnlShadow" depth="0" visible="{use_shadow}">
+										<smx_fullscreencollider_8K depth="0" color="0,0,0,255" />
+										<texture	name="bgTexture" depth="1" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+													texture="@:Textures/UI/news_background.jpg"
+													color="${background_color}"
+												/>
+									</rect>
+
+									<rect depth="5">
+										<sprite	name="backgroundMain" depth="1" pos="-400,-330" width="800" height="200"
+												sprite="menu_empty" type="sliced"
+												color="7,7,7,245"
+											/>
+										<smx_outline depth="2" pos="-400,-330" width="800" height="200" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+										<label	name="lblProgress" depth="4" pos="0,-380" width="700" height="80" pivot="center"
+												style="smx_label_outline"
+												font_size="28" justify="center" use_ellipsis_animator="true"
+												overflow="ShrinkContent"
+											/>
+
+										<sprite	name="smx_progress_cog_small" depth="3" pos="-28,-453" width="45" height="45" pivot="center"
+												sprite="ui_game_symbol_modded"
+												color="96,96,96,255"
+												controller="SMXcore.XUi.Spinner, SMXcore" spin="true" angle_per_second="-45"
+											/>
+										<sprite	name="smx_progress_cog_large" depth="4" pos="10,-480" width="60" height="60" pivot="center"
+												sprite="ui_game_symbol_modded"
+												color="[white]"
+												controller="SMXcore.XUi.Spinner, SMXcore" spin="true" angle_per_second="45"
+											/>
+									</rect>
+								</rect>
+							</smx_progress_window>
+
+
+						</append>
+
+					</if>
+				</conditional>
+
+
+		<!--	// SMX // Subtitles Display content - Outside the SMXmenu check: SMXhud uses it in game also when SMXmenu is off.
+							The 2.6 subtitles: one dark strip at the bottom centre with the speaker on the left and the line beside it,
+							used by the subtitlesDisplay windows in XUi_InGame and XUi_Menu. Vanilla SubtitlesDisplay controller (it finds lblSpeaker and lblSubtitle
+							and keeps the subtitle label 610 wide). 3.x panels draw no background any more, so the strip is a sprite. Long lines shrink to fit two lines. -->
+
+				<conditional>
+					<if cond="mod_loaded('SMXcore')">
+
+						<append xpath="/templates">
+
+							<smx_subtitles_display>
+								<rect name="bgPanel" depth="1" width="870" height="30">
+									<sprite	name="background" depth="0" width="870" height="30"
+											sprite="ui_game_panel_header" type="sliced"
+											color="[black_threequarters_alpha]"
+											globalopacitymod="0"
+										/>
+									<label	name="lblSpeaker" depth="5" pos="6,-15" width="136" height="24" pivot="left"
+											text_key="SubtitleSpeaker" font_size="20" justify="left"
+											overflow="ShrinkContent" max_line_count="1"
+										/>
+									<label	name="lblSubtitle" depth="5" pos="143,-15" width="610" height="24" pivot="left"
+											text_key="SubtitleContent" font_size="20" justify="left"
+											overflow="ShrinkContent" max_line_count="2"
+										/>
+								</rect>
+							</smx_subtitles_display>
+
+						</append>
+
+
+					</if>
+				</conditional>
+
+</SMXcore>

@@ -1,0 +1,18 @@
+<SMXcore file="entityclasses.xml">
+
+<!--	// SMX // SMXhud - Minimap zombies (the 2.6 hearing impaired option): every zombie (they all extend zombieTemplateMale) gets the minimap only nav
+						object smxZombieMinimap (nav_objects.xml). Needs Quartz. Gears setting zSMXhud Minimap.Minimap.Zombies (default off). -->
+
+		<conditional>
+			<if cond="mod_loaded('zSMXhud') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXhud.SMXhud.Enabled') == 'true')">
+				<conditional>
+					<if cond="mod_loaded('Quartz') and mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'Minimap.Minimap.Zombies') == 'True' or modsetting('zSMXhud', 'global', 'Minimap.Minimap.Zombies') == 'true')">
+
+						<append xpath="/entity_classes/entity_class[@name='zombieTemplateMale']/property[@name='NavObject']/@value">,smxZombieMinimap</append>
+
+					</if>
+				</conditional>
+			</if>
+		</conditional>
+
+</SMXcore>

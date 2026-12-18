@@ -1,0 +1,214 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_building.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX building windows: shapes (the shape menu of a block) and materials (the paint brush), new in SMX 3
+						in the style of the SMX creative window (2.6 kept the vanilla ones). Loaded with the SMX creative window from the main windows.xml file in
+						XUi_InGame (zSMXui Windows.Crafting.Creative). Templates: XUi_InGame/smx/templates/templates_ui_building.xml.
+						Neither group opens the backpack: the list in the left panel (title, the number of results, the categories, the search, the SMX slots,
+						the bottom line and the pager as the creative window), the info in the right panel (name, the big preview, the stats / the material). -->
+
+
+	<!--	// SMX // Shapes - List (windowShapeBlocks) - SHAPES: the shape categories in a centred row, the search with Favourites, the shapes five a
+					row. Vanilla ShapesWindow (categories, favorites, searchInput, resultCount, the pager), ShapeStackGrid, ShapeStack. -->
+
+			<remove xpath="/windows/window[@name='windowShapeBlocks']" />
+
+			<append xpath="/windows">
+
+				<window name="windowShapeBlocks" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="ShapesWindow">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiShapes" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+
+							<!--	// SMX Comment // The favourite key hint (keyboard, left) and the number of results (right, set by vanilla). -->
+							<label name="toggleFavorite" depth="4" pos="-862,-48" width="330" height="22" pivot="left" style="smx_label_outline" text_key="xuiShapeFavorite" font_size="16" justify="left" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" parse_actions="true" visible="{keyboardonly}" />
+							<label name="resultCount" depth="4" pos="-362,-48" width="160" height="22" pivot="right" style="smx_label_outline" text="" font_size="16" justify="right" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" />
+
+							<grid name="categories" depth="4" pos="-827,-82" rows="1" cols="15" cell_width="33" cell_height="36" repeat_content="true" controller="SMXcore.XUi.CenteredCategoryList, SMXcore" centre_x="-612">
+								<smx_crafting_category_icon /> <!-- XUi_InGame/smx/templates/templates_ui_crafting.xml -->
+							</grid>
+
+							<rect name="searchControls" depth="5">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-120" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-140" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+							<button name="favorites" depth="5" pos="-404,-140" size="30,30" pivot="center" style="smx_icon_colors, press" sprite="smx_icon_favorite" tooltip_key="lblFavorites" sound="[paging_click]" sound_play_on_hover="[default_hover]" />
+
+							<grid name="shapes" depth="4" pos="-817,-215" rows="5" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="ShapeStackGrid">
+								<smx_shape_stack name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_building.xml -->
+							</grid>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The bottom line and the pager, as the creative window. -->
+					<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<sprite	depth="1" pos="-597,-774" width="301" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<smx_pager name="pager" depth="4" pos="-654,-794" contents_parent="content" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Shapes - Info (windowShapeInfo, windowShapeMaterial) - The right panel: the shape's name, its big icon, STATS (five rows), and the
+					MATERIAL it is made of (its texture and name). Vanilla ShapeInfoWindow, ShapeMaterialInfoWindow (backgroundTexture, the upgrade /
+					downgrade buttons vanilla keeps off). -->
+
+			<remove xpath="/windows/window[@name='windowShapeInfo']" />
+			<remove xpath="/windows/window[@name='windowShapeMaterial']" />
+
+			<append xpath="/windows">
+
+				<window name="windowShapeInfo" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="ShapeInfoWindow">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<sprite	name="smx_panel_background" depth="2" pos="627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="611,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{blockname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+
+							<sprite depth="4" pos="611,-150" size="505,210" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<sprite name="itemPreview" depth="5" pos="611,-150" size="190,190" pivot="center" atlas="ItemIconAtlas" sprite="{blockicon}" color="{blockicontint}" foregroundlayer="true" />
+
+							<label depth="4" pos="366,-285" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiStats" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="611,-297" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<smx_building_stat_row y="-325" title="{itemstattitle1}" value="{itemstat1}" /> <!-- XUi_InGame/smx/templates/templates_ui_building.xml -->
+							<smx_building_stat_row y="-361" title="{itemstattitle2}" value="{itemstat2}" />
+							<smx_building_stat_row y="-397" title="{itemstattitle3}" value="{itemstat3}" />
+							<smx_building_stat_row y="-433" title="{itemstattitle4}" value="{itemstat4}" />
+							<smx_building_stat_row y="-469" title="{itemstattitle5}" value="{itemstat5}" />
+						</rect>
+					</rect>
+				</window>
+
+				<window name="windowShapeMaterial" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="ShapeMaterialInfoWindow">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117" visible="{hasmaterial}">
+							<label depth="4" pos="366,-525" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiMaterials" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<label depth="4" pos="856,-525" width="300" height="20" pivot="right" style="smx_label_outline" text="{materialname}" font_size="16" spacing_x="2" justify="right" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+							<sprite depth="4" pos="611,-537" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<sprite depth="4" pos="611,-640" size="505,180" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<texture name="backgroundTexture" depth="5" pos="611,-640" size="150,150" pivot="center" material="Materials/Transparent Colored" globalopacitymod="0" />
+							<smx_outline depth="6" pos="536,-565" width="150" height="150" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							<rect name="materialControls" depth="5" visible="{#always(false)}">
+								<button name="btnDowngrade" depth="3" pos="500,-640" size="32,32" pivot="center" style="press, hover" sprite="ui_game_symbol_block_damage" enabled="{has_downgrade}" disabledcolor="[lightGrey]" sound="[paging_click]" />
+								<button name="btnUpgrade" depth="3" pos="722,-640" size="32,32" pivot="center" style="press, hover" sprite="ui_game_symbol_block_repair" enabled="{has_upgrade}" disabledcolor="[lightGrey]" sound="[paging_click]" />
+							</rect>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Materials - List (windowMaterials) - MATERIALS: the search and the paint materials five a row, the bottom line and the pager.
+					Vanilla MaterialWindow (searchInput, resultCount, the pager), MaterialStackGrid, MaterialStack. -->
+
+			<remove xpath="/windows/window[@name='windowMaterials']" />
+
+			<append xpath="/windows">
+
+				<window name="windowMaterials" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="MaterialWindow">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiMaterials" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<label name="resultCount" depth="4" pos="-362,-48" width="200" height="22" pivot="right" style="smx_label_outline" text="" font_size="16" justify="right" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[mediumGrey]" />
+
+							<rect name="searchControls" depth="5">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-80" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-100" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+
+							<grid name="queue" depth="4" pos="-817,-175" rows="6" cols="5" cell_width="101" cell_height="101" repeat_content="true" arrangement="horizontal" controller="MaterialStackGrid">
+								<smx_material_stack name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_building.xml -->
+							</grid>
+
+						</rect>
+					</rect>
+
+					<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="918,916">
+							<sprite	depth="1" pos="-597,-774" width="301" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<smx_pager name="pager" depth="4" pos="-654,-794" contents_parent="content" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Materials - Info (windowMaterialInfo) - The right panel: the material's name, its texture big, and its group, the paint cost and
+					the perk it needs. Vanilla MaterialInfoWindow (textMaterial). -->
+
+			<remove xpath="/windows/window[@name='windowMaterialInfo']" />
+
+			<append xpath="/windows">
+
+				<window name="windowMaterialInfo" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" normal_color="[iconColor]" cursor_area="true" controller="MaterialInfoWindow">
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<sprite	name="smx_panel_background" depth="2" pos="627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="611,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{materialname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+
+							<sprite depth="4" pos="611,-180" size="505,270" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+							<texture name="textMaterial" depth="5" pos="611,-180" size="240,240" pivot="center" material="Materials/Transparent Colored" globalopacitymod="0" />
+							<smx_outline depth="6" pos="491,-60" width="240" height="240" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+							<label depth="4" pos="366,-345" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiStats" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="611,-357" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<smx_building_stat_row y="-385" title="{grouptitle}" value="{group}" /> <!-- XUi_InGame/smx/templates/templates_ui_building.xml -->
+							<smx_building_stat_row y="-421" title="{paintcosttitle}" value="{paintcost} {paintunit}" />
+							<smx_building_stat_row y="-457" title="{requiredtitle}" value="{perk} {perklevel}" visible="{hasperklock}" />
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

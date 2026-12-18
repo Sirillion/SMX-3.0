@@ -1,0 +1,17 @@
+<SMXcore file="XUi_InGame/smx/xui/xui_ui_dialog.xml">
+
+<!--	// SMX // SMXui - Trader dialog and quest turn-in window groups (SMX 2.6 design), loaded from xui.xml in XUi_InGame (SMXui part, zSMXui Windows.Character.Quests SMX2x).
+						The dialog panel with the trader's name, portrait and statement (smx/windows/windows_ui_dialog.xml, 2.6 windowRespondentName /
+						windowStatement) before the responses; 3.x only has the responses in the group. -->
+
+			<insertBefore xpath="/xui//window_group[@name='dialog']/window[@name='windowResponses']">
+				<window name="smxDialogRespondent" />
+			</insertBefore>
+
+			<!--	// SMX Comment // Quest turn-in: the top band (windowNonPagingHeader, as 2.6; the group also opens the backpack and the item info; vanilla
+									XUiC_QuestTurnInWindowGroup names it QUEST COMPLETE). -->
+			<append xpath="/xui//window_group[@name='questTurnIn']">
+				<window name="windowNonPagingHeader" />
+			</append>
+
+</SMXcore>

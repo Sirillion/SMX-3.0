@@ -1,0 +1,19 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_progress.xml">
+
+<!--	// SMX // SMXmenu - This file contains the in-game Progress Window, the files are loaded into the mod using include from the main windows.xml file in XUi_InGame. -->
+
+
+	<!--	// SMX // Progress - Same SMX 2.6 progress window as in the menu (the smx_progress_window template), the game behind is covered by the menu background
+						when the controller asks for the shadow. -->
+
+			<remove xpath="/windows/window[@name='progress']" />
+
+			<append xpath="/windows">
+
+				<window name="progress" depth="202" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="ProgressWindow">
+					<smx_progress_window background_color="255,255,255,250" /> <!-- XUi_Common/smx/templates/common_windows.xml -->
+				</window>
+
+			</append>
+
+</SMXcore>

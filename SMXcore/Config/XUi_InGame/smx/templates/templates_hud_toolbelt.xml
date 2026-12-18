@@ -1,0 +1,153 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_hud_toolbelt.xml">
+
+<!--	// SMX // SMXhud - This file contains the templates for the SMX Toolbelt, the files are loaded into the mod using include from the main templates.xml file
+						in XUi_InGame (SMXhud part, only while its Gears switch in SMXcore is on and the zSMXhud Toolbelt Style is SMX). -->
+
+
+	<!--	// SMX // Toolbelt Item Stack - The 2.6 smxui_toolbelt_item_stack (86 x 86 slot: dark slot background, item background tinted with the
+						durability colour, narrow frame in the selection colour, durability bar at the bottom, favourite diamond on the top edge, key number
+						under the slot) on the 3.3 item stack (ItemStack controller, itemIcon inside itemIconHoverEnlargeEncapsulation as vanilla needs).
+						The child origin is the slot centre (pivot center). The key numbers are filled in by SMXcore.XUi.ToolbeltLayout. -->
+
+			<append xpath="/templates">
+
+				<smxhud_toolbelt_item_stack controller="ItemStack" on_scroll="false" allow_dropping="true" prefix_id="false" show_favorites="false">
+					<rect	controller="${controller}" width="90" height="90" pivot="center"
+							style="hover, smx_item_stack" collider_scale="1.0"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							on_scroll="${on_scroll}" allow_dropping="${allow_dropping}" prefix_id="${prefix_id}" show_favorites="${show_favorites}"
+							tooltip="{tooltip}" enabled="{# !defined('userlockmode') or !userlockmode}"
+						>
+						<sprite name="mainBackground" depth="0" width="82" height="82" pivot="center" sprite="menu_empty" type="sliced" color="[smxhud_slot_main_background]" globalopacitymod="1.3" />
+						<sprite name="slotBackground" depth="1" width="78" height="78" pivot="center" sprite="smx_slot_background" type="sliced" color="[smxhud_slot_slot_background]" globalopacity="true" />
+
+						<sprite name="itemBackgroundDurability" depth="2" pos="2,2" width="81" height="81" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="{durabilitycolor}" globalopacitymod="0.8" visible="{hasdurability}" />
+						<sprite name="itemBackgroundNormal" depth="2" pos="2,2" width="81" height="81" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="[smxhud_slot_item_background]" globalopacitymod="0.8" visible="{#!hasdurability}" />
+
+						<sprite name="slotFrame" depth="3" width="85" height="85" pivot="center" sprite="smx_slot_frame_narrow" color="{selectionbordercolor}" globalopacitymod="1.8" />
+
+						<texture name="backgroundTexture" depth="4" width="74" height="74" pivot="center" material="Materials/Transparent Colored" globalopacity="true" />
+
+						<sprite name="highlightOverlay" depth="0" width="82" height="82" pivot="center" type="sliced" color="{backgroundcolor}" globalopacity="true" visible="false" />
+						<sprite name="disabledOverlay" depth="5" width="82" height="82" pivot="center" type="sliced" color="[darkGrey_half_alpha]" visible="false" />
+
+						<rect name="itemIconHoverEnlargeEncapsulation"> <!-- Vanilla: scroll areas ignore the hover enlarged icon when updating their bounds. -->
+							<sprite name="itemIcon" depth="6" size="78,78" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{iconcolor}" foregroundlayer="true" />
+						</rect>
+						<sprite name="lockTypeIcon" depth="8" pos="-27,27" size="18,18" pivot="center" sprite="{locktypeicon}" foregroundlayer="true" />
+						<sprite name="itemtypeicon" depth="8" pos="-27,27" size="18,18" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+						<sprite name="itemtypeiconStar" depth="8" pos="-27,27" size="18,18" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+
+						<sprite name="favoriteIcon" depth="8" pos="0,43" width="20" height="20" pivot="center" sprite="smx_icon_favorite" color="255,215,0,325" foregroundlayer="true" visible="{isfavorite}" />
+						<sprite name="favoriteIcon_background" depth="5" pos="0,43" width="30" height="30" pivot="center" sprite="smx_background_diamond" rotation="45" color="7,7,7,375" visible="{isfavorite}" />
+						<sprite name="favoriteIcon_foreground" depth="6" pos="0,43" width="30" height="30" pivot="center" sprite="smx_foreground_diamond" rotation="45" color="255,255,255,325" visible="{isfavorite}" />
+
+						<sprite name="durabilityBackground" depth="5" pos="0,-35" width="74" height="5" pivot="center" sprite="smx_item_durability_bar" color="[smxcore_item_durability_background]" foregroundlayer="true" visible="{hasdurability}" />
+						<sprite name="durability" depth="6" pos="0,-35" width="74" height="5" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" visible="{hasdurability}" />
+
+						<label name="stackValue" depth="7" pos="0,-31" width="72" height="18" pivot="center" style="smx_label_normal" text="{itemcount}" font_size="18" justify="{#hasdurability ? 'Center' : 'Right'}" color="[smxhud_element_labelcolor_1]" visible="{#!hasdurability}" />
+						<label name="timer" depth="7" pos="0,-2" width="80" height="24" pivot="center" style="smx_label_normal" font_size="18" upper_case="true" justify="center" color="[smxhud_slot_timer_color]" />
+
+						<sprite name="cancel" depth="14" size="78,78" pivot="center" sprite="ui_game_symbol_x" color="[smxhud_slot_cancel_color]" foregroundlayer="true" visible="{# ishovered and islocked}" />
+						<sprite name="assembleIcon" depth="13" pos="0,-39" size="18,18" pivot="center" sprite="{stacklockicon}" color="{stacklockcolor}" foregroundlayer="true" visible="{isassemblelocked}" />
+
+						<sprite name="quickswapIcon" depth="14" pos="-25,-52" size="16,16" pivot="center" sprite="server_refresh" foregroundlayer="true" visible="{isQuickSwap}" />
+
+						<!--	// SMX Comment // Key number under the slot (above it on the second bar). Shown with the zSMXhud Gears switch Toolbelt Numbers. -->
+						<label name="toolbeltNumbers" depth="1" pos="-2,-54" width="80" height="20" pivot="center" style="smx_label_outline" color="[white]" font_size="16" justify="center" parse_actions="true" max_line_count="1" visible="false" />
+
+						<button name="rectSlotLock" depth="15" width="82" height="82" pivot="center" style="press, hover" sprite="" hoverscale="1" use_selection_box="true" visible="{# defined('userlockmode') and userlockmode}">
+							<sprite name="slotLockIcon" depth="16" pos="27,27" width="24" height="24" pivot="center" style="icon32px" sprite="{# !defined('userlockmode') ? '' : (userlockedslot ? 'ui_game_symbol_lock' : 'ui_game_symbol_unlock') }" color="{# !defined('userlockmode') ? '255,255,255,1' : (userlockedslot ? '222,206,163' : '255,255,255') }" />
+						</button>
+						<sprite name="iconSlotLock" depth="15" pos="0,-39" width="20" height="20" pivot="center" sprite="ui_game_symbol_lock" color="255,255,255,325" visible="{# defined('userlockmode') and !userlockmode and userlockedslot }" />
+					</rect>
+				</smxhud_toolbelt_item_stack>
+
+
+	<!--	// SMX // Toolbelt Item Stack 3.x - The SMX 3.x toolbelt slot (Gears Toolbelt Style SMX 3.x S / L): the backpack slot (smx_item_stack in
+					templates_ui_inventory.xml, the same sprites and places, 101 apart, its cell lines with SMXcore.XUi.CellBorders), plus the key number
+					under the slot (above it on the second bar, SMXcore.XUi.ToolbeltLayout). The held slot shows as the selected one (white diamond).
+					The child origin is the slot centre; the cell runs from 43 above it to 58 under it. -->
+
+				<smxhud_toolbelt_item_stack_3x controller="ItemStack" on_scroll="false" allow_dropping="true" prefix_id="false" show_favorites="false">
+					<rect	controller="${controller}" width="100" height="100" pivot="center"
+							style="hover, smx_item_stack" collider_scale="1.0"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							on_scroll="${on_scroll}" allow_dropping="${allow_dropping}" prefix_id="${prefix_id}" show_favorites="${show_favorites}"
+							background_color="[mediumGrey]" highlight_color="[lightGrey]" select_color="255,255,255,255" holding_color="255,255,255,255"
+							tooltip="{tooltip}" enabled="{# !defined('userlockmode') or !userlockmode}"
+						>
+						<!--	// SMX Comment // The held slot: vanilla Toolbelt sets IsHolding on it (holding_color; the backpack's orange there is never used), white
+										as a selected backpack slot. -->
+						<sprite name="backgroundMain" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,230" /> <!-- Darker than the backpack (190): over the game world. -->
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="{selectionbordercolor}" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{#!hasdurability}" />
+						<sprite name="slotFrameQuality" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{durabilitycolor}" rotation="-45" visible="{hasdurability}" />
+						<sprite name="backgroundLock" depth="5" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="175,30,25,136" rotation="45" visible="{isassemblelocked}" />
+
+						<texture name="backgroundTexture" depth="2" pos="0,-7" size="92,92" pivot="center" material="Materials/Transparent Colored" />
+						<sprite name="highlightOverlay" depth="0" size="75,75" pivot="center" type="sliced" color="{backgroundcolor}" visible="false" />
+
+						<!--	// SMX Comment // The cell lines as the backpack's (the toolbelt has one grid per bar: ToolbeltLayout leaves out the bottom line of the
+										upper bar, the top line of the lower bar is the same line). -->
+						<rect name="smxCellBorders" depth="5" controller="SMXcore.XUi.CellBorders, SMXcore">
+							<sprite name="top" depth="1" pos="0,43" width="101" height="3" pivot="center" sprite="smx_sepline_title" color="[smx_separator_cell_toolbelt]" />
+							<sprite name="left" depth="1" pos="-50,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell_toolbelt]" />
+							<sprite name="right" depth="1" pos="51,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell_toolbelt]" />
+							<sprite name="bottom" depth="1" pos="0,-58" width="101" height="3" pivot="center" flip="Horizontally" sprite="smx_sepline_title" color="[smx_separator_cell_toolbelt]" />
+						</rect>
+
+						<rect name="itemIconHoverEnlargeEncapsulation"> <!-- Vanilla: scroll areas ignore the hover enlarged icon when updating their bounds. -->
+							<sprite name="itemIcon" depth="7" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{iconcolor}" foregroundlayer="true" />
+						</rect>
+						<sprite name="lockTypeIcon" depth="10" pos="-36,-34" size="16,16" pivot="center" sprite="{locktypeicon}" foregroundlayer="true" />
+						<sprite name="itemtypeicon" depth="10" pos="-36,-34" size="16,16" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+						<sprite name="itemtypeiconStar" depth="10" pos="-36,-34" size="16,16" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+						<sprite name="favoriteIcon" depth="10" pos="-34,30" size="16,16" pivot="center" sprite="smx_icon_favorite" color="255,215,0,325" foregroundlayer="true" visible="{isfavorite}" />
+
+						<sprite name="durabilityBackground" depth="23" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{hasdurability}" />
+						<sprite name="durability" depth="24" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" visible="{hasdurability}" />
+
+						<sprite name="qualityFrame" depth="14" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{hasdurability}" />
+						<sprite name="qualityBackground" depth="13" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{hasdurability}" />
+						<label name="itemQuality" depth="17" pos="0,-34" width="27" height="28" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="20" justify="center" visible="{hasdurability}" />
+						<label name="stackValue" depth="17" pos="0,-43" width="90" height="28" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="20" justify="right" visible="{#!hasdurability}" />
+
+						<label name="timer" depth="17" pos="0,-4" width="80" height="24" pivot="center" style="smx_label_outline" font_size="20" justify="center" color="[beige]" />
+						<sprite name="cancel" depth="18" size="62,62" pivot="center" sprite="ui_game_symbol_x" color="255,0,0,255" foregroundlayer="true" visible="{# ishovered and islocked}" />
+						<sprite name="assembleIcon" depth="13" pos="34,26" size="22,22" pivot="center" sprite="{stacklockicon}" color="{stacklockcolor}" foregroundlayer="true" visible="{isassemblelocked}" />
+						<sprite name="quickswapIcon" depth="14" pos="34,-30" size="22,22" pivot="center" sprite="server_refresh" foregroundlayer="true" visible="{isQuickSwap}" />
+
+						<!--	// SMX Comment // Key number 10 under the cell (10 over it on the second bar: ToolbeltLayout numbers_above). Gears Toolbelt Numbers. -->
+						<label name="toolbeltNumbers" depth="1" pos="0,-68" width="80" height="20" pivot="center" style="smx_label_outline" color="[white]" font_size="16" justify="center" parse_actions="true" max_line_count="1" visible="false" />
+
+						<button name="rectSlotLock" depth="15" width="90" height="90" pivot="center" style="press, hover" sprite="" hoverscale="1" use_selection_box="true" visible="{# defined('userlockmode') and userlockmode}">
+							<sprite name="slotLockIcon" depth="16" pos="-34,30" width="18" height="18" pivot="center" sprite="{# !defined('userlockmode') ? '' : (userlockedslot ? 'ui_game_symbol_lock' : 'ui_game_symbol_unlock') }" color="{# !defined('userlockmode') ? '128,128,128' : (userlockedslot ? '222,206,163' : '255,255,255') }" />
+						</button>
+						<sprite name="iconSlotLock" depth="15" pos="-34,30" width="16" height="16" pivot="center" sprite="ui_game_symbol_lock" color="[lightGrey]" visible="{# defined('userlockmode') and !userlockmode and userlockedslot }" />
+					</rect>
+				</smxhud_toolbelt_item_stack_3x>
+
+			</append>
+
+
+	<!--	// SMX // Toolbelt Numbers on (Gears zSMXhud Toolbelt.Numbers.Numbers = true). -->
+
+			<conditional>
+				<if cond="not mod_loaded('Gears') or not (modsetting('zSMXhud', 'global', 'Toolbelt.Numbers.Numbers') == 'False' or modsetting('zSMXhud', 'global', 'Toolbelt.Numbers.Numbers') == 'false')">
+					<set xpath="/templates/smxhud_toolbelt_item_stack/rect/label[@name='toolbeltNumbers']/@visible">true</set>
+					<set xpath="/templates/smxhud_toolbelt_item_stack_3x/rect/label[@name='toolbeltNumbers']/@visible">true</set>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Quality Numbers off (Gears zSMXhud Toolbelt.Numbers.QualityNumbers = false): no quality number in its small diamond on the SMX 3.x
+					toolbelt slots (the SMX 2.x toolbelt shows none). The other slots have their own switch (zSMXui General.General.QualityNumbers). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXhud', 'global', 'Toolbelt.Numbers.QualityNumbers') == 'False' or modsetting('zSMXhud', 'global', 'Toolbelt.Numbers.QualityNumbers') == 'false')">
+					<setattribute xpath="/templates/smxhud_toolbelt_item_stack_3x//*[@name='qualityFrame' or @name='qualityBackground' or @name='itemQuality']" name="visible">false</setattribute>
+				</if>
+			</conditional>
+</SMXcore>

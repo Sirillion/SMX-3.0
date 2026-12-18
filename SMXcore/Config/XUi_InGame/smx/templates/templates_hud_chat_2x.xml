@@ -1,0 +1,35 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_hud_chat_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the templates for the SMX 2.x chat, the files are loaded into the mod using include from the main templates.xml file in
+						XUi_InGame (SMXhud part, always: no Gears setting since 3.4.6.317). Window: XUi_InGame/smx/windows/windows_hud_chat_2x.xml. -->
+
+
+	<!--	// SMX // Chat Textfield - The 2.6 smxhudtextfield: one line of outlined SMX text without a box, on the 3.3 textfield structure (TextInput controller,
+						child names background, border and text as vanilla). -->
+
+			<append xpath="/templates">
+
+				<smxhud_chat_textfield	depth="3" pos="0,0" width="300" height="28" font_size="22"
+										value="" active_text_color="[labelColor]" caret_color="[lightestGrey]" selection_color="[white_half_alpha]"
+										character_limit="300" validation="none" backgroundcolor="[transparent]"
+										ignore_up_down_keys="true" virtual_keyboard_prompt="" use_selection_box="true"
+										enabled="true" visible="true" on_return="submit" select_on_tab="" focus_on_open="true" clear_on_open="false" close_group_on_tab="false" open_vk_on_open="false"
+									>
+					<rect	name="${name}" depth="${depth}" pos="${pos}" width="${width}" height="${height}" controller="TextInput"
+							value="${value}" active_text_color="${active_text_color}" caret_color="${caret_color}" selection_color="${selection_color}"
+							character_limit="${character_limit}" validation="${validation}" backgroundcolor="${backgroundcolor}" ignore_up_down_keys="${ignore_up_down_keys}" virtual_keyboard_prompt="${virtual_keyboard_prompt}"
+							input_enabled="${enabled}" visible="${visible}" on_return="${on_return}" select_on_tab="${select_on_tab}"
+							search_field="false" password_field="false" clear_button="false" focus_on_open="${focus_on_open}" clear_on_open="${clear_on_open}" close_group_on_tab="${close_group_on_tab}" open_vk_on_open="${open_vk_on_open}"
+						>
+						<sprite name="background" depth="0" pivot="topleft" type="sliced" color="${backgroundcolor}" />
+						<sprite name="border" depth="1" pivot="topleft" type="sliced" fillcenter="false" color="[transparent]" />
+						<label	name="text" depth="2" pos="0,${-Round(height/2,0)}" width="${width}" height="${height}" pivot="left"
+								style="smx_label_outline, press, select"
+								justify="left" font_size="${font_size}" overflow="ClampContent" max_line_count="1" use_selection_box="${use_selection_box}"
+							/>
+					</rect>
+				</smxhud_chat_textfield>
+
+			</append>
+
+</SMXcore>

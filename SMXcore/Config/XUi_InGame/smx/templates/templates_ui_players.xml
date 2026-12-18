@@ -1,0 +1,228 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_players.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX players window (new in SMX 3; 2.6 kept the vanilla one), loaded with the SMX inventory
+						templates from the main templates.xml file in XUi_InGame (zSMXui Windows.Inventory.Inventory). Window: XUi_InGame/smx/windows/windows_ui_players.xml.
+						The columns keep the vanilla positions and widths (players_header / players_entry). -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Players Header - The column titles in a dark strip (vanilla players_header columns). y: the strip's top. -->
+
+				<smx_players_header y="0">
+					<rect name="header" depth="1" pos="0,${y}" width="1320" height="40">
+						<sprite depth="1" width="1320" height="40" sprite="smx_chat_background" color="7,7,7,500" />
+						<smx_players_column x="18" width="232" caption_key="xuiSteamID" justify="left" />
+						<smx_players_column x="255" width="70" caption_key="xuiLevel" />
+						<smx_players_column x="328" width="100" caption_key="xuiGameStage" />
+						<smx_players_column x="432" width="70" caption_key="xuiParty" />
+						<smx_players_column x="505" width="70" caption_key="xuiAllies" />
+						<smx_players_column x="578" width="80" caption_key="xuiVoice" />
+						<smx_players_column x="661" width="50" caption_key="xuiKM" />
+						<smx_players_column x="713" width="80" caption_key="xuiMap" />
+						<smx_players_column x="797" width="135" caption_key="xuiEnemyKills" />
+						<smx_players_column x="935" width="135" caption_key="xuiPlayerKills" />
+						<smx_players_column x="1073" width="90" caption_key="xuiDeaths" />
+						<smx_players_column x="1165" width="80" caption_key="xuiPing" />
+						<smx_players_column x="1247" width="70" caption_key="xuiPlayersReportPlayerCol" />
+					</rect>
+				</smx_players_header>
+
+				<smx_players_column x="0" width="100" caption_key="" justify="center">
+					<label depth="2" pos="${x},-20" width="${width}" height="26" pivot="left" style="smx_label_outline" text_key="${caption_key}" font_size="16" spacing_x="2" justify="${justify}" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+				</smx_players_column>
+
+
+	<!--	// SMX // Players Entry - One player as a dark SMX row (vanilla PlayersListEntry: the row colour alternates, the names as vanilla;
+						offline players greyed by vanilla). The name with the admin / twitch icons, then the vanilla columns. -->
+
+				<smx_players_entry>
+					<rect depth="1" width="1320" height="46" disabled_color="[disabledLabelColor]" alternating_color="7,7,7,200" controller="PlayersListEntry">
+						<sprite name="background" depth="1" pos="0,-2" width="1320" height="42" sprite="smx_chat_background" type="sliced" color="7,7,7,325" />
+
+						<rect name="playerDetails" depth="2" width="250" height="46">
+							<rect name="playerName" depth="1" pos="18,0" width="167" height="46" controller="PlayerName"> <!--	// SMX Comment // As far in from the row background's edge as the names in the Blocked Players tab. -->
+								<label name="name" depth="1" pos="0,-23" width="167" height="30" pivot="left" style="smx_label_outline" font_size="20" spacing_x="1" justify="left" overflow="ShrinkContent" max_line_count="1" />
+								<sprite name="iconCrossplay" depth="2" pos="0,-11" size="22,22" globalopacitymod="0" />
+								<label name="nameCrossplay" depth="1" pos="28,-23" width="139" height="30" pivot="left" style="smx_label_outline" font_size="20" spacing_x="1" justify="left" overflow="ShrinkContent" max_line_count="1" />
+							</rect>
+							<grid depth="1" pos="188,-13" cols="3" cell_width="20" cell_height="20" repeat_content="false" arrangement="horizontal">
+								<sprite name="admin" width="20" height="20" color="[smx_element_accentcolor_2]" sprite="smx_icon_favorite" tooltip_key="xuiIsAdmin" foregroundlayer="true" />
+								<sprite name="twitch" width="20" height="20" color="[smx_element_accentcolor_2]" sprite="ui_game_symbol_twitch_actions" tooltip_key="xuiTwitchEnabled" foregroundlayer="true" />
+								<sprite name="twitchDisabled" width="20" height="20" color="[smx_element_accentcolor_2]" sprite="ui_game_symbol_twitch_action_disabled" tooltip_key="xuiTwitchDisabled" foregroundlayer="true" />
+							</grid>
+						</rect>
+
+						<smx_players_value x="255" width="70" name="levelText" />
+						<smx_players_value x="328" width="100" name="gamestageText" />
+
+						<rect name="party" depth="2" pos="432,0" width="70" height="46">
+							<label name="labelPartyIcon" depth="1" pos="0,-23" width="70" height="30" pivot="left" style="smx_label_outline" text="--" font_size="20" justify="center" />
+							<button name="iconPartyIcon" depth="1" pos="35,-23" size="26,26" pivot="center" style="press, hover" sprite="ui_game_symbol_party" color="[lightGrey]" disabledcolor="[disabledLabelColor]" sound="[craft_click]" />
+						</rect>
+						<rect name="allies" depth="2" pos="505,0" width="70" height="46">
+							<label name="labelAllyIcon" depth="1" pos="0,-23" width="70" height="30" pivot="left" style="smx_label_outline" text="--" font_size="20" justify="center" />
+							<button name="iconAllyIcon" depth="1" pos="35,-23" size="26,26" pivot="center" style="press, hover" sprite="ui_game_symbol_players" color="[lightGrey]" disabledcolor="[disabledLabelColor]" sound="[craft_click]" />
+						</rect>
+						<rect name="voice" depth="2" pos="578,0" width="80" height="46">
+							<button name="iconChat" depth="1" pos="22,-23" size="26,26" pivot="center" style="press, hover" sprite="ui_game_symbol_shape_text" color="[lightGrey]" sound="[craft_click]" />
+							<button name="iconVoice" depth="1" pos="58,-23" size="26,26" pivot="center" style="press, hover" sprite="ui_game_symbol_mic" color="[lightGrey]" sound="[craft_click]" />
+						</rect>
+
+						<smx_players_value x="661" width="50" name="labelDistanceWalked" text="-" />
+
+						<rect name="map" depth="2" pos="713,0" width="80" height="46">
+							<label name="labelShowOnMap" depth="1" pos="0,-23" width="80" height="30" pivot="left" style="smx_label_outline" text="--" font_size="20" justify="center" />
+							<button name="iconShowOnMap" depth="1" pos="40,-23" size="26,26" pivot="center" style="press, hover" sprite="ui_game_symbol_map" color="[lightGrey]" disabledcolor="[disabledLabelColor]" sound="[craft_click]" tooltip_key="lblShowOnMap" />
+						</rect>
+
+						<smx_players_value x="797" width="135" name="zombieKillsText" />
+						<smx_players_value x="935" width="135" name="playerKillsText" />
+						<smx_players_value x="1073" width="90" name="deathsText" />
+						<smx_players_value x="1165" width="80" name="pingText" text="--" />
+
+						<rect name="reportPlayer" depth="2" pos="1247,0" width="70" height="46">
+							<button name="btnReportPlayer" depth="1" pos="35,-23" size="26,26" pivot="center" style="press, hover" sprite="ui_game_symbol_report" color="[lightGrey]" sound="[craft_click]" tooltip_key="xuiPlayersReportPlayer" />
+						</rect>
+					</rect>
+				</smx_players_entry>
+
+				<smx_players_value x="0" width="100" name="" text="">
+					<label name="${name}" depth="2" pos="${x},-23" width="${width}" height="30" pivot="left" style="smx_label_outline" text="${text}" font_size="20" spacing_x="1" justify="center" overflow="ShrinkContent" max_line_count="1" />
+				</smx_players_value>
+
+
+	<!--	// SMX // Players Strip - A column title strip like smx_players_header for the Blocked Players and Discord tabs. x / y: the strip's top left. -->
+
+				<smx_players_strip x="0" y="0" width="420" caption_key="">
+					<rect depth="1" pos="${x},${y}" width="${width}" height="40">
+						<sprite depth="1" width="${width}" height="40" sprite="smx_chat_background" color="7,7,7,500" />
+						<label depth="2" pos="10,-20" width="${width-20}" height="26" pivot="left" style="smx_label_outline" text_key="${caption_key}" font_size="16" spacing_x="2" justify="left" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+					</rect>
+				</smx_players_strip>
+
+
+	<!--	// SMX // Discord Friends Entry - The menu's smx_discord_friends_list_entry (XUi_Menu/smx/templates/menu_popups.xml; menu templates are not loaded in
+					game) on the players rows: user rows (avatar, status, name and status text, the more options dots) and the collapsible section headers.
+					Names and controller as vanilla discord_friends_list_entry. -->
+
+				<smx_players_discord_friend width="420" height="46">
+					<rect	width="${width}" height="${height}" depth="1" controller="XUiC_DiscordFriendsList+DiscordFriendsListEntryController"
+							style="press, scroll, hover" use_selection_box="false"
+							visible="{hasentry}" enabled="{hasentry}"
+						>
+						<rect name="user" depth="1" visible="{# entry_type == 'User' }">
+							<sprite		name="rowBackground" depth="1" width="${width}" height="${height}"
+										sprite="{% isselected ? 'smx_background_entry' : 'smx_chat_background' }" type="sliced"
+										color="{% !hasentry ? color(0,0,0,0) : (isselected ? color(175,30,25,255) : (hovered ? color(64,64,64,255) : color(7,7,7,325) ) ) }"
+									/>
+							<sprite		name="rowBorder" depth="2" width="${width}" height="${height}"
+										sprite="menu_empty2px" type="sliced" fillcenter="false"
+										color="[transparent]"
+									/>
+							<texture	name="avatar" depth="3" pos="${8+Round(height/2,0)},${-Round(height/2,0)}" width="${height-8}" height="${height-8}" pivot="center"
+										color="[white]"
+									/>
+							<sprite		name="statusIconBg" depth="4" pos="${4+height},${9-height}" width="18" height="18" pivot="center"
+										sprite="ui_game_filled_circle"
+										color="7,7,7,240"
+									/>
+							<sprite		name="statusIcon" depth="5" pos="${4+height},${9-height}" width="12" height="12" pivot="center"
+										sprite="{discordstate_icon}"
+									/>
+							<label		name="name" depth="5" pos="${20+height},-13" width="${width-height-70}" height="22" pivot="left"
+										style="smx_label_outline"
+										text="{displayname}" font_size="20" justify="left"
+										overflow="ShrinkContent" max_line_count="1"
+									/>
+							<label		name="statusText" depth="5" pos="${20+height},-33" width="${width-height-70}" height="18" pivot="left"
+										style="smx_label_outline"
+										text="{statustext}" font_size="16" justify="left"
+										overflow="ShrinkContent" max_line_count="1"
+										color="160,160,160,255"
+									/>
+							<sprite		name="sprSignalButton" depth="5" pos="${width-22},${-Round(height/2,0)}" width="24" height="24" pivot="center"
+										sprite="ui_game_symbol_more_options"
+									/>
+						</rect>
+						<rect name="sectionHeader" depth="1" visible="{# entry_type == 'SectionHeader' }"> <!--	// SMX Comment // Category rows: the selected entry look (red smx_background_entry), white text. -->
+							<sprite	name="background" depth="1" width="${width}" height="${height}"
+									sprite="smx_background_entry" type="sliced"
+									color="{# hovered ? '205,45,40,255' : '175,30,25,255' }"
+								/>
+							<sprite	name="border" depth="2" width="${width}" height="${height}"
+									sprite="menu_empty2px" type="sliced" fillcenter="false"
+									color="[transparent]"
+								/>
+							<label	depth="3" pos="${Round(width/2,0)},${-Round(height/2,0)-1}" width="${width-60}" height="${height-6}" pivot="center"
+									style="smx_label_outline"
+									text="{# localization('discordFriendSection' + section_type) + ' (' + section_user_count + ')'}" font_size="20" justify="center" upper_case="true"
+									color="[white]"
+								/>
+							<sprite	name="sprCollapsed" depth="5" pos="${width-22},${-Round(height/2,0)}" width="18" height="18" pivot="center"
+									sprite="ui_game_symbol_arrow_menu" flip="Horizontally"
+									color="[white]"
+									rotation="{# section_open ? '-90' : '0' }"
+								/>
+						</rect>
+					</rect>
+				</smx_players_discord_friend>
+
+
+	<!--	// SMX // Discord Invites Entry - The menu's smx_discord_pending_list_entry on the players rows (accept / decline). -->
+
+				<smx_players_discord_pending width="420" height="46">
+					<rect width="${width}" height="${height}" depth="1" controller="XUiC_DiscordPendingList+DiscordPendingListEntryController" visible="{hasentry}">
+						<sprite		name="smxRowBackground" depth="1" width="${width}" height="${height}"
+									sprite="smx_chat_background" type="sliced"
+									color="7,7,7,325"
+								/>
+						<texture	name="avatar" depth="3" pos="${8+Round(height/2,0)},${-Round(height/2,0)}" width="${height-8}" height="${height-8}" pivot="center"
+									color="[white]"
+								/>
+						<label		name="name" depth="5" pos="${20+height},-13" width="${width-height-100}" height="22" pivot="left"
+									style="smx_label_outline"
+									text="{displayname}" font_size="20" justify="left"
+									overflow="ShrinkContent" max_line_count="1"
+								/>
+						<label		name="statusText" depth="5" pos="${20+height},-33" width="${width-height-100}" height="18" pivot="left"
+									style="smx_label_outline"
+									text_key="xuiDiscordPendingType{entry_type}" font_size="16" justify="left"
+									overflow="ShrinkContent" max_line_count="1"
+									color="160,160,160,255"
+								/>
+						<button		name="btnAccept" depth="5" pos="${width-60},${-Round(height/2,0)}" width="26" height="26" pivot="center"
+									style="press, hover" sprite="ui_game_symbol_check"
+									defaultcolor="255,255,255" hovercolor="60,180,60"
+									tooltip_key="xuiAccept" collider_scale="1.25" sound="[paging_click]" use_selection_box="false"
+								/>
+						<button		name="btnDecline" depth="5" pos="${width-22},${-Round(height/2,0)}" width="26" height="26" pivot="center"
+									style="press, hover" sprite="ui_game_symbol_x"
+									defaultcolor="255,255,255" hovercolor="175,30,25"
+									tooltip_key="xuiDecline" collider_scale="1.25" sound="[paging_click]" use_selection_box="false"
+								/>
+					</rect>
+				</smx_players_discord_pending>
+
+
+	<!--	// SMX // Discord Voice Member Entry - vanilla discord_callmembers_list_entry on the players rows: the name, then speaking, microphone and output
+					state on the right (vanilla colours). -->
+
+				<smx_players_discord_member width="420" height="32">
+					<rect width="${width}" height="${height}" depth="1" visible="{hasentry}" controller="XUiC_DiscordLobbyMemberList+EntryController">
+						<sprite	depth="1" width="${width}" height="${height}" sprite="smx_chat_background" type="sliced" color="7,7,7,325" />
+						<label	depth="2" pos="10,${-Round(height/2,0)}" width="${width-120}" height="${height-6}" pivot="left"
+								style="smx_label_outline"
+								text="{displayname}" font_size="18" justify="left" on_hover="true"
+								overflow="ShrinkContent" max_line_count="1"
+								color="{# is_self ? '150,150,150,255' : '255,255,255,255'}"
+							/>
+						<sprite name="speakingState" depth="3" pos="${width-86},${-Round(height/2,0)}" width="20" height="20" pivot="center" sprite="ui_game_symbol_talk" color="{# is_speaking ? '200,200,0,255' : '120,120,120,255' }" visible="{# !is_self }" />
+						<sprite name="muteMic" depth="3" pos="${width-56},${-Round(height/2,0)}" width="20" height="20" pivot="center" sprite="ui_game_symbol_mic" style="hover" tooltip="{# voice_muted ? localization('xuiDiscordOtherMicMuted') : '' }" color="{# voice_muted ? '180,0,0,255' : '0,200,0,255'}" visible="{# !is_self }" />
+						<sprite name="muteOutput" depth="3" pos="${width-26},${-Round(height/2,0)}" width="20" height="20" pivot="center" sprite="ui_game_symbol_noise" style="hover" tooltip="{# output_muted ? localization('xuiDiscordOtherOutputMuted') : '' }" color="{# output_muted ? '180,0,0,255' : '0,200,0,255'}" visible="{# !is_self }" />
+					</rect>
+				</smx_players_discord_member>
+
+			</append>
+
+</SMXcore>

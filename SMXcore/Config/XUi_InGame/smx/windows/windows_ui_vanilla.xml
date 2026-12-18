@@ -1,0 +1,176 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_vanilla.xml">
+
+<!--	// SMX // SMXui - Vanilla windows among the SMX ones: a window set to Vanilla in the Gears SMXui settings (Windows tab) is the vanilla window, next to
+						the SMX windows of the other settings. It gets the depth of its SMX version, so it is layered as SMX: the windows shown with the backpack
+						at 4 (over the SMX background in windowBackpack, under the SMX toolbelt at 5; slots and tools at 5), the full screen windows (skills,
+						challenges, quests, map) at 12+ over the toolbelt, the tab bars at 99, popups at 1000, the dragged item at 300 (vanilla leaves most of
+						them at 0: under the SMX background, or the dragged item under the SMX windows). The depths are those of the SMX files (smx/windows/
+						windows_ui_*.xml). Loaded with them from the main windows.xml in XUi_InGame (SMXui part); only with Gears (without it all is SMX). -->
+
+
+	<!--	// SMX // PagingHeader Vanilla (Gears zSMXui Windows.Header.PagingHeader): the tab bar. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Header.PagingHeader') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowPagingHeader']" name="depth">99</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Crafting Vanilla (Gears zSMXui Windows.Crafting.Crafting): player crafting and the workstations (the SMX ones: list / queue / output 4, fuel / tools / forge input 5). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Crafting.Crafting') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowCraftingList']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowCraftingQueue']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowOutput']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowCombine']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowFuel']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowToolsCampfire']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowToolsForge']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowForgeInput']" name="depth">5</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Creative Vanilla (Gears zSMXui Windows.Crafting.Creative): creative menu, shapes and materials. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Crafting.Creative') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowCreative2']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowShapeBlocks']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowShapeInfo']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowShapeMaterial']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowMaterials']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowMaterialInfo']" name="depth">4</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // InfoPanels Vanilla (Gears zSMXui Windows.InfoPanels.InfoPanels): the info panels. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.InfoPanels.InfoPanels') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='emptyInfoPanel']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='buffInfoPanel']" name="depth">4</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Inventory Vanilla (Gears zSMXui Windows.Inventory.Inventory): backpack, looting, storage, trader, vehicle, collectors, power, signs, players, popups and the dragged item. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Inventory.Inventory') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowBackpack']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowLooting']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowBagStorage']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowNonPagingHeader']" name="depth">99</setattribute>
+					<setattribute xpath="/windows/window[@name='dragAndDropItemStack']" name="depth">300</setattribute>
+					<setattribute xpath="/windows/window[@name='windowAssemble']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowAssembleDrone']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowVehicle']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowVehicleStats']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowTrader']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowDewCollector']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowDewCollectorMods']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowCollectorFuel']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowCollectorCatalyst']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowPowerSourceStats']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowPowerSourceSlots']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowPowerCameraControlPreview']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowPowerTriggerOptions']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowPowerRangedTrapOptions']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowPowerTrapSlots']" name="depth">5</setattribute>
+					<setattribute xpath="/windows/window[@name='windowPowerCameraControl']" name="depth">14</setattribute>
+					<setattribute xpath="/windows/window[@name='windowKeypadEdit']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='serverjoinrulesdialog']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSignEditMultiline']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSignEditSeparateLines']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSignGallery']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSignInfo']" name="depth">10</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSignInstance']" name="depth">10</setattribute>
+					<setattribute xpath="/windows/window[@name='players']" name="depth">20</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Character Vanilla (Gears zSMXui Windows.Character.Character): character, status effects and cosmetics. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Character.Character') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='CharacterFrameWindow']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='ActiveBuffsWindow']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='CharacterCosmeticWindow']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowCharacterCosmeticsList']" name="depth">4</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Challenges Vanilla (Gears zSMXui Windows.Character.Challenges): the challenges screen. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Character.Challenges') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowChallengeList']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='windowChallengeEntryDescription']" name="depth">14</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Quests Vanilla (Gears zSMXui Windows.Character.Quests): the quests screen and the trader dialog. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Character.Quests') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowQuestList']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='windowQuestSharedList']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='windowQuestDescription']" name="depth">14</setattribute>
+					<setattribute xpath="/windows/window[@name='windowQuestObjectives']" name="depth">14</setattribute>
+					<setattribute xpath="/windows/window[@name='windowQuestRewards']" name="depth">14</setattribute>
+					<setattribute xpath="/windows/window[@name='windowResponses']" name="depth">6</setattribute>
+					<setattribute xpath="/windows/window[@name='windowQuestOffer']" name="depth">15</setattribute>
+					<setattribute xpath="/windows/window[@name='windowQuestTurnInDescription']" name="depth">4</setattribute>
+					<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards']" name="depth">5</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Skills Vanilla (Gears zSMXui Windows.Character.Skills): the skills screen. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Character.Skills') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowSkillList']" name="depth">12</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSkillAttributeInfo']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSkillSkillInfo']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSkillPerkInfo']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSkillBookInfo']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='windowSkillCraftingInfo']" name="depth">13</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Map Vanilla (Gears zSMXui Windows.Character.Map, or without Quartz: the SMX map needs it): the map screen. -->
+
+			<conditional>
+				<if cond="not mod_loaded('Quartz') or (mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Character.Map') == 'Vanilla')">
+					<setattribute xpath="/windows/window[@name='mapArea']" name="depth">13</setattribute>
+					<setattribute xpath="/windows/window[@name='mapAreaSetWaypoint']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='mapAreaChooseWaypoint']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='mapAreaEnterWaypointName']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='mapTracking']" name="depth">99</setattribute>
+					<setattribute xpath="/windows/window[@name='mapTrackingPopup']" name="depth">1000</setattribute>
+					<setattribute xpath="/windows/window[@name='mapInvites']" name="depth">99</setattribute>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Tips Vanilla (Gears zSMXui Windows.Tips.Tips): the tip popup. -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXui', 'global', 'Windows.Tips.Tips') == 'Vanilla'">
+					<setattribute xpath="/windows/window[@name='windowTip']" name="depth">100</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

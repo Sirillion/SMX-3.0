@@ -1,0 +1,38 @@
+<SMXcore file="XUi_Menu/smx/templates/menu_sandbox.xml">
+
+<!--	// SMX // SMXmenu - This file contains the Sandbox Options Templates, the files are loaded into the mod using include from the main templates.xml file in XUi_Menu. -->
+
+		<!--	// SMX // SMXmenu Check and Template Inject - First we check if we are loaded (SMXmenu), then we load the Sandbox Options templates. -->
+
+				<conditional>
+					<if cond="mod_loaded('zSMXmenu') and (not mod_loaded('Gears') or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'True' or modsetting('SMXcore', 'global', 'SMXmenu.SMXmenu.Enabled') == 'true')">
+
+						<append xpath="/templates">
+
+						<!--	// SMX // Sandbox Option - SMX version of the vanilla 3.3 sandbox_option template (smx label, outlined combobox). Controller, names and bindings are kept identical. -->
+
+							<smx_sandbox_option width="560">
+								<rect width="${width}" height="40" controller="SandBoxOptionEntry" visible="{% has_entry or is_separator }">
+									<label					name="ControlLabel" depth="4" pos="0,-20" width="250" height="30" pivot="left"
+															style="smx_label_outline, hover"
+															text="{% localization(title) + (option_changed ? '[FF]*' : '[00]*') }" tooltip_key="{tooltip_key}" font_size="22" justify="right"
+															overflow="ShrinkContent" max_line_count="1"
+															color="{% option_enabled ? color(255,255,255,255) : color(160,160,160,255) }"
+															visible="{% has_entry }"
+														/>
+									<smx_combobox_outline	name="ControlCombo" type="ComboBoxList`1[XUiC_SandBoxOptionEntry+SandboxOptionValue]" pos="260,-4" width="${width-270}" height="32"
+															font_size="22" value_wrap="false"
+															tooltip_key="{% option_enabled ? tooltip_key : ( option_disabled_by_option ? tooltip_key_disabledoption : 'xuiSandboxDisabledByMod' ) }"
+															enabled_color="{% option_default ? color(255,255,255,255) : color(175,30,25,255) }" disabled_color="160,160,160,255"
+															enabled="{% option_enabled }"
+															visible="{% has_entry }"
+														/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								</rect>
+							</smx_sandbox_option>
+
+						</append>
+
+					</if>
+				</conditional>
+
+</SMXcore>

@@ -1,0 +1,232 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_power.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX power windows (the SMX 2.6 designs in the SMX 3 left panel): the power source (generator, battery bank,
+						solar bank), the trigger (pressure plate, motion sensor, timer relay ...), the ranged trap (turrets, dart trap), the camera and the
+						spotlight. Loaded with the SMX inventory windows from the main windows.xml file in XUi_InGame (zSMXui Windows.Inventory.Inventory).
+						Templates: XUi_InGame/smx/templates/templates_ui_power.xml. The vanilla window groups and controllers stay; 2.6 needed Quartz for the
+						power source gauges, SMXcore.XUi.PowerSourceStats turns them now.
+						The trigger, trap and spotlight panels share windowPowerCameraControlPreview (in all three groups): it holds the panel, its title
+						and the CAMERA preview on top (under the trap's TARGETING, SMXcore.XUi.CameraPreview); the trigger's OPTIONS and TARGETING, the
+						trap's AMMO follow under it. Section rows
+						as the other SMX panels: the title at the row, its line 12 under it. -->
+
+
+	<!--	// SMX // Power Source - Stats (windowPowerSourceStats) - The 2.6 power source: Refuel and Turn On / Off, the two gauges (power generation
+					and consumption), the fuel bar (generator), the charge of the batteries (battery bank) or the no fuel note (solar bank).
+					SMXcore.XUi.PowerSourceStats (vanilla PowerSourceStats: btnRefuel / btnOn with "clickable", lblOnOff, sprOnOff, sprFuelFill,
+					sprFillPotential). -->
+
+			<remove xpath="/windows/window[@name='windowPowerSourceStats']" />
+
+			<append xpath="/windows">
+
+				<window name="windowPowerSourceStats" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.PowerSourceStats, SMXcore" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{powertitle}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<sprite name="windowIcon" depth="4" size="1,1" sprite="{powersourceicon}" color="0,0,0,0" />
+
+							<!--	// SMX Comment // Refuel (generator only) and Turn On / Off, side by side or Turn On alone in the middle (2.6). -->
+							<smx_power_button name="btnRefuel" x="-740" y="-78" caption_key="xuiRefuel" icon="ui_game_symbol_gas" label="lblRefuel" icon_name="sprRefuel" visible="{showfuel}" /> <!-- XUi_InGame/smx/templates/templates_ui_power.xml -->
+							<rect name="btnOn" depth="5" pos="{# showfuel ? '-490,-78' : '-615,-78' }">
+								<button	name="clickable" depth="1" width="230" height="65" pivot="center"
+										sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.1"
+										defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+										sound="[default_click]" sound_play_on_hover="[default_hover]"
+									/>
+								<sprite name="sprOnOff" depth="2" pos="-82,0" size="26,26" pivot="center" sprite="ui_game_symbol_electric_switch" color="[white]" />
+								<label name="lblOnOff" depth="2" pos="12,-2" width="170" height="60" pivot="center" style="smx_label_outline" text_key="xuiTurnOn" font_size="24" spacing_x="2" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+							</rect>
+
+							<!--	// SMX Comment // The two 2.6 gauges: what the source can give and what it gives now, their titles above them. -->
+							<smx_power_gauge_card x="-740" y="-273" value="{maxoutput}W" icon="{powersourceicon}" title_key="smxuiPowerGeneration" needle="smxGenNeedle" />
+							<smx_power_gauge_card x="-490" y="-273" value="{power}W" icon="ui_game_symbol_electric_power" title_key="smxuiPowerConsumption" needle="smxUseNeedle" />
+
+							<!--	// SMX Comment // Fuel (generator), charge (battery bank) or the no fuel note (solar bank), 2.6; as wide as the two gauge cards over it. -->
+							<rect depth="3" pos="-615,-445">
+								<sprite depth="1" size="470,140" pivot="center" sprite="smx_chat_background" color="0,0,0,275" />
+								<rect visible="{showfuel}">
+									<sprite depth="3" pos="-200,24" size="32,32" pivot="center" sprite="ui_game_symbol_gas" color="[white]" />
+									<sprite depth="2" pos="-200,24" size="34,34" pivot="center" sprite="ui_game_symbol_gas" color="[black]" />
+									<sprite depth="2" pos="20,13" size="370,25" pivot="center" sprite="smx_fuelbar_background2" color="160,160,160,255" />
+									<sprite name="sprFillPotential" depth="3" pos="20,13" size="370,25" pivot="center" sprite="smx_fuelbar_background2" type="filled" fill="{potentialfuelfill}" color="222,206,163,255" />
+									<sprite name="sprFuelFill" depth="4" pos="12,13" size="370,25" pivot="center" sprite="smx_fuelbar_filled1" type="filled" fill="{fuelfill}" filldirection="horizontal" color="192,192,192,325" tooltip="{fueltitle}" />
+									<label depth="3" pos="-155,-20" width="80" height="25" pivot="center" style="smx_label_outline" text="0" font_size="18" justify="center" spacing_x="4" />
+									<label depth="3" pos="190,-20" width="80" height="25" pivot="center" style="smx_label_outline" text="{maxfuel}" font_size="18" justify="center" spacing_x="4" />
+									<sprite depth="2" pos="1,-19" size="150,32" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+									<label depth="3" pos="1,-20" width="150" height="32" pivot="center" style="smx_label_outline" text="{fuel}" font_size="28" justify="center" spacing_x="4" color="[smx_element_accentcolor_2]" />
+									<label depth="3" pos="1,-55" width="465" height="25" pivot="center" style="smx_label_outline" text_key="smxuiVehicleFuelLevel" font_size="18" justify="center" upper_case="true" spacing_x="4" color="[lightGrey]" />
+								</rect>
+								<rect visible="{smx_showbattery}">
+									<sprite depth="3" pos="-200,24" size="32,32" pivot="center" sprite="ui_game_symbol_electric_power" color="[white]" />
+									<sprite depth="2" pos="-200,24" size="34,34" pivot="center" sprite="ui_game_symbol_electric_power" color="[black]" />
+									<sprite depth="2" pos="20,23" size="352,45" pivot="center" sprite="smx_battery_bar" color="96,96,96,255" />
+									<sprite depth="4" pos="20,23" size="352,45" pivot="center" sprite="smx_battery_bar" type="filled" fill="{smx_batteryfill}" filldirection="horizontal" color="192,192,192,325" />
+									<label depth="3" pos="-155,-20" width="80" height="25" pivot="center" style="smx_label_outline" text="0" font_size="18" justify="center" spacing_x="4" />
+									<label depth="3" pos="190,-20" width="80" height="25" pivot="center" style="smx_label_outline" text="{smx_batterymax}" font_size="18" justify="center" spacing_x="4" />
+									<sprite depth="2" pos="1,-19" size="150,32" pivot="center" sprite="smx_chat_background" color="7,7,7,500" />
+									<label depth="3" pos="1,-20" width="150" height="32" pivot="center" style="smx_label_outline" text="{smx_batterycharge}" font_size="28" justify="center" spacing_x="4" color="[smx_element_accentcolor_2]" />
+									<label depth="3" pos="1,-55" width="465" height="25" pivot="center" style="smx_label_outline" text_key="smxuiPowerBatteryCharge" font_size="18" justify="center" upper_case="true" spacing_x="4" color="[lightGrey]" />
+								</rect>
+								<label depth="3" pos="1,0" width="465" height="25" pivot="center" style="smx_label_outline" text_key="smxuiPowerNoFuel" font_size="18" justify="center" upper_case="true" spacing_x="4" color="[lightGrey]" visible="{showsolar}" />
+							</rect>
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Power Source - Slots (windowPowerSourceSlots) - SLOTS: the generator / battery / solar cell slots as the 2.6 part slots (smx_required_part_cell)
+					(SOURCE 1 ...). Vanilla PowerSourceSlots, RequiredItemStack. -->
+
+			<remove xpath="/windows/window[@name='windowPowerSourceSlots']" />
+
+			<append xpath="/windows">
+
+				<window name="windowPowerSourceSlots" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+							<label depth="4" pos="-862,-540" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiSlots" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-615,-552" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<grid name="inventory" depth="3" pos="-726,-637" rows="2" cols="3" cell_width="111" cell_height="150" repeat_content="true" arrangement="horizontal" controller="PowerSourceSlots">
+								<smx_required_part_cell text="SOURCE ${1 + repeat_i}" slotindicator="ui_game_symbol_electric_power" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</grid>
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Power - Camera Preview (windowPowerCameraControlPreview) - The panel of the trigger, ranged trap and spotlight (the 2.6 dummy
+					background and preview in one: this window is in all three groups): the title, CAMERA with the preview (click it to control the
+					camera, the 2.6 hint on it). Vanilla CameraWindow (cameraClick, camera). -->
+
+			<remove xpath="/windows/window[@name='windowPowerCameraControlPreview']" />
+
+			<append xpath="/windows">
+
+				<window name="windowPowerCameraControlPreview" depth="4" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.CameraPreview, SMXcore" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="smxuiTitlePowerControls" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+
+							<!--	// SMX Comment // On top, or under the trap's TARGETING (SMXcore.XUi.CameraPreview). -->
+							<rect depth="4" pos="{# smx_trappreview ? '0,-125' : '0,0' }">
+								<label depth="4" pos="-862,-85" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiCameraPreview" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+								<sprite depth="4" pos="-615,-97" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+								<rect name="cameraClick" depth="5" pos="-867,-107" width="505" height="284" style="press" sound_play_on_press="false">
+									<sprite depth="1" width="505" height="284" sprite="smx_chat_background" color="7,7,7,500" />
+									<texture name="camera" depth="2" width="505" height="284" material="Materials/Transparent Colored" globalopacitymod="0" />
+									<smx_outline depth="3" width="505" height="284" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+									<sprite depth="4" pos="252,-266" width="505" height="36" pivot="center" sprite="smx_chat_background" color="7,7,7,325" />
+									<label depth="5" pos="252,-266" width="495" height="30" pivot="center" style="smx_label_outline" text_key="smxuiPowerCameraHint" font_size="18" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Power - Trigger (windowPowerTriggerOptions) - OPTIONS (the two option rows: start / end time, delay / duration ... set by the
+					trigger) with Reset, and TARGETING (motion sensors). Vanilla PowerTriggerOptions (optionSelector1 / 2, btnOn, pnlTargeting). -->
+
+			<remove xpath="/windows/window[@name='windowPowerTriggerOptions']" />
+
+			<append xpath="/windows">
+
+				<window name="windowPowerTriggerOptions" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="PowerTriggerOptions" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+							<label depth="4" pos="-862,-431" width="300" height="20" pivot="left" style="smx_label_outline" text_key="btnOptions" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-615,-443" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<smx_power_option_selector name="optionSelector1" y="-473" /> <!-- XUi_InGame/smx/templates/templates_ui_power.xml -->
+							<smx_power_option_selector name="optionSelector2" y="-513" />
+							<smx_power_button name="btnOn" x="-615" y="-575" caption_key="lblContextActionReset" icon="server_refresh" />
+							<smx_power_targeting y="-645" />
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Power - Ranged Trap (windowPowerRangedTrapOptions, windowPowerTrapSlots) - TARGETING on top, the preview, then AMMO (2.6): the
+					ammo slots as the 2.6 part slots (no small indicator diamond) and the lock (Turn On / Off). Vanilla PowerRangedTrapOptions (pnlTargeting), PowerRangedAmmoSlots (btnOn in windowPowerTrapSlots). -->
+
+			<remove xpath="/windows/window[@name='windowPowerRangedTrapOptions']" />
+			<remove xpath="/windows/window[@name='windowPowerTrapSlots']" />
+
+			<append xpath="/windows">
+
+				<window name="windowPowerRangedTrapOptions" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="PowerRangedTrapOptions" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+							<smx_power_targeting y="-85" /> <!-- XUi_InGame/smx/templates/templates_ui_power.xml -->
+						</rect>
+					</rect>
+				</window>
+
+				<window name="windowPowerTrapSlots" depth="5" pos="0,400" width="1185" height="780" anchor="CenterCenter" cursor_area="true">
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+							<label depth="4" pos="-862,-553" width="300" height="20" pivot="left" style="smx_label_outline" text_key="xuiAmmo" font_size="16" spacing_x="2" justify="left" upper_case="true" color="[lightGrey]" />
+							<sprite depth="4" pos="-615,-565" width="505" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" />
+							<grid name="inventory" depth="3" pos="-726,-650" rows="1" cols="3" cell_width="111" cell_height="150" repeat_content="true" arrangement="horizontal" controller="PowerRangedAmmoSlots">
+								<smx_required_part_cell text="AMMO ${1 + repeat_i}" slotindicator="ui_game_symbol_bullet" indicator="false" /> <!-- XUi_InGame/smx/templates/templates_ui_inventory.xml -->
+							</grid>
+							<smx_power_button name="btnOn" x="-615" y="-775" caption_key="xuiTurnOn" icon="ui_game_symbol_lock" /> <!-- XUi_InGame/smx/templates/templates_ui_power.xml -->
+						</rect>
+					</rect>
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Power - Camera Control (windowPowerCameraControl) - Looking through the camera (2.6): the view in an SMX frame in the middle of the
+					screen, drag it to aim, the 2.6 hint under it (Esc to leave, fire when the ammo is locked). Vanilla CameraWindow (cameraDrag, camera). -->
+
+			<remove xpath="/windows/window[@name='windowPowerCameraControl']" />
+
+			<append xpath="/windows">
+
+				<window name="windowPowerCameraControl" depth="14" pos="-600,450" width="1200" height="810" anchor="CenterCenter" controller="CameraWindow" visible="false">
+					<rect name="cameraDrag" depth="10005" pos="0,-46" width="1200" height="760" style="drag">
+						<sprite depth="1" width="1200" height="760" sprite="smx_chat_background" color="7,7,7,500" />
+						<texture name="camera" depth="2" pos="3,-3" width="1194" height="754" material="Materials/Transparent Colored" globalopacitymod="0" />
+						<smx_outline depth="3" width="1200" height="760" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<sprite depth="4" pos="600,-738" width="1200" height="40" pivot="center" sprite="smx_chat_background" color="7,7,7,325" />
+						<label depth="5" pos="600,-738" width="1180" height="32" pivot="center" style="smx_label_outline" text_key="smxuiPowerCameraControlHint" font_size="20" spacing_x="3" justify="center" upper_case="true" color="[lightGrey]" parse_actions="true" />
+					</rect>
+				</window>
+
+			</append>
+
+</SMXcore>

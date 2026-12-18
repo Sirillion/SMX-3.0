@@ -1,0 +1,49 @@
+<SMXcore file="XUi_InGame/smx/compatibility/WMMTraderQuestMap/templates.xml">
+
+<!--	// SMX // Compatibility - Trader Quest Map (WMMTraderQuestMap, not part of SMX), the 2.6 adaptation behind SMX26LegacyUi. Loaded only while the mod is installed, from the main templates.xml in XUi_InGame. -->
+
+
+				<conditional>
+					<if cond="mod_loaded('SMX26LegacyUi')">
+
+						<append xpath="/controls">
+
+							<smx_quest_waypoint_entry>
+								<rect pos="0,0" width="550" height="43" controller="XUiC_WMMMapWaypointListEntry, WMMTraderQuestMap">
+									<!--sprite depth="3" name="backgroundMain" sprite="menu_empty3px" pos="-3,3" width="354" height="49" color="[black]" type="sliced" fillcenter="false" /-->
+									<sprite name="background" depth="1" pos="0,0" width="550" height="45" style="scroll, press, hover" type="sliced" color="[darkGrey]" sound="[recipe_click]" sound_play_on_hover="[default_hover]" />
+									<sprite name="Icon" depth="4" pos="10,-9" size="24,24" sprite="ui_game_symbol_quest" foregroundlayer="true" />
+									<label name="Name" depth="4" pos="300,-22" width="500" height="45" style="smx_label_outline" text="Name" font_size="24" justify="left" pivot="center" spacing_x="2" />
+									<label name="Distance" depth="4" pos="270,-22" width="500" height="45" style="smx_label_outline" text="0.7KM" font_size="24" justify="right" pivot="center" spacing_x="2" />
+								</rect>
+							</smx_quest_waypoint_entry>
+
+						</append>
+						
+						<!--set xpath="/controls/quest_waypoint_entry/rect/@width">290</set>
+						
+						<remove xpath="/controls/quest_waypoint_entry/rect/sprite[@name='backgroundMain']" />
+						<set xpath="/controls/quest_waypoint_entry/rect/sprite[@name='background']/@width">290</set>
+
+						<setattribute xpath="/controls/quest_waypoint_entry/rect/sprite[@name='Icon']" name="size">20,20</setattribute>
+						<set xpath="/controls/quest_waypoint_entry/rect/sprite[@name='Icon']/@pos">10,-9</set>
+
+						<setattribute xpath="/controls/quest_waypoint_entry/rect/label" name="style">smx_label_outline</setattribute>
+						<setattribute xpath="/controls/quest_waypoint_entry/rect/label" name="spacing_x">2</setattribute>
+
+						<set xpath="/controls/quest_waypoint_entry/rect/label/@font_size">16</set>
+
+						<set xpath="/controls/quest_waypoint_entry/rect/label/@width">260</set>
+
+						<set xpath="/controls/quest_waypoint_entry/rect/label[@name='Name']/@pos">160,-20</set>
+						<set xpath="/controls/quest_waypoint_entry/rect/label[@name='Name']/@width">230</set>
+						<set xpath="/controls/quest_waypoint_entry/rect/label[@name='Name']/@justify">left</set>
+						
+						<set xpath="/controls/quest_waypoint_entry/rect/label[@name='Distance']/@pos">160,-20</set>
+						<set xpath="/controls/quest_waypoint_entry/rect/label[@name='Distance']/@width">230</set>
+						<set xpath="/controls/quest_waypoint_entry/rect/label[@name='Distance']/@justify">right</set-->
+
+					</if>
+				</conditional>
+
+</SMXcore>

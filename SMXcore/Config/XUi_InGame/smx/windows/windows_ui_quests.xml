@@ -1,0 +1,318 @@
+<SMXcore file="XUi_InGame/smx/windows/windows_ui_quests.xml">
+
+<!--	// SMX // SMXui - This file contains the SMX 2.x Quest windows (the unfinished SMX 2.6 quest design, finished in the style of the SMX Challenges windows), the
+						files are loaded into the mod using include from the main windows.xml file in XUi_InGame (SMXui part, only while its Gears switch in SMXcore is on).
+						Gears setting zSMXui Windows.Character.Quests: SMX2x (default) or Vanilla; Vanilla does not load this file. Templates:
+						XUi_InGame/smx/templates/templates_ui_quests.xml. C#: Source/XUi/Quests/QuestControllers.cs.
+						Same window size and coordinates as the Challenges windows (CenterCenter, 0,400, 1185 x 780), every group anchored to its screen edge
+						(left panel 918,-117 / right panel -918,-117 / bottom 918,916). Left: the quests (filters, search, Track / Show on Map / Remove / Share, the tier under the bottom line, the
+						quests as rows with a slot and their info, scrolling) and, while shared quests are not accepted automatically, the shared quests (Accept /
+						Show on Map / Cancel) in a box under them. Right: the selected quest (name, quest icon in the 2.6 diamond, category and who shared it),
+						its description, objectives and rewards, each in a box with a small subtitle.
+						Vanilla controllers (QuestListWindow / QuestList, QuestSharedListWindow / QuestSharedList, QuestObjectivesWindow, QuestRewardsWindow), the
+						description and the cells with the SMX additions. Vanilla looks the buttons up as buttons (smx_quest_icon_button). -->
+
+
+	<!--	// SMX // Quests - List (windowQuestList) - The solid 2.6 background over the game and the left panel. A scroll list of up to 100 quests (shorter while the shared quests
+					box shows under them). Vanilla QuestListWindow (buttons, search) and QuestList (cells, the pager under the list's parent). -->
+
+			<remove xpath="/windows/window[@name='windowQuestList']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestList" depth="13" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.QuestListWindow, SMXcore" cursor_area="true" visible_quest_count="{# questsautoaccept ? 100 : 100}">
+
+					<!--	// SMX Comment // The 2.6 solid background: its own full screen panel (a layer of its own behind the windows, catching the clicks) with the
+										news screen background at 250 (globalopacitymod 0: not faded by the game's background opacity option). -->
+					<panel name="noclick" depth="-2" pos="-2000,2000" width="8000" height="8000" on_press="true" createuipanel="true" disableautobackground="true" gamepad_selectable="false">
+						<texture	name="bgTexture" depth="0" anchor_left="#cam,0,-5" anchor_right="#cam,1,5" anchor_bottom="#cam,0,-5" anchor_top="#cam,1,5"
+									texture="@:Textures/UI/news_background.jpg"
+									color="255,255,255,250" globalopacitymod="0"
+								/>
+					</panel>
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="-627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="-612,4" width="590" height="50" pivot="center"
+									style="smx_label_outline"
+									text_key="xuiQuests" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="-612,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<!--	// SMX Comment // Filters, where the crafting window has its categories: each switches one kind of quest on or off (white while shown). -->
+							<rect depth="4">
+								<smx_quest_icon_button button="filterActive" pos="-655,-57" size="28,28" sprite="ui_game_symbol_quest" tooltip_key="smxuiQuestFilterActive" /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+								<smx_quest_icon_button button="filterCompleted" pos="-612,-57" size="28,28" sprite="ui_game_symbol_check" tooltip_key="completed" />
+								<smx_quest_icon_button button="filterFailed" pos="-569,-57" size="28,28" sprite="ui_game_symbol_x" tooltip_key="failed" />
+							</rect>
+
+							<!--	// SMX Comment // The search on the left and beside it the buttons as icons (the 2.6 ones). Vanilla moves them when one hides. -->
+							<rect name="searchControls" depth="4">
+								<smx_textfield_outline	name="searchInput" depth="5" pos="-843,-93" width="275" height="40"
+														font_size="18" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm"
+													/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<sprite name="searchIcon" depth="7" pos="-823,-113" size="25,25" pivot="center" sprite="ui_game_symbol_search" />
+							</rect>
+							<rect depth="4">
+								<smx_quest_icon_button button="trackBtn" pos="-530,-113" sprite="ui_game_symbol_compass" tooltip_key="lblToggleActive" /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+								<smx_quest_icon_button button="showOnMapBtn" pos="-484,-113" sprite="ui_game_symbol_map" tooltip_key="lblShowOnMap" />
+								<smx_quest_icon_button button="questRemoveBtn" pos="-438,-113" sprite="ui_game_symbol_quest_remove" tooltip_key="lblRemoveQuest" />
+								<smx_quest_icon_button button="questShareBtn" pos="-392,-113" sprite="ui_game_symbol_players" tooltip_key="lblShareQuest" />
+							</rect>
+
+							<!--	// SMX Comment // The quests in a scroll list, as the Challenges (scrollbar on the outer, left side), six rows high; down to the shared quests when they show. -->
+							<rect name="questsScroll" depth="4">
+								<sprite name="arrowUp" depth="6" pos="-881,-156" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="-881,-756" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="-887,-176" barheight="560"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="-902,-146" width="595" height="{# questsautoaccept ? 620 : 357}" clippingsoftness="0,10">
+									<grid name="questList" depth="2" pos="290,-53" rows="100" cols="1" cell_width="505" cell_height="101" repeat_content="true" arrangement="vertical" controller="QuestList">
+										<smx_quest_entry name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+									</grid>
+								</scrollview>
+							</rect>
+
+							<!--	// SMX Comment // The bottom line, anchored to the bottom left corner. -->
+							<rect name="smx_anchor_bottomleft" depth="5" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+								<rect pos="918,916">
+									<label	depth="4" pos="-597,-789" width="540" height="22" pivot="center"
+											style="smx_label_outline"
+											text="{queststier}" font_size="18" justify="center" upper_case="true" spacing_x="4"
+											color="[mediumGrey]"
+										/>
+									<sprite	depth="1" pos="-597,-774" width="301" height="5" pivot="center"
+											sprite="smx_sepline_window"
+											color="[smx_separator_main]" globalopacitymod="0"
+										/>
+								</rect>
+							</rect>
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quests - Shared List (windowQuestSharedList) - The shared quests box under the quests (only while shared quests are not accepted
+					automatically): Accept / Show on Map / Cancel, two rows and its own pager. Vanilla QuestSharedListWindow / QuestSharedList. -->
+
+			<remove xpath="/windows/window[@name='windowQuestSharedList']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestSharedList" depth="13" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="QuestSharedListWindow" cursor_area="true" visible="{# !questsautoaccept}">
+
+					<rect name="smx_anchor_topleft" anchor_left="#cam,0,0" anchor_right="#cam,0,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect name="content" pos="918,-117">
+
+							<sprite depth="4" pos="-612,-508" width="505" height="4" pivot="center" sprite="smx_sepline_1" color="[smx_element_separation_2]" />
+							<label	depth="4" pos="-865,-523" width="300" height="20" pivot="topleft"
+									style="smx_label_outline"
+									text_key="xuiSharedQuests" font_size="16" justify="left" upper_case="true" spacing_x="2"
+									color="[smx_label_white_dim]"
+								/>
+
+							<smx_quest_icon_button button="acceptBtn" pos="-620,-533" sprite="ui_game_symbol_check" tooltip_key="lblAcceptQuest" /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+							<smx_quest_icon_button button="showOnMapBtn" pos="-575,-533" sprite="ui_game_symbol_map" tooltip_key="lblShowOnMap" />
+							<smx_quest_icon_button button="questRemoveBtn" pos="-530,-533" sprite="ui_game_symbol_x" tooltip_key="lblCancelQuest" />
+
+							<grid name="questList" depth="4" pos="-612,-593" rows="2" cols="1" cell_width="505" cell_height="101" repeat_content="true" arrangement="horizontal" controller="QuestSharedList">
+								<smx_quest_entry name="0" />
+							</grid>
+							<smx_pager name="pager" depth="4" pos="-467,-518" contents_parent="content" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quests - Description (windowQuestDescription) - The right panel: the quest name with its icon in the 2.6 diamond at the left end of the
+					title, category and who shared it under it, and the description in a scroll box (scrollbar on the outer, right side). -->
+
+			<remove xpath="/windows/window[@name='windowQuestDescription']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestDescription" depth="14" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.QuestDescriptionWindow, SMXcore" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+
+							<sprite	name="smx_panel_background" depth="2" pos="627,0" width="627" pivot="center" anchor_top="#cam,1,-50" anchor_bottom="#cam,0,-84"
+									sprite="smx_background_menu" type="sliced" flip="horizontally"
+									color="7,7,7,219" globalopacitymod="0"
+								/>
+
+							<label	depth="4" pos="611,4" width="450" height="50" pivot="center"
+									style="smx_label_outline"
+									text="{smx_questname}" font_size="50" justify="center" spacing_x="2" upper_case="true"
+									overflow="ShrinkContent" max_line_count="1"
+									color="[smx_label_white_full]"
+								/>
+							<sprite	depth="4" pos="611,-31" width="500" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/>
+							<label	depth="4" pos="611,-46" width="540" height="22" pivot="center"
+									style="smx_label_outline"
+									text="{smx_questsubtitle}" font_size="18" justify="center" upper_case="true" spacing_x="4"
+									color="[mediumGrey]"
+								/>
+							<label	depth="4" pos="611,-46" width="540" height="22" pivot="center"
+									style="smx_label_outline"
+									text="{sharedbyname}" font_size="18" justify="right" upper_case="true" spacing_x="4"
+									color="[mediumGrey]"
+								/>
+
+							<!--	// SMX Comment // Quest icon, or the trader who gave the quest, in the 2.6 diamond at the left end of the title (as the challenge icon). -->
+							<rect name="smx_quest_icon" depth="5" pos="316,-26" visible="{smx_hasquest}">
+								<sprite depth="1" pos="0,-4" size="120,120" pivot="center" sprite="smx_background_diamond" color="7,7,7,235" rotation="45" />
+								<sprite depth="2" pos="0,-5" size="115,115" pivot="center" sprite="smx_background_diamond" color="96,96,96" rotation="45" />
+								<sprite depth="4" pos="0,-5" size="98,98" sprite="smx_slot_durability" flip="horizontally" pivot="center" color="0,0,0,275" rotation="45" />
+								<sprite depth="6" pos="0,-4" size="100,100" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+								<sprite depth="7" pos="0,-4" size="70,70" pivot="center" sprite="{smx_questicon}" foregroundlayer="true" visible="{#!smx_hastrader}" />
+								<sprite depth="7" pos="0,0" width="120" height="133" pivot="center" sprite="{smx_questtrader}" foregroundlayer="true" visible="{smx_hastrader}" /> <!--	// SMX Comment // The trader who gave the quest: the picture's lower edges follow the light background of this diamond, down to its tip. -->
+							</rect>
+
+							<!--	// SMX Comment // Description in a scroll box. -->
+							<rect name="descriptionBox" depth="3" pos="369,-91" width="500" height="190">
+								<sprite depth="1" sprite="menu_empty" type="sliced" color="7,7,7,275" />
+								<label depth="4" pos="10,-10" width="300" height="20" pivot="topleft" style="smx_label_outline" text_key="xuiDescriptionLabel" font_size="16" justify="left" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" />
+								<sprite depth="4" pos="10,-32" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+								<sprite name="arrowUp" depth="6" pos="520,-10" size="12,12" pivot="center" rotation="-90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<sprite name="arrowDown" depth="6" pos="520,-180" size="12,12" pivot="center" rotation="90" sprite="ui_game_symbol_arrow_menu" color="[smxmenu_scrollbar_handler]" />
+								<smx_scrollbar	name="scrollbar" pos="514,-30" barheight="130"
+												thumb_color_hover="[smxmenu_scrollbar_handler_hover]" thumb_color_active="[smxmenu_scrollbar_handler]" thumb_color_inactive="[smxmenu_scrollbar_background_hover]"
+												background_color="[smxmenu_scrollbar_background]"
+											/> <!-- XUi_Common/smx/templates/common_elements.xml -->
+								<scrollview name="scrollview" depth="5" pos="2,-36" width="496" height="150" clippingsoftness="0,10">
+									<label depth="2" pos="8,-4" width="480" height="20" pivot="topleft" style="smx_label_outline" text="{questdescription}" font_size="22" spacing_y="2" overflow="resizeheight" on_scroll="true" visible="{smx_hasquest}" />
+									<label depth="2" pos="8,-4" width="480" height="20" pivot="topleft" style="smx_label_outline" text_key="xuiDescriptionNotAvailable" font_size="22" overflow="resizeheight" color="[smx_label_white_dim]" visible="{showempty}" />
+								</scrollview>
+								<smx_outline width="500" height="190" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+							</rect>
+
+						</rect>
+					</rect>
+
+					<!--	// SMX Comment // The 2.6 line at the bottom of the right panel (mirrors the left panel one). -->
+					<rect name="smx_anchor_bottomright" depth="5" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,0,0" anchor_top="#cam,0,1">
+						<rect pos="-918,916">
+							<!--sprite	depth="1" pos="597,-774" width="301" height="5" pivot="center"
+									sprite="smx_sepline_window"
+									color="[smx_separator_main]" globalopacitymod="0"
+								/-->
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quests - Objectives (windowQuestObjectives) - The objectives box: up to eight objectives as rows in the style of the Debug Menu's toggles (vanilla fills them without a count check; the most any quest has is seven), the
+					tier the quest adds (and the limited mark) top right, the requirements at the bottom. Over the description window, whose panel background would cover it at the same depth. Vanilla QuestObjectivesWindow / QuestObjectiveList. -->
+
+			<remove xpath="/windows/window[@name='windowQuestObjectives']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestObjectives" depth="15" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="QuestObjectivesWindow" cursor_area="true" quest_limited_color="[smx_indicator_red]" quest_limited_complete_color="[white]">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<sprite depth="2" pos="619,-296" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<rect name="objectivesBox" depth="3" pos="369,-311" width="500" height="290">
+								<sprite depth="1" width="500" height="290" sprite="smx_background_menu" color="0,0,0,190" />
+								<label depth="4" pos="10,-10" width="300" height="20" pivot="topleft" style="smx_label_outline" text_key="xuiObjectives" font_size="16" justify="left" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" />
+								<label depth="4" pos="490,-10" width="300" height="20" pivot="topright" style="smx_label_outline" text="{tieradd}" font_size="16" justify="right" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" visible="{#!tieraddlimited}" />
+								<label depth="4" pos="456,-10" width="300" height="20" pivot="topright" style="smx_label_outline" text="{tieradd}" font_size="16" justify="right" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" visible="{tieraddlimited}" />
+								<sprite depth="4" pos="10,-32" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+								<sprite depth="4" pos="478,-20" size="22,22" pivot="center" sprite="ui_game_symbol_quest_limited" color="{tieraddlimitedcolor}" visible="{tieraddlimited}" />
+
+								<rect depth="3" visible="{showquest}">
+									<grid name="objectiveList" depth="3" pos="10,-38" rows="8" cols="1" cell_width="480" cell_height="29" repeat_content="true" arrangement="vertical" controller="QuestObjectiveList">
+										<smx_quest_objective_entry name="0" /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+									</grid>
+									<label depth="4" pos="10,-271" width="480" height="18" pivot="topleft" style="smx_label_outline" text="{questrequirementstitle}: {questrequirements}" font_size="16" justify="left" overflow="ShrinkContent" max_line_count="1" visible="{showrequirements}" />
+								</rect>
+								<label depth="4" pos="10,-40" width="480" height="60" pivot="topleft" style="smx_label_outline" text_key="xuiObjectivesNotAvailable" font_size="22" justify="left" color="[smx_label_white_dim]" visible="{showempty}" />
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+
+	<!--	// SMX // Quests - Rewards (windowQuestRewards) - The rewards, without a frame: the reward options under the title's line as bare diamonds, the experience and the coins under a line below them (smx_quest_reward_slot, SMXcore.XUi.QuestRewardsWindow),
+					the chain rewards when the quest has any, when the quest was completed / failed top right. Over the description window like the objectives. -->
+
+			<remove xpath="/windows/window[@name='windowQuestRewards']" />
+
+			<append xpath="/windows">
+
+				<window name="windowQuestRewards" depth="15" pos="0,400" width="1185" height="780" anchor="CenterCenter" controller="SMXcore.XUi.QuestRewardsWindow, SMXcore" cursor_area="true">
+
+					<rect name="smx_anchor_topright" anchor_left="#cam,1,0" anchor_right="#cam,1,1" anchor_bottom="#cam,1,-1" anchor_top="#cam,1,0">
+						<rect pos="-918,-117">
+							<sprite depth="2" pos="619,-616" width="300" height="3" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+							<rect name="rewardsBox" depth="3" pos="369,-631" width="500" height="215">
+								<sprite depth="1" width="500" height="215" sprite="smx_background_menu" color="0,0,0,190" />
+								<label depth="4" pos="10,-10" width="90" height="20" pivot="topleft" style="smx_label_outline" text_key="xuiRewards" font_size="16" justify="left" upper_case="true" spacing_x="2" color="[smx_label_white_dim]" />
+								<sprite depth="4" pos="10,-32" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+
+								<!--	// SMX Comment // On the title's line: how many rewards you get to choose, when the quest was completed / failed instead. -->
+								<label depth="4" pos="490,-10" width="380" height="20" pivot="topright" style="smx_label_outline" text="{finishtime}" font_size="16" justify="right" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_dim]" />
+								<label depth="4" pos="490,-10" width="380" height="20" pivot="topright" style="smx_label_outline" text="{smx_rewardchoose}" font_size="16" justify="right" upper_case="true" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_dim]" />
+
+								<rect depth="3" visible="{showquest}">
+									<!--	// SMX Comment // The experience and the coins under the lower line, at the size of the quest offer, the coins from the right with their icon last, as far in as the experience from the left. That line is as far under the diamonds as the upper one is over them. -->
+									<sprite depth="4" pos="10,-169" width="480" height="2" pivot="left" sprite="smx_sepline_title" color="[smx_separator_main]" />
+									<sprite depth="4" pos="24,-175" size="30,30" sprite="ui_game_symbol_xp" visible="{smx_offerhasxp}" />
+									<label depth="4" pos="59,-178" width="120" height="30" pivot="topleft" style="smx_label_outline" text="{smx_rewardxp}" font_size="24" justify="left" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_dim]" visible="{smx_offerhasxp}" />
+									<sprite depth="4" pos="446,-175" size="30,30" atlas="ItemIconAtlas" sprite="casinoCoin" foregroundlayer="true" visible="{smx_rewardhascoins}" />
+									<label depth="4" pos="441,-178" width="250" height="30" pivot="topright" style="smx_label_outline" text="{smx_rewardcoins}" font_size="24" justify="right" spacing_x="2" overflow="ShrinkContent" max_line_count="1" color="[smx_label_white_dim]" visible="{smx_rewardhascoins}" />
+
+									<!--	// SMX Comment // The reward options under the line. -->
+									<grid name="rewardOptions" depth="4" pos="48,-93" rows="1" cols="5" cell_width="101" cell_height="101" repeat_content="false" arrangement="horizontal">
+										<smx_quest_reward_slot index="1" /> <!-- XUi_InGame/smx/templates/templates_ui_quests.xml -->
+										<smx_quest_reward_slot index="2" />
+										<smx_quest_reward_slot index="3" />
+										<smx_quest_reward_slot index="4" />
+										<smx_quest_reward_slot index="5" />
+									</grid>
+
+									<!--	// SMX Comment // Chain rewards, when the quest has any, on their own strip under the box. -->
+									<rect depth="1" pos="0,-215" width="500" height="24" visible="{smx_haschain}">
+										<sprite depth="1" width="500" height="24" sprite="smx_background_menu" color="0,0,0,190" />
+										<label depth="2" pos="10,-3" width="480" height="20" pivot="topleft" style="smx_label_outline" text="{chaintitle}{chainrewards}" font_size="16" justify="left" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+									</rect>
+								</rect>
+								<label depth="4" pos="10,-40" width="480" height="60" pivot="topleft" style="smx_label_outline" text_key="xuiRewardsNotAvailable" font_size="22" justify="left" color="[smx_label_white_dim]" visible="{showempty}" />
+							</rect>
+						</rect>
+					</rect>
+
+				</window>
+
+			</append>
+
+</SMXcore>

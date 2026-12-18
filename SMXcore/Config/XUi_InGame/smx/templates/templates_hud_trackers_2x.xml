@@ -1,0 +1,64 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_hud_trackers_2x.xml">
+
+<!--	// SMX // SMXhud - This file contains the templates for the SMX 2.x Quest and Recipe Trackers, the files are loaded into the mod using include from the main
+						templates.xml file in XUi_InGame (SMXhud part, zSMXhud Trackers.Trackers.Style SMX2x). -->
+
+
+	<!--	// SMX // Quest Objective Entry - The 2.6 smx_quest_objective_tracker_entry: a diamond per objective on a vertical line, its centre coloured by the
+						objective state. Detailed (default): a dark panel left of the diamond with the objective and its state. Minimalistic: only the state, right
+						of the diamond (Gears zSMXhud Trackers.Trackers.QuestDetail). Vanilla QuestTrackerObjectiveEntry controller and bindings. -->
+
+			<append xpath="/templates">
+
+				<smx_quest_objective_tracker_entry>
+					<rect name="smxhud_questtracker_entry" width="40" height="40" controller="QuestTrackerObjectiveEntry" visible="{hasobjective}">
+						<sprite name="verticalArt" depth="0" pos="0,-20" width="50" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" rotation="90" />
+
+						<sprite name="smxhud_artbox_background_45" depth="1" pos="1,0" width="37" height="37" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+						<sprite name="smxhud_artbox_foreground_45" depth="2" pos="1,0" width="33" height="33" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smx_element_accentcolor_3]" globalopacitymod="1.2" />
+
+						<sprite name="iconTrack" depth="3" pos="1,0" width="22" height="22" style="hover" sprite="smx_background_diamond" pivot="center" rotation="45" color="{objectivecompletecolor}" tooltip="{objectiveoptional}{objectivedescription}" />
+
+						<rect name="bgPanel" depth="1" pos="-180,17" width="180" height="34"> <!--	// SMX Comment // 3.x panels draw no background any more: a sprite does -->
+								<sprite name="background" depth="0" sprite="ui_game_panel_header" type="sliced" color="[black_threequarters_alpha]" globalopacitymod="0" />
+							<label name="smxhud_questtracker_objective" depth="3" pos="75,-8" width="150" height="16" pivot="center" style="smx_label_outline" text=" {objectiveoptional}{objectivedescription} " font_size="14" justify="left" upper_case="true" color="[smxhud_element_labelcolor_1]" />
+							<label name="smxhud_questtracker_state" depth="3" pos="75,-26" width="150" height="16" pivot="center" style="smx_label_outline" text=" [{objectivecompletehexcolor}]{objectivestate}[-]" font_size="14" justify="left" upper_case="true" color="[smxhud_element_labelcolor_1]" />
+						</rect>
+
+						<label name="smxhud_questtracker_state_minimal" depth="3" pos="85,0" width="120" height="16" pivot="center" style="smx_label_outline" text=" [{objectivecompletehexcolor}]{objectivestate}[-]" font_size="14" justify="left" upper_case="true" color="[smxhud_element_labelcolor_1]" visible="false" />
+					</rect>
+				</smx_quest_objective_tracker_entry>
+
+
+	<!--	// SMX // Recipe Ingredient Entry - The 2.6 smx_recipe_ingredient_tracker_entry: the ingredient icon in a diamond with the count under it (coloured
+						when complete). Vanilla RecipeTrackerIngredientEntry controller and bindings. -->
+
+				<smx_recipe_ingredient_tracker_entry>
+					<rect name="smx_recipetracker_entry" width="40" height="40" controller="RecipeTrackerIngredientEntry">
+						<!--	// SMX Comment // The controller sets its own rect visible on every refresh, so the empty check sits on an inner rect. -->
+						<rect visible="{hasingredient}">
+							<!--	// SMX Comment // Each ingredient carries its own piece of the line, so the line ends with the last ingredient. -->
+							<sprite name="horizontalArt" depth="0" width="40" height="4" pivot="center" sprite="smx_sepline_1" color="[smxui_element_separation_1]" />
+							<sprite name="smxhud_artbox_background_45" depth="1" width="37" height="37" sprite="smx_background_diamond" pivot="center" rotation="45" color="[smxhud_element_background]" globalopacitymod="1.8" />
+							<sprite name="smxhud_artbox_foreground_45" depth="2" width="33" height="33" sprite="smx_foreground_diamond" pivot="center" rotation="45" color="[smx_element_accentcolor_3]" globalopacitymod="1.2" />
+
+							<sprite name="iconTrack" depth="3" size="32,32" pivot="center" style="hover" atlas="ItemIconAtlas" sprite="{itemicon}" color="255,255,255,375" tooltip="{itemname}: [{ingredientcompletehexcolor}]{itemcount}[-]" />
+
+							<label name="smx_recipetracker_ingredient" depth="3" pos="-2,-30" width="40" height="16" pivot="center" style="smx_label_outline" text=" [{ingredientcompletehexcolor}]{itemcount}[-]" font_size="14" justify="center" upper_case="true" color="[smxhud_element_labelcolor_1]" />
+						</rect>
+					</rect>
+				</smx_recipe_ingredient_tracker_entry>
+
+			</append>
+
+
+	<!--	// SMX // Quest Objective Entry - Minimalistic (Gears zSMXhud Trackers.Trackers.QuestDetail = Minimalistic). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and modsetting('zSMXhud', 'global', 'Trackers.Trackers.QuestDetail') == 'Minimalistic'">
+					<setattribute xpath="/templates/smx_quest_objective_tracker_entry/rect/rect[@name='bgPanel']" name="visible">false</setattribute>
+					<setattribute xpath="/templates/smx_quest_objective_tracker_entry/rect/label[@name='smxhud_questtracker_state_minimal']" name="visible">true</setattribute>
+				</if>
+			</conditional>
+
+</SMXcore>

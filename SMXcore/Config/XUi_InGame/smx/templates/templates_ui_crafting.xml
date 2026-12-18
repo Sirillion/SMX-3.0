@@ -1,0 +1,120 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_crafting.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x basic Crafting windows (SMX 2.6 designs), the files are loaded into the mod using include
+						from the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Crafting.Crafting SMX2x). Windows: XUi_InGame/smx/windows/windows_ui_crafting.xml.
+						C#: Source/XUi/Crafting/RecipeEntry.cs. Changes from 2.6: SMXcore.XUi.RecipeEntry instead of Quartz.RecipeEntry, the category and
+						tooltip bindings live (2.6 read them once). -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Crafting Category Icon - The 2.6 smx_crafting_category_icon: the category icon as a button (vanilla CategoryEntry). -->
+
+				<smx_crafting_category_icon categoryname="" spritename="" displayname="" displayname_key="">
+					<button	name="categoryIcon" depth="1" size="28,28" pivot="center"
+							style="smx_icon_colors"
+							sprite="{categoryicon}"
+							categoryname="${categoryname}" spritename="${spritename}" displayname="${displayname}" displayname_key="${displayname_key}"
+							controller="CategoryEntry"
+							tooltip="{categorydisplayname}"
+							collider_scale="1.5" use_selection_box="false"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+						/>
+				</smx_crafting_category_icon>
+
+
+	<!--	// SMX // Recipe Entry - The 2.6 smx_recipe_entry2: a recipe in an SMX diamond (grey, lighter on hover, white when selected), the frame in the
+						"has ingredients" colour, the favourite in the small diamond under it, the item type and unlock marks in the corners. cellborders="true":
+						the backpack's cell lines (as smx_item_stack, SMXcore.XUi.CellBorders; the player crafting list). -->
+
+				<smx_recipe_entry cellborders="false">
+					<rect	width="100" height="100" pivot="center"
+							style="press, hover"
+							controller="SMXcore.XUi.RecipeEntry, SMXcore" visible="{hasrecipe}"
+							selected_color="255,255,255,255" nonselected_color="[mediumGrey]"
+							enabled_font_color="255,255,255,255" disabled_font_color="[darkGrey]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{recipename}"
+						>
+						<sprite name="mainBackground" depth="2" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="smxCellBordersBounds" depth="0" pos="0,-7" size="106,106" pivot="center" sprite="menu_empty" color="0,0,0,0" visible="${cellborders}" />
+						<rect name="smxCellBorders" depth="5" visible="${cellborders}" controller="SMXcore.XUi.CellBorders, SMXcore">
+							<sprite name="top" depth="1" pos="0,43" width="101" height="3" pivot="center" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="left" depth="1" pos="-50,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="right" depth="1" pos="51,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="bottom" depth="1" pos="0,-58" width="101" height="3" pivot="center" flip="Horizontally" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+						</rect>
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" visible="{hasrecipe}" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" visible="{hasrecipe}" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{hasingredientsstatecolor}" rotation="-45" visible="{hasrecipe}" />
+						<sprite name="Icon" depth="7" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{recipeicon}" color="{recipeicontint}" foregroundlayer="true" />
+						<sprite name="itemtypeicon" depth="10" pos="34,-42" size="16,16" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+						<sprite name="itemtypeiconStar" depth="10" pos="34,-42" size="16,16" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+						<sprite name="favoriteFrame" depth="9" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{isfavorite}" />
+						<sprite name="favoriteBackground" depth="8" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{isfavorite}" />
+						<sprite name="Favorite" depth="10" pos="0,-34" size="22,22" pivot="center" sprite="smx_icon_favorite" color="255,144,24,255" foregroundlayer="true" visible="{isfavorite}" />
+						<sprite name="Unlocked" depth="10" pos="-34,30" size="16,16" pivot="center" sprite="{unlockicon}" color="{unlockstatecolor}" foregroundlayer="true" visible="{isunlockable}" />
+					</rect>
+				</smx_recipe_entry>
+
+
+	<!--	// SMX // Recipe Stack - The 2.6 smx_recipe_stack2: a queued recipe in an SMX diamond with its count, the craft timer and the cancel mark (vanilla
+						RecipeStack sets the icon, count, timer, the station icon and the cancel colour). cellborders="true": the backpack's cell lines (as
+						smx_item_stack, SMXcore.XUi.CellBorders; the player crafting queue). -->
+
+				<smx_recipe_stack cellborders="false">
+					<rect width="100" height="100" pivot="center" controller="RecipeStack" collider_scale="1.0" always_update="true">
+						<sprite name="backgroundMain" depth="2" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<rect name="smxCellBorders" depth="5" visible="${cellborders}" controller="SMXcore.XUi.CellBorders, SMXcore">
+							<sprite name="top" depth="1" pos="0,43" width="101" height="3" pivot="center" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="left" depth="1" pos="-50,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="right" depth="1" pos="51,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="bottom" depth="1" pos="0,-58" width="101" height="3" pivot="center" flip="Horizontally" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+						</rect>
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" style="press" on_hover="true" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="itemIcon" depth="7" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="" foregroundlayer="true" />
+						<sprite name="lockIcon" depth="10" pos="-34,30" size="16,16" pivot="center" sprite="ui_game_symbol_hammer" foregroundlayer="true" />
+						<label name="count" depth="10" pos="0,-43" width="90" height="26" pivot="center" style="smx_label_outline" text="" font_size="18" justify="right" />
+						<label name="timer" depth="10" pos="0,-4" width="90" height="26" pivot="center" style="smx_label_outline" font_size="20" justify="center" color="[beige]" />
+						<sprite name="overlay" depth="11" pos="0,-4" size="70,70" pivot="center" sprite="smx_background_diamond" color="32,32,32,128" rotation="45" />
+						<sprite name="cancel" depth="12" size="50,50" pivot="center" sprite="ui_game_symbol_x" color="255,0,0,0" foregroundlayer="true" />
+					</rect>
+				</smx_recipe_stack>
+
+	<!--	// SMX // Forge Material - One forge material (the 2.6 smx_forge_material): a dark chip (118 x 29, two columns of three under the tools) with the material's item icon and its weight (vanilla
+					WorkstationMaterialInputWindow fills the "material" label, hidden as in 2.6, and colours "weight" for the selected recipe). name: the item. -->
+
+				<smx_forge_material name="">
+					<rect depth="1" width="118" height="29" tooltip_key="${name}">
+						<sprite depth="1" width="118" height="29" sprite="menu_empty" type="sliced" color="0,0,0,160" />
+						<sprite name="materialIcon" depth="2" pos="16,-15" size="24,24" pivot="center" atlas="ItemIconAtlas" sprite="${name}" foregroundlayer="true" />
+						<label name="material" depth="2" pos="32,-15" width="20" height="20" pivot="left" style="smx_label_outline" font_size="14" visible="false" />
+						<label name="weight" depth="2" pos="112,-15" width="80" height="26" pivot="right" style="smx_label_outline" text="0" font_size="20" justify="right" color="[white]" />
+						<!--	// SMX Comment // A small separator line along the bottom of the chip (as the input title's line, thinner and shorter). -->
+						<sprite depth="3" pos="59,-28" width="110" height="2" pivot="center" sprite="smx_sepline_window" color="[smx_separator_main]" globalopacitymod="0" />
+					</rect>
+				</smx_forge_material>
+
+	<!--	// SMX // Combine Stat Row - One stat of the combine result (smxCombine): a stripe (as the character stats) with the stat name left and its value
+					right. index: the stat (vanilla CombineGrid itemstattitleN / itemstatN), y: the row top, color: the stripe colour. -->
+
+				<smx_combine_stat_row y="0" index="0" color="[darkestGrey]">
+					<rect depth="1" pos="0,${y}" width="297" height="31">
+						<sprite depth="1" width="297" height="31" pivot="topleft" sprite="smx_chat_background" type="sliced" color="${color}" />
+						<label depth="3" pos="10,-16" width="185" height="26" pivot="left" style="smx_label_outline" text="{itemstattitle${index}}" font_size="17" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+						<label depth="3" pos="287,-16" width="100" height="26" pivot="right" style="smx_label_outline" text="{itemstat${index}}" font_size="17" justify="right" spacing_x="1" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+					</rect>
+				</smx_combine_stat_row>
+			</append>
+	<!--	// SMX // Slot Border Lines off (Gears zSMXui General.General.SlotBorderLines = false): no cell lines round the slots (smx_recipe_entry, smx_recipe_stack). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXui', 'global', 'General.General.SlotBorderLines') == 'False' or modsetting('zSMXui', 'global', 'General.General.SlotBorderLines') == 'false')">
+					<set xpath="/templates/smx_recipe_entry/rect/rect[@name='smxCellBorders']/@visible">false</set>
+					<set xpath="/templates/smx_recipe_stack/rect/rect[@name='smxCellBorders']/@visible">false</set>
+				</if>
+			</conditional>
+
+</SMXcore>

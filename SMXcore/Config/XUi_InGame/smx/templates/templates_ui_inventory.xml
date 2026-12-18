@@ -1,0 +1,454 @@
+<SMXcore file="XUi_InGame/smx/templates/templates_ui_inventory.xml">
+
+<!--	// SMX // SMXui - This file contains the templates of the SMX 2.x Inventory windows (backpack, looting; SMX 2.6 designs), the files are loaded into the mod
+						using include from the main templates.xml file in XUi_InGame (SMXui part, zSMXui Windows.Inventory.Inventory SMX2x). Windows:
+						XUi_InGame/smx/windows/windows_ui_inventory.xml. C#: Source/XUi/Inventory/InventoryControllers.cs.
+						Changes from 2.6: the vanilla 3.x ItemStack controller instead of Quartz.ItemStack (itemcount shows the quality on items with durability,
+						the stack size on the others; the 3.x filter hides the slots that do not match, the lock mode button and lock icon), the slots past the
+						container / backpack size hidden (container_slots). -->
+
+			<append xpath="/templates">
+
+
+	<!--	// SMX // Item Stack - The 2.6 smx_backpack_item_stack_5: an item in an SMX diamond (the diamond shows normal / hover / selected / holding, the frame
+						the quality colour), the quality in the small diamond under it or the stack size bottom right, the durability bar at the bottom, the
+						red diamond with the pack mule / quest / lock icon on locked slots. Vanilla ItemStack (itemIcon inside itemIconHoverEnlargeEncapsulation
+						as vanilla needs). The child origin is the slot centre (pivot center). cellborders="true": thin lines round the cell, each shared line
+					drawn once (SMXcore.XUi.CellBorders; the backpack). -->
+
+				<smx_item_stack controller="ItemStack" on_scroll="false" allow_dropping="true" prefix_id="false" show_favorites="false" cellborders="false" cellborders_group="0">
+					<rect	controller="${controller}" width="100" height="100" pivot="center"
+							style="hover, smx_item_stack" collider_scale="1.0"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							on_scroll="${on_scroll}" allow_dropping="${allow_dropping}" prefix_id="${prefix_id}" show_favorites="${show_favorites}"
+							background_color="[mediumGrey]" highlight_color="[lightGrey]" select_color="255,255,255,255" holding_color="255,128,0,255"
+							tooltip="{tooltip}" enabled="{# !defined('userlockmode') or !userlockmode}"
+							visible="{# ( !defined('container_slots') or (int(${repeat_i}) &lt; int(container_slots)) ) and matches_search }"
+						>
+						<!--	// SMX Comment // See-through like the debug menu boxes (2.6 was 275, near black on the SMX background); 190 on every SMX slot. -->
+						<sprite name="backgroundMain" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="{selectionbordercolor}" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{#!hasdurability}" />
+						<sprite name="slotFrameQuality" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{durabilitycolor}" rotation="-45" visible="{hasdurability}" />
+						<sprite name="backgroundLock" depth="5" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="175,30,25,136" rotation="45" visible="{isassemblelocked}" />
+
+						<!--	// SMX Comment // A block's material (paint): over the slot background, under the diamonds, covering the background with 4 px to spare. -->
+						<texture name="backgroundTexture" depth="2" pos="0,-7" size="92,92" pivot="center" material="Materials/Transparent Colored" />
+						<sprite name="highlightOverlay" depth="0" size="75,75" pivot="center" type="sliced" color="{backgroundcolor}" visible="false" />
+
+						<!--	// SMX Comment // The cell lines (cellborders): the smx_outline lines (smx_sepline_title, 3 thick, [smx_separator_cell]: the debug menu boxes' white at 50 %)
+										on the cell edges (101 apart: x -50 / 51, y 43 / -58); top and bottom the whole width, left and right between them (turned 90).
+										Under the item icon (depth 6 against 7), so a zoomed icon covers them; the bars, numbers and small icons stay over the icon. -->
+						<!--	// SMX Comment // An invisible square just round the cell lines (106 on the cell centre) for the scroll list: its bounds (and so how far
+										it scrolls) only count the sprites right in the cell, and the lines are a level deeper, so the outer ones were cut off. -->
+						<sprite name="smxCellBordersBounds" depth="0" pos="0,-7" size="106,106" pivot="center" sprite="menu_empty" color="0,0,0,0" visible="${cellborders}" />
+						<rect name="smxCellBorders" depth="5" visible="${cellborders}" controller="SMXcore.XUi.CellBorders, SMXcore" group="${cellborders_group}">
+							<sprite name="top" depth="1" pos="0,43" width="101" height="3" pivot="center" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="left" depth="1" pos="-50,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="right" depth="1" pos="51,-7" width="98" height="3" pivot="center" rotation="90" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+							<sprite name="bottom" depth="1" pos="0,-58" width="101" height="3" pivot="center" flip="Horizontally" sprite="smx_sepline_title" color="[smx_separator_cell]" />
+						</rect>
+
+						<rect name="itemIconHoverEnlargeEncapsulation"> <!-- Vanilla: scroll areas ignore the hover enlarged icon when updating their bounds. -->
+							<sprite name="itemIcon" depth="7" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{iconcolor}" foregroundlayer="true" />
+						</rect>
+						<sprite name="lockTypeIcon" depth="10" pos="-36,-34" size="16,16" pivot="center" sprite="{locktypeicon}" foregroundlayer="true" />
+						<sprite name="itemtypeicon" depth="10" pos="-36,-34" size="16,16" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+						<sprite name="itemtypeiconStar" depth="10" pos="-36,-34" size="16,16" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+						<sprite name="favoriteIcon" depth="10" pos="-34,30" size="16,16" pivot="center" sprite="smx_icon_favorite" color="255,215,0,325" foregroundlayer="true" visible="{isfavorite}" />
+
+						<sprite name="durabilityBackground" depth="23" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{hasdurability}" />
+						<sprite name="durability" depth="24" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" visible="{hasdurability}" />
+
+						<sprite name="qualityFrame" depth="14" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{hasdurability}" />
+						<sprite name="qualityBackground" depth="13" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{hasdurability}" />
+						<label name="itemQuality" depth="17" pos="0,-34" width="27" height="28" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="20" justify="center" visible="{hasdurability}" />
+						<label name="stackValue" depth="17" pos="0,-43" width="90" height="28" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="20" justify="right" visible="{#!hasdurability}" />
+
+						<label name="timer" depth="17" pos="0,-4" width="80" height="24" pivot="center" style="smx_label_outline" font_size="20" justify="center" color="[beige]" />
+						<sprite name="cancel" depth="18" size="62,62" pivot="center" sprite="ui_game_symbol_x" color="255,0,0,255" foregroundlayer="true" visible="{# ishovered and islocked}" />
+						<!--	// SMX Comment // The lock icon (the pack mule on encumbered slots) as far from the top edge as from the right one (4.5 inside the cell
+										lines, 5 / 6 inside the background without them). -->
+						<sprite name="assembleIcon" depth="13" pos="34,26" size="22,22" pivot="center" sprite="{stacklockicon}" color="{stacklockcolor}" foregroundlayer="true" visible="{isassemblelocked}" />
+						<sprite name="quickswapIcon" depth="14" pos="34,-30" size="22,22" pivot="center" sprite="server_refresh" foregroundlayer="true" visible="{isQuickSwap}" />
+
+						<button name="rectSlotLock" depth="15" width="90" height="90" pivot="center" style="press, hover" sprite="" hoverscale="1" use_selection_box="true" visible="{# defined('userlockmode') and userlockmode}">
+							<sprite name="slotLockIcon" depth="16" pos="-34,30" width="18" height="18" pivot="center" sprite="{# !defined('userlockmode') ? '' : (userlockedslot ? 'ui_game_symbol_lock' : 'ui_game_symbol_unlock') }" color="{# !defined('userlockmode') ? '128,128,128' : (userlockedslot ? '222,206,163' : '255,255,255') }" />
+						</button>
+						<sprite name="iconSlotLock" depth="15" pos="-34,30" width="16" height="16" pivot="center" sprite="ui_game_symbol_lock" color="[lightGrey]" visible="{# defined('userlockmode') and !userlockmode and userlockedslot }" />
+					</rect>
+				</smx_item_stack>
+
+
+	<!--	// SMX // Dragged Item - The item under the cursor while dragging (the 2.6 smx_drag_item_stack): the contents of an SMX slot lifted out of it, no slot
+						behind it: the icon, the quality in the small diamond or the stack size bottom right, the durability bar (permanent loss in red). Vanilla
+						ItemStack (the drag and drop window fills it). 100 x 100, centred on the cursor (the window origin). -->
+
+				<smx_drag_item_stack visible="true">
+					<rect controller="ItemStack" pos="-50,50" width="100" height="100" visible="${visible}">
+						<sprite name="background" depth="1" pos="50,-50" width="1" height="1" pivot="center" color="{selectionbordercolor}" />
+						<sprite name="itemIcon" depth="6" pos="50,-50" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{iconcolor}" foregroundlayer="true" />
+
+						<sprite depth="2" pos="50,-100" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="175,30,25,255" foregroundlayer="true" visible="{haspermadurability}" />
+						<sprite name="durabilityBackground" depth="3" pos="50,-100" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{removeddurabilityfill}" color="[darkGrey]" foregroundlayer="true" visible="{hasdurability}" />
+						<sprite name="durability" depth="4" pos="50,-100" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" visible="{hasdurability}" />
+
+						<sprite name="qualityFrame" depth="8" pos="50,-84" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{hasdurability}" />
+						<sprite name="qualityBackground" depth="7" pos="50,-84" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{hasdurability}" />
+						<label name="itemQuality" depth="9" pos="50,-84" width="27" height="28" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="20" justify="center" visible="{hasdurability}" />
+						<label name="stackValue" depth="9" pos="50,-93" width="90" height="28" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="20" justify="right" visible="{#!hasdurability}" />
+					</rect>
+				</smx_drag_item_stack>
+
+
+	<!--	// SMX // Inventory Category Icon - A filter category of the backpack (the trader categories, vanilla CategoryEntry filled by the container
+					controls) as an SMX icon button, as the basic crafting categories (smx_crafting_category_icon). -->
+
+				<smx_inventory_category_icon>
+					<button	name="categoryIcon" depth="1" size="28,28" pivot="center"
+							style="smx_icon_colors"
+							sprite="{categoryicon}"
+							controller="CategoryEntry"
+							tooltip="{categorydisplayname}"
+							collider_scale="1.5" use_selection_box="false"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+						/>
+				</smx_inventory_category_icon>
+
+
+	<!--	// SMX // Move Button - The 2.6 stash / take buttons (dark box with outline, the SMX move icon, white on hover) on the vanilla Button controller (the
+						container controls look them up by name). pos is the top left corner. flip mirrors the icon (taking from a container). -->
+
+				<smx_inventory_move_button name="" pos="0,0" sprite="" flip="Nothing" tooltip="" tooltip_key="" enabled="true" visible="true">
+					<rect	name="${name}" depth="3" pos="${pos}" width="45" height="45" controller="Button"
+							on_press="true" on_hover="true" use_selection_box="false"
+							tooltip="${tooltip}" tooltip_key="${tooltip_key}"
+							sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							enabled="${enabled}" visible="${visible}"
+						>
+						<sprite name="background" depth="0" width="45" height="45" sprite="menu_empty" type="sliced" color="{% btn_enabled and btn_hovered ? color(64,64,64,255) : color(7,7,7,235) }" />
+						<smx_outline depth="2" width="45" height="45" /> <!-- XUi_Common/smx/templates/common_elements.xml -->
+						<sprite name="icon" depth="3" pos="22,-22" size="36,36" pivot="center" sprite="${sprite}" flip="${flip}" color="{% !btn_enabled ? color(100,100,100,255) : (btn_hovered ? color(255,255,255,255) : color(200,200,200,255) ) }" />
+					</rect>
+				</smx_inventory_move_button>
+
+	<!--	// SMX // Item Part Slot - A modifier / cosmetic slot of the modding window (the 2.6 smx_item_part_slot): an SMX slot with the part's icon and its
+					durability, the slot indicator in the empty slot. Vanilla ItemPartStack / ItemCosmeticStack (bindings partname, particon, partatlas,
+					particoncolor, partvisible, emptyvisible, partfill, partcolor). The controller recolours and re-sprites "background" for hover / select, so
+					it is a 1 px sprite under the slot and the SMX diamond has its own name. slotindicator: the empty slot icon. -->
+
+				<smx_item_part_slot controller="ItemPartStack" slotindicator="ui_game_symbol_modded" empty_slot_text_key="">
+					<rect	controller="${controller}" width="100" height="100" pivot="center"
+							style="smx_item_stack, hover" collider_scale="1.0"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{partname}"
+						>
+						<sprite name="background" depth="0" size="1,1" pivot="center" sprite="menu_empty" color="0,0,0,0" visible="false" />
+						<sprite name="backgroundMain" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="slotDiamond" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="slotIndicator" depth="7" pos="0,-4" size="36,36" pivot="center" sprite="${slotindicator}" color="200,200,200,110" foregroundlayer="true" visible="{emptyvisible}" />
+						<sprite name="itemIcon" depth="8" size="75,75" pivot="center" atlas="{partatlas}" sprite="{particon}" color="{particoncolor}" foregroundlayer="true" visible="{partvisible}" />
+						<sprite name="durabilityBackground" depth="23" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{partvisible}" />
+						<sprite name="durability" depth="24" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{partfill}" color="{partcolor}" foregroundlayer="true" visible="{partvisible}" />
+					</rect>
+				</smx_item_part_slot>
+
+
+	<!--	// SMX // Item Stat Row - One item stat (modding window): a stripe (as the character stats) with the stat name left and its value right.
+					index: the stat (itemstattitleN / itemstatN of the window controller), y: the row top, width, color: the stripe colour. -->
+
+				<smx_item_stat_row y="0" index="1" width="505" color="[darkestGrey]">
+					<rect depth="1" pos="0,${y}" width="${width}" height="31">
+						<sprite depth="1" width="${width}" height="31" pivot="topleft" sprite="smx_chat_background" type="sliced" color="${color}" />
+						<label depth="3" pos="12,-16" width="${width - 150}" height="26" pivot="left" style="smx_label_outline" text="{itemstattitle${index}}" font_size="18" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+						<label depth="3" pos="${width - 12},-16" width="130" height="26" pivot="right" style="smx_label_outline" text="{itemstat${index}}" font_size="18" justify="right" spacing_x="1" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+					</rect>
+				</smx_item_stat_row>
+
+	<!--	// SMX // Text Stat Row - smx_item_stat_row with the name and value given (bindings or text): title, value, y, width, color. -->
+
+				<smx_text_stat_row y="0" title="" value="" width="505" color="[darkestGrey]">
+					<rect depth="1" pos="0,${y}" width="${width}" height="31">
+						<sprite depth="1" width="${width}" height="31" pivot="topleft" sprite="smx_chat_background" type="sliced" color="${color}" />
+						<label depth="3" pos="12,-16" width="${width - 150}" height="26" pivot="left" style="smx_label_outline" text="${title}" font_size="18" justify="left" upper_case="true" spacing_x="1" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+						<label depth="3" pos="${width - 12},-16" width="180" height="26" pivot="right" style="smx_label_outline" text="${value}" font_size="18" justify="right" spacing_x="1" overflow="ShrinkContent" max_line_count="1" color="[selectedColor]" />
+					</rect>
+				</smx_text_stat_row>
+
+	<!--	// SMX // Trader Item - One trader item as in 2.6 (smx_trader_item): an SMX slot with the item, the 2.6 price tag top left, the item type icon,
+					quality and durability; 3.x additions: the boosted star top right and the SMX star item type. SMXcore.XUi.TraderItemEntry (2.6
+					SMXcore.TraderItemEntry): the diamond keeps its sprite when selected and only takes the selected colour. Empty cells hide (hasitem). -->
+
+				<smx_trader_item>
+					<rect	width="60" height="60" pivot="center"
+							style="press, hover"
+							controller="SMXcore.XUi.TraderItemEntry, SMXcore" enabled_font_color="255,255,255,255" disabled_font_color="[darkGrey]"
+							selectedbackgroundsprite="smx_background_diamond" notselectedbackgroundsprite="smx_background_diamond"
+							selectedbackgroundcolor="255,255,255,255" notselectedbackgroundcolor="[mediumGrey]"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{itemname}" visible="{hasitem}"
+						>
+						<sprite name="mainBackground" depth="2" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{# hasdurability ? durabilitycolor : '64,64,64,255' }" rotation="-45" />
+
+						<sprite name="Icon" depth="7" size="75,75" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" foregroundlayer="true" />
+						<sprite name="itemtypeicon" depth="10" pos="34,-42" size="16,16" pivot="center" sprite="ui_game_symbol_{itemtypeicon}" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon != 'star' }" />
+						<sprite name="itemtypeiconStar" depth="10" pos="34,-42" size="16,16" pivot="center" sprite="smx_icon_favorite" color="{itemtypeicontint}" foregroundlayer="true" visible="{# hasitemtypeicon and itemtypeicon == 'star' }" />
+						<sprite name="boostedIcon" depth="10" pos="34,30" size="18,18" pivot="center" sprite="smx_icon_favorite" color="[statBoostedColor]" foregroundlayer="true" visible="{hasBoostedIcon}" />
+
+						<sprite name="smallBackgroundMain" depth="14" pos="0,-34" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" visible="{hasdurability}" />
+						<sprite name="smallBackgroundMain2" depth="13" pos="0,-34" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" visible="{hasdurability}" />
+						<label name="durabilityValue" depth="15" pos="0,-34" width="27" height="28" pivot="center" style="smx_label_outline" text="{durabilityvalue}" font_size="20" justify="center" visible="{hasdurability}" />
+						<sprite name="durabilityBackground" depth="23" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{hasdurability}" />
+						<sprite name="durabilityBar" depth="24" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" visible="{hasdurability}" />
+
+						<!--	// SMX Comment // The 2.6 price tag. -->
+						<sprite name="priceTag" depth="34" pos="-26,25" width="36" height="50" pivot="center" sprite="smx_trader_pricetag" color="175,30,25,325" rotation="-90" />
+						<label name="price" depth="35" pos="-28,26" width="40" height="16" pivot="center" style="smx_label_outline" text="$ {itemprice}" font_size="14" justify="center" overflow="ShrinkContent" max_line_count="1" color="{pricecolor}" />
+					</rect>
+				</smx_trader_item>
+
+	<!--	// SMX // Assembly Stat Cell - One stat of the modding window (the 2.6 smx_assembly_stat_entry): the stat name on top, its icon in an SMX diamond
+					and its value under it, hidden when the item has no such stat. title / value / icon / visible: the bindings (SMXcore.XUi.AssembleWindow
+					smx_staticonN / smx_hasstatN, vanilla itemstattitleN / itemstatN; the drone's durability). -->
+
+				<smx_assembly_stat_cell title="" value="" icon="" visible="true">
+					<rect width="100" height="120" pivot="center" style="hover" visible="${visible}" tooltip="${title}">
+						<sprite name="mainBackground" depth="1" size="100,175" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite depth="3" size="75,75" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+						<sprite depth="4" pos="-1,-1" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite name="statIcon" depth="7" size="60,60" pivot="center" sprite="${icon}" color="[white]" foregroundlayer="true" />
+						<sprite depth="3" pos="0,72" size="100,35" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<sprite depth="3" pos="0,-72" size="100,35" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label depth="4" pos="0,72" width="96" height="35" pivot="center" style="smx_label_outline" text="${title}" font_size="16" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="2" color="[white]" />
+						<label depth="4" pos="0,-72" width="96" height="25" pivot="center" style="smx_label_outline" text="${value}" font_size="16" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[lightGrey]" />
+					</rect>
+				</smx_assembly_stat_cell>
+
+
+	<!--	// SMX // Item Part Cell - A dye / mod slot of the modding window (the 2.6 smx_item_part_slot): the slot name on top, the part in an SMX diamond, the
+					slot indicator in the small diamond under it. A fitted part with a quality (ShowQuality mods) shows it as an item in the backpack
+					(smx_item_stack): the quality in the small diamond, the frame and durability bar in its quality colour. Vanilla ItemPartStack /
+					ItemCosmeticStack / ItemDronePartStack (partquality, partcolor, partfill; "background" recoloured and re-sprited by them, so hidden as 2.6
+					force_hide; style smx_item_stack: on_press and the pickup / place sounds, as 2.6). text: the slot name, slotindicator: the indicator icon. -->
+
+				<smx_item_part_cell controller="ItemPartStack" text="" slotindicator="ui_game_symbol_modded">
+					<rect	width="100" height="140" pivot="center"
+							style="smx_item_stack, hover" collider_scale="1.0"
+							controller="${controller}"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{partname}"
+						>
+						<sprite name="background" depth="0" size="1,1" pivot="center" sprite="menu_empty" color="0,0,0,0" visible="false" />
+						<sprite name="mainBackground" depth="1" pos="0,-7" size="100,140" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="slotDiamond" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[darkGrey]" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-13" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="foreground" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{# partquality == '' or partquality == '0' }" />
+						<sprite name="foregroundQuality" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{partcolor}" rotation="-45" visible="{# partquality != '' and partquality != '0' }" />
+						<sprite name="itemIcon" depth="7" pos="0,-10" size="60,60" pivot="center" atlas="{partatlas}" sprite="{particon}" color="{particoncolor}" foregroundlayer="true" visible="{partvisible}" />
+						<sprite depth="14" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" />
+						<sprite depth="13" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+						<sprite name="slotIndicator" depth="15" pos="0,-44" size="22,22" pivot="center" sprite="${slotindicator}" color="255,255,255,255" visible="{# partquality == '' or partquality == '0' }" />
+						<label name="partQuality" depth="17" pos="0,-44" width="27" height="28" pivot="center" style="smx_label_outline" text="{partquality}" font_size="20" justify="center" visible="{# partquality != '' and partquality != '0' }" />
+						<sprite name="durabilityBackground" depth="23" pos="0,-63" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{# partquality != '' and partquality != '0' }" />
+						<sprite name="durability" depth="24" pos="0,-63" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{partfill}" color="{partcolor}" foregroundlayer="true" visible="{# partquality != '' and partquality != '0' }" />
+						<sprite depth="3" pos="0,50" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label depth="4" pos="0,50" width="98" height="25" pivot="center" style="smx_label_outline" text="${text}" font_size="14" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+					</rect>
+				</smx_item_part_cell>
+
+
+	<!--	// SMX // Required Part Cell - The part cell look for an item stack slot that takes set items (vanilla RequiredItemStack: the generator /
+					battery / solar cell slots, the trap ammo): the slot name on top, the item in the SMX diamond (normal / hover / selected as smx_item_stack),
+					its stack size, the durability or charge bar, the slot indicator in the small diamond under it. text: the slot name, slotindicator,
+					indicator: false hides the small diamond (the trap ammo). -->
+
+				<smx_required_part_cell controller="RequiredItemStack" text="" slotindicator="ui_game_symbol_electric_power" indicator="true">
+					<rect	width="100" height="140" pivot="center"
+							style="hover, smx_item_stack" collider_scale="1.0"
+							controller="${controller}"
+							background_color="[mediumGrey]" highlight_color="[lightGrey]" select_color="255,255,255,255" holding_color="255,128,0,255"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							tooltip="{tooltip}"
+						>
+						<sprite name="mainBackground" depth="1" pos="0,-7" size="100,140" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="{selectionbordercolor}" rotation="45" />
+						<sprite name="backgroundArt" depth="4" pos="-1,-13" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{#!hasdurability}" />
+						<sprite name="slotFrameQuality" depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{durabilitycolor}" rotation="-45" visible="{hasdurability}" />
+						<texture name="backgroundTexture" depth="2" pos="0,-14" size="70,70" pivot="center" material="Materials/Transparent Colored" />
+						<sprite name="highlightOverlay" depth="0" size="75,75" pivot="center" type="sliced" color="{backgroundcolor}" visible="false" />
+						<rect name="itemIconHoverEnlargeEncapsulation">
+							<sprite name="itemIcon" depth="7" pos="0,-10" size="60,60" pivot="center" atlas="ItemIconAtlas" sprite="{itemicon}" color="{iconcolor}" foregroundlayer="true" />
+						</rect>
+						<sprite name="lockTypeIcon" depth="10" pos="-36,-44" size="16,16" pivot="center" sprite="{locktypeicon}" foregroundlayer="true" />
+						<label name="stackValue" depth="17" pos="0,-53" width="90" height="24" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="18" justify="right" visible="{#!hasdurability}" />
+						<sprite name="durabilityBackground" depth="23" pos="0,-63" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{hasdurability}" />
+						<sprite name="durability" depth="24" pos="0,-63" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" visible="{hasdurability}" />
+						<label name="timer" depth="17" pos="0,-14" width="80" height="24" pivot="center" style="smx_label_outline" font_size="20" justify="center" color="[beige]" />
+						<sprite name="cancel" depth="18" pos="0,-14" size="62,62" pivot="center" sprite="ui_game_symbol_x" color="255,0,0,255" foregroundlayer="true" visible="{# ishovered and islocked}" />
+						<sprite name="assembleIcon" depth="13" pos="34,20" size="22,22" pivot="center" sprite="{stacklockicon}" color="{stacklockcolor}" foregroundlayer="true" visible="{isassemblelocked}" />
+						<rect visible="${indicator}">
+							<sprite depth="14" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" />
+							<sprite depth="13" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+							<sprite name="slotIndicator" depth="15" pos="0,-44" size="22,22" pivot="center" sprite="${slotindicator}" color="255,255,255,255" />
+						</rect>
+						<sprite depth="3" pos="0,50" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label depth="4" pos="0,50" width="98" height="25" pivot="center" style="smx_label_outline" text="${text}" font_size="14" spacing_x="3" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" color="[white]" />
+					</rect>
+				</smx_required_part_cell>
+
+
+	<!--	// SMX // Item Part Cell Dummy - The crossed dye slot behind the real one (the 2.6 smx_item_part_slot_dummy): vanilla ItemCosmeticStackGrid hides
+					its slot when the item cannot have a cosmetic, then this shows the slot crossed out (it is not removed). Its grid is one depth under the
+					real one and depths add up, so its small diamond and cross stay under the real cell's (13 + 1): the cross only shows without it. -->
+
+				<smx_item_part_cell_dummy text="DYESLOT">
+					<rect width="100" height="140" pivot="center">
+						<sprite depth="1" pos="0,-7" size="100,140" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite depth="3" pos="0,-14" size="75,75" pivot="center" sprite="smx_background_diamond" color="[mediumGrey]" rotation="45" />
+						<sprite depth="4" pos="-1,-13" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite depth="6" pos="0,-14" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" />
+						<sprite depth="12" pos="0,-44" size="27,27" pivot="center" sprite="smx_slot_frame_narrow" color="255,255,255,255" rotation="-45" />
+						<sprite depth="11" pos="0,-44" size="37,37" pivot="center" sprite="smx_background_diamond" color="7,7,7,500" rotation="45" />
+						<sprite depth="13" pos="0,-44" size="22,22" pivot="center" sprite="ui_game_symbol_x" color="175,30,25,255" />
+						<sprite depth="3" pos="0,50" size="100,25" pivot="center" sprite="smx_background_menu" color="7,7,7,325" />
+						<label depth="4" pos="0,50" width="98" height="25" pivot="center" style="smx_label_outline" text="${text}" font_size="14" spacing_x="3" justify="center" upper_case="true" color="[white]" />
+					</rect>
+				</smx_item_part_cell_dummy>
+			
+	<!--	// SMX // Collector Stack - One output slot of a collector (dew collector, apiary, chicken coop; the 2.6 smx_dewcollector_stack in the SMX 3
+					slot): the item in an SMX diamond as smx_item_stack, the collector's icon (water, honey, egg ... set by the block) in the empty
+					slot, tinted while it works, and its progress filling the diamond from the bottom up (the collector's colour). Vanilla DewCollectorStack
+					(fillIcon, timer and the item stack names as the vanilla dewcollector_stack). The child origin is the slot centre. -->
+
+				<smx_collector_stack controller="DewCollectorStack" on_scroll="false" allow_dropping="true" prefix_id="false" show_favorites="false">
+					<rect	controller="${controller}" width="100" height="100" pivot="center"
+							style="hover, smx_item_stack" collider_scale="1.0"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							on_scroll="${on_scroll}" allow_dropping="${allow_dropping}" prefix_id="${prefix_id}" show_favorites="${show_favorites}"
+							background_color="[mediumGrey]" highlight_color="[lightGrey]" select_color="255,255,255,255" holding_color="255,128,0,255"
+							tooltip="{tooltip}"
+						>
+						<sprite name="backgroundMain" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="background" depth="3" pos="0,-4" size="75,75" pivot="center" sprite="smx_background_diamond" color="{selectionbordercolor}" rotation="45" />
+						<!--	// SMX Comment // The progress of the slot fills the diamond from the bottom up (the collector's colour, under the slot art):
+										smx_fill_diamond is the SMX diamond upright, so the fill rises straight up (75 turned 45 degrees: 106). -->
+						<sprite depth="4" pos="0,-4" size="106,106" pivot="center" sprite="smx_fill_diamond" type="filled" fill="{waterfill}" filldirection="vertical" color="{fillcolor}" visible="{hasfill}" />
+						<sprite name="backgroundArt" depth="5" pos="-1,-3" size="61,61" pivot="center" sprite="smx_slot_durability" flip="horizontally" color="0,0,0,275" rotation="45" />
+						<sprite name="slotFrame" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="[darkGrey]" rotation="-45" visible="{#!hasdurability}" />
+						<sprite name="slotFrameQuality" depth="6" pos="0,-4" size="65,65" pivot="center" sprite="smx_slot_frame_narrow" color="{durabilitycolor}" rotation="-45" visible="{hasdurability}" />
+						<texture name="backgroundTexture" depth="2" pos="0,-7" size="92,92" pivot="center" material="Materials/Transparent Colored" />
+						<sprite name="highlightOverlay" depth="0" size="75,75" pivot="center" type="sliced" color="{backgroundcolor}" visible="false" />
+						<sprite name="favoriteIcon" depth="10" pos="-34,30" size="16,16" pivot="center" sprite="smx_icon_favorite" color="255,215,0,325" foregroundlayer="true" visible="{isfavorite}" />
+
+						<sprite name="itemIcon" depth="7" size="75,75" pivot="center" atlas="{itematlas}" sprite="{itemicon}" color="{iconcolor}" foregroundlayer="true" visible="{showitem}" />
+						<sprite name="fillIcon" depth="7" pos="0,-4" size="44,44" pivot="center" sprite="ui_game_symbol_water" color="[darkGrey]" foregroundlayer="true" visible="{showempty}" />
+						<sprite name="durabilityBackground" depth="23" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" color="[darkGrey]" type="sliced" foregroundlayer="true" visible="{# hasdurability and !hasfill }" />
+						<sprite name="durability" depth="24" pos="0,-50" width="90" height="7" pivot="center" sprite="smx_item_durability_bar" type="filled" fill="{durabilityfill}" color="{durabilitycolor}" foregroundlayer="true" visible="{# hasdurability and !hasfill }" />
+
+						<label name="stackValue" depth="17" pos="0,-43" width="90" height="28" pivot="center" style="smx_label_outline" text="{itemcount}" font_size="20" justify="right" />
+						<label name="timer" depth="17" pos="0,-4" width="80" height="24" pivot="center" style="smx_label_outline" font_size="20" justify="center" color="[beige]" />
+						<sprite name="cancel" depth="18" size="62,62" pivot="center" sprite="ui_game_symbol_x" color="255,0,0,255" foregroundlayer="true" visible="{# ishovered and islocked}" />
+						<sprite name="assembleIcon" depth="13" pos="34,30" size="22,22" pivot="center" sprite="{stacklockicon}" color="{stacklockcolor}" foregroundlayer="true" visible="{isassemblelocked}" />
+					</rect>
+				</smx_collector_stack>
+
+	<!--	// SMX // Collector Slot Preview - The faded accepted items in the empty fuel / catalyst slots of a collector (vanilla SlotPreview, its
+					sprites set by the collector), on the SMX cells over the fuel grid. pos: the first cell centre, cell: the cell size, size: the item size. -->
+
+				<smx_collector_slot_preview pos="-716,-65" cell="101" size="75">
+					<grid name="slot_preview" depth="2" pos="${pos}" rows="3" cols="3" cell_width="${cell}" cell_height="${cell}" controller="SlotPreview">
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+						<rect>
+							<sprite name="slot" depth="4" pos="0,-4" size="${size},${size}" pivot="center" sprite="" color="400,400,400,255" foregroundlayer="true" globalopacitymod="0" />
+						</rect>
+					</grid>
+				</smx_collector_slot_preview>
+
+
+	<!--	// SMX // Sign Stack - One sign of the sign gallery in an SMX cell: the sign's picture in a square (signs are square), the thin frame in its
+					library's colour, the square under it lighter on hover / selected. Vanilla SignStack (highlightOverlay, background, signMaterial;
+					the signStack style colours). The child origin is the slot centre. -->
+
+				<smx_sign_stack>
+					<rect	controller="SignStack" width="100" height="100" pivot="center" style="signStack, hover, scroll"
+							sound="[recipe_click]" sound_play_on_hover="[default_hover]"
+							lib_marker_color_default="[signGalleryDefault]" lib_marker_color_own="[signGalleryOwn]" lib_marker_color_allies="[signGalleryAllies]"
+							lib_marker_color_prefab="[signGalleryPrefab]" lib_marker_color_all_prefabs="[signGalleryAllPrefabs]"
+						>
+						<sprite name="backgroundMain" depth="1" pos="0,-7" size="100,100" pivot="center" sprite="smx_background_menu" color="0,0,0,190" />
+						<sprite name="highlightOverlay" depth="2" pos="0,-4" size="88,88" pivot="center" sprite="menu_empty" type="sliced" color="[mediumGrey]" />
+						<texture name="signMaterial" depth="3" pos="0,-4" size="84,84" pivot="center" material="Materials/SignUI" globalopacitymod="0" />
+						<sprite name="background" depth="5" pos="0,-4" size="90,90" pivot="center" sprite="menu_empty2px" type="sliced" fillcenter="false" color="[darkGrey]" />
+					</rect>
+				</smx_sign_stack>
+
+
+	<!--	// SMX // Sign Button - A small 2.6 button (120 x 42) of the sign info panel's button row. button: the SimpleButton's name (a usage name would
+					also name the wrapper, which vanilla finds first), x: its centre, caption_key. -->
+
+				<smx_sign_button button="" x="0" caption_key="">
+					<rect name="${button}" depth="5" pos="${x},-320" controller="SimpleButton">
+						<button	name="clickable" depth="1" width="120" height="42" pivot="center"
+								sprite="smx_background_button" hoversprite="smx_foreground_button" type="sliced" hoverscale="1.0"
+								defaultcolor="175,30,25,255" hovercolor="[smx_button_hover]" selectedcolor="[smx_button_selected]" disabledcolor="[smx_button_disabled]"
+								sound="[paging_click]" sound_play_on_hover="[default_hover]"
+							/>
+						<label name="btnLabel" depth="2" pos="0,-1" width="112" height="40" pivot="center" style="smx_label_outline" text_key="${caption_key}" font_size="16" justify="center" upper_case="true" overflow="ShrinkContent" max_line_count="1" />
+					</rect>
+				</smx_sign_button>
+
+</append>
+	<!--	// SMX // Slot Border Lines off (Gears zSMXui General.General.SlotBorderLines = false): no cell lines round the slots (smx_item_stack). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXui', 'global', 'General.General.SlotBorderLines') == 'False' or modsetting('zSMXui', 'global', 'General.General.SlotBorderLines') == 'false')">
+					<set xpath="/templates/smx_item_stack/rect/rect[@name='smxCellBorders']/@visible">false</set>
+				</if>
+			</conditional>
+
+
+	<!--	// SMX // Quality Numbers off (Gears zSMXui General.General.QualityNumbers = false): no quality number in its small diamond on the slots (the
+					quality still shows in the frame and bar colours): the backpack slots, the dragged item, the trader items and the fitted mods (their
+					slot type icon shows in the diamond instead). The toolbelt has its own switch (zSMXhud Toolbelt.Numbers.QualityNumbers). -->
+
+			<conditional>
+				<if cond="mod_loaded('Gears') and (modsetting('zSMXui', 'global', 'General.General.QualityNumbers') == 'False' or modsetting('zSMXui', 'global', 'General.General.QualityNumbers') == 'false')">
+					<setattribute xpath="/templates/smx_item_stack//*[@name='qualityFrame' or @name='qualityBackground' or @name='itemQuality']" name="visible">false</setattribute>
+					<setattribute xpath="/templates/smx_drag_item_stack//*[@name='qualityFrame' or @name='qualityBackground' or @name='itemQuality']" name="visible">false</setattribute>
+					<setattribute xpath="/templates/smx_trader_item//*[@name='smallBackgroundMain' or @name='smallBackgroundMain2' or @name='durabilityValue']" name="visible">false</setattribute>
+					<setattribute xpath="/templates/smx_item_part_cell//label[@name='partQuality']" name="visible">false</setattribute>
+					<setattribute xpath="/templates/smx_item_part_cell//sprite[@name='slotIndicator']" name="visible">true</setattribute>
+				</if>
+			</conditional>
+</SMXcore>
